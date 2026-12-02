@@ -2,7 +2,7 @@
 
 Sitaly est une application française qui crée le site internet d'un artisan, d'un indépendant, d'un commerçant ou d'une TPE à partir d'une phrase, avec l'IA. Grille à jour : https://sitaly.fr/tarifs/
 
-TVA non applicable, art. 293 B du CGI. Sans engagement au mois ; l'annuel se paie pour un an (15 % de moins). Satisfait ou remboursé pendant 30 jours sur le premier paiement d'un abonnement, sur simple demande à contact@sitaly.fr.
+TVA non applicable, art. 293 B du CGI. Sans engagement au mois ; l'annuel se paie pour un an (15 % de moins).
 
 ## L'aperçu, gratuit, sans compte ni carte
 Voyez votre site entier gratuitement, sans compte ni carte. Pour le mettre en ligne, choisissez Essentiel ou Pro. Il n'existe pas de formule gratuite pour publier un site.
