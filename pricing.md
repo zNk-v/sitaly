@@ -10,8 +10,8 @@ Voyez votre site entier gratuitement, sans compte ni carte. Pour le mettre en li
 - Vous le voyez avant de créer un compte
 - Vous créez votre compte gratuitement et vous retouchez le site dans l'éditeur
 
-## Essentiel : 19 € par mois les 3 premiers mois, puis 39 € ; ou 398 € par an
-Le prix d'appel vaut pour le premier abonnement d'un compte, au mois.
+## Essentiel : 39 € par mois après 14 jours d'essai gratuit ; ou 398 € par an
+L'essai gratuit de 14 jours vaut pour le premier abonnement d'un compte, au mois comme à l'année.
 - Site créé par l'IA, mis en ligne avec HTTPS
 - Nom de domaine en .fr ou en .com offert, enregistré à votre nom, renouvelé tant que l'abonnement court
 - Jusqu'à 4 pages
