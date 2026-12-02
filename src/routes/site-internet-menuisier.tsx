@@ -9,7 +9,7 @@ const DESCRIPTION =
 const FAQ = [
   {
     q: "Combien coûte un site internet menuisier avec Sitaly ?",
-    a: "L'aperçu ne coûte rien : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, Essentiel coûte 39 €/mois après 14 jours d'essai gratuit, avec jusqu'à 4 pages et un nom de domaine offert. Pro coûte 79 €/mois, avec jusqu'à 8 pages et une mise en place avec un expert Sitaly. Sans engagement, et satisfait ou remboursé pendant 30 jours.",
+    a: "L'aperçu ne coûte rien : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, Essentiel coûte 39 €/mois après 14 jours d'essai gratuit, avec jusqu'à 4 pages et un nom de domaine offert. Pro coûte 79 €/mois, avec jusqu'à 8 pages et une mise en place avec un expert Sitaly. Sans engagement.",
   },
   {
     q: "Le site mettra-t-il en valeur mes réalisations ?",

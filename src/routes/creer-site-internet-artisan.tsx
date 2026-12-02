@@ -29,8 +29,6 @@ import {
 import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
 import {
   CREATEUR_IA as IA,
-  GARANTIE,
-  GARANTIE_JOURS,
   MENTION_TVA,
   ESSAI,
   PHRASE_ESSAI,
@@ -91,7 +89,7 @@ const FAQ = [
   },
   {
     q: "Que peut-on faire sans payer ?",
-    a: `Voir le site entier, écrit par l'IA, sans compte ni carte, puis le retoucher dans l'éditeur une fois le compte créé. Pour le mettre en ligne, ${IA.essentiel.nom} coûte ${PHRASE_ESSAI}, avec le nom de domaine offert. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours.`,
+    a: `Voir le site entier, écrit par l'IA, sans compte ni carte, puis le retoucher dans l'éditeur une fois le compte créé. Pour le mettre en ligne, ${IA.essentiel.nom} coûte ${PHRASE_ESSAI}, avec le nom de domaine offert.`,
   },
   {
     q: "Combien de temps avant d'avoir un site en ligne ?",
@@ -288,8 +286,7 @@ function PageCreerSite() {
             ]}
           />
           <P>
-            {MENTION_TVA}. Aucun engagement de durée sur les formules mensuelles. {GARANTIE} sur
-            le premier paiement. Détail complet et
+            {MENTION_TVA}. Aucun engagement de durée sur les formules mensuelles. Détail complet et
             comparatif : <LienTexte to="/tarifs/">les tarifs de Sitaly</LienTexte>.
           </P>
         </Bloc>

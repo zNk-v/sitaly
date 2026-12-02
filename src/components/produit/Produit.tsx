@@ -7,7 +7,6 @@ import {
   BLACK_FRIDAY,
   blackFridayActif,
   CREATEUR_IA as IA,
-  GARANTIE,
   ligneDepart,
   lignesIncluses,
   MENTION_TVA,
@@ -406,6 +405,8 @@ interface Fonction {
   titre: string;
   texte: string;
   bientot?: boolean;
+  /** Affichée sur la carte de prix ; les autres restent dans le tableau comparatif (reel du 2 décembre 2026). */
+  cle?: boolean;
 }
 
 interface Formule {
@@ -445,16 +446,18 @@ export const FORMULES: Formule[] = [
     ...IA.essentiel,
     blackFriday: { an: BLACK_FRIDAY.essentielAn, barre: BLACK_FRIDAY.essentielAnBarre },
     pour: "Votre site en ligne à votre nom, que vous retouchez quand vous voulez.",
-    bouton: "Commencer",
+    bouton: `Essayez ${ESSAI.jours} jours`,
     badge: "Recommandé",
     fonctions: [
       {
+        cle: true,
         titre: "Votre site créé par l'IA, mis en ligne",
         texte:
           "Textes, mise en page et photo écrits pour votre activité, publiés en un clic avec le cadenas HTTPS.",
       },
-      { ...DOMAINE_OFFERT },
+      { ...DOMAINE_OFFERT, cle: true },
       {
+        cle: true,
         titre: "Jusqu'à quatre pages",
         texte: "Accueil, prestations, à propos, contact.",
       },
@@ -468,11 +471,13 @@ export const FORMULES: Formule[] = [
           "L'agent choisit un sujet que vos clients cherchent, écrit l'article, vous le relisez.",
       },
       {
+        cle: true,
         titre: "L'agent qui répond aux demandes de votre site",
         texte:
           "Chaque message arrive avec sa réponse déjà rédigée, dans votre ton. Rien ne part sans vous.",
       },
       {
+        cle: true,
         titre: "Devis et factures illimités, impayés relancés",
         texte:
           "Payables par carte ou virement. Vos retards relancés automatiquement à J+1, J+8 et J+15.",
@@ -498,26 +503,31 @@ export const FORMULES: Formule[] = [
     ...IA.pro,
     blackFriday: { an: BLACK_FRIDAY.proAn, barre: BLACK_FRIDAY.proAnBarre },
     pour: "L'IA la plus avancée et un expert pour démarrer vite.",
-    bouton: "Commencer",
+    bouton: `Essayez ${ESSAI.jours} jours`,
     intro: `Tout ${IA.essentiel.nom}, plus :`,
     fonctions: [
       {
+        cle: true,
         titre: "Jusqu'à huit pages",
         texte: "Une page par prestation, détaillée, avec ses photos et ses tarifs.",
       },
       {
+        cle: true,
         titre: "Les devis à relancer",
         texte: "Chaque jour, les devis restés sans réponse, avec le SMS de relance écrit par l'IA.",
       },
       {
+        cle: true,
         titre: "Notre IA la plus avancée",
         texte: "Les textes de votre site écrits par le meilleur modèle d'IA du moment.",
       },
       {
+        cle: true,
         titre: `${IA.pro.credits.toLocaleString("fr-FR")} crédits IA par mois`,
         texte: "Cinq fois plus de retouches et de photos.",
       },
       {
+        cle: true,
         titre: "Mise en place avec un expert",
         texte: "Un rendez-vous avec l'équipe Sitaly pour régler votre site avec vous.",
       },
@@ -541,14 +551,13 @@ export function useBlackFriday() {
   return actif;
 }
 
-/** La garantie, en petit, sous un bouton de prix. */
+/** Ce qui se passe au clic, en petit, sous un bouton de prix (la garantie de 30 jours a pris fin le 2 décembre 2026). */
 export function LigneGarantie({ clair = false }: { clair?: boolean }) {
   return (
     <p
       className={`mt-3 flex items-center justify-center gap-1.5 text-sm ${clair ? "text-white/60" : TEXTE_GRIS}`}
     >
-      <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-      {GARANTIE}
+      Aperçu sans carte · 0 € pendant {ESSAI.jours} jours
     </p>
   );
 }
@@ -623,6 +632,13 @@ export function GrilleTarifs({
           ))}
         </div>
       </div>
+      {!blackFriday && (
+        <p className="mt-3 text-center text-sm font-medium text-emerald-700">
+          {annuel
+            ? `Vous économisez ${euros(economieAnnuelle(FORMULES[0]))} par an avec ${FORMULES[0].nom}, ${euros(economieAnnuelle(FORMULES[1]))} avec ${FORMULES[1].nom}.`
+            : `À l'année, jusqu'à ${euros(Math.max(...FORMULES.map(economieAnnuelle)))} d'économie.`}
+        </p>
+      )}
       <div
         className={
           // minmax(0, …) : sans lui, le rail défilant du téléphone élargit la
@@ -637,7 +653,7 @@ export function GrilleTarifs({
           {/* Rail à arrêts sous 640 px (SITA-31, friction 3). */}
           <div
             ref={rail}
-            className={`rail-mobile rail-deux mx-auto grid gap-5 lg:grid-cols-2 ${avecPresence ? "" : "mt-10 max-w-4xl"}`}
+            className={`rail-mobile rail-deux mx-auto grid gap-5 pt-4 lg:grid-cols-2 ${avecPresence ? "" : "mt-6 max-w-4xl"}`}
           >
             {FORMULES.map((f) =>
               compact ? (
@@ -664,10 +680,13 @@ export function GrilleTarifs({
         {avecPresence && (
           <div className="min-w-0">
             <SurtitreColonne>On le fait pour vous</SurtitreColonne>
-            <CartePresence />
+            <div className="pt-4">
+              <CartePresence />
+            </div>
           </div>
         )}
       </div>
+      {!compact && <ReassuranceTarifs />}
       {compact && (
         <p className="mt-8 text-center">
           <a
@@ -681,8 +700,7 @@ export function GrilleTarifs({
       )}
       <p className={`mx-auto mt-6 max-w-2xl text-center text-sm ${TEXTE_GRIS}`}>
         {MENTION_TVA}. Sans engagement au mois ; l'annuel se paie pour un an. L'essai gratuit de{" "}
-        {ESSAI.jours} jours vaut pour le premier abonnement d'un compte, au mois comme à l'année. {GARANTIE} sur le
-        premier paiement, sur simple demande. « Bientôt » : fonctions en préparation, ajoutées à
+        {ESSAI.jours} jours vaut pour le premier abonnement d'un compte, au mois comme à l'année. « Bientôt » : fonctions en préparation, ajoutées à
         votre formule dès leur ouverture. Une retouche coûte 1 ou 2 crédits, une photo créée par
         l'IA 5.
         {avecPresence &&
@@ -704,29 +722,41 @@ function CartePrix({
   prixAnime?: boolean;
 }) {
   const { nom, mensuel, pour, intro, fonctions, bouton, badge } = formule;
-  const prix = annuel ? formule.annuel : mensuel;
+  // À l'année, le prix se lit au mois, le prix mensuel barré à côté, et le
+  // montant facturé dessous (reel du 2 décembre 2026, comme dans l'app).
+  const auMois = Math.round((formule.annuel / 12) * 100) / 100;
+  const prix = annuel ? auMois : mensuel;
   return (
     <div
-      className={`flex flex-col rounded-3xl bg-white p-8 ${badge ? "border-2 border-violet" : "border border-black/[0.08]"}`}
+      className={`relative flex flex-col rounded-3xl bg-white p-8 ${badge ? "border-2 border-violet shadow-[0_24px_60px_-30px_rgba(91,33,182,0.45)] lg:py-10" : "border border-black/[0.08]"}`}
     >
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold">{nom}</h3>
-        {badge && (
-          <span className="rounded-full bg-violet px-3 py-1 text-xs font-medium text-white">
-            {badge}
-          </span>
+      {/* Le badge posé sur le bord : la formule à choisir se voit avant d'être lue. */}
+      {badge && (
+        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-violet px-3.5 py-1 text-xs font-semibold whitespace-nowrap text-white">
+          {badge}
+        </span>
+      )}
+      <h3 className="text-lg font-semibold">{nom}</h3>
+      <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        {annuel && (
+          <s className={`text-lg ${TEXTE_GRIS}`} aria-label={`au lieu de ${euros(mensuel)} par mois`}>
+            {euros(mensuel)}
+          </s>
         )}
-      </div>
-      <div className="mt-6 flex items-baseline gap-1">
-        <span className="text-5xl font-semibold tracking-tight tabular-nums">
+        <span className="text-5xl font-bold tracking-tight whitespace-nowrap tabular-nums">
           {prixAnime ? <PrixQuiGlisse valeur={prix} /> : euros(prix)}
         </span>
-        <span className={TEXTE_GRIS}>{annuel ? "/an" : "/mois"}</span>
+        <span className={TEXTE_GRIS}>/mois</span>
       </div>
       <p className={`mt-1 min-h-5 text-sm ${TEXTE_GRIS}`}>
-        {annuel
-          ? `soit ${euros(Math.round((formule.annuel / 12) * 100) / 100)} par mois, au lieu de ${euros(mensuel)}`
-          : `après ${ESSAI.jours} jours d'essai gratuit`}
+        {annuel ? (
+          <>
+            Facturé {euros(formule.annuel)} par an ·{" "}
+            <span className="font-semibold text-emerald-700">{euros(economieAnnuelle(formule))} économisés</span>
+          </>
+        ) : (
+          `après ${ESSAI.jours} jours d'essai gratuit`
+        )}
       </p>
       {annuel && blackFriday && (
         <p className="mt-3 rounded-xl bg-black/[0.04] px-3 py-2 text-sm font-medium">
@@ -738,39 +768,60 @@ function CartePrix({
       <a href={lienCreation()} className={`${badge ? BOUTON_NOIR : BOUTON_CLAIR} mt-6`}>
         {bouton}
       </a>
+      {/* Ce qui se passe au clic : l'aperçu d'abord, la carte à la mise en ligne. */}
       <LigneGarantie />
       {intro && (
         <p className="mt-8 border-t border-black/[0.06] pt-8 text-sm font-medium">{intro}</p>
       )}
-      <ul className={`space-y-5 ${intro ? "mt-5" : "mt-8 border-t border-black/[0.06] pt-8"}`}>
-        {fonctions.map((f) => (
-          <li key={f.titre} className="flex gap-3">
-            {f.bientot ? (
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-black/35" aria-hidden="true" />
-            ) : (
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-black/75" aria-hidden="true" />
-            )}
-            <div>
-              <div
-                className={`flex flex-wrap items-center gap-2 text-[15px] font-semibold ${f.bientot ? "text-black/50" : ""}`}
-              >
-                {f.titre}
-                {f.bientot && (
-                  <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-medium text-black/55">
-                    Bientôt
-                  </span>
-                )}
-              </div>
-              <p
-                className={`mt-1 text-base leading-6 sm:text-sm ${f.bientot ? "text-black/45" : TEXTE_GRIS}`}
-              >
-                {f.texte}
-              </p>
-            </div>
-          </li>
-        ))}
+      {/* Les fonctions clés seulement : le reste est dans le tableau comparatif. */}
+      <ul className={`space-y-3.5 ${intro ? "mt-5" : "mt-8 border-t border-black/[0.06] pt-8"}`}>
+        {fonctions
+          .filter((f) => f.cle)
+          .map((f) => (
+            <li key={f.titre} className="flex gap-3 text-[15px] leading-6">
+              <Check className="mt-1 h-4 w-4 shrink-0 text-black/75" aria-hidden="true" />
+              {f.titre}
+            </li>
+          ))}
       </ul>
+      <a
+        href="/tarifs/#comparer"
+        className="mt-auto inline-flex items-center gap-1.5 pt-7 text-sm font-semibold text-black/80 hover:text-black"
+      >
+        Toutes les fonctions
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
     </div>
+  );
+}
+
+/** Ce que l'annuel fait gagner par rapport à douze mois payés au mois. */
+function economieAnnuelle(f: Formule) {
+  return f.mensuel * 12 - f.annuel;
+}
+
+/** La réassurance sous les cartes, au moment de choisir (reel du 2 décembre 2026). */
+function ReassuranceTarifs() {
+  return (
+    <ul
+      className={`mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base sm:text-sm ${TEXTE_GRIS}`}
+    >
+      <li className="inline-flex items-center gap-1.5">
+        <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
+        Paiement sécurisé par Stripe
+      </li>
+      <li className="inline-flex items-center gap-1.5">
+        <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+        {ESSAI.jours} jours d'essai gratuit
+      </li>
+      <li className="inline-flex items-center gap-1.5">
+        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+        Sans engagement
+      </li>
+      <li>
+        <NoteGoogle />
+      </li>
+    </ul>
   );
 }
 
@@ -783,7 +834,7 @@ function SurtitreColonne({ children }: { children: string }) {
  * Présence, l'offre de l'agence où Sitaly fait le site à la place du client
  * (2 décembre 2026). Les montants et les lignes viennent de OFFRES et GRILLES
  * (src/data/offres.ts) : rien n'est recopié ici. Pas d'annuel, et pas de
- * garantie de 30 jours : la mise en service se paie à la signature.
+ * essai gratuit : la mise en service se paie à la signature.
  */
 function CartePresence() {
   const o = offre("presence");
@@ -1193,7 +1244,7 @@ export function TableauFormules() {
                       href={lienCreation()}
                       className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-violet px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[color-mix(in_oklab,var(--violet)_85%,black)]"
                     >
-                      Choisir
+                      Essayez {ESSAI.jours} jours
                     </a>
                     <LigneGarantie clair={k === 0} />
                   </div>
@@ -1276,7 +1327,7 @@ export function TableauFormules() {
           </div>
         ))}
         <a href={lienCreation()} className={`${BOUTON_NOIR} mt-6 w-full`}>
-          Choisir {NOMS_COMPARES[choix]}
+          Essayez {NOMS_COMPARES[choix]} {ESSAI.jours} jours
         </a>
         <LigneGarantie />
       </div>

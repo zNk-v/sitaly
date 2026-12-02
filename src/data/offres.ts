@@ -637,9 +637,8 @@ export function blackFridayActif(maintenant = Date.now()) {
   return maintenant >= Date.parse(BLACK_FRIDAY.debut) && maintenant < Date.parse(BLACK_FRIDAY.fin);
 }
 
-/** La garantie sur le premier paiement d'un abonnement, remboursé depuis Stripe. */
-export const GARANTIE_JOURS = 30;
-export const GARANTIE = `Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours`;
+// La garantie « Satisfait ou remboursé 30 jours » a pris fin le 2 décembre
+// 2026 (décision de Ted) : l'essai gratuit de 14 jours (ESSAI) la remplace.
 
 /** « 39 € par mois après 14 jours d'essai gratuit », dit une seule fois. */
 export const PHRASE_ESSAI = `${CREATEUR_IA.essentiel.mensuel} € par mois après ${ESSAI.jours} jours d'essai gratuit`;

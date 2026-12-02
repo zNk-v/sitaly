@@ -256,7 +256,7 @@ export const contenu: BlogSection[] = [
   { type: "h2", text: "Existe-t-il un logiciel de devis gratuit pour artisan ?" },
   {
     type: "p",
-    text: "Oui. Pour un devis ponctuel, le [générateur de devis gratuit](/outils/generateur-devis-gratuit/) de Sitaly produit un PDF avec les mentions courantes, sans inscription. Pour suivre vos clients et facturer, Sitaly demande un abonnement : Essentiel, à 39 € par mois après 14 jours d'essai gratuit, avec des devis et des factures illimités, satisfait ou remboursé pendant 30 jours.",
+    text: "Oui. Pour un devis ponctuel, le [générateur de devis gratuit](/outils/generateur-devis-gratuit/) de Sitaly produit un PDF avec les mentions courantes, sans inscription. Pour suivre vos clients et facturer, Sitaly demande un abonnement : Essentiel, à 39 € par mois après 14 jours d'essai gratuit, avec des devis et des factures illimités.",
   },
   {
     type: "p",

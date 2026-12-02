@@ -20,7 +20,7 @@ import {
   GrilleFonctionsBento,
 } from "@/components/produit/Vitrine";
 import { FilmLancement, GrilleActivite } from "@/components/produit/Activite";
-import { ESSAI, GARANTIE, offresStructurees } from "@/data/offres";
+import { ESSAI, offresStructurees } from "@/data/offres";
 import { HeroComposer } from "@/components/accueil/HeroComposer";
 import { RetouchesDemo } from "@/components/produit/RetouchesDemo";
 import { PanneauEffets, useEffets } from "@/components/accueil/EffetsAccueil";
@@ -205,7 +205,7 @@ function Accueil() {
             <TitreSection
               surtitre="Tarifs"
               titre="Deux formules, un aperçu gratuit"
-              sousTitre={`Payez seulement si votre site vous plaît. Au mois ou à l'année, 15 % moins cher. ${GARANTIE}.`}
+              sousTitre={`Payez seulement si votre site vous plaît. Au mois ou à l'année, 15 % moins cher. ${ESSAI.jours} jours d'essai gratuit.`}
             />
             <div className="mt-8 sm:mt-14">
               <GrilleTarifs prixAnime={effets.prix} compact={effets.tarifs} />

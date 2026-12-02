@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShieldCheck } from "lucide-react";
 import { Apparition } from "@/components/Apparition";
 import { SiteChrome } from "@/components/SiteChrome";
 import {
@@ -15,8 +14,6 @@ import {
 import { BASE_URL } from "@/lib/config";
 import {
   CREATEUR_IA as IA,
-  GARANTIE,
-  GARANTIE_JOURS,
   offre,
   offresStructurees,
   PHRASE_APERCU,
@@ -35,7 +32,7 @@ import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
 const URL = `${BASE_URL}/tarifs/`;
 const PRESENCE = offre("presence");
 const TITRE = `Tarifs de Sitaly : ${IA.essentiel.nom} et ${IA.pro.nom}, aperçu gratuit`;
-const DESCRIPTION = `Aperçu gratuit. ${ESSAI.jours} jours d'essai gratuit. ${IA.essentiel.nom} ${IA.essentiel.mensuel} €/mois, ${IA.pro.nom} ${IA.pro.mensuel} €/mois, 15 % de moins à l'année. ${GARANTIE}. Site fait pour vous : ${PRESENCE.nom} ${prixLong(PRESENCE)}.`;
+const DESCRIPTION = `Aperçu gratuit. ${ESSAI.jours} jours d'essai gratuit. ${IA.essentiel.nom} ${IA.essentiel.mensuel} €/mois, ${IA.pro.nom} ${IA.pro.mensuel} €/mois, 15 % de moins à l'année. Site fait pour vous : ${PRESENCE.nom} ${prixLong(PRESENCE)}.`;
 
 export const Route = createFileRoute("/tarifs")({
   head: () => ({
@@ -110,10 +107,6 @@ function Tarifs() {
               </Link>{" "}
               détaille les étapes et le prix réel.
             </p>
-            <p className="mx-auto mt-6 inline-flex items-center gap-2 rounded-full bg-black/[0.04] px-4 py-2 text-sm font-medium">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              {GARANTIE} sur le premier paiement
-            </p>
           </div>
           <div className="mx-auto mt-14 max-w-6xl">
             <h2 className="sr-only">Les formules</h2>
@@ -122,12 +115,12 @@ function Tarifs() {
         </section>
 
         <Apparition>
-          <section className="px-4 py-12 sm:px-6 sm:py-28">
+          <section id="comparer" className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-28">
             <div className="mx-auto max-w-5xl">
               <TitreSection
                 surtitre="Comparer"
                 titre="Toutes les fonctions, formule par formule"
-                sousTitre={`Ce que comprend chaque formule, ligne par ligne. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours sur votre premier paiement, sur simple demande.`}
+                sousTitre={`Ce que comprend chaque formule, ligne par ligne, avec ${ESSAI.jours} jours d'essai gratuit au premier abonnement.`}
               />
               <div className="mt-14">
                 <TableauFormules />

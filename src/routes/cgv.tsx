@@ -6,7 +6,6 @@ import {
   A_LA_CARTE,
   BOUTIQUE_SANS_ABONNEMENT,
   CREATEUR_IA as IA,
-  GARANTIE_JOURS,
   MENTION_TVA,
   ESSAI,
   OFFRES,
@@ -69,7 +68,7 @@ const listeVitrines = `${nomsVitrines.slice(0, -1).join(", ")} et ${nomsVitrines
 
 function CGV() {
   return (
-    <LegalLayout title="Conditions Générales de Vente et d'Utilisation" updated="22 novembre 2026">
+    <LegalLayout title="Conditions Générales de Vente et d'Utilisation" updated="2 décembre 2026">
       <p>
         Les présentes conditions (ci-après « CGV/CGU ») régissent les relations contractuelles entre{" "}
         <strong>Sitaly</strong>, Auto-Entrepreneur, dont le siège social est situé 25 allée des
@@ -180,23 +179,12 @@ function CGV() {
         L'Utilisateur résilie depuis son espace (rubrique Abonnement) ou par e-mail à{" "}
         <a href="mailto:contact@sitaly.fr">contact@sitaly.fr</a>. Il reçoit un rappel par e-mail
         avant le renouvellement d'un abonnement annuel. En cas de défaut de paiement, le compte
-        perd les fonctions de sa formule payante, comme à la fin d'un abonnement (article 3.6). Le
+        perd les fonctions de sa formule payante, comme à la fin d'un abonnement (article 3.5). Le
         Prestataire peut faire évoluer ses prix : le nouveau prix s'applique à la prochaine
         échéance, après information préalable de l'Utilisateur, qui peut résilier avant.
       </p>
 
-      <h3>3.3 Satisfait ou remboursé pendant {GARANTIE_JOURS} jours</h3>
-      <p>
-        Le premier paiement d'un abonnement à Sitaly App est couvert par une garantie « satisfait
-        ou remboursé » de {GARANTIE_JOURS} jours. Dans les {GARANTIE_JOURS} jours qui suivent ce
-        paiement, l'Utilisateur obtient son remboursement intégral sur simple demande à{" "}
-        <a href="mailto:contact@sitaly.fr">contact@sitaly.fr</a>, sans avoir à se justifier. Le
-        remboursement est fait sur le moyen de paiement utilisé, et l'abonnement prend fin. La
-        garantie vaut une fois par compte, pour le premier paiement d'un abonnement, au mois comme
-        à l'année. Elle s'ajoute au droit de rétractation (article 12) sans le remplacer.
-      </p>
-
-      <h3>3.4 Crédits IA</h3>
+      <h3>3.3 Crédits IA</h3>
       <p>
         Les crédits IA servent aux demandes faites à l'intelligence artificielle : réécrire ou
         ajouter une section, changer le ton, modifier le site en une phrase, créer une photo, écrire
@@ -217,7 +205,7 @@ function CGV() {
         crédit.
       </p>
 
-      <h3>3.5 Contenus créés par l'IA</h3>
+      <h3>3.4 Contenus créés par l'IA</h3>
       <p>
         Les textes et les photos produits par l'IA sont générés automatiquement à partir des
         indications de l'Utilisateur. Ils peuvent contenir des erreurs ou des informations inexactes
@@ -233,7 +221,7 @@ function CGV() {
         leur caractère unique, ni l'absence de ressemblance avec des contenus existants.
       </p>
 
-      <h3>3.6 Site publié et fin d'abonnement</h3>
+      <h3>3.5 Site publié et fin d'abonnement</h3>
       <p>
         Le site est publié sur une adresse en nom.sitaly.fr. Le Prestataire reste titulaire du nom
         de domaine sitaly.fr : l'adresse est attribuée à l'Utilisateur pour son usage et peut lui
@@ -250,7 +238,7 @@ function CGV() {
         <a href="/politique-confidentialite/">politique de confidentialité</a>.
       </p>
 
-      <h3>3.7 Devis, factures et paiements</h3>
+      <h3>3.6 Devis, factures et paiements</h3>
       <p>
         Sitaly App permet à l'Utilisateur d'établir des devis et des factures à son nom et de les
         envoyer à ses propres clients. L'Utilisateur reste l'émetteur de ces documents : il répond
@@ -454,7 +442,7 @@ function CGV() {
         Prestataire ; l'Utilisateur bénéficie d'un droit d'usage personnel et non exclusif pendant
         la durée de son abonnement. Les données et contenus saisis par l'Utilisateur restent sa
         propriété ; il peut en demander l'export ou la suppression. Pour les sites internet, les
-        dispositions spécifiques des articles 3.5, 3.6 et 6.4 à 6.6 s'appliquent.
+        dispositions spécifiques des articles 3.4, 3.5 et 6.4 à 6.6 s'appliquent.
       </p>
 
       <h2>12. Droit de rétractation</h2>

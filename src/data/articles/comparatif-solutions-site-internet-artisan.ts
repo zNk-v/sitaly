@@ -68,7 +68,7 @@ export const contenu: BlogSection[] = [
   { type: "h2", text: "L'application d'IA : rapide, et vous gardez la main" },
   {
     type: "p",
-    text: "Vous décrivez votre activité en une phrase, l'IA écrit le site complet et le publie. Chez Sitaly, la première version est en ligne en une minute environ, et vous la modifiez en écrivant ce que vous voulez changer. L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, Essentiel (39 € par mois après 14 jours d'essai gratuit, ou 398 € par an) et Pro (79 € par mois ou 806 € par an) comprennent un nom de domaine en .fr ou en .com déposé à votre nom. L'abonnement mensuel est sans engagement, et satisfait ou remboursé pendant 30 jours.",
+    text: "Vous décrivez votre activité en une phrase, l'IA écrit le site complet et le publie. Chez Sitaly, la première version est en ligne en une minute environ, et vous la modifiez en écrivant ce que vous voulez changer. L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, Essentiel (39 € par mois après 14 jours d'essai gratuit, ou 398 € par an) et Pro (79 € par mois ou 806 € par an) comprennent un nom de domaine en .fr ou en .com déposé à votre nom. L'abonnement mensuel est sans engagement.",
   },
   {
     type: "p",

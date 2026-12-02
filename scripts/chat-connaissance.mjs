@@ -31,7 +31,7 @@ const bundlePath = join(tmp, "connaissance.mjs");
 try {
   await build({
     stdin: {
-      contents: `export { CREATEUR_IA, MENTION_TVA, PHRASE_APERCU, PHRASE_ESSAI, GARANTIE } from "@/data/offres"; export { FAQ_PRODUIT } from "@/data/faq-produit"; export { euros } from "@/lib/config";`,
+      contents: `export { CREATEUR_IA, MENTION_TVA, PHRASE_APERCU, PHRASE_ESSAI } from "@/data/offres"; export { FAQ_PRODUIT } from "@/data/faq-produit"; export { euros } from "@/lib/config";`,
       resolveDir: root,
       loader: "ts",
     },
@@ -43,7 +43,7 @@ try {
     alias: { "@": join(root, "src") },
   });
 
-  const { CREATEUR_IA, MENTION_TVA, PHRASE_APERCU, PHRASE_ESSAI, GARANTIE, FAQ_PRODUIT, euros } = await import(pathToFileURL(bundlePath).href);
+  const { CREATEUR_IA, MENTION_TVA, PHRASE_APERCU, PHRASE_ESSAI, FAQ_PRODUIT, euros } = await import(pathToFileURL(bundlePath).href);
   const [pricing, llms] = await Promise.all([
     readFile(join(root, "public/pricing.md"), "utf8"),
     readFile(join(root, "public/llms-full.txt"), "utf8"),
@@ -67,7 +67,6 @@ ${formule(CREATEUR_IA.essentiel, ` · ${n(CREATEUR_IA.essentiel.credits)} crédi
 ${formule(CREATEUR_IA.pro, ` · ${n(CREATEUR_IA.pro.credits)} crédits IA par mois`)}
 
 Il n'existe pas de formule gratuite. ${PHRASE_APERCU}
-${GARANTIE} sur le premier paiement d'un abonnement, sur simple demande à contact@sitaly.fr.
 ${MENTION_TVA}. Sans engagement au mois ; l'annuel se paie pour un an (15 % de moins).
 La grille complète : https://sitaly.fr/tarifs/`,
 

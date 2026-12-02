@@ -149,7 +149,7 @@ export const contenu: BlogSection[] = [
   { type: "h2", text: "Et Sitaly ?" },
   {
     type: "p",
-    text: "Sitaly n'est pas d'abord un logiciel de facturation : c'est un créateur de site internet par l'IA, avec les devis et les factures inclus dans ses abonnements. Il n'a pas de formule gratuite pour facturer : l'aperçu de votre site est gratuit, sans compte ni carte, et les devis et factures vont avec Essentiel ou Pro. Essentiel, à 39 € par mois après 14 jours d'essai gratuit, sans engagement, comprend les factures illimitées avec les relances automatiques, votre site en ligne avec votre nom de domaine et la prise de rendez-vous. Le premier paiement est satisfait ou remboursé pendant 30 jours.",
+    text: "Sitaly n'est pas d'abord un logiciel de facturation : c'est un créateur de site internet par l'IA, avec les devis et les factures inclus dans ses abonnements. Il n'a pas de formule gratuite pour facturer : l'aperçu de votre site est gratuit, sans compte ni carte, et les devis et factures vont avec Essentiel ou Pro. Essentiel, à 39 € par mois après 14 jours d'essai gratuit, sans engagement, comprend les factures illimitées avec les relances automatiques, votre site en ligne avec votre nom de domaine et la prise de rendez-vous.",
   },
   {
     type: "p",

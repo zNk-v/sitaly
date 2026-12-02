@@ -205,7 +205,7 @@ export const contenu: BlogSection[] = [
   { type: "h2", text: "Combien coûte un site avec Sitaly ?" },
   {
     type: "p",
-    text: "Chez Sitaly, l'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, ou 398 € par an, la formule Pro 79 € par mois ou 806 € par an. Le nom de domaine est offert dans les deux formules, même au mois, et le premier paiement est satisfait ou remboursé pendant 30 jours. Sitaly n'est pas assujetti à la TVA : ces prix sont les montants que vous payez.",
+    text: "Chez Sitaly, l'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, ou 398 € par an, la formule Pro 79 € par mois ou 806 € par an. Le nom de domaine est offert dans les deux formules, même au mois. Sitaly n'est pas assujetti à la TVA : ces prix sont les montants que vous payez.",
   },
   {
     type: "ul",

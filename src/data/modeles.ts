@@ -1157,7 +1157,7 @@ export const MODELES: Modele[] = [
       },
       tarifsTitre: "Des tarifs clairs, sans surprise",
       tarifsIntro:
-        "Voyez votre site gratuitement. Choisissez une formule quand vous êtes prêt à le publier. Satisfait ou remboursé pendant 30 jours.",
+        "Voyez votre site gratuitement. Choisissez une formule quand vous êtes prêt à le publier.",
       finTitre: "Votre site de restaurant, prêt aujourd'hui",
       finTexte:
         "Carte, menu du jour, réservation de table : tout est déjà en place. À vous de le remplir.",

@@ -20,7 +20,7 @@ import {
   scriptsPilier,
 } from "@/components/pilier/Pilier";
 import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
-import { CREATEUR_IA as IA, ESSAI, GARANTIE, MENTION_TVA } from "@/data/offres";
+import { CREATEUR_IA as IA, ESSAI, MENTION_TVA } from "@/data/offres";
 import { produit } from "@/data/produits";
 import { MODELES } from "@/data/modeles";
 import { euros } from "@/lib/config";
@@ -89,7 +89,7 @@ const FAQ = [
   },
   {
     q: "Puis-je essayer avant de payer ?",
-    a: `Vous voyez votre site entier gratuitement, sans compte ni carte. Les devis et les factures, illimités, vont avec ${IA.essentiel.nom} et ${IA.pro.nom}, et votre premier paiement est ${GARANTIE.toLowerCase()}.`,
+    a: `Vous voyez votre site entier gratuitement, sans compte ni carte. Les devis et les factures, illimités, vont avec ${IA.essentiel.nom} et ${IA.pro.nom}, avec ${ESSAI.jours} jours d'essai gratuit au premier abonnement.`,
   },
 ];
 
@@ -283,7 +283,7 @@ function PageLogicielDevis() {
             ]}
           />
           <P>
-            {MENTION_TVA}. {GARANTIE} sur le premier paiement. Détail complet :{" "}
+            {MENTION_TVA}. Détail complet :{" "}
             <LienTexte to="/tarifs/">les tarifs de Sitaly</LienTexte>.
           </P>
         </Bloc>

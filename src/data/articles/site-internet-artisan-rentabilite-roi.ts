@@ -141,6 +141,6 @@ export const contenu: BlogSection[] = [
   { type: "h2", text: "Faire le calcul pour votre cas" },
   {
     type: "p",
-    text: "Le moyen le plus sûr de tester sans risque reste de voir le site avant de payer. Avec [l'application Sitaly](https://app.sitaly.fr), vous voyez votre site entier en une minute environ, gratuitement, sans compte ni carte. Pour le mettre en ligne, Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, avec votre nom de domaine, et le premier paiement est satisfait ou remboursé pendant 30 jours. Mesurez ensuite ce que le site vous apporte pendant quelques mois. Voir aussi notre guide pour [créer un site internet d'artisan](/blog/creation-site-internet-artisan-guide/).",
+    text: "Le moyen le plus sûr de tester sans risque reste de voir le site avant de payer. Avec [l'application Sitaly](https://app.sitaly.fr), vous voyez votre site entier en une minute environ, gratuitement, sans compte ni carte. Pour le mettre en ligne, Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, avec votre nom de domaine. Mesurez ensuite ce que le site vous apporte pendant quelques mois. Voir aussi notre guide pour [créer un site internet d'artisan](/blog/creation-site-internet-artisan-guide/).",
   },
 ];

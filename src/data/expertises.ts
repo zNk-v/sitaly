@@ -1,5 +1,5 @@
 import { euros } from "@/lib/config";
-import { CREATEUR_IA as IA, ESSAI, GARANTIE_JOURS, offre, type OffreId } from "@/data/offres";
+import { CREATEUR_IA as IA, ESSAI, offre, type OffreId } from "@/data/offres";
 import { Bot, Globe, Megaphone } from "lucide-react";
 
 /**
@@ -169,14 +169,14 @@ const SITE: Expertise[] = [
     reperes: [
       "Aperçu gratuit, sans compte ni carte",
       "Écrit en une minute environ",
-      "Satisfait ou remboursé pendant 30 jours",
+      "14 jours d'essai gratuit",
     ],
     appel: {
       principal: "Voir mon site gratuitement",
       secondaire: { libelle: "Site géré par Sitaly", to: "/offres/presence/" },
       titre: ["Votre site, ", "en une phrase"],
       phrase:
-        "Décrivez votre activité et voyez ce que l'IA a écrit, sans compte ni carte. Publiez avec Essentiel ou Pro, satisfait ou remboursé pendant 30 jours.",
+        "Décrivez votre activité et voyez ce que l'IA a écrit, sans compte ni carte. Publiez avec Essentiel ou Pro.",
     },
     comprend: [
       {
@@ -240,7 +240,7 @@ const SITE: Expertise[] = [
     faq: [
       {
         q: "Peut-on créer son site internet gratuitement avec Sitaly ?",
-        a: `En partie. L'aperçu est gratuit : l'IA écrit votre site entier et vous le voyez sans compte ni carte, puis vous le retouchez dans l'éditeur. Le mettre en ligne demande ${IA.essentiel.nom}, à ${euros(IA.essentiel.mensuel)} par mois, ou ${IA.pro.nom}, à ${euros(IA.pro.mensuel)} par mois, après ${ESSAI.jours} jours d'essai gratuit. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours sur le premier paiement.`,
+        a: `En partie. L'aperçu est gratuit : l'IA écrit votre site entier et vous le voyez sans compte ni carte, puis vous le retouchez dans l'éditeur. Le mettre en ligne demande ${IA.essentiel.nom}, à ${euros(IA.essentiel.mensuel)} par mois, ou ${IA.pro.nom}, à ${euros(IA.pro.mensuel)} par mois, après ${ESSAI.jours} jours d'essai gratuit.`,
       },
       {
         q: "Combien de temps faut-il pour créer le site ?",

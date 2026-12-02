@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CircleCheck, Lock, ShieldCheck, Star } from "lucide-react";
 import { BarreIA } from "@/components/produit/Produit";
 import { VITRINE } from "@/data/vitrine";
-import { GARANTIE_JOURS } from "@/data/offres";
+import { ESSAI } from "@/data/offres";
 import { FICHE_GOOGLE_URL, NOTE_GOOGLE } from "@/data/avis-google";
 import { IleDynamique, TitreTournant, type Effets } from "@/components/accueil/EffetsAccueil";
 
@@ -62,7 +62,7 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
           </li>
           <li className={BADGE}>
             <ShieldCheck className={`${ICONE} badge-icone--bouclier`} aria-hidden="true" />
-            Satisfait ou remboursé {GARANTIE_JOURS} jours
+            {ESSAI.jours} jours d'essai gratuit
           </li>
           <li className={BADGE}>
             <CircleCheck className={`${ICONE} badge-icone--coche`} aria-hidden="true" />

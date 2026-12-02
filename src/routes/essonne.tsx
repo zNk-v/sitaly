@@ -1,4 +1,4 @@
-import { CREATEUR_IA as IA, ESSAI, GARANTIE, offre, PHRASE_APERCU } from "@/data/offres";
+import { CREATEUR_IA as IA, ESSAI, offre, PHRASE_APERCU } from "@/data/offres";
 import { BASE_URL, euros } from "@/lib/config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Phone } from "lucide-react";
@@ -132,7 +132,7 @@ const PRESENCE_MENSUEL = euros(PRESENCE.mensuel ?? PRESENCE.depart);
 const FAQ = [
   {
     q: "Combien coûte un site internet pour une entreprise de l'Essonne ?",
-    a: `L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, ${IA.essentiel.nom} coûte ${euros(IA.essentiel.mensuel)} par mois après ${ESSAI.jours} jours d'essai gratuit, avec votre nom de domaine, et ${IA.pro.nom} ${euros(IA.pro.mensuel)} par mois. Sans engagement au mois, ${GARANTIE.toLowerCase()}. Le prix ne dépend pas de votre commune.`,
+    a: `L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, ${IA.essentiel.nom} coûte ${euros(IA.essentiel.mensuel)} par mois après ${ESSAI.jours} jours d'essai gratuit, avec votre nom de domaine, et ${IA.pro.nom} ${euros(IA.pro.mensuel)} par mois. Sans engagement au mois. Le prix ne dépend pas de votre commune.`,
   },
   {
     q: "Faut-il être en Essonne pour créer son site avec Sitaly ?",
@@ -377,8 +377,7 @@ function Essonne() {
               ))}
             </div>
             <p className="measure mt-10 leading-relaxed text-muted-foreground">
-              Sans engagement au mois, ou 15 % de moins à l'année. {GARANTIE} sur le premier
-              paiement.
+              Sans engagement au mois, ou 15 % de moins à l'année.
             </p>
             <Link
               to="/tarifs/"

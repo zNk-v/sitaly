@@ -8,14 +8,13 @@ Tout ce qui suit est publié sur sitaly.fr. Rien d'autre n'est vrai de Sitaly.
 - **Pro** : 79 € par mois ou 806 € par an · 2 500 crédits IA par mois
 
 Il n'existe pas de formule gratuite. Voyez votre site entier gratuitement, sans compte ni carte. Pour le mettre en ligne, choisissez Essentiel ou Pro.
-Satisfait ou remboursé pendant 30 jours sur le premier paiement d'un abonnement, sur simple demande à contact@sitaly.fr.
 TVA non applicable, art. 293 B du CGI. Sans engagement au mois ; l'annuel se paie pour un an (15 % de moins).
 La grille complète : https://sitaly.fr/tarifs/
 
 ## Les questions fréquentes, telles que le site y répond
 
 ### Combien coûte un site créé avec Sitaly ?
-Voyez votre site entier gratuitement, sans compte ni carte. Pour le mettre en ligne, choisissez Essentiel ou Pro. Essentiel coûte 39 € par mois après 14 jours d'essai gratuit (premier abonnement), et Pro 79 € par mois. À l'année : 398 € et 806 €, soit 15 % de moins. Satisfait ou remboursé pendant 30 jours sur le premier paiement. TVA non applicable, art. 293 B du CGI.
+Voyez votre site entier gratuitement, sans compte ni carte. Pour le mettre en ligne, choisissez Essentiel ou Pro. Essentiel coûte 39 € par mois après 14 jours d'essai gratuit (premier abonnement), et Pro 79 € par mois. À l'année : 398 € et 806 €, soit 15 % de moins. TVA non applicable, art. 293 B du CGI.
 
 ### Faut-il savoir faire un site ?
 Non. Vous décrivez votre activité en une phrase, l'IA écrit le site, choisit la mise en page et crée la photo. Ensuite, vous le retouchez en écrivant ce que vous voulez changer, comme à une personne.
@@ -42,7 +41,7 @@ Votre site est publié sur votre-nom.sitaly.fr dès la mise en ligne. Avec Essen
 Voir votre site entier, écrit par l'IA, sans compte ni carte. Vous créez ensuite votre compte gratuitement et vous retouchez le site dans l'éditeur. Pour le mettre en ligne, choisissez Essentiel ou Pro.
 
 ### Et si Sitaly ne me convient pas ?
-Satisfait ou remboursé pendant 30 jours : sur le premier paiement d'un abonnement, une demande à contact@sitaly.fr suffit, sans justification.
+Pendant les 14 jours d'essai, vous résiliez depuis votre espace et rien n'est prélevé. Ensuite, l'abonnement au mois se résilie à tout moment, sans frais.
 
 ### Mon site sera-t-il trouvé sur Google ?
 Personne ne peut garantir une place. Chaque site part avec les bases : pages rapides et adaptées au téléphone, titre et description, fiche de votre entreprise lisible par Google, plan du site.
@@ -59,7 +58,7 @@ Oui, l'équipe Sitaly peut créer et suivre votre site pour vous. Appelez-nous a
 
 Sitaly est une application française qui crée le site internet d'un artisan, d'un indépendant, d'un commerçant ou d'une TPE à partir d'une phrase, avec l'IA. Grille à jour : https://sitaly.fr/tarifs/
 
-TVA non applicable, art. 293 B du CGI. Sans engagement au mois ; l'annuel se paie pour un an (15 % de moins). Satisfait ou remboursé pendant 30 jours sur le premier paiement d'un abonnement, sur simple demande à contact@sitaly.fr.
+TVA non applicable, art. 293 B du CGI. Sans engagement au mois ; l'annuel se paie pour un an (15 % de moins).
 
 ## L'aperçu, gratuit, sans compte ni carte
 Voyez votre site entier gratuitement, sans compte ni carte. Pour le mettre en ligne, choisissez Essentiel ou Pro. Il n'existe pas de formule gratuite pour publier un site.
@@ -152,7 +151,7 @@ Tutoriels vidéo : https://sitaly.fr/guides/
 - **Essentiel, 39 € par mois après 14 jours d'essai gratuit (premier abonnement) ; ou 398 € par an** : site mis en ligne avec HTTPS, jusqu'à 4 pages, 500 crédits IA par mois, factures illimitées et relances d'impayés à J+1, J+8 et J+15, carnet de clients sans plafond, assistance par e-mail, nom de domaine en .fr ou en .com offert, enregistré au nom du client et renouvelé tant que l'abonnement court, mention réduite à « Site réalisé avec Sitaly » en petit et retirable d'un clic, prise de rendez-vous en ligne, avis Google.
 - **Pro, 79 € par mois ou 806 € par an** : jusqu'à 8 pages, les devis à relancer chaque jour avec le SMS écrit par l'IA, le modèle d'IA le plus avancé, 2 500 crédits IA par mois, un rendez-vous de mise en place avec l'équipe Sitaly.
 
-TVA non applicable, art. 293 B du CGI. Sans engagement au mois ; l'annuel se paie pour un an. Satisfait ou remboursé pendant 30 jours sur le premier paiement d'un abonnement, sur simple demande à contact@sitaly.fr.
+TVA non applicable, art. 293 B du CGI. Sans engagement au mois ; l'annuel se paie pour un an.
 
 Crédits : 1 pour retoucher une section, 2 pour une demande sur tout le site, 5 pour une photo créée par l'IA, aucun pour la création du site. Les crédits d'Essentiel et de Pro valent pour le mois en cours et repartent à zéro le mois suivant. Des packs de crédits s'achètent en plus, sans date de fin.
 

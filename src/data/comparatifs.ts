@@ -1,4 +1,4 @@
-import { CREATEUR_IA as IA, ESSAI, GARANTIE_JOURS } from "@/data/offres";
+import { CREATEUR_IA as IA, ESSAI } from "@/data/offres";
 
 /**
  * Les pages comparatives, /comparer/<id>/, sur le modèle des pages « compare »
@@ -107,7 +107,7 @@ const PRO = IA.pro;
 
 const prixSitaly = `Essentiel à ${ESS.mensuel} €/mois ou ${ESS.annuel} €/an, après ${ESSAI.jours} jours d'essai gratuit ; aperçu gratuit avant de payer`;
 /** La ligne « Formule gratuite » : Sitaly n'en a plus depuis le 22 novembre 2026. */
-const gratuitSitaly = `Non. L'aperçu est gratuit, sans compte ni carte ; la mise en ligne demande Essentiel ou Pro, satisfait ou remboursé pendant ${GARANTIE_JOURS} jours`;
+const gratuitSitaly = `Non. L'aperçu est gratuit, sans compte ni carte ; la mise en ligne demande Essentiel ou Pro`;
 const domaineSitaly =
   "Offert avec Essentiel et Pro, au mois comme à l'année, et renouvelé tant que l'abonnement court";
 const creationSitaly =
@@ -359,7 +359,7 @@ export const COMPARATIFS: Comparatif[] = [
         id: "sitaly",
         nom: "Sitaly",
         site: "https://sitaly.fr/",
-        gratuit: `Non ; aperçu gratuit sans compte ni carte, garantie satisfait ou remboursé de ${GARANTIE_JOURS} jours`,
+        gratuit: `Non ; aperçu gratuit sans compte ni carte`,
         prix: `${ESS.mensuel} €/mois ou ${ESS.annuel} €/an (Essentiel), après ${ESSAI.jours} jours d'essai gratuit, TVA non applicable`,
         cout3Ans: `${euros(ESS.annuel * 3)}, domaine compris`,
         ia: "Le site complet écrit à partir d'une phrase, modifié en écrivant ce qu'il faut changer",

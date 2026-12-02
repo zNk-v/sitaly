@@ -8,8 +8,6 @@ import type { MetierLink } from "@/lib/metiers";
 import { euros } from "@/lib/config";
 import { FORMULES, lienCreation } from "@/components/produit/Produit";
 import {
-  GARANTIE,
-  GARANTIE_JOURS,
   MENTION_TVA,
   offresStructurees,
   PHRASE_APERCU,
@@ -256,8 +254,7 @@ export function MetierLanding(props: MetierLandingProps) {
             Combien coûte un site internet <span className="accent-word">{metier}</span>
           </h2>
           <p className="measure mt-4 text-sm font-semibold text-foreground/80">
-            {PHRASE_APERCU} Au mois, sans engagement, et satisfait ou remboursé pendant{" "}
-            {GARANTIE_JOURS} jours.
+            {PHRASE_APERCU} Au mois, sans engagement.
           </p>
           <div className="mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
             {FORMULES.map((f) => (
@@ -318,9 +315,8 @@ export function MetierLanding(props: MetierLandingProps) {
                   >
                     {f.bouton}
                   </a>
-                  <p className="mt-2.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    {GARANTIE}
+                  <p className="mt-2.5 text-center text-xs text-muted-foreground">
+                    Aperçu sans carte · 0 € pendant {ESSAI.jours} jours
                   </p>
                 </div>
               </article>

@@ -459,7 +459,7 @@ const APPELS: Record<CtaArticle, { milieu: Appel; fin: Appel }> = {
     fin: {
       titre: "Vos devis et factures au même endroit que votre site",
       texte:
-        "Devis accepté en ligne, facture conforme payée par carte ou virement, impayés relancés à J+1, J+8 et J+15. Satisfait ou remboursé pendant 30 jours.",
+        "Devis accepté en ligne, facture conforme payée par carte ou virement, impayés relancés à J+1, J+8 et J+15.",
       label: "Créer mon premier devis",
       href: `${APP_URL}/`,
     },

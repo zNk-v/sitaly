@@ -60,7 +60,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Chez Sitaly, l'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Le mettre en ligne demande Essentiel ou Pro. Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, avec votre nom de domaine offert et renouvelé tant que l'abonnement court, même au mois. Le premier paiement est satisfait ou remboursé pendant 30 jours. Le détail est sur la page [Tarifs](/tarifs/).",
+    text: "Chez Sitaly, l'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Le mettre en ligne demande Essentiel ou Pro. Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, avec votre nom de domaine offert et renouvelé tant que l'abonnement court, même au mois. Le détail est sur la page [Tarifs](/tarifs/).",
   },
   { type: "h2", text: "Quel outil gratuit choisir selon votre situation ?" },
   {

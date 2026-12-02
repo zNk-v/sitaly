@@ -1,7 +1,7 @@
 import { euros, SITALY_PHONE_DISPLAY } from "@/lib/config";
 import {
   CREATEUR_IA as IA,
-  GARANTIE_JOURS,
+  ESSAI,
   MENTION_TVA,
   PHRASE_APERCU,
   PHRASE_ESSAI,
@@ -19,7 +19,7 @@ import {
 export const FAQ_PRODUIT = [
   {
     q: "Combien coûte un site créé avec Sitaly ?",
-    a: `${PHRASE_APERCU} ${IA.essentiel.nom} coûte ${PHRASE_ESSAI} (premier abonnement), et ${IA.pro.nom} ${euros(IA.pro.mensuel)} par mois. À l'année : ${euros(IA.essentiel.annuel)} et ${euros(IA.pro.annuel)}, soit 15 % de moins. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours sur le premier paiement. ${MENTION_TVA}.`,
+    a: `${PHRASE_APERCU} ${IA.essentiel.nom} coûte ${PHRASE_ESSAI} (premier abonnement), et ${IA.pro.nom} ${euros(IA.pro.mensuel)} par mois. À l'année : ${euros(IA.essentiel.annuel)} et ${euros(IA.pro.annuel)}, soit 15 % de moins. ${MENTION_TVA}.`,
   },
   {
     q: "Faut-il savoir faire un site ?",
@@ -55,7 +55,7 @@ export const FAQ_PRODUIT = [
   },
   {
     q: "Et si Sitaly ne me convient pas ?",
-    a: `Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours : sur le premier paiement d'un abonnement, une demande à contact@sitaly.fr suffit, sans justification.`,
+    a: `Pendant les ${ESSAI.jours} jours d'essai, vous résiliez depuis votre espace et rien n'est prélevé. Ensuite, l'abonnement au mois se résilie à tout moment, sans frais.`,
   },
   {
     q: "Mon site sera-t-il trouvé sur Google ?",
