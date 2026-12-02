@@ -1,4 +1,4 @@
-import { CREATEUR_IA as IA, GARANTIE, offre, PHRASE_APERCU, PRIX_APPEL } from "@/data/offres";
+import { CREATEUR_IA as IA, ESSAI, GARANTIE, offre, PHRASE_APERCU } from "@/data/offres";
 import { BASE_URL, euros } from "@/lib/config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Phone } from "lucide-react";
@@ -106,7 +106,7 @@ const COMMUNES = [
 
 /**
  * L'aperçu et les deux formules, section 04. Aucun montant en dur : tout vient
- * de CREATEUR_IA et PRIX_APPEL (src/data/offres.ts), la source de /tarifs/.
+ * de CREATEUR_IA et ESSAI (src/data/offres.ts), la source de /tarifs/.
  */
 const FORMULES_ESSONNE = [
   {
@@ -114,7 +114,7 @@ const FORMULES_ESSONNE = [
     texte: `${PHRASE_APERCU} Vous créez votre compte gratuitement et vous retouchez le site dans l'éditeur.`,
   },
   {
-    titre: `${IA.essentiel.nom} à ${euros(PRIX_APPEL.mensuel)} par mois les ${PRIX_APPEL.mois} premiers mois, puis ${euros(IA.essentiel.mensuel)}`,
+    titre: `${IA.essentiel.nom} à ${euros(IA.essentiel.mensuel)} par mois, après ${ESSAI.jours} jours d'essai gratuit`,
     texte: `Votre site en ligne, avec votre nom de domaine en .fr ou en .com, enregistré à votre nom et offert. La mention Sitaly devient discrète, et vous la retirez d'un clic. Factures illimitées, impayés relancés à J+1, J+8 et J+15. Prise de rendez-vous en ligne et avis Google. ${IA.essentiel.credits.toLocaleString("fr-FR")} crédits par mois.`,
   },
   {
@@ -132,7 +132,7 @@ const PRESENCE_MENSUEL = euros(PRESENCE.mensuel ?? PRESENCE.depart);
 const FAQ = [
   {
     q: "Combien coûte un site internet pour une entreprise de l'Essonne ?",
-    a: `L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, ${IA.essentiel.nom} coûte ${euros(PRIX_APPEL.mensuel)} par mois les ${PRIX_APPEL.mois} premiers mois, puis ${euros(IA.essentiel.mensuel)}, avec votre nom de domaine, et ${IA.pro.nom} ${euros(IA.pro.mensuel)} par mois. Sans engagement au mois, ${GARANTIE.toLowerCase()}. Le prix ne dépend pas de votre commune.`,
+    a: `L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, ${IA.essentiel.nom} coûte ${euros(IA.essentiel.mensuel)} par mois après ${ESSAI.jours} jours d'essai gratuit, avec votre nom de domaine, et ${IA.pro.nom} ${euros(IA.pro.mensuel)} par mois. Sans engagement au mois, ${GARANTIE.toLowerCase()}. Le prix ne dépend pas de votre commune.`,
   },
   {
     q: "Faut-il être en Essonne pour créer son site avec Sitaly ?",

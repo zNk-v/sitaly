@@ -20,7 +20,7 @@ import {
   scriptsPilier,
 } from "@/components/pilier/Pilier";
 import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
-import { CREATEUR_IA as IA, GARANTIE, MENTION_TVA, PRIX_APPEL } from "@/data/offres";
+import { CREATEUR_IA as IA, ESSAI, GARANTIE, MENTION_TVA } from "@/data/offres";
 import { produit } from "@/data/produits";
 import { MODELES } from "@/data/modeles";
 import { euros } from "@/lib/config";
@@ -269,7 +269,7 @@ function PageLogicielDevis() {
             entetes={["Formule", "Devis", "Factures", "Relances automatiques"]}
             lignes={[
               [
-                `${IA.essentiel.nom} (${euros(PRIX_APPEL.mensuel)}/mois les ${PRIX_APPEL.mois} premiers mois, puis ${euros(IA.essentiel.mensuel)} ; ${euros(IA.essentiel.annuel)}/an)`,
+                `${IA.essentiel.nom} (${euros(IA.essentiel.mensuel)}/mois ou ${euros(IA.essentiel.annuel)}/an, après ${ESSAI.jours} jours d'essai gratuit)`,
                 "Illimités",
                 FACTURES[0],
                 "Oui",

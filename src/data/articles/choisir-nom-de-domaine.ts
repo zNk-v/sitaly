@@ -67,7 +67,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Chez Sitaly, l'aperçu de votre site est gratuit, sans compte ni carte. Pour le mettre en ligne, les formules Essentiel et Pro incluent un .fr ou un .com, enregistré à votre nom. Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €. Ailleurs, une sous-adresse gratuite permet de démarrer : passez à votre propre domaine quand vos premiers clients arrivent.",
+    text: "Chez Sitaly, l'aperçu de votre site est gratuit, sans compte ni carte. Pour le mettre en ligne, les formules Essentiel et Pro incluent un .fr ou un .com, enregistré à votre nom. Essentiel coûte 39 € par mois après 14 jours d'essai gratuit. Ailleurs, une sous-adresse gratuite permet de démarrer : passez à votre propre domaine quand vos premiers clients arrivent.",
   },
   { type: "h2", text: "Le domaine doit être à votre nom" },
   {

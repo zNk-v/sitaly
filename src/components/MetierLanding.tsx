@@ -13,6 +13,7 @@ import {
   MENTION_TVA,
   offresStructurees,
   PHRASE_APERCU,
+  ESSAI,
 } from "@/data/offres";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getModele } from "@/data/modeles";
@@ -283,14 +284,12 @@ export function MetierLanding(props: MetierLandingProps) {
                   )}
                 </div>
                 <div className="mt-3 font-display text-3xl font-extrabold tracking-tight tabular-nums">
-                  {euros(f.appel ? f.appel.mensuel : f.mensuel)}
+                  {euros(f.mensuel)}
                   <span className="text-base font-medium text-muted-foreground">/mois</span>
                 </div>
-                {f.appel && (
-                  <p className="mt-0.5 text-sm text-muted-foreground">
-                    les {f.appel.mois} premiers mois, puis {euros(f.appel.ensuite)} par mois
-                  </p>
-                )}
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  après {ESSAI.jours} jours d'essai gratuit
+                </p>
                 <p className="mt-1 text-sm font-medium text-foreground/80">{f.pour}</p>
                 {f.intro && (
                   <p className="mt-5 text-sm font-semibold text-foreground/80">{f.intro}</p>

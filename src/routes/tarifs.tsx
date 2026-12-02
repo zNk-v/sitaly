@@ -19,7 +19,7 @@ import {
   GARANTIE_JOURS,
   offresStructurees,
   PHRASE_APERCU,
-  PRIX_APPEL,
+  ESSAI,
 } from "@/data/offres";
 import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
 
@@ -31,7 +31,7 @@ import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
 
 const URL = `${BASE_URL}/tarifs/`;
 const TITRE = `Tarifs de Sitaly : ${IA.essentiel.nom} et ${IA.pro.nom}, aperçu gratuit`;
-const DESCRIPTION = `Aperçu gratuit. ${IA.essentiel.nom} ${PRIX_APPEL.mensuel} €/mois les ${PRIX_APPEL.mois} premiers mois puis ${PRIX_APPEL.ensuite} €, ${IA.pro.nom} ${IA.pro.mensuel} €/mois, 15 % de moins à l'année. ${GARANTIE}.`;
+const DESCRIPTION = `Aperçu gratuit. ${ESSAI.jours} jours d'essai gratuit. ${IA.essentiel.nom} ${IA.essentiel.mensuel} €/mois, ${IA.pro.nom} ${IA.pro.mensuel} €/mois, 15 % de moins à l'année. ${GARANTIE}.`;
 
 export const Route = createFileRoute("/tarifs")({
   head: () => ({
@@ -97,7 +97,7 @@ function Tarifs() {
             </h1>
             <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
               {PHRASE_APERCU} {IA.essentiel.nom} vous offre votre nom de domaine, à{" "}
-              {PRIX_APPEL.mensuel} € par mois les {PRIX_APPEL.mois} premiers mois. Artisan ?{" "}
+              {IA.essentiel.mensuel} € par mois, après {ESSAI.jours} jours d'essai gratuit. Artisan ?{" "}
               <Link
                 to={PILIER_SITE.chemin}
                 className="font-medium text-black underline underline-offset-4"

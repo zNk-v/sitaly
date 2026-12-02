@@ -32,8 +32,8 @@ import {
   GARANTIE,
   GARANTIE_JOURS,
   MENTION_TVA,
-  PHRASE_PRIX_APPEL,
-  PRIX_APPEL,
+  ESSAI,
+  PHRASE_ESSAI,
 } from "@/data/offres";
 import { MODELES } from "@/data/modeles";
 import { euros } from "@/lib/config";
@@ -91,7 +91,7 @@ const FAQ = [
   },
   {
     q: "Que peut-on faire sans payer ?",
-    a: `Voir le site entier, écrit par l'IA, sans compte ni carte, puis le retoucher dans l'éditeur une fois le compte créé. Pour le mettre en ligne, ${IA.essentiel.nom} coûte ${PHRASE_PRIX_APPEL}, avec le nom de domaine offert. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours.`,
+    a: `Voir le site entier, écrit par l'IA, sans compte ni carte, puis le retoucher dans l'éditeur une fois le compte créé. Pour le mettre en ligne, ${IA.essentiel.nom} coûte ${PHRASE_ESSAI}, avec le nom de domaine offert. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours.`,
   },
   {
     q: "Combien de temps avant d'avoir un site en ligne ?",
@@ -277,7 +277,7 @@ function PageCreerSite() {
               ],
               [
                 IA.essentiel.nom,
-                `${euros(PRIX_APPEL.mensuel)}/mois les ${PRIX_APPEL.mois} premiers mois, puis ${euros(IA.essentiel.mensuel)} (${euros(IA.essentiel.annuel)}/an)`,
+                `${euros(IA.essentiel.mensuel)}/mois (${euros(IA.essentiel.annuel)}/an), après ${ESSAI.jours} jours d'essai gratuit`,
                 `Mise en ligne, nom de domaine à son nom (.fr ou .com), ${IA.essentiel.credits.toLocaleString("fr-FR")} crédits par mois`,
               ],
               [

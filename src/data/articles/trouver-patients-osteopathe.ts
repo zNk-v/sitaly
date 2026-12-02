@@ -71,7 +71,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "La réservation fait partie des formules Essentiel (19 € / mois les 3 premiers mois, puis 39 €) et Pro (79 € / mois), sans commission par rendez-vous.",
+    text: "La réservation fait partie des formules Essentiel (39 € / mois après 14 jours d'essai gratuit) et Pro (79 € / mois), sans commission par rendez-vous.",
   },
   { type: "h2", text: "5. Le réseau local, toujours utile" },
   {

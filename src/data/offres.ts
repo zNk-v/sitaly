@@ -611,11 +611,13 @@ export const CREATEUR_IA = {
 } as const;
 
 /**
- * Le prix d'appel d'Essentiel au mois (décision du 22 novembre 2026), toute
- * l'année, réservé au premier abonnement du compte. Le serveur applique la
- * remise lui-même (stripe-checkout) : la vitrine ne fait que l'annoncer.
+ * L'essai gratuit (décision du 2 décembre 2026) : 14 jours offerts sur
+ * Essentiel ou Pro, au mois comme à l'année, au premier abonnement du compte.
+ * Il remplace le prix d'appel (19 € les 3 premiers mois), arrêté avec le Black
+ * Friday. La carte est demandée au départ ; le serveur (stripe-checkout dans
+ * l'app) pose l'essai lui-même : la vitrine ne fait que l'annoncer.
  */
-export const PRIX_APPEL = { mensuel: 19, mois: 3, ensuite: 39 } as const;
+export const ESSAI = { jours: 14 } as const;
 
 /**
  * Le Black Friday 2026, en heure de Paris : annuel à prix réduit, en un
@@ -639,8 +641,8 @@ export function blackFridayActif(maintenant = Date.now()) {
 export const GARANTIE_JOURS = 30;
 export const GARANTIE = `Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours`;
 
-/** « 19 € par mois les 3 premiers mois, puis 39 € », dit une seule fois. */
-export const PHRASE_PRIX_APPEL = `${PRIX_APPEL.mensuel} € par mois les ${PRIX_APPEL.mois} premiers mois, puis ${PRIX_APPEL.ensuite} €`;
+/** « 39 € par mois après 14 jours d'essai gratuit », dit une seule fois. */
+export const PHRASE_ESSAI = `${CREATEUR_IA.essentiel.mensuel} € par mois après ${ESSAI.jours} jours d'essai gratuit`;
 
 /** L'aperçu gratuit, l'étape avant les formules. */
 export const PHRASE_APERCU =
@@ -653,8 +655,8 @@ export const PHRASE_APERCU =
  * /tarifs/ et les pages métier, pour qu'elles disent la même chose à Google.
  *
  * Plus d'offre à 0 € depuis le 22 novembre 2026 : l'aperçu gratuit n'est pas
- * une offre. Essentiel déclare son prix d'appel en premier palier (trois mois à
- * 19 €), puis son prix courant.
+ * une offre. Depuis le 2 décembre 2026, plus de prix d'appel : chaque formule
+ * déclare son prix courant, l'essai de 14 jours ne change pas le prix.
  */
 export function offresStructurees() {
   const url = "https://sitaly.fr/tarifs/";
@@ -673,18 +675,7 @@ export function offresStructurees() {
     availability: "https://schema.org/InStock",
     priceSpecification: [periode(f.mensuel, "P1M"), periode(f.annuel, "P1Y")],
   });
-  const essentiel = payante(CREATEUR_IA.essentiel);
-  // Le prix d'appel : 19 € les trois premiers mois (billingStart compte en
-  // mois, unitCode MON), puis le prix courant à partir du quatrième.
-  essentiel.priceSpecification = [
-    {
-      ...periode(PRIX_APPEL.mensuel, "P1M"),
-      name: `Les ${PRIX_APPEL.mois} premiers mois, premier abonnement`,
-    },
-    { ...periode(CREATEUR_IA.essentiel.mensuel, "P1M"), billingStart: PRIX_APPEL.mois, unitCode: "MON" },
-    periode(CREATEUR_IA.essentiel.annuel, "P1Y"),
-  ] as typeof essentiel.priceSpecification;
-  return [essentiel, payante(CREATEUR_IA.pro)];
+  return [payante(CREATEUR_IA.essentiel), payante(CREATEUR_IA.pro)];
 }
 
 /** Prix le plus bas d'un site, pour les accroches (« à partir de »). */

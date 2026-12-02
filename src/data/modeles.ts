@@ -108,7 +108,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de fleuriste avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -161,7 +161,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de plombier avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -364,7 +364,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de paysagiste avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -414,7 +414,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site d'élagueur avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -608,7 +608,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site d'électricien avec Sitaly ?",
-        a: "Rien pour voir votre site : l'aperçu est gratuit, sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, nom de domaine offert.",
+        a: "Rien pour voir votre site : l'aperçu est gratuit, sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, nom de domaine offert.",
       },
     ],
     intro:
@@ -676,7 +676,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de peintre en bâtiment avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -744,7 +744,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de menuisier avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com, enregistré à votre nom.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com, enregistré à votre nom.",
       },
     ],
     intro:
@@ -812,7 +812,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de couvreur avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -880,7 +880,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de maçon avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -1253,7 +1253,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site d'entreprise de nettoyage avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -1321,7 +1321,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de consultant avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -1393,7 +1393,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site d'avocat avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, avec votre nom de domaine offert et la prise de rendez-vous.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, avec votre nom de domaine offert et la prise de rendez-vous.",
       },
     ],
     intro:
@@ -1462,7 +1462,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site de formateur avec Sitaly ?",
-        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
+        a: "L'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, et vous offre votre nom de domaine en .fr ou en .com.",
       },
     ],
     intro:
@@ -1526,7 +1526,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Qu'est-ce qui est gratuit, et qu'est-ce qui est payant ?",
-        a: "Gratuit : l'aperçu de votre site entier, sans compte ni carte, et la création de votre compte. Payant, avec Essentiel à 19 € par mois les 3 premiers mois puis 39 €, sans engagement : la mise en ligne, votre nom de domaine, la prise de rendez-vous en ligne et 500 crédits par mois.",
+        a: "Gratuit : l'aperçu de votre site entier, sans compte ni carte, et la création de votre compte. Payant, avec Essentiel à 39 € par mois après 14 jours d'essai gratuit, sans engagement : la mise en ligne, votre nom de domaine, la prise de rendez-vous en ligne et 500 crédits par mois.",
       },
       {
         q: "Le site m'apportera-t-il des chantiers ?",
@@ -1590,7 +1590,7 @@ export const MODELES: Modele[] = [
       },
       {
         q: "Combien coûte un site quand on débute ?",
-        a: "Avec Sitaly, l'aperçu ne coûte rien, sans compte ni carte. La mise en ligne coûte 19 € par mois les 3 premiers mois, puis 39 €, sans engagement, nom de domaine compris.",
+        a: "Avec Sitaly, l'aperçu ne coûte rien, sans compte ni carte. La mise en ligne coûte 39 € par mois après 14 jours d'essai gratuit, sans engagement, nom de domaine compris.",
       },
       {
         q: "Je n'ai pas encore de nom d'entreprise ni de logo.",

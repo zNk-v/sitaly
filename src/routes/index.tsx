@@ -20,7 +20,7 @@ import {
   GrilleFonctionsBento,
 } from "@/components/produit/Vitrine";
 import { FilmLancement, GrilleActivite } from "@/components/produit/Activite";
-import { GARANTIE, offresStructurees, PRIX_APPEL } from "@/data/offres";
+import { ESSAI, GARANTIE, offresStructurees } from "@/data/offres";
 import { HeroComposer } from "@/components/accueil/HeroComposer";
 import { RetouchesDemo } from "@/components/produit/RetouchesDemo";
 import { PanneauEffets, useEffets } from "@/components/accueil/EffetsAccueil";
@@ -38,7 +38,7 @@ import { TraitsFond } from "@/components/TraitsFond";
  */
 
 const TITRE = "Sitaly : créez votre site internet avec l'IA, en une minute";
-const DESCRIPTION = `Décrivez votre activité en une phrase : l'IA de Sitaly écrit votre site et crée vos photos. Aperçu gratuit, en ligne à ${PRIX_APPEL.mensuel} €/mois les ${PRIX_APPEL.mois} premiers mois.`;
+const DESCRIPTION = `Décrivez votre activité en une phrase : l'IA de Sitaly écrit votre site et crée vos photos. Aperçu gratuit, puis ${ESSAI.jours} jours d'essai gratuit pour le mettre en ligne.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({

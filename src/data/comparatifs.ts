@@ -1,4 +1,4 @@
-import { CREATEUR_IA as IA, GARANTIE_JOURS, PRIX_APPEL } from "@/data/offres";
+import { CREATEUR_IA as IA, ESSAI, GARANTIE_JOURS } from "@/data/offres";
 
 /**
  * Les pages comparatives, /comparer/<id>/, sur le modèle des pages « compare »
@@ -105,7 +105,7 @@ const euros = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ")
 const ESS = IA.essentiel;
 const PRO = IA.pro;
 
-const prixSitaly = `Essentiel à ${PRIX_APPEL.mensuel} €/mois les ${PRIX_APPEL.mois} premiers mois, puis ${ESS.mensuel} €/mois, ou ${ESS.annuel} €/an ; aperçu gratuit avant de payer`;
+const prixSitaly = `Essentiel à ${ESS.mensuel} €/mois ou ${ESS.annuel} €/an, après ${ESSAI.jours} jours d'essai gratuit ; aperçu gratuit avant de payer`;
 /** La ligne « Formule gratuite » : Sitaly n'en a plus depuis le 22 novembre 2026. */
 const gratuitSitaly = `Non. L'aperçu est gratuit, sans compte ni carte ; la mise en ligne demande Essentiel ou Pro, satisfait ou remboursé pendant ${GARANTIE_JOURS} jours`;
 const domaineSitaly =
@@ -127,8 +127,8 @@ const coutSitaly = {
 };
 const coutSitalyMois = {
   offre: "Sitaly Essentiel, payé au mois",
-  calcul: `${PRIX_APPEL.mois} × ${PRIX_APPEL.mensuel} €, puis ${36 - PRIX_APPEL.mois} × ${ESS.mensuel} €, nom de domaine compris`,
-  total: euros(PRIX_APPEL.mois * PRIX_APPEL.mensuel + (36 - PRIX_APPEL.mois) * ESS.mensuel),
+  calcul: `36 × ${ESS.mensuel} € après ${ESSAI.jours} jours d'essai gratuit, nom de domaine compris`,
+  total: euros(36 * ESS.mensuel),
 };
 
 /* Les sources, une fois chacune. */
@@ -360,7 +360,7 @@ export const COMPARATIFS: Comparatif[] = [
         nom: "Sitaly",
         site: "https://sitaly.fr/",
         gratuit: `Non ; aperçu gratuit sans compte ni carte, garantie satisfait ou remboursé de ${GARANTIE_JOURS} jours`,
-        prix: `${PRIX_APPEL.mensuel} €/mois les ${PRIX_APPEL.mois} premiers mois, puis ${ESS.mensuel} €/mois, ou ${ESS.annuel} €/an (Essentiel), TVA non applicable`,
+        prix: `${ESS.mensuel} €/mois ou ${ESS.annuel} €/an (Essentiel), après ${ESSAI.jours} jours d'essai gratuit, TVA non applicable`,
         cout3Ans: `${euros(ESS.annuel * 3)}, domaine compris`,
         ia: "Le site complet écrit à partir d'une phrase, modifié en écrivant ce qu'il faut changer",
         boutique: "Non",
@@ -665,7 +665,7 @@ export const COMPARATIFS: Comparatif[] = [
         titre: "Ce que « gratuit » veut dire",
         paragraphes: [
           "Le logiciel WordPress est libre et gratuit. Le site, lui, a besoin d'un hébergement, d'un nom de domaine, souvent d'un thème et d'extensions payants. Sur WordPress.com, l'hébergement est compris, mais la formule gratuite affiche des publicités et une adresse en wordpress.com.",
-          "Chez Sitaly, l'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, avec votre nom de domaine, renouvelé tant que l'abonnement court.",
+          "Chez Sitaly, l'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, avec votre nom de domaine, renouvelé tant que l'abonnement court.",
         ],
       },
       {

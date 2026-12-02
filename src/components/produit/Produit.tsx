@@ -10,8 +10,8 @@ import {
   GARANTIE,
   MENTION_TVA,
   PHRASE_APERCU,
-  PHRASE_PRIX_APPEL,
-  PRIX_APPEL,
+  ESSAI,
+  PHRASE_ESSAI,
 } from "@/data/offres";
 import { FICHE_GOOGLE_URL, NOTE_GOOGLE } from "@/data/avis-google";
 import { FAQ_PRODUIT } from "@/data/faq-produit";
@@ -411,8 +411,6 @@ interface Formule {
   annuel: number;
   /** Prix barré du Black Friday, et prix d'un an pendant la fenêtre. */
   blackFriday: { an: number; barre: number };
-  /** Le prix d'appel au mois (Essentiel seulement, premier abonnement). */
-  appel?: typeof PRIX_APPEL;
   pour: string;
   bouton: string;
   intro?: string;
@@ -442,7 +440,6 @@ export const DOMAINE_OFFERT = {
 export const FORMULES: Formule[] = [
   {
     ...IA.essentiel,
-    appel: PRIX_APPEL,
     blackFriday: { an: BLACK_FRIDAY.essentielAn, barre: BLACK_FRIDAY.essentielAnBarre },
     pour: "Votre site en ligne à votre nom, que vous retouchez quand vous voulez.",
     bouton: "Commencer",
@@ -654,8 +651,8 @@ export function GrilleTarifs({
         </p>
       )}
       <p className={`mx-auto mt-6 max-w-2xl text-center text-sm ${TEXTE_GRIS}`}>
-        {MENTION_TVA}. Sans engagement au mois ; l'annuel se paie pour un an. Le prix d'appel d'
-        {IA.essentiel.nom} vaut pour le premier abonnement d'un compte, au mois. {GARANTIE} sur le
+        {MENTION_TVA}. Sans engagement au mois ; l'annuel se paie pour un an. L'essai gratuit de{" "}
+        {ESSAI.jours} jours vaut pour le premier abonnement d'un compte, au mois comme à l'année. {GARANTIE} sur le
         premier paiement, sur simple demande. « Bientôt » : fonctions en préparation, ajoutées à
         votre formule dès leur ouverture. Une retouche coûte 1 ou 2 crédits, une photo créée par
         l'IA 5.
@@ -675,8 +672,8 @@ function CartePrix({
   blackFriday: boolean;
   prixAnime?: boolean;
 }) {
-  const { nom, mensuel, appel, pour, intro, fonctions, bouton, badge } = formule;
-  const prix = annuel ? formule.annuel : appel ? appel.mensuel : mensuel;
+  const { nom, mensuel, pour, intro, fonctions, bouton, badge } = formule;
+  const prix = annuel ? formule.annuel : mensuel;
   return (
     <div
       className={`flex flex-col rounded-3xl bg-white p-8 ${badge ? "border-2 border-violet" : "border border-black/[0.08]"}`}
@@ -698,9 +695,7 @@ function CartePrix({
       <p className={`mt-1 min-h-5 text-sm ${TEXTE_GRIS}`}>
         {annuel
           ? `soit ${euros(Math.round((formule.annuel / 12) * 100) / 100)} par mois, au lieu de ${euros(mensuel)}`
-          : appel
-            ? `les ${appel.mois} premiers mois, puis ${euros(appel.ensuite)} par mois`
-            : ""}
+          : `après ${ESSAI.jours} jours d'essai gratuit`}
       </p>
       {annuel && blackFriday && (
         <p className="mt-3 rounded-xl bg-black/[0.04] px-3 py-2 text-sm font-medium">
@@ -765,8 +760,8 @@ function CartePrixCompacte({
   blackFriday: boolean;
   prixAnime?: boolean;
 }) {
-  const { nom, mensuel, appel, pour, intro, fonctions, bouton, badge } = formule;
-  const prix = annuel ? formule.annuel : appel ? appel.mensuel : mensuel;
+  const { nom, mensuel, pour, intro, fonctions, bouton, badge } = formule;
+  const prix = annuel ? formule.annuel : mensuel;
   const sombre = Boolean(badge);
   const gris = sombre ? "text-white/60" : TEXTE_GRIS;
   return (
@@ -791,9 +786,7 @@ function CartePrixCompacte({
       <p className={`mt-1 min-h-5 text-sm ${gris}`}>
         {annuel
           ? `soit ${euros(Math.round((formule.annuel / 12) * 100) / 100)} par mois, au lieu de ${euros(mensuel)}`
-          : appel
-            ? `les ${appel.mois} premiers mois, puis ${euros(appel.ensuite)} par mois`
-            : ""}
+          : `après ${ESSAI.jours} jours d'essai gratuit`}
       </p>
       {annuel && blackFriday && (
         <p
@@ -910,7 +903,7 @@ export function PassageEssentiel() {
       <div className="flex flex-col rounded-3xl bg-[#0d0f14] p-8 text-white sm:p-10">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <h3 className="text-lg font-semibold">{IA.essentiel.nom}</h3>
-          <span className="text-sm text-white/60">{PHRASE_PRIX_APPEL}, sans engagement</span>
+          <span className="text-sm text-white/60">{PHRASE_ESSAI}, sans engagement</span>
         </div>
         <p className="mt-4 text-[17px] leading-7 text-white/80">
           Vous publiez quand votre site vous plaît. Ce qui change le jour même :
@@ -1075,7 +1068,7 @@ const GROUPES_COMPARES: { titre: string; lignes: LigneComparee[] }[] = [
 
 const NOMS_COMPARES = [IA.essentiel.nom, IA.pro.nom] as const;
 const PRIX_COMPARES = [
-  `${euros(PRIX_APPEL.mensuel)}/mois les ${PRIX_APPEL.mois} premiers mois, puis ${euros(PRIX_APPEL.ensuite)}`,
+  `${euros(IA.essentiel.mensuel)}/mois après ${ESSAI.jours} jours d'essai gratuit`,
   `${euros(IA.pro.mensuel)}/mois`,
 ] as const;
 

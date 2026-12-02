@@ -20,7 +20,7 @@ import { getProduit } from "@/data/produits";
 import { METIERS_MODELES, phraseSansVille } from "@/lib/modeles-metiers";
 import { BASE_URL, euros } from "@/lib/config";
 import { imagePartage } from "@/lib/partage";
-import { APP_REF, CREATEUR_IA as IA, PRIX_APPEL } from "@/data/offres";
+import { APP_REF, CREATEUR_IA as IA, ESSAI } from "@/data/offres";
 
 /**
  * Les métiers qui ont leur page /site-internet-<métier>/ (revenues dans
@@ -101,7 +101,7 @@ function CaptureApp({ image, alt }: { image: string; alt: string }) {
 /**
  * L'aperçu gratuit et les deux formules de l'application, en court (SITA-88,
  * revu le 22 novembre 2026) : les montants viennent de CREATEUR_IA et de
- * PRIX_APPEL, jamais recopiés. Le détail reste sur /tarifs/.
+ * ESSAI, jamais recopiés. Le détail reste sur /tarifs/.
  */
 const FORMULES_RESTAURANT = [
   {
@@ -111,8 +111,8 @@ const FORMULES_RESTAURANT = [
   },
   {
     nom: IA.essentiel.nom,
-    prix: `${euros(PRIX_APPEL.mensuel)}/mois`,
-    texte: `Les ${PRIX_APPEL.mois} premiers mois, puis ${euros(PRIX_APPEL.ensuite)}. Votre site en ligne, réservation de table, devis et factures.`,
+    prix: `${euros(IA.essentiel.mensuel)}/mois`,
+    texte: `Après ${ESSAI.jours} jours d'essai gratuit. Votre site en ligne, réservation de table, devis et factures.`,
   },
   {
     nom: IA.pro.nom,

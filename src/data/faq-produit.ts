@@ -4,7 +4,7 @@ import {
   GARANTIE_JOURS,
   MENTION_TVA,
   PHRASE_APERCU,
-  PHRASE_PRIX_APPEL,
+  PHRASE_ESSAI,
 } from "@/data/offres";
 
 /**
@@ -19,7 +19,7 @@ import {
 export const FAQ_PRODUIT = [
   {
     q: "Combien coûte un site créé avec Sitaly ?",
-    a: `${PHRASE_APERCU} ${IA.essentiel.nom} coûte ${PHRASE_PRIX_APPEL} (premier abonnement, au mois), et ${IA.pro.nom} ${euros(IA.pro.mensuel)} par mois. À l'année : ${euros(IA.essentiel.annuel)} et ${euros(IA.pro.annuel)}, soit 15 % de moins. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours sur le premier paiement. ${MENTION_TVA}.`,
+    a: `${PHRASE_APERCU} ${IA.essentiel.nom} coûte ${PHRASE_ESSAI} (premier abonnement), et ${IA.pro.nom} ${euros(IA.pro.mensuel)} par mois. À l'année : ${euros(IA.essentiel.annuel)} et ${euros(IA.pro.annuel)}, soit 15 % de moins. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours sur le premier paiement. ${MENTION_TVA}.`,
   },
   {
     q: "Faut-il savoir faire un site ?",

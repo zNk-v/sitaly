@@ -20,7 +20,7 @@ export const contenu: BlogSection[] = [
   { type: "h3", text: "19 à 40 € par mois : les applications d'IA" },
   {
     type: "p",
-    text: "Vous décrivez votre activité, l'IA écrit le site et le publie. Chez Sitaly, l'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, ou 398 € par an, et comprend un nom de domaine en .fr ou en .com déposé à votre nom. La formule Pro coûte 79 € par mois ou 806 € par an. Sitaly n'est pas assujetti à la TVA (article 293 B du CGI) : ces montants sont ceux que vous payez. Le détail est sur la page [Tarifs](/tarifs/).",
+    text: "Vous décrivez votre activité, l'IA écrit le site et le publie. Chez Sitaly, l'aperçu est gratuit : vous voyez votre site entier sans compte ni carte. Pour le mettre en ligne, la formule Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, ou 398 € par an, et comprend un nom de domaine en .fr ou en .com déposé à votre nom. La formule Pro coûte 79 € par mois ou 806 € par an. Sitaly n'est pas assujetti à la TVA (article 293 B du CGI) : ces montants sont ceux que vous payez. Le détail est sur la page [Tarifs](/tarifs/).",
   },
   { type: "h3", text: "15 à 40 € par mois : les éditeurs à modèles" },
   {
@@ -45,14 +45,14 @@ export const contenu: BlogSection[] = [
   {
     type: "table",
     caption:
-      "Calcul Sitaly à partir des sources citées : grille Sitaly (novembre 2026), Wix (relevé du 30 octobre 2026), Codeur.com (mars 2025), HubSpot France (mai 2026).",
+      "Calcul Sitaly à partir des sources citées : grille Sitaly (décembre 2026), Wix (relevé du 30 octobre 2026), Codeur.com (mars 2025), HubSpot France (mai 2026).",
     headers: ["Solution", "Création", "Récurrent", "Total sur 3 ans", "Votre temps"],
     rows: [
       [
         "Sitaly Essentiel au mois",
         "0 €",
-        "19 €/mois les 3 premiers mois, puis 39 €/mois, domaine compris",
-        "1 344 €",
+        "39 €/mois après 14 jours d'essai gratuit, domaine compris",
+        "1 404 €",
         "Une heure pour relire",
       ],
       [

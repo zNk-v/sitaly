@@ -31,7 +31,7 @@ const bundlePath = join(tmp, "connaissance.mjs");
 try {
   await build({
     stdin: {
-      contents: `export { CREATEUR_IA, MENTION_TVA, PHRASE_APERCU, PHRASE_PRIX_APPEL, GARANTIE } from "@/data/offres"; export { FAQ_PRODUIT } from "@/data/faq-produit"; export { euros } from "@/lib/config";`,
+      contents: `export { CREATEUR_IA, MENTION_TVA, PHRASE_APERCU, PHRASE_ESSAI, GARANTIE } from "@/data/offres"; export { FAQ_PRODUIT } from "@/data/faq-produit"; export { euros } from "@/lib/config";`,
       resolveDir: root,
       loader: "ts",
     },
@@ -43,7 +43,7 @@ try {
     alias: { "@": join(root, "src") },
   });
 
-  const { CREATEUR_IA, MENTION_TVA, PHRASE_APERCU, PHRASE_PRIX_APPEL, GARANTIE, FAQ_PRODUIT, euros } = await import(pathToFileURL(bundlePath).href);
+  const { CREATEUR_IA, MENTION_TVA, PHRASE_APERCU, PHRASE_ESSAI, GARANTIE, FAQ_PRODUIT, euros } = await import(pathToFileURL(bundlePath).href);
   const [pricing, llms] = await Promise.all([
     readFile(join(root, "public/pricing.md"), "utf8"),
     readFile(join(root, "public/llms-full.txt"), "utf8"),
@@ -63,7 +63,7 @@ Tout ce qui suit est publié sur sitaly.fr. Rien d'autre n'est vrai de Sitaly.`,
 
     `## Les formules de Sitaly App, montants officiels
 
-${formule(CREATEUR_IA.essentiel, ` · ${n(CREATEUR_IA.essentiel.credits)} crédits IA par mois`, `${PHRASE_PRIX_APPEL} (premier abonnement, au mois)`)}
+${formule(CREATEUR_IA.essentiel, ` · ${n(CREATEUR_IA.essentiel.credits)} crédits IA par mois`, `${PHRASE_ESSAI} (premier abonnement)`)}
 ${formule(CREATEUR_IA.pro, ` · ${n(CREATEUR_IA.pro.credits)} crédits IA par mois`)}
 
 Il n'existe pas de formule gratuite. ${PHRASE_APERCU}

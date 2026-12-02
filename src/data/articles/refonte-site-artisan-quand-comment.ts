@@ -111,7 +111,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Avec une application d'IA, la reconstruction elle-même prend quelques minutes. Sur Sitaly, vous décrivez votre activité en une phrase, l'IA écrit un nouveau site, puis vous lui donnez vos textes et vos photos existants. L'aperçu est gratuit, sans compte ni carte ; pour la mise en ligne, Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €, ou 398 € par an, avec le nom de domaine. Le travail de redirection des anciennes pages reste à prévoir dans tous les cas. Le détail des formules est sur la page [Tarifs](/tarifs/).",
+    text: "Avec une application d'IA, la reconstruction elle-même prend quelques minutes. Sur Sitaly, vous décrivez votre activité en une phrase, l'IA écrit un nouveau site, puis vous lui donnez vos textes et vos photos existants. L'aperçu est gratuit, sans compte ni carte ; pour la mise en ligne, Essentiel coûte 39 € par mois après 14 jours d'essai gratuit, ou 398 € par an, avec le nom de domaine. Le travail de redirection des anciennes pages reste à prévoir dans tous les cas. Le détail des formules est sur la page [Tarifs](/tarifs/).",
   },
   { type: "h2", text: "Combien de temps prévoir ?" },
   {

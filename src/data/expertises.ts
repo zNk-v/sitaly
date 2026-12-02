@@ -1,5 +1,5 @@
 import { euros } from "@/lib/config";
-import { CREATEUR_IA as IA, GARANTIE_JOURS, offre, PRIX_APPEL, type OffreId } from "@/data/offres";
+import { CREATEUR_IA as IA, ESSAI, GARANTIE_JOURS, offre, type OffreId } from "@/data/offres";
 import { Bot, Globe, Megaphone } from "lucide-react";
 
 /**
@@ -165,7 +165,7 @@ const SITE: Expertise[] = [
     eyebrow: "Sitaly App",
     h1: "Créez votre site internet avec l'IA, et voyez-le avant de payer",
     intro:
-      "Vous décrivez votre activité en une phrase. L'IA écrit les textes, choisit la mise en page et crée une première photo, en une minute environ. Vous voyez votre site entier gratuitement, sans compte ni carte. Pour le mettre en ligne, choisissez Essentiel ou Pro : Essentiel coûte 19 € par mois les 3 premiers mois, puis 39 €.",
+      "Vous décrivez votre activité en une phrase. L'IA écrit les textes, choisit la mise en page et crée une première photo, en une minute environ. Vous voyez votre site entier gratuitement, sans compte ni carte. Pour le mettre en ligne, choisissez Essentiel ou Pro : Essentiel coûte 39 € par mois après 14 jours d'essai gratuit.",
     reperes: [
       "Aperçu gratuit, sans compte ni carte",
       "Écrit en une minute environ",
@@ -240,7 +240,7 @@ const SITE: Expertise[] = [
     faq: [
       {
         q: "Peut-on créer son site internet gratuitement avec Sitaly ?",
-        a: `En partie. L'aperçu est gratuit : l'IA écrit votre site entier et vous le voyez sans compte ni carte, puis vous le retouchez dans l'éditeur. Le mettre en ligne demande ${IA.essentiel.nom}, à ${euros(PRIX_APPEL.mensuel)} par mois les ${PRIX_APPEL.mois} premiers mois puis ${euros(IA.essentiel.mensuel)}, ou ${IA.pro.nom}, à ${euros(IA.pro.mensuel)} par mois. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours sur le premier paiement.`,
+        a: `En partie. L'aperçu est gratuit : l'IA écrit votre site entier et vous le voyez sans compte ni carte, puis vous le retouchez dans l'éditeur. Le mettre en ligne demande ${IA.essentiel.nom}, à ${euros(IA.essentiel.mensuel)} par mois, ou ${IA.pro.nom}, à ${euros(IA.pro.mensuel)} par mois, après ${ESSAI.jours} jours d'essai gratuit. Satisfait ou remboursé pendant ${GARANTIE_JOURS} jours sur le premier paiement.`,
       },
       {
         q: "Combien de temps faut-il pour créer le site ?",

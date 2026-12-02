@@ -327,7 +327,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     slug: "combien-coute-site-internet-artisan",
     title: "Combien coûte un site internet pour artisan en 2026 ?",
     metaTitle: "Prix d'un site internet d'artisan en 2026 : coût sur 3 ans",
-    metaDescription: "De 19 €/mois à plusieurs milliers d'euros : le vrai coût d'un site d'artisan sur trois ans, chiffres sourcés, et les pièges avant de signer.",
+    metaDescription: "De 39 €/mois à plusieurs milliers d'euros : le vrai coût d'un site d'artisan sur trois ans, chiffres sourcés, et les pièges avant de signer.",
     excerpt: "De zéro à plusieurs milliers d'euros : ce que vous payez une fois, chaque année et en temps, avec des prix sourcés pour comparer des offres comparables.",
     category: "Tarifs",
     readingTime: "10 min",

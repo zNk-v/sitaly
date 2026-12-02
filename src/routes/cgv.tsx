@@ -8,7 +8,7 @@ import {
   CREATEUR_IA as IA,
   GARANTIE_JOURS,
   MENTION_TVA,
-  PRIX_APPEL,
+  ESSAI,
   OFFRES,
   RACHAT_SITE,
   lignesIncluses,
@@ -121,17 +121,21 @@ function CGV() {
       <p>À la date des présentes, Sitaly App propose deux formules payantes :</p>
       <ul>
         <li>
-          <strong>{IA.essentiel.nom}</strong> : {euros(PRIX_APPEL.mensuel)} par mois les{" "}
-          {PRIX_APPEL.mois} premiers mois, puis {euros(IA.essentiel.mensuel)} par mois, ou{" "}
-          {euros(IA.essentiel.annuel)} par an, avec {IA.essentiel.credits} crédits IA par mois. Le
-          prix de {euros(PRIX_APPEL.mensuel)} vaut pour le premier abonnement du compte, payé au
-          mois.
+          <strong>{IA.essentiel.nom}</strong> : {euros(IA.essentiel.mensuel)} par mois, ou{" "}
+          {euros(IA.essentiel.annuel)} par an, avec {IA.essentiel.credits} crédits IA par mois.
         </li>
         <li>
           <strong>{IA.pro.nom}</strong> : {euros(IA.pro.mensuel)} par mois, ou{" "}
           {euros(IA.pro.annuel)} par an, avec {IA.pro.credits.toLocaleString("fr-FR")} crédits IA par mois.
         </li>
       </ul>
+      <p>
+        Le premier abonnement d'un compte, {IA.essentiel.nom} ou {IA.pro.nom}, au mois ou à
+        l'année, commence par un essai gratuit de {ESSAI.jours} jours. L'Utilisateur enregistre
+        son moyen de paiement à la souscription. Le premier prélèvement a lieu à la fin de
+        l'essai, sauf si l'Utilisateur résilie avant cette date. Un compte qui a déjà été abonné
+        ne bénéficie pas d'un nouvel essai.
+      </p>
       <p>
         Sans abonnement, l'Utilisateur peut faire créer son site par l'IA, le voir en entier et le
         retoucher dans l'éditeur, sans le mettre en ligne. La publication du site demande une

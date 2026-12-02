@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendarCheck, Inbox, ReceiptText, Star } from "lucide-react";
 import { NOTE_GOOGLE } from "@/data/avis-google";
-import { PRIX_APPEL } from "@/data/offres";
+import { ESSAI } from "@/data/offres";
 
 /**
  * Trois effets pour l'accueil (25/11/2026), tirés des sites d'inspiration que
@@ -316,7 +316,7 @@ function Compteur({
 
 /**
  * Trois chiffres vérifiables, sous le hero : le délai, la note Google (lue
- * dans src/data/avis-google.ts) et le prix d'appel (src/data/offres.ts).
+ * dans src/data/avis-google.ts) et l'essai gratuit (src/data/offres.ts).
  */
 export function ChiffresQuiComptent() {
   const note = Number(NOTE_GOOGLE.note.replace(",", "."));
@@ -324,8 +324,8 @@ export function ChiffresQuiComptent() {
     { valeur: <Compteur vers={1} apres=" min" />, legende: "pour voir votre site" },
     { valeur: <Compteur vers={note} decimales={1} apres="/5" />, legende: "sur Google" },
     {
-      valeur: <Compteur vers={PRIX_APPEL.mensuel} apres=" €" />,
-      legende: `par mois, les ${PRIX_APPEL.mois} premiers mois`,
+      valeur: <Compteur vers={ESSAI.jours} apres=" jours" />,
+      legende: "d'essai gratuit",
     },
   ];
   return (

@@ -16,7 +16,7 @@ import { BoutonCollant } from "@/components/produit/BoutonCollant";
 import { CartePilier } from "@/components/pilier/Pilier";
 import { PRODUITS, getProduit } from "@/data/produits";
 import { PILIER_PAR_PRODUIT, PILIER_SITE } from "@/data/piliers";
-import { APP_REF, CREATEUR_IA as IA, MENTION_TVA, PRIX_APPEL } from "@/data/offres";
+import { APP_REF, CREATEUR_IA as IA, ESSAI, MENTION_TVA } from "@/data/offres";
 import { BASE_URL, euros } from "@/lib/config";
 
 /**
@@ -84,7 +84,7 @@ export const Route = createFileRoute("/produits/$id")({
 });
 
 const FORMULES = [
-  [IA.essentiel.nom, `${euros(PRIX_APPEL.mensuel)}/mois les ${PRIX_APPEL.mois} premiers mois, puis ${euros(IA.essentiel.mensuel)}`],
+  [IA.essentiel.nom, `${euros(IA.essentiel.mensuel)}/mois après ${ESSAI.jours} jours d'essai gratuit`],
   [IA.pro.nom, `${euros(IA.pro.mensuel)}/mois`],
 ] as const;
 
