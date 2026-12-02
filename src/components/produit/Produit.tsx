@@ -8,7 +8,10 @@ import {
   blackFridayActif,
   CREATEUR_IA as IA,
   GARANTIE,
+  ligneDepart,
+  lignesIncluses,
   MENTION_TVA,
+  offre,
   PHRASE_APERCU,
   ESSAI,
   PHRASE_ESSAI,
@@ -575,9 +578,16 @@ export function EtapeApercu() {
 export function GrilleTarifs({
   prixAnime = false,
   compact = false,
+  avecPresence = false,
 }: {
   prixAnime?: boolean;
   compact?: boolean;
+  /**
+   * /tarifs/ seulement (2 décembre 2026, décision de Ted) : Présence en
+   * troisième colonne, dans un bloc à part « On le fait pour vous », pour ne
+   * pas la comparer ligne à ligne avec les deux formules de l'application.
+   */
+  avecPresence?: boolean;
 }) {
   const [annuel, setAnnuel] = useState(false);
   const blackFriday = useBlackFriday();
@@ -613,32 +623,51 @@ export function GrilleTarifs({
           ))}
         </div>
       </div>
-      {/* Rail à arrêts sous 640 px (SITA-31, friction 3). */}
       <div
-        ref={rail}
-        className="rail-mobile rail-deux mx-auto mt-10 grid max-w-4xl gap-5 lg:grid-cols-2"
+        className={
+          // minmax(0, …) : sans lui, le rail défilant du téléphone élargit la
+          // grille au-delà de l'écran (carte Présence à 468 px sur 375).
+          avecPresence
+            ? "mx-auto mt-10 grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-5"
+            : ""
+        }
       >
-        {FORMULES.map((f) =>
-          compact ? (
-            <CartePrixCompacte
-              key={f.nom}
-              formule={f}
-              annuel={annuel}
-              blackFriday={blackFriday}
-              prixAnime={prixAnime}
-            />
-          ) : (
-            <CartePrix
-              key={f.nom}
-              formule={f}
-              annuel={annuel}
-              blackFriday={blackFriday}
-              prixAnime={prixAnime}
-            />
-          ),
+        <div className="min-w-0">
+          {avecPresence && <SurtitreColonne>Vous le faites avec l'IA</SurtitreColonne>}
+          {/* Rail à arrêts sous 640 px (SITA-31, friction 3). */}
+          <div
+            ref={rail}
+            className={`rail-mobile rail-deux mx-auto grid gap-5 lg:grid-cols-2 ${avecPresence ? "" : "mt-10 max-w-4xl"}`}
+          >
+            {FORMULES.map((f) =>
+              compact ? (
+                <CartePrixCompacte
+                  key={f.nom}
+                  formule={f}
+                  annuel={annuel}
+                  blackFriday={blackFriday}
+                  prixAnime={prixAnime}
+                />
+              ) : (
+                <CartePrix
+                  key={f.nom}
+                  formule={f}
+                  annuel={annuel}
+                  blackFriday={blackFriday}
+                  prixAnime={prixAnime}
+                />
+              ),
+            )}
+          </div>
+          <RepereRail rail={rail} total={FORMULES.length} />
+        </div>
+        {avecPresence && (
+          <div className="min-w-0">
+            <SurtitreColonne>On le fait pour vous</SurtitreColonne>
+            <CartePresence />
+          </div>
         )}
       </div>
-      <RepereRail rail={rail} total={FORMULES.length} />
       {compact && (
         <p className="mt-8 text-center">
           <a
@@ -656,6 +685,8 @@ export function GrilleTarifs({
         premier paiement, sur simple demande. « Bientôt » : fonctions en préparation, ajoutées à
         votre formule dès leur ouverture. Une retouche coûte 1 ou 2 crédits, une photo créée par
         l'IA 5.
+        {avecPresence &&
+          " Présence : au mois, sans engagement, sans essai gratuit ; la mise en service se paie à la signature et n'est plus remboursable une fois le travail lancé."}
       </p>
     </div>
   );
@@ -739,6 +770,54 @@ function CartePrix({
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Le titre au-dessus d'un bloc de cartes, sur /tarifs/ quand Présence s'y ajoute. */
+function SurtitreColonne({ children }: { children: string }) {
+  return <div className="mb-4 text-center text-sm font-medium text-brand-ink lg:text-left">{children}</div>;
+}
+
+/**
+ * Présence, l'offre de l'agence où Sitaly fait le site à la place du client
+ * (2 décembre 2026). Les montants et les lignes viennent de OFFRES et GRILLES
+ * (src/data/offres.ts) : rien n'est recopié ici. Pas d'annuel, et pas de
+ * garantie de 30 jours : la mise en service se paie à la signature.
+ */
+function CartePresence() {
+  const o = offre("presence");
+  return (
+    <div id="presence" className="flex flex-col rounded-3xl bg-black/[0.03] p-8">
+      <h3 className="text-lg font-semibold">{o.nom}</h3>
+      <div className="mt-6 flex items-baseline gap-1">
+        <span className="text-5xl font-semibold tracking-tight tabular-nums">{euros(o.mensuel ?? 0)}</span>
+        <span className={TEXTE_GRIS}>/mois</span>
+      </div>
+      <p className={`mt-1 min-h-5 text-sm ${TEXTE_GRIS}`}>{ligneDepart(o)}</p>
+      <p className={`mt-3 min-h-14 ${TEXTE_GRIS}`}>{o.pour}</p>
+      <a href={o.page} className={`${BOUTON_CLAIR} mt-6`}>
+        Être rappelé
+      </a>
+      <p className={`mt-3 text-center text-sm ${TEXTE_GRIS}`}>Un appel de 30 minutes, puis on s'occupe de tout.</p>
+      <ul className="mt-8 space-y-4 border-t border-black/[0.06] pt-8">
+        {lignesIncluses(o).map((ligne) => (
+          <li key={ligne} className="flex gap-3 text-[15px] leading-6">
+            <Check className="mt-1 h-4 w-4 shrink-0 text-black/75" aria-hidden="true" />
+            {ligne}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 space-y-2 border-t border-black/[0.06] pt-6 text-sm">
+        <a href="/realisations/" className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black">
+          Les sites que nous avons faits
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a href="/offres/presence-pro/" className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black">
+          Plus de pages et de suivi : Présence Pro
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
     </div>
   );
 }

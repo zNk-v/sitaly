@@ -17,21 +17,25 @@ import {
   CREATEUR_IA as IA,
   GARANTIE,
   GARANTIE_JOURS,
+  offre,
   offresStructurees,
   PHRASE_APERCU,
+  prixLong,
   ESSAI,
 } from "@/data/offres";
 import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
 
 /**
- * Les tarifs de sitaly.fr (30 octobre 2026) : seulement Sitaly App, comme sur
- * durable.com. Les offres de l'agence (Présence et les autres) se vendent au
- * téléphone ; leurs pages /offres/… restent en ligne hors menu.
+ * Les tarifs de sitaly.fr (30 octobre 2026) : Sitaly App, comme sur
+ * durable.com. Depuis le 2 décembre 2026, Présence s'ajoute en troisième
+ * colonne, dans un bloc à part « On le fait pour vous » (GrilleTarifs
+ * avecPresence). Présence Pro et Expert gardent leurs pages /offres/….
  */
 
 const URL = `${BASE_URL}/tarifs/`;
+const PRESENCE = offre("presence");
 const TITRE = `Tarifs de Sitaly : ${IA.essentiel.nom} et ${IA.pro.nom}, aperçu gratuit`;
-const DESCRIPTION = `Aperçu gratuit. ${ESSAI.jours} jours d'essai gratuit. ${IA.essentiel.nom} ${IA.essentiel.mensuel} €/mois, ${IA.pro.nom} ${IA.pro.mensuel} €/mois, 15 % de moins à l'année. ${GARANTIE}.`;
+const DESCRIPTION = `Aperçu gratuit. ${ESSAI.jours} jours d'essai gratuit. ${IA.essentiel.nom} ${IA.essentiel.mensuel} €/mois, ${IA.pro.nom} ${IA.pro.mensuel} €/mois, 15 % de moins à l'année. ${GARANTIE}. Site fait pour vous : ${PRESENCE.nom} ${prixLong(PRESENCE)}.`;
 
 export const Route = createFileRoute("/tarifs")({
   head: () => ({
@@ -113,7 +117,7 @@ function Tarifs() {
           </div>
           <div className="mx-auto mt-14 max-w-6xl">
             <h2 className="sr-only">Les formules</h2>
-            <GrilleTarifs />
+            <GrilleTarifs avecPresence />
           </div>
         </section>
 
