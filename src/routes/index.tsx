@@ -38,7 +38,7 @@ import { TraitsFond } from "@/components/TraitsFond";
  */
 
 const TITRE = "Sitaly : créez votre site internet avec l'IA, en une minute";
-const DESCRIPTION = `Décrivez votre activité en une phrase : l'IA de Sitaly écrit votre site et crée vos photos. Aperçu gratuit, puis ${ESSAI.jours} jours d'essai gratuit pour le mettre en ligne.`;
+const DESCRIPTION = `Décrivez votre activité en une phrase : l'IA de Sitaly écrit votre site et crée vos photos. Aperçu gratuit, puis ${ESSAI.jours} jours d'essai pour le mettre en ligne.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({

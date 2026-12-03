@@ -32,7 +32,7 @@ import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
 const URL = `${BASE_URL}/tarifs/`;
 const PRESENCE = offre("presence");
 const TITRE = `Tarifs de Sitaly : ${IA.essentiel.nom} et ${IA.pro.nom}, aperçu gratuit`;
-const DESCRIPTION = `Aperçu gratuit. ${ESSAI.jours} jours d'essai gratuit. ${IA.essentiel.nom} ${IA.essentiel.mensuel} €/mois, ${IA.pro.nom} ${IA.pro.mensuel} €/mois, 15 % de moins à l'année. Site fait pour vous : ${PRESENCE.nom} ${prixLong(PRESENCE)}.`;
+const DESCRIPTION = `${ESSAI.jours} jours d'essai gratuit. ${IA.essentiel.nom} ${IA.essentiel.mensuel} €/mois, ${IA.pro.nom} ${IA.pro.mensuel} €/mois, 15 % de moins à l'année. Site fait pour vous : ${PRESENCE.nom} ${prixLong(PRESENCE)}.`;
 
 export const Route = createFileRoute("/tarifs")({
   head: () => ({

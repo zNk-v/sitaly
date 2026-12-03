@@ -214,9 +214,9 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "cout-chatgpt-ads",
     title: "Combien coûte ChatGPT Ads ? Ce qu'on peut dire honnêtement",
-    metaTitle: "Combien coûte ChatGPT Ads ? Prix, budget et calcul du seuil",
+    metaTitle: "Coût de ChatGPT Ads : budget de test et prix par lead",
     metaDescription:
-      "Prix de ChatGPT Ads en France : ce qui compose le coût, quel budget de test prévoir et comment calculer le coût par lead acceptable pour votre marge.",
+      "Ce qui compose le coût de ChatGPT Ads en France, le budget de test à prévoir et le calcul du prix par lead que votre marge supporte, avec un exemple chiffré.",
     excerpt:
       "Aucun tarif de référence n'existe encore sur ce canal en France. Plutôt qu'inventer un chiffre, voici comment se décompose le coût et comment calculer le seuil qui a du sens pour votre entreprise.",
     category: "Publicité IA",
@@ -725,7 +725,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "mentions-obligatoires-devis-artisan",
     title: "Mentions obligatoires d'un devis d'artisan : la liste complète et vérifiée",
-    metaTitle: "Devis d'artisan : les 18 mentions obligatoires à cocher",
+    metaTitle: "Mentions obligatoires d'un devis d'artisan : les 18 à cocher",
     metaDescription:
       "Les 18 mentions obligatoires d'un devis d'artisan, avec le texte officiel de chacune : RNE, décennale, TVA, rétractation. Et un générateur de devis gratuit.",
     excerpt:
@@ -791,9 +791,9 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "resilier-contrat-site-internet-location-financiere",
     title: "Résilier un contrat de site internet en location financière : les recours d'un artisan",
-    metaTitle: "Site en location financière : les 5 étapes pour en sortir",
+    metaTitle: "Résilier un site internet en location financière : 5 recours",
     metaDescription:
-      "Contrat de 48 mois, loyers prélevés par un financeur : les cinq étapes pour tenter d'en sortir, la rétractation après démarchage, et récupérer son domaine.",
+      "Contrat de 48 mois signé après un démarchage, loyers prélevés par un financeur : 5 recours pour en sortir, le délai de 14 jours et la reprise de votre domaine.",
     excerpt:
       "Un site vendu lors d'un démarchage, un contrat de 48 mois, un loyer prélevé par une société de financement que vous ne connaissiez pas. Voici comment ces contrats fonctionnent et les pistes pour en sortir.",
     category: "Site internet",

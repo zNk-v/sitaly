@@ -87,9 +87,9 @@ export const ARTICLES_AGENTS_IA: BlogPost[] = [
   {
     slug: "agent-ia-rgpd",
     title: "Agent IA et RGPD : la checklist avant de connecter un agent à vos données clients",
-    metaTitle: "Agent IA et RGPD : la checklist avant de le connecter",
+    metaTitle: "Agent IA et RGPD : ouvrir vos données clients sans risque",
     metaDescription:
-      "Base légale, information des appelants, sous-traitants, durée de conservation, transferts hors UE : la checklist RGPD avant de connecter un agent IA.",
+      "Donner à un agent IA l'accès à vos données clients en respectant le RGPD et l'AI Act : base légale, information, sous-traitants, conservation. 10 points.",
     excerpt:
       "Un agent IA traite des données personnelles dès la première seconde d'un appel. Dix points à vérifier par écrit avant de le brancher sur votre agenda ou votre CRM, avec les références de la CNIL : base légale, information, conservation, sous-traitants, transferts, registre.",
     category: "Automatisation",
@@ -104,9 +104,9 @@ export const ARTICLES_AGENTS_IA: BlogPost[] = [
     slug: "demarchage-telephonique-agent-ia-2026",
     title:
       "Démarchage téléphonique interdit sans consentement : ce qu'un agent IA a encore le droit de faire",
-    metaTitle: "Démarchage téléphonique interdit : la loi 2026 et l'IA",
+    metaTitle: "Démarchage téléphonique par IA : ce qui reste légal en 2026",
     metaDescription:
-      "Depuis le 11 août 2026, appeler un particulier sans son accord est interdit. Exceptions, amendes, preuve du consentement et ce qu'un agent IA peut faire.",
+      "Appels commerciaux par IA depuis la loi du 11 août 2026 : ce qu'un agent IA peut encore faire, ce qui est interdit, les amendes et la preuve du consentement.",
     excerpt:
       "Depuis le 11 août 2026, démarcher un particulier par téléphone sans son consentement préalable est interdit. Un agent IA qui appelle à froid tombe sous le coup de la loi. Un agent qui décroche, rappelle ceux qui l'ont demandé et suit vos clients, non. Voici où passe la frontière.",
     category: "Automatisation",
