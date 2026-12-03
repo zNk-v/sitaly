@@ -1,0 +1,1 @@
+import{vn as e}from"./index-B-RH7DFT.js";var t=e;export{t as component};
