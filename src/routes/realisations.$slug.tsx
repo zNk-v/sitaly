@@ -107,7 +107,17 @@ function RealisationPage() {
                   </div>
                   <div>
                     <dt className="rail-label text-muted-foreground">Zone</dt>
-                    <dd className="mt-1.5 font-medium">{r.zone}</dd>
+                    <dd className="mt-1.5 font-medium">
+                      {/* Lien contextuel vers la page locale (bilan SEO du 3 décembre 2026) :
+                          /essonne/ n'était liée que par le pied de page. */}
+                      {r.zone.includes("Essonne") ? (
+                        <Link to="/essonne/" className="text-brand hover:underline">
+                          {r.zone}
+                        </Link>
+                      ) : (
+                        r.zone
+                      )}
+                    </dd>
                   </div>
                   <div>
                     <dt className="rail-label text-muted-foreground">En ligne sur</dt>

@@ -235,7 +235,7 @@ function Essonne() {
           </nav>
 
           <h1 className="display-hero mt-6 max-w-5xl">
-            Créez le site de votre entreprise <span className="accent-word">en Essonne</span>
+            Créez le site internet de votre entreprise <span className="accent-word">en Essonne</span>
           </h1>
           <p className="measure mt-6 text-lg leading-relaxed text-foreground/75 sm:text-xl">
             Sitaly est installée à {SITALY_VILLE}. Son application écrit le site de votre entreprise
