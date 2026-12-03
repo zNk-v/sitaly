@@ -120,3 +120,25 @@ export const sons = {
       note(c, { freq: 1800, vers: 1200, duree: 0.035, gain: 0.03, forme: "triangle" });
     }),
 };
+
+/**
+ * Le tic sur les boutons « Créer mon site » (3 décembre 2026), seul son des
+ * pages en dehors du chat. Un seul écouteur sur le document plutôt qu'un
+ * appel dans chacun des vingt composants qui portent ce bouton : un nouveau
+ * bouton « Créer mon site » sonne sans rien ajouter. La préférence coupée dans
+ * le chat vaut aussi ici.
+ */
+export function ticCreerMonSite(): () => void {
+  if (typeof document === "undefined") return () => {};
+  const auClic = (event: MouseEvent) => {
+    const cible = (event.target as Element | null)?.closest?.("a, button");
+    if (!cible) return;
+    // Le bouton du hero n'a qu'une flèche : son nom est dans aria-label.
+    const texte = (cible.getAttribute("aria-label") || cible.textContent || "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (texte.startsWith("Créer mon site")) sons.clic();
+  };
+  document.addEventListener("click", auClic, { capture: true });
+  return () => document.removeEventListener("click", auClic, { capture: true });
+}

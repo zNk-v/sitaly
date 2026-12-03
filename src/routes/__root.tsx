@@ -22,6 +22,7 @@ import { PageIntrouvable } from "../components/PageIntrouvable";
 const BulleChat = lazy(() => import("../components/chat/BulleChat"));
 import { battreMesure, compterVue, prolongerCampagne, suivreClicsDeContact } from "../lib/mesure";
 import { pageTiktok, suivreDepartsVersApp } from "../lib/pixel-tiktok";
+import { ticCreerMonSite } from "../lib/sons";
 import {
   FICHE_GOOGLE_URL,
   SITALY_CODE_POSTAL,
@@ -347,6 +348,7 @@ function RootComponent() {
   useEffect(() => suivreClicsDeContact(), []);
   useEffect(() => prolongerCampagne(), []);
   useEffect(() => suivreDepartsVersApp(), []);
+  useEffect(() => ticCreerMonSite(), []);
 
   // Les visites, sans cookie (src/lib/mesure.ts) : une page vue à chaque changement d'adresse.
   const chemin = useRouterState({ select: (s) => s.location.pathname });
