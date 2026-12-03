@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Star } from "lucide-react";
-import { AVIS_GOOGLE, FICHE_GOOGLE_URL, NOTE_GOOGLE } from "@/data/avis-google";
+import { FICHE_GOOGLE_URL, NOTE_GOOGLE } from "@/data/avis-google";
 
 /**
  * Pièces partagées par les sections de l'accueil (refonte du 5 octobre 2026,
@@ -71,6 +71,9 @@ export function Etoiles({ className = "h-4 w-4" }: { className?: string }) {
  * que le visiteur ne peut pas aller vérifier ne vaut rien, et la nôtre repose
  * sur trois avis seulement. Le compte et la date disent lesquels, le lien
  * ouvre la fiche en un clic.
+ *
+ * Le 3 décembre 2026, Teddy a retiré le nombre d'avis et le mois du dernier,
+ * trop longs. Reste la note, et le lien vers la fiche qui la prouve.
  */
 export function NoteGoogle({ className = "" }: { className?: string }) {
   return (
@@ -84,8 +87,7 @@ export function NoteGoogle({ className = "" }: { className?: string }) {
       <Etoiles className="h-3.5 w-3.5" />
       <span className="opacity-60">|</span>
       <span>
-        <strong className="font-semibold">{NOTE_GOOGLE.note}/5</strong> · {AVIS_GOOGLE.length} avis
-        Google, le dernier en {NOTE_GOOGLE.dernier}
+        <strong className="font-semibold">{NOTE_GOOGLE.note}/5</strong> sur Google
       </span>
     </a>
   );

@@ -80,6 +80,9 @@ export function TitreSection({
  * L'audit SEO du 13 novembre 2026 (1.2) le remet : un « 5/5 » sans compte ni
  * date se lit comme une note inventée, et trois avis nommés valent mieux
  * qu'un chiffre que personne ne peut situer. À rediscuter avec Teddy.
+ *
+ * Rediscuté le 3 décembre 2026 : Teddy a retiré le nombre d'avis et le mois du
+ * dernier, trop longs. Le lien vers la fiche reste, c'est lui qui prouve la note.
  */
 export function NoteGoogle({ clair = false }: { clair?: boolean }) {
   return (
@@ -94,8 +97,7 @@ export function NoteGoogle({ clair = false }: { clair?: boolean }) {
           <Star key={i} className="h-3.5 w-3.5 fill-current" />
         ))}
       </span>
-      Noté {NOTE_GOOGLE.note}/5 sur Google · {NOTE_GOOGLE.nombre} avis, le dernier en{" "}
-      {NOTE_GOOGLE.dernier}
+      Noté {NOTE_GOOGLE.note}/5 sur Google
     </a>
   );
 }
