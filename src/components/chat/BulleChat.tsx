@@ -9,6 +9,7 @@ import {
   type CodeChat,
 } from "@/lib/chat";
 import { suivreEvenement } from "@/lib/mesure";
+import { sons } from "@/lib/sons";
 import { SITALY_EMAIL, SITALY_PHONE, SITALY_PHONE_DISPLAY } from "@/lib/config";
 import { Fil, type Ligne } from "@/components/chat/Fil";
 import { Accueil } from "@/components/chat/Accueil";
@@ -107,12 +108,17 @@ export default function BulleChat() {
 
   const ouvrir = () => {
     setOuvert(true);
+    sons.ouvrir();
     suivreEvenement("chat_ouvert");
   };
 
-  const fermer = useCallback(() => setOuvert(false), []);
+  const fermer = useCallback(() => {
+    setOuvert(false);
+    sons.fermer();
+  }, []);
 
   const changerOnglet = (o: Onglet) => {
+    if (o !== onglet) sons.clic();
     setOnglet(o);
     setEnConversation(false);
     setRechercheAuto(false);
@@ -186,6 +192,7 @@ export default function BulleChat() {
 
   const envoyer = async (texte: string) => {
     ajouter({ auteur: "visiteur", texte });
+    sons.envoyer();
     setAttente(true);
     setCodeErreur(null);
     suivreEvenement("chat_message");
@@ -201,6 +208,7 @@ export default function BulleChat() {
       } else {
         ajouter({ auteur: "ia", texte: r.reponse, offrirTed: r.proposer_ted && !tedDemande });
       }
+      sons.recevoir();
     } catch (e) {
       setCodeErreur(e instanceof ErreurChat ? e.code : "PANNE");
     } finally {
@@ -242,6 +250,7 @@ export default function BulleChat() {
             dernierId.current = Math.max(dernierId.current, m.id);
             if (m.auteur !== "ted") continue;
             ajouter({ auteur: "ted", texte: m.texte });
+            sons.recevoir();
             setTedARepondu(true);
             if (!regardeLaConversation.current) setNonLu(true);
           }

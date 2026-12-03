@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { ChevronLeft, X } from "lucide-react";
-import teddy from "@/assets/teddy-vidal-carte-112.webp";
+import teddy from "@/assets/teddy-chat-144.webp";
 
 /** Les petites pièces communes aux trois onglets du chat. */
 

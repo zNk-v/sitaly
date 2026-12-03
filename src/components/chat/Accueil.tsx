@@ -1,7 +1,9 @@
-import { ArrowUpRight, ChevronRight, Search, SendHorizontal } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ChevronRight, Search, SendHorizontal, Volume2, VolumeX } from "lucide-react";
 import logoBlanc from "@/assets/sitaly-logo-blanc.svg";
 import { A_LA_UNE, LIEN_CREER, extrait, type Article } from "@/components/chat/articles-aide";
 import { BoutonFermer, DEGRADE, Equipe } from "@/components/chat/elements";
+import { activerSons, sons, sonsActifs } from "@/lib/sons";
 
 /**
  * L'onglet Accueil du chat : le dégradé du logo qui se fond dans la page, le
@@ -43,6 +45,7 @@ export function Accueil({
           <img src={logoBlanc} alt="Sitaly" width={92} height={25} className="h-[25px] w-auto" />
           <div className="flex items-center gap-2">
             <Equipe taille={34} bord="ring-white/70" />
+            <BoutonSons />
             <BoutonFermer surFermer={surFermer} clair />
           </div>
         </div>
@@ -108,5 +111,29 @@ export function Accueil({
         </div>
       </div>
     </div>
+  );
+}
+
+/** Coupe ou remet les sons du chat. La préférence reste d'une visite à l'autre. */
+function BoutonSons() {
+  const [actif, setActif] = useState(sonsActifs);
+  const basculer = () => {
+    const suivant = !actif;
+    activerSons(suivant);
+    setActif(suivant);
+    if (suivant) sons.clic();
+  };
+  const Icone = actif ? Volume2 : VolumeX;
+  return (
+    <button
+      type="button"
+      onClick={basculer}
+      aria-pressed={!actif}
+      aria-label={actif ? "Couper les sons" : "Remettre les sons"}
+      title={actif ? "Couper les sons" : "Remettre les sons"}
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/85 transition hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+    >
+      <Icone className="h-[18px] w-[18px]" aria-hidden="true" />
+    </button>
   );
 }
