@@ -4,6 +4,7 @@ import { PARTENAIRES_EN_LIGNE } from "@/data/partenaires";
 import { ANNEE_DU_BUILD } from "@/lib/date-du-build";
 import { ChevronDown, Instagram, Linkedin, Phone, Youtube } from "lucide-react";
 import { SitalyLogo } from "@/components/SitalyLogo";
+import { LienFranceNum, LogoFranceNum } from "@/components/FranceNum";
 import { LINKEDIN_URL } from "@/components/LinkedinLink";
 import { lienCreation } from "@/components/produit/Produit";
 import { APP_URL, SITALY_PHONE, SITALY_PHONE_DISPLAY, SITALY_VILLE_PUBLIQUE } from "@/lib/config";
@@ -101,40 +102,6 @@ const COLONNES: { titre: string; entrees: Entree[] }[] = [
     ],
   },
 ];
-
-/**
- * Badge « Activateur France Num » (inscription validée le 10 décembre 2026).
- * France Num demande le logo en pied de page avec un lien vers la fiche de
- * Sitaly. La fiche est en ligne 24 h après la validation : tant que son adresse
- * n'est pas renseignée ici, le logo s'affiche sans lien.
- */
-const FRANCE_NUM_FICHE_URL: string | null = null;
-
-function BadgeFranceNum() {
-  const logo = (
-    <img
-      src="/images/labels/activateur-france-num.webp"
-      alt="Activateur France Num"
-      width={211}
-      height={192}
-      loading="lazy"
-      decoding="async"
-      className="h-16 w-auto"
-    />
-  );
-  if (!FRANCE_NUM_FICHE_URL) return <div className="mt-6">{logo}</div>;
-  return (
-    <a
-      href={FRANCE_NUM_FICHE_URL}
-      target="_blank"
-      rel="noopener"
-      aria-label="Sitaly, Activateur France Num : voir la fiche sur francenum.gouv.fr"
-      className="mt-6 inline-block transition hover:opacity-80"
-    >
-      {logo}
-    </a>
-  );
-}
 
 const AUSSI: { label: string; to: string }[] = [
   { label: "Campagnes Google Ads", to: "/acquisition/" },
@@ -276,7 +243,9 @@ export function SiteFooter() {
                 ))}
               </div>
             </div>
-            <BadgeFranceNum />
+            <LienFranceNum className="mt-6 inline-block transition hover:opacity-80">
+              <LogoFranceNum className="h-20 w-auto" />
+            </LienFranceNum>
           </div>
 
           {COLONNES.map((c) => (

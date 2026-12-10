@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CircleCheck, Lock, ShieldCheck, Star } from "lucide-react";
 import { BarreIA } from "@/components/produit/Produit";
+import { LienFranceNum, LogoFranceNum } from "@/components/FranceNum";
 import { VITRINE } from "@/data/vitrine";
 import { ESSAI } from "@/data/offres";
 import { FICHE_GOOGLE_URL, NOTE_GOOGLE } from "@/data/avis-google";
@@ -78,6 +79,12 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
               <Star className={`${ICONE} badge-icone--etoile`} aria-hidden="true" />
               {NOTE_GOOGLE.note}/5 sur Google
             </a>
+          </li>
+          <li>
+            <LienFranceNum className={`${BADGE} hover:text-black`}>
+              <LogoFranceNum className="h-7 w-auto" prioritaire decoratif />
+              Activateur France Num
+            </LienFranceNum>
           </li>
         </ul>
       </div>
