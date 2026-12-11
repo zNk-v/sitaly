@@ -1,0 +1,1 @@
+import{vn as e}from"./index-RchjGRfR.js";var t=e;export{t as component};
