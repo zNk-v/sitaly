@@ -824,6 +824,20 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   },
   // Ligne Agents IA / PME (26 septembre 2026) : src/data/blog-posts-agents-ia.ts
   ...ARTICLES_AGENTS_IA,
+  {
+    slug: "sitaly-activateur-france-num",
+    title: "Sitaly devient Activateur France Num : ce que ça veut dire pour vous",
+    metaTitle: "Sitaly, Activateur France Num : ce que ça veut dire",
+    metaDescription:
+      "Sitaly est référencé Activateur France Num, l'initiative de l'État pour le numérique des TPE. Ce que ça change, et comment avoir un premier rendez-vous gratuit.",
+    excerpt: "Depuis le 10 décembre 2026, Sitaly figure parmi les Activateurs France Num. Ce référencement n'est pas une certification, mais il vous donne droit à un premier rendez-vous gratuit.",
+    category: "Lancer son activité",
+    readingTime: "4 min",
+    publishedAt: "2026-12-11",
+    author: "Teddy Vidal",
+    keyword: "activateur france num",
+    cta: "site",
+  },
 ];
 // Les articles écrits depuis le centre de pilotage de l'app (src/data/vitrine.ts).
 // Un article du code garde la main si les deux partagent une adresse.

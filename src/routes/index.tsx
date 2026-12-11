@@ -25,6 +25,7 @@ import { HeroComposer } from "@/components/accueil/HeroComposer";
 import { RetouchesDemo } from "@/components/produit/RetouchesDemo";
 import { PanneauEffets, useEffets } from "@/components/accueil/EffetsAccueil";
 import { TraitsFond } from "@/components/TraitsFond";
+import { EncartFranceNum } from "@/components/FranceNum";
 
 /**
  * L'accueil de sitaly.fr (30 octobre 2026) : la vitrine de Sitaly App.
@@ -212,6 +213,8 @@ function Accueil() {
             </div>
           </div>
         </section>
+
+        <EncartFranceNum />
 
         <section className="px-4 py-12 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-3xl">
