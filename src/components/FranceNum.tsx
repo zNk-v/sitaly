@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 
 /**
  * Sitaly est Activateur France Num (inscription validée par la DGE le
- * 10 décembre 2026). Le logo apparaît sous la barre IA du hero et dans le pied
- * de page, où France Num demande un lien vers la fiche de Sitaly. Retiré de la
- * ligne « Confiance » le 11/12/2026 : il y rendait mal, de l'avis de Teddy.
+ * 10 décembre 2026). Le logo est dans le pied de page, où France Num demande
+ * un lien vers la fiche de Sitaly. Essayé aussi sous la barre IA du hero et
+ * dans la ligne « Confiance » : retiré des deux le 11/12/2026, il y rendait mal
+ * de l'avis de Teddy.
  *
  * La formule reste « Activateur France Num » : c'est un référencement, pas une
  * certification ni un label de qualité de l'État. Le logo n'est ni recadré ni
@@ -17,14 +18,11 @@ export const FRANCE_NUM_FICHE_URL: string | null = null;
 
 export function LogoFranceNum({
   className = "h-16 w-auto",
-  prioritaire = false,
   decoratif = false,
 }: {
   className?: string;
   /** À côté du texte « Activateur France Num » : le lecteur d'écran ne le lit pas deux fois. */
   decoratif?: boolean;
-  /** Au-dessus de la ligne de flottaison (hero) : chargé tout de suite. */
-  prioritaire?: boolean;
 }) {
   return (
     <img
@@ -32,7 +30,7 @@ export function LogoFranceNum({
       alt={decoratif ? "" : "Activateur France Num"}
       width={211}
       height={192}
-      loading={prioritaire ? "eager" : "lazy"}
+      loading="lazy"
       decoding="async"
       className={className}
     />
