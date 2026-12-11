@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 
 /**
  * Sitaly est Activateur France Num (inscription validée par la DGE le
- * 10 décembre 2026). Le logo apparaît à trois endroits : sous la barre IA du
- * hero, dans la ligne « Confiance » sous les appels à créer son site, et dans
- * le pied de page, où France Num demande un lien vers la fiche de Sitaly.
+ * 10 décembre 2026). Le logo apparaît sous la barre IA du hero et dans le pied
+ * de page, où France Num demande un lien vers la fiche de Sitaly. Retiré de la
+ * ligne « Confiance » le 11/12/2026 : il y rendait mal, de l'avis de Teddy.
  *
  * La formule reste « Activateur France Num » : c'est un référencement, pas une
  * certification ni un label de qualité de l'État. Le logo n'est ni recadré ni

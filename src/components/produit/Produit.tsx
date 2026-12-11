@@ -1,5 +1,4 @@
 import { avecCampagne } from "@/lib/mesure";
-import { LienFranceNum, LogoFranceNum } from "@/components/FranceNum";
 import { departVersAppTiktok } from "@/lib/pixel-tiktok";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUp, Check, Clock, Eye, Lock, ShieldCheck, Star } from "lucide-react";
@@ -117,13 +116,6 @@ export function Confiance() {
         •
       </span>
       <span>Entreprise française</span>
-      <span aria-hidden="true" className="hidden sm:inline">
-        •
-      </span>
-      <LienFranceNum className="inline-flex items-center gap-1.5 hover:underline">
-        <LogoFranceNum className="h-6 w-auto" decoratif />
-        Activateur France Num
-      </LienFranceNum>
     </p>
   );
 }
