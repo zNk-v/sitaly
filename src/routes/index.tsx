@@ -22,6 +22,7 @@ import {
 import { FilmLancement, GrilleActivite } from "@/components/produit/Activite";
 import { ESSAI, offresStructurees } from "@/data/offres";
 import { HeroComposer } from "@/components/accueil/HeroComposer";
+import { SCRIPT_METIER } from "@/data/metiers-annonce";
 import { RetouchesDemo } from "@/components/produit/RetouchesDemo";
 import { PanneauEffets, useEffets } from "@/components/accueil/EffetsAccueil";
 import { TraitsFond } from "@/components/TraitsFond";
@@ -66,6 +67,8 @@ export const Route = createFileRoute("/")({
       },
     ],
     scripts: [
+      // Le métier de l'annonce, posé avant le premier affichage.
+      { children: SCRIPT_METIER },
       {
         type: "application/ld+json",
         children: JSON.stringify({

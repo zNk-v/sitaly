@@ -1,3 +1,4 @@
+import { phrasePourApp } from "@/data/metiers-annonce";
 import { avecCampagne } from "@/lib/mesure";
 import { departVersAppTiktok } from "@/lib/pixel-tiktok";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -204,12 +205,16 @@ export function BarreIA({
   function envoyer(e: FormEvent) {
     e.preventDefault();
     departVersAppTiktok("formulaire-produit");
-    window.location.href = avecCampagne(lienCreation(activite.trim()));
+    window.location.href = avecCampagne(lienCreation(phrasePourApp(activite)));
   }
 
   return (
     <form
       data-boite-ia
+      // Avant que le JavaScript soit prêt (4 s sur un téléphone lent), la
+      // flèche part quand même vers l'application au lieu de recharger la page.
+      action={`${APP_URL}/`}
+      method="get"
       onSubmit={envoyer}
       className="flex items-center gap-2 rounded-full bg-white py-2 pr-2 pl-6 text-left shadow-[0_10px_40px_-18px_rgba(9,9,11,0.35)] ring-1 ring-black/[0.06]"
     >
@@ -221,6 +226,7 @@ export function BarreIA({
       </span>
       <input
         id={id}
+        name="activite"
         value={activite}
         onChange={(e) => setActivite(e.target.value)}
         maxLength={600}

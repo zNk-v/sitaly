@@ -133,15 +133,20 @@ export function CookieConsent() {
     const el = bandeau.current;
     if (!montre || !el) {
       racine.style.removeProperty("--bandeau-cookies");
+      delete racine.dataset.bandeauCookies;
       return;
     }
     const suivre = () => racine.style.setProperty("--bandeau-cookies", `${el.offsetHeight}px`);
     suivre();
+    // Sur téléphone, la bulle de chat attend la réponse (styles.css) : posée
+    // au-dessus du bandeau, elle couvrait la flèche « Créer mon site ».
+    racine.dataset.bandeauCookies = "";
     const observateur = new ResizeObserver(suivre);
     observateur.observe(el);
     return () => {
       observateur.disconnect();
       racine.style.removeProperty("--bandeau-cookies");
+      delete racine.dataset.bandeauCookies;
     };
   }, [montre]);
 

@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CircleCheck, Lock, ShieldCheck, Star } from "lucide-react";
 import { BarreIA } from "@/components/produit/Produit";
 import { VITRINE } from "@/data/vitrine";
 import { ESSAI } from "@/data/offres";
+import { champAnnonce } from "@/data/metiers-annonce";
 import { FICHE_GOOGLE_URL, NOTE_GOOGLE } from "@/data/avis-google";
 import { IleDynamique, TitreTournant, type Effets } from "@/components/accueil/EffetsAccueil";
 
@@ -26,6 +27,9 @@ const ICONE = "badge-icone h-4 w-4 shrink-0 text-black/60";
  */
 export function HeroComposer({ effets }: { effets?: Effets }) {
   const [activite, setActivite] = useState("");
+  // Venu d'une annonce (/?metier=paysagiste) : « Paysagiste à » est déjà écrit.
+  // Ce que le visiteur a pu taper avant n'est pas effacé.
+  useEffect(() => setActivite((v) => v || champAnnonce()), []);
 
   return (
     <section className="relative isolate flex min-h-[calc(100svh-var(--entete-hauteur))] items-center overflow-hidden px-4 py-16 sm:px-6">
@@ -47,14 +51,22 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
             (VITRINE.accueilTitre ?? "Votre site internet, créé par l'IA en une minute")
           )}
         </h1>
-        <p className="mx-auto mt-5 max-w-lg text-lg text-black/60">
-          {VITRINE.accueilSousTitre ??
-            "Décrivez votre activité, l'IA écrit votre site et le met en ligne."}
+        <p className="mx-auto mt-5 max-w-lg text-lg text-balance text-black/60">
+          <span className="accueil-ordinaire">
+            {VITRINE.accueilSousTitre ??
+              "Décrivez votre activité, l'IA écrit votre site et le met en ligne."}
+          </span>
+          <span className="accueil-annonce">
+            Dites où vous travaillez, l'IA écrit votre site et vous le montre.
+          </span>
         </p>
 
         <div className="mx-auto mt-10 max-w-xl">
           <BarreIA activite={activite} setActivite={setActivite} />
         </div>
+        <p className="accueil-annonce mt-3 text-[15px] font-semibold text-black/80">
+          Aperçu gratuit, sans compte ni carte
+        </p>
         <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-black/60 lg:-mx-16">
           <li className={BADGE}>
             <Lock className={`${ICONE} badge-icone--cadenas`} aria-hidden="true" />

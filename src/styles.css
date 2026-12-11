@@ -2172,6 +2172,14 @@ body {
 body.menu-ouvert .bulle-chat {
   display: none;
 }
+/* Bandeau des cookies affiché sur téléphone : la bulle, remontée au-dessus,
+   couvrait la flèche de la barre IA et les boutons des pages métiers. Elle
+   revient dès que le visiteur a répondu (11/12/2026). */
+@media (max-width: 639px) {
+  html[data-bandeau-cookies] .bulle-chat[aria-expanded="false"] {
+    display: none;
+  }
+}
 
 /* Le logo blanc ne sert que menu ouvert, sur la pastille passée au sombre. */
 .logo-nuit {
@@ -3856,6 +3864,14 @@ body.menu-ouvert .entete-plaque .lien-entete {
 }
 .mot-tournant-zone {
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* L'accueil au métier de l'annonce. Ces blocs ne s'ouvrent que pour un visiteur
+   venu d'une annonce : les règles qui les affichent partent du script de <head>
+   (src/data/metiers-annonce.ts), car le CSS critique du build, calculé sur la
+   page sans métier, les retirerait. */
+.titre-annonce,
+.accueil-annonce {
+  display: none;
 }
 /* L'îlot des notifications s'ouvre et se referme en glissant. */
 .ile-dynamique {

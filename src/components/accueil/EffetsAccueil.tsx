@@ -177,7 +177,13 @@ export function TitreTournant() {
     <>
       <span className="sr-only">Votre site internet, créé par l'IA en une minute</span>
       <span aria-hidden="true" className="block">
-        Votre site de <MotTournant suffixe="," />
+        <span className="titre-tournant">
+          Votre site de <MotTournant suffixe="," />
+        </span>
+        {/* Venu d'une annonce : son métier, fixe (src/data/metiers-annonce.ts). */}
+        <span className="titre-annonce">
+          Votre site <span className="titre-annonce-metier whitespace-nowrap text-violet" />,
+        </span>
       </span>
       <span aria-hidden="true" className="block">
         créé par l'IA en une minute
@@ -237,7 +243,7 @@ export function IleDynamique() {
   const n = NOTIFS[k];
   const Icone = n.icone;
   return (
-    <div className="mb-7 flex justify-center" aria-hidden="true">
+    <div className="ile-accueil mb-7 flex justify-center" aria-hidden="true">
       <div
         className="ile-dynamique flex h-11 items-center overflow-hidden rounded-full bg-[#09090b] text-white"
         style={{ width: ouverte ? (largeur ?? undefined) : 132 }}
