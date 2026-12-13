@@ -175,8 +175,16 @@ function MotTournant({ suffixe = "" }: { suffixe?: string }) {
 export function TitreTournant() {
   return (
     <>
-      <span className="sr-only">Votre site internet, créé par l'IA en une minute</span>
-      <span aria-hidden="true" className="block">
+      {/* Venu d'une recherche de prix (/?offre=prix). Le texte vient du CSS posé
+          par src/data/metiers-annonce.ts : écrit ici, Google le lirait dans le
+          titre de l'accueil ordinaire. */}
+      <span className="titre-prix">
+        <span className="titre-prix-montant whitespace-nowrap text-violet" />
+      </span>
+      <span className="titre-ordinaire sr-only">
+        Votre site internet, créé par l'IA en une minute
+      </span>
+      <span aria-hidden="true" className="titre-ordinaire block">
         <span className="titre-tournant">
           Votre site de <MotTournant suffixe="," />
         </span>
@@ -185,7 +193,7 @@ export function TitreTournant() {
           Votre site <span className="titre-annonce-metier whitespace-nowrap text-violet" />,
         </span>
       </span>
-      <span aria-hidden="true" className="block">
+      <span aria-hidden="true" className="titre-ordinaire block">
         créé par l'IA en une minute
       </span>
     </>

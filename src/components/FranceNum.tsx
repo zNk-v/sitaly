@@ -7,7 +7,8 @@ import { Link } from "@tanstack/react-router";
  * un lien vers la fiche de Sitaly, et dans un encart de l'accueil, entre les
  * tarifs et la FAQ (EncartFranceNum). Essayé aussi sous la barre IA du hero et
  * dans la ligne « Confiance » : retiré des deux le 11/12/2026, il y rendait mal
- * de l'avis de Teddy.
+ * de l'avis de Teddy. Depuis le 13/12/2026, il est aussi en haut de l'accueil au
+ * prix (/?offre=prix), en carte blanche et en grand, à sa demande.
  *
  * La formule reste « Activateur France Num » : c'est un référencement, pas une
  * certification ni un label de qualité de l'État. Le logo n'est ni recadré ni
@@ -40,7 +41,13 @@ export function LogoFranceNum({
 }
 
 /** Un lien vers la fiche France Num quand elle existe, sinon un simple conteneur. */
-export function LienFranceNum({ className, children }: { className?: string; children: ReactNode }) {
+export function LienFranceNum({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   if (!FRANCE_NUM_FICHE_URL) return <span className={className}>{children}</span>;
   return (
     <a

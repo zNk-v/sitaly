@@ -3870,7 +3870,9 @@ body.menu-ouvert .entete-plaque .lien-entete {
    (src/data/metiers-annonce.ts), car le CSS critique du build, calculé sur la
    page sans métier, les retirerait. */
 .titre-annonce,
-.accueil-annonce {
+.accueil-annonce,
+.titre-prix,
+.accueil-prix {
   display: none;
 }
 /* L'îlot des notifications s'ouvre et se referme en glissant. */

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CircleCheck, Lock, ShieldCheck, Star } from "lucide-react";
 import { BarreIA } from "@/components/produit/Produit";
+import { LogoFranceNum } from "@/components/FranceNum";
 import { VITRINE } from "@/data/vitrine";
 import { ESSAI } from "@/data/offres";
 import { champAnnonce } from "@/data/metiers-annonce";
@@ -32,7 +33,7 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
   useEffect(() => setActivite((v) => v || champAnnonce()), []);
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-var(--entete-hauteur))] items-center overflow-hidden px-4 py-16 sm:px-6">
+    <section className="hero-accueil relative isolate flex min-h-[calc(100svh-var(--entete-hauteur))] items-center overflow-hidden px-4 py-16 sm:px-6">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <span className="trait-derive absolute top-[18%] left-[-10%] h-40 w-[70%] rotate-[-8deg] rounded-full bg-[#a78bfa]/70 blur-2xl" />
         <span className="trait-derive trait-derive--lent absolute top-[30%] right-[-12%] h-36 w-[60%] rotate-[10deg] rounded-full bg-[#93c5fd]/80 blur-2xl" />
@@ -42,6 +43,20 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
 
       <div className="mx-auto w-full max-w-3xl text-center">
         {effets?.ile && <IleDynamique />}
+        {/* Sur /?offre=prix seulement : Teddy l'a demandé en avant le 13/12/2026. */}
+        <div className="accueil-prix mb-6">
+          <div className="inline-flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white py-2.5 pr-5 pl-3 text-left">
+            <LogoFranceNum className="h-16 w-auto" decoratif />
+            <p className="text-sm leading-snug text-black/60">
+              <strong className="block text-[15px] font-semibold text-black">
+                Activateur France Num
+              </strong>
+              Référencé par l'initiative de l'État
+              <br />
+              pour le numérique des TPE
+            </p>
+          </div>
+        </div>
         <h1
           className={`titre-produit mx-auto ${effets?.mot && !VITRINE.accueilTitre ? "max-w-4xl text-[2.2rem] sm:text-6xl" : "max-w-2xl text-[2.4rem] sm:text-6xl"}`}
         >
@@ -59,6 +74,9 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
           <span className="accueil-annonce">
             Dites où vous travaillez, l'IA écrit votre site et vous le montre.
           </span>
+          <span className="accueil-prix">
+            Voyez-le avant de payer : décrivez votre activité, l'IA l'écrit en une minute.
+          </span>
         </p>
 
         <div className="mx-auto mt-10 max-w-xl">
@@ -66,6 +84,10 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
         </div>
         <p className="accueil-annonce mt-3 text-[15px] font-semibold text-black/80">
           Aperçu gratuit, sans compte ni carte
+        </p>
+        <p className="accueil-prix mx-auto mt-4 max-w-lg text-[15px] text-balance text-black/80">
+          <strong className="font-semibold">Aperçu gratuit, sans compte ni carte.</strong> Nom de
+          domaine, hébergement, devis et factures compris dans le prix.
         </p>
         <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-black/60 lg:-mx-16">
           <li className={BADGE}>

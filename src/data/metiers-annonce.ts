@@ -1,3 +1,6 @@
+import { CREATEUR_IA } from "@/data/offres";
+import { euros } from "@/lib/config";
+
 /**
  * L'accueil au métier de l'annonce (11 décembre 2026, accord de Teddy).
  *
@@ -11,6 +14,10 @@
  * l'adresse dans <head>, avant le premier affichage, et pose le métier sur
  * <html>, avec les règles qui affichent le bon titre : il ne change pas sous
  * les yeux du visiteur.
+ *
+ * Même principe pour les recherches de prix (13 décembre 2026) : une annonce
+ * « prix site internet » mène vers `/?offre=prix`, où le titre donne le prix
+ * d'Essentiel et la suite promet l'aperçu avant de payer.
  */
 export const METIERS_ANNONCE: Record<string, { titre: string; champ: string }> = {
   artisan: { titre: "d'artisan", champ: "" },
@@ -39,8 +46,20 @@ const REGLES = [
   "@media (max-width:639px){html[data-metier] .ile-accueil{display:none}}",
 ].join("");
 
+/**
+ * L'accueil au prix : le hero perd sa pleine hauteur, pour que les premiers
+ * exemples de sites dépassent en bas de l'écran.
+ */
+const REGLES_PRIX = [
+  "html[data-offre] :is(.titre-prix,.accueil-prix){display:revert}",
+  "html[data-offre] :is(.titre-ordinaire,.accueil-ordinaire,.ile-accueil){display:none}",
+  '.titre-prix::before{content:"Votre site internet à "}',
+  `.titre-prix-montant::before{content:"${euros(CREATEUR_IA.essentiel.mensuel)} par mois"}`,
+  "html[data-offre] .hero-accueil{min-height:0;padding-block:2rem}",
+].join("");
+
 /** Seules les valeurs de la liste passent : rien de l'adresse n'est recopié dans la page. */
-export const SCRIPT_METIER = `(function(){try{var t=${JSON.stringify(titres)},m=new URLSearchParams(location.search).get("metier");if(m&&Object.prototype.hasOwnProperty.call(t,m)){var r=document.documentElement;r.dataset.metier=m;r.style.setProperty("--metier-annonce",JSON.stringify(t[m]));var s=document.createElement("style");s.textContent=${JSON.stringify(REGLES)};document.head.appendChild(s)}}catch(e){}})();`;
+export const SCRIPT_METIER = `(function(){try{var t=${JSON.stringify(titres)},q=new URLSearchParams(location.search),m=q.get("metier"),c=function(x){var s=document.createElement("style");s.textContent=x;document.head.appendChild(s)};if(q.get("offre")==="prix"){document.documentElement.dataset.offre="prix";c(${JSON.stringify(REGLES_PRIX)})}else if(m&&Object.prototype.hasOwnProperty.call(t,m)){var r=document.documentElement;r.dataset.metier=m;r.style.setProperty("--metier-annonce",JSON.stringify(t[m]));c(${JSON.stringify(REGLES)})}}catch(e){}})();`;
 
 /** Ce que le champ contient à l'arrivée : « Paysagiste à », ou rien. */
 export function champAnnonce(): string {
