@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { CircleCheck, Lock, ShieldCheck, Star } from "lucide-react";
 import { BarreIA } from "@/components/produit/Produit";
-import { LogoFranceNum } from "@/components/FranceNum";
+import { LienFranceNum, LogoFranceNum } from "@/components/FranceNum";
 import { VITRINE } from "@/data/vitrine";
 import { ESSAI } from "@/data/offres";
 import { champAnnonce } from "@/data/metiers-annonce";
@@ -45,7 +45,7 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
         {effets?.ile && <IleDynamique />}
         {/* Sur /?offre=prix seulement : Teddy l'a demandé en avant le 13/12/2026. */}
         <div className="accueil-prix mb-6">
-          <div className="inline-flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white py-2.5 pr-5 pl-3 text-left">
+          <LienFranceNum className="inline-flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white py-2.5 pr-5 pl-3 text-left transition hover:border-black/15">
             <LogoFranceNum className="h-16 w-auto" decoratif />
             <p className="text-sm leading-snug text-black/60">
               <strong className="block text-[15px] font-semibold text-black">
@@ -55,7 +55,7 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
               <br />
               pour le numérique des TPE
             </p>
-          </div>
+          </LienFranceNum>
         </div>
         <h1
           className={`titre-produit mx-auto ${effets?.mot && !VITRINE.accueilTitre ? "max-w-4xl text-[2.2rem] sm:text-6xl" : "max-w-2xl text-[2.4rem] sm:text-6xl"}`}

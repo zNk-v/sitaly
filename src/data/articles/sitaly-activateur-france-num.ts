@@ -50,7 +50,7 @@ export const contenu: BlogSection[] = [
   {
     type: "ul",
     items: [
-      "Sur France Num, cherchez Sitaly dans l'annuaire des Activateurs et contactez-nous depuis notre fiche.",
+      "Sur France Num, ouvrez [la fiche de Sitaly](https://www.francenum.gouv.fr/activateurs/sitaly) et contactez-nous depuis cette page.",
       "Ou écrivez-nous directement depuis [notre page de contact](/mon-projet/), en précisant que vous venez de France Num.",
       "Pendant ce rendez-vous, nous regardons votre activité, ce que vous attendez d'un site et si Sitaly vous convient. Si ce n'est pas le cas, nous vous le disons.",
     ],

@@ -14,10 +14,10 @@ import { Link } from "@tanstack/react-router";
  * certification ni un label de qualité de l'État. Le logo n'est ni recadré ni
  * recoloré (guide de la marque France Num pour les activateurs).
  *
- * La fiche est en ligne 24 h après la validation : tant que son adresse n'est
- * pas renseignée ici, le logo s'affiche sans lien.
+ * L'adresse de la fiche, transmise par Teddy le 14/12/2026. Remise à null, le
+ * logo s'affiche sans lien.
  */
-export const FRANCE_NUM_FICHE_URL: string | null = null;
+export const FRANCE_NUM_FICHE_URL: string | null = "https://www.francenum.gouv.fr/activateurs/sitaly";
 
 export function LogoFranceNum({
   className = "h-16 w-auto",
