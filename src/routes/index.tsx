@@ -11,6 +11,7 @@ import {
   TitreFort,
   TitreSection,
 } from "@/components/produit/Produit";
+import { RecitMobile, RetouchesMobile } from "@/components/produit/ScenesMobile";
 import { BarreCollante, Carrousel, Familles, FamillesMosaique } from "@/components/produit/Vitrine";
 import { SceneImmersive } from "@/components/produit/SceneImmersive";
 import { FilmLancement, GrilleActivite } from "@/components/produit/Activite";
@@ -159,11 +160,13 @@ function Accueil() {
           </div>
           <div className="mt-10 sm:mt-14">
             <SceneImmersive />
+            <RecitMobile />
           </div>
         </section>
 
         <section id="retouches" className="bg-ink text-white">
           <SceneRetouches />
+          <RetouchesMobile />
         </section>
 
         <section id="activite" className="scroll-mt-28 px-5 py-16 sm:px-6 sm:py-28">

@@ -181,6 +181,7 @@ export function SceneRetouches() {
       image = 0;
       const haut = p.getBoundingClientRect().top;
       const vue = s.clientHeight;
+      if (!vue) return; // Sous 1024 px, ScenesMobile prend sa place.
       if (haut > vue * 1.5 || haut < -p.clientHeight - vue * 0.5) {
         actuel = null;
         setBarre((b) => (b.etat === "cachee" ? b : { ...b, etat: "cachee" }));
@@ -215,7 +216,7 @@ export function SceneRetouches() {
   return (
     /* data-boite-ia : la barre collante de l'accueil se retire pendant toute la
        scène, et revient une fois qu'elle est passée (Teddy, 15/12/2026). */
-    <div ref={piste} className="parle-piste" data-boite-ia>
+    <div ref={piste} className="parle-piste hidden lg:block" data-boite-ia>
       <div ref={scene} className="parle">
         <div ref={titre} className="parle-titre">
           <h2 className="titre-produit text-[2.15rem] text-white sm:text-5xl lg:text-6xl">
@@ -336,7 +337,7 @@ const PRESTATIONS = [
   ["Soin", "Care"],
 ];
 
-function SiteLune({ doux }: { doux: boolean }) {
+export function SiteLune({ doux }: { doux: boolean }) {
   return (
     <div className={`lune ${doux ? "lune--doux" : ""}`}>
       <div className="lune-onglet">

@@ -153,6 +153,7 @@ export function SceneImmersive() {
       image = 0;
       const haut = p.getBoundingClientRect().top;
       const vue = s.clientHeight;
+      if (!vue) return; // Sous 1024 px, ScenesMobile prend sa place.
       if (haut > vue * 1.2 || haut < -p.clientHeight) return;
       const n = CHAPITRES.length;
       const position = borne(-haut / (p.clientHeight - vue)) * n;
@@ -197,7 +198,7 @@ export function SceneImmersive() {
   const theme = THEMES[i.theme];
 
   return (
-    <div ref={piste} className="scene-piste">
+    <div ref={piste} className="scene-piste hidden lg:block">
       <div ref={scene} className="scene reste-jour" data-chapitre={i.chapitre}>
         {/* Les photos, plein écran. Décor : les textes disent la même chose. */}
         <div className="scene-decor" aria-hidden="true">

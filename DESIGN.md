@@ -656,3 +656,4 @@ Retour de Teddy : « serré », « dérangé par la bulle », « trop long pour 
 - Une démo et le texte qui l'explique tiennent dans le même écran (390 × 664, barres de Safari comprises). Sinon : cartes à glisser (`rail-mobile` + `RepereRail`), jamais l'un sous l'autre.
 - Listes longues repliées (fonctions des formules, FAQ, pied de page), le reste au toucher et présent dans le HTML.
 - Rubriques de l'accueil : `px-5`, 64 px en haut et en bas.
+- Les deux scènes plein écran ont leur version sous 1024 px (`ScenesMobile.tsx`) : un titre court sur le fond de la page, un seul cadre dessous, un seul sujet dans le cadre. Jamais de texte sur une photo, jamais de phrase géante par-dessus le site montré. Le défilement choisit l'étape, l'animation joue seule.

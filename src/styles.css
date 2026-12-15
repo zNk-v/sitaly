@@ -5210,21 +5210,464 @@ body.menu-ouvert .entete-plaque .lien-entete {
     border-radius: 1.5rem;
     padding: 1.5rem 0.7rem 0.7rem;
   }
+}
 
-  /* L'accueil en scènes plein écran : moins de défilement, et le texte descend
-     au bord, la barre collante n'y est plus. */
-  .scene-piste {
-    height: 330svh;
+/* ---------------------------------------------------------------------------
+   Les deux scènes sur téléphone et tablette (15/12/2026, ScenesMobile.tsx).
+   Un sujet par écran, jamais un texte sur autre chose : le titre en haut sur le
+   fond de la page, un seul cadre dessous.
+   --------------------------------------------------------------------------- */
+.recit-piste {
+  /* 45 % d'écran par étape : un petit coup de pouce chacune. La marge reprend
+     la place que la scène laisse à l'en-tête une fois collée. */
+  height: 325svh;
+  margin-top: -3.75rem;
+}
+.recit {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 5.5rem 1.25rem calc(var(--bandeau-cookies, 0px) + env(safe-area-inset-bottom) + 1.25rem);
+}
+.recit-textes {
+  display: grid;
+  text-align: center;
+}
+.recit-texte {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  /* L'ancien part avant que le nouveau n'arrive : jamais deux titres mêlés. */
+  transition:
+    opacity 0.16s ease,
+    visibility 0s 0.16s;
+}
+.recit-texte.est-la {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.35s ease 0.2s,
+    visibility 0s 0.2s;
+}
+.recit-texte h3 {
+  font-size: clamp(1.5rem, 7.2vw, 2.5rem);
+}
+.recit-texte p {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.recit-cadre {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border-radius: 2rem;
+  isolation: isolate;
+  background: var(--paper-sunk);
+  box-shadow: 0 30px 90px -30px rgb(var(--halo-vif) / 0.6);
+}
+.recit-vue {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s 0.5s;
+}
+.recit-vue.est-la {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.recit-reperes {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.recit-reperes > span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--trait);
+  opacity: 0.25;
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease;
+}
+.recit-reperes > .est-la {
+  width: 1.4rem;
+  background: var(--violet);
+  opacity: 1;
+}
+
+.recit-barre {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.45rem 0.45rem 0.45rem 1.35rem;
+  color: #09090b;
+  font-size: 1.1rem;
+}
+.recit-rond,
+.parler-envoi {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #fff;
+}
+.recit-site-monte {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2rem 2rem 0 0;
+  transform: translateY(101%);
+}
+.recit-site-monte.est-la {
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s;
+}
+.recit-site {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  background: var(--s-fond);
+  color: var(--s-encre);
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease;
+}
+.recit-site-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+}
+.recit-site-tete > .scene-nom {
+  font-size: 1.2rem;
+}
+.recit-site-tete > span:last-child {
+  border-radius: 999px;
+  background: var(--s-bouton);
+  padding: 0.5rem 0.95rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.6s ease;
+}
+.recit-site-photo {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  margin-inline: 0.75rem;
+  overflow: hidden;
+  border-radius: 1.35rem;
+}
+.recit-site-titre {
+  padding: 1.1rem 1.25rem 0;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.recit-site-pied {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.25rem 0.75rem;
+  font-size: 0.9rem;
+}
+.recit-pastilles {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.3rem;
+  margin-inline: -0.5rem;
+  box-shadow: 0 0 0 1px rgb(9 9 11 / 0.08);
+}
+.recit-pastilles > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  color: rgb(9 9 11 / 0.65);
+  font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.recit-pastilles > .est-la {
+  background: #09090b;
+  color: #fff;
+}
+.recit-pastilles i {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+@property --recit-coupe {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.recit-compare {
+  position: absolute;
+  inset: 0;
+  animation: recit-coupe 2.6s cubic-bezier(0.6, 0, 0.3, 1) infinite alternate;
+}
+.recit-compare.est-fige {
+  animation: none;
+  --recit-coupe: 86%;
+}
+@keyframes recit-coupe {
+  0%,
+  10% {
+    --recit-coupe: 86%;
   }
-  .parle-piste {
-    height: 340svh;
+  90%,
+  100% {
+    --recit-coupe: 14%;
   }
-  .scene-plan {
-    padding-inline: 1.25rem;
-    padding-bottom: calc(var(--bandeau-cookies, 0px) + env(safe-area-inset-bottom) + 2rem);
+}
+.recit-avant {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--recit-coupe)) 0 0);
+}
+.recit-ligne {
+  position: absolute;
+  inset: 0 auto 0 var(--recit-coupe);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+}
+.recit-ligne > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+  color: #09090b;
+  transform: translate(-50%, -50%);
+}
+.recit-etiquette {
+  position: absolute;
+  bottom: 1rem;
+  border-radius: 999px;
+  background: rgb(20 20 21 / 0.78);
+  padding: 0.45rem 1rem;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.recit-arrive {
+  opacity: 0;
+  transform: translateY(1rem) scale(0.97);
+}
+.recit-arrive.est-la {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s ease var(--retard, 0.15s),
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--retard, 0.15s);
+}
+
+/* Les retouches : le téléphone ne bouge pas, la demande s'écrit dessous. */
+@property --r1 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --r2 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --r3 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --r4 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --defile {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+/* Le noir de la page la nuit : la scène s'y fond, sans bord. */
+.parler-fond {
+  background: #0c0c0d;
+}
+.parler-piste {
+  height: 325svh;
+  margin-top: -2rem;
+}
+.parler {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 5.5rem 1.25rem calc(var(--bandeau-cookies, 0px) + env(safe-area-inset-bottom) + 1.25rem);
+  background: radial-gradient(
+    75% 45% at 50% 62%,
+    rgb(var(--halo-vif) / 0.42),
+    rgb(var(--halo-vif) / 0.14) 55%,
+    transparent
+  );
+}
+/* Le bas de l'appareil passe derrière la carte : l'écran reste grand. */
+.parler-telephone {
+  width: min(100%, 19.5rem);
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 2.6rem 2.6rem 0 0;
+  background: #050609;
+  padding: 0.55rem 0.55rem 0;
+  box-shadow:
+    inset 0 0 0 1px #6b707b,
+    inset 0 0 0 3px #1c1f26;
+  transition:
+    --r1 0.9s cubic-bezier(0.3, 0, 0.2, 1),
+    --r2 0.7s cubic-bezier(0.3, 0, 0.2, 1),
+    --r3 1s cubic-bezier(0.3, 0, 0.2, 1),
+    --r4 0.9s ease,
+    --defile 0.8s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.parler-ecran {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2.1rem 2.1rem 0 0;
+  background: #000;
+  container-type: inline-size;
+}
+.parler-ecran .lune-page {
+  transform: translateY(calc(var(--defile) * var(--u) * -30));
+}
+.parler-carte {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 30rem;
+  border-radius: 1.75rem;
+  background: #fff;
+  padding: 1.15rem 0.75rem 0.75rem 1.25rem;
+  color: #09090b;
+  box-shadow: 0 -24px 60px -10px rgb(0 0 0 / 0.55);
+}
+.parler-carte > p {
+  min-height: 3.2rem;
+  padding-right: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.6rem;
+}
+.parler-etat {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+.parler-reponse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #15803d;
+  font-weight: 600;
+  animation: vitrine-monte 0.35s ease-out;
+}
+.parler-reponse > span {
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #15803d;
+  color: #fff;
+}
+.parler-annuler {
+  border-radius: 999px;
+  background: rgb(9 9 11 / 0.07);
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.3s ease,
+    transform 0.2s ease;
+}
+.parler-annuler.est-presse {
+  background: #09090b;
+  color: #fff;
+  transform: scale(0.94);
+}
+/* Traduction : une langue s'efface, puis l'autre paraît. Jamais les deux. */
+.parler .lune-bi > span {
+  transform: none;
+}
+.parler .lune-bi > span:first-child {
+  opacity: calc(1 - var(--r4) * 2.2);
+}
+.parler .lune-bi > span:last-child {
+  opacity: calc(var(--r4) * 2.2 - 1.2);
+}
+
+/* Tablette : l'en-tête y garde son bandeau, la scène commence plus bas. */
+@media (min-width: 640px) {
+  .recit,
+  .parler {
+    padding-top: 8rem;
   }
-  .parle {
-    --marge-bas: calc(var(--bandeau-cookies, 0px) + 5rem);
+  .parler-telephone {
+    width: min(100%, 24rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recit-compare {
+    animation: none;
+  }
+  .recit-site-monte.est-la,
+  .recit-arrive.est-la,
+  .parler-telephone {
+    transition: none;
   }
 }
 /* Menu ouvert : il a son propre bouton. */

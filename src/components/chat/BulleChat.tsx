@@ -303,6 +303,17 @@ export default function BulleChat() {
     let repere = window.scrollY;
     const suivre = () => {
       const y = window.scrollY;
+      // Jamais devant une scène plein écran, même en remontant.
+      const milieu = window.innerHeight / 2;
+      const scene = [...document.querySelectorAll("[data-scene-mobile]")].some((e) => {
+        const r = e.getBoundingClientRect();
+        return r.top < milieu && r.bottom > milieu;
+      });
+      if (telephone.matches && scene) {
+        setRetiree(true);
+        repere = y;
+        return;
+      }
       if (!telephone.matches || y < 120) setRetiree(false);
       else if (y > repere + 12) setRetiree(true);
       else if (y < repere - 80) setRetiree(false);
