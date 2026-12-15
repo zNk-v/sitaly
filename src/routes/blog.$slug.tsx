@@ -176,7 +176,7 @@ function BlogPostPage() {
 
   // Refonte du 30 octobre 2026 : l'allure Durable des pages produit (DESIGN.md §13).
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <article className="mx-auto max-w-3xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16">
           <nav
@@ -195,7 +195,7 @@ function BlogPostPage() {
               {post.title.replace(/ ([:;?!])/g, "\u00a0$1")}
             </h1>
             <p className={`mt-6 text-lg leading-8 sm:text-xl ${TEXTE_GRIS}`}>{post.excerpt}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-black/55">
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-black/60">
               {/* Seul lien de la ligne d'auteur : il se touche, donc 44 px sur
                   téléphone. La date et la durée à côté sont du texte (SITA-28). */}
               <Link
@@ -325,7 +325,7 @@ function RenderSection({ section }: { section: BlogSection }) {
           {section.items.map((it, i) => (
             <li key={i} className="flex gap-3">
               <span
-                className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c3aed]"
+                className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-violet"
                 aria-hidden="true"
               />
               <span>
@@ -551,8 +551,8 @@ function BoutonAppel({ appel, className }: { appel: Appel; className: string }) 
 function InlineCTA({ cta }: { cta: CtaArticle }) {
   const appel = APPELS[cta].milieu;
   return (
-    <aside className="!my-12 rounded-3xl bg-[#0d0f14] p-7 text-white sm:p-8">
-      <div className="text-sm font-medium text-[#c4b5fd]">Sitaly</div>
+    <aside className="!my-12 rounded-3xl bg-ink lueur-ink p-7 text-white sm:p-8">
+      <div className="text-sm font-medium text-violet-on-ink">Sitaly</div>
       <p className="titre-produit mt-2 text-[1.7rem] leading-tight text-white sm:text-3xl">
         {appel.titre}
       </p>

@@ -84,7 +84,7 @@ export const Route = createFileRoute("/modeles/")({
 
 function Modeles() {
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -106,7 +106,7 @@ function Modeles() {
                 key={m.id}
                 to="/modeles/$id/"
                 params={{ id: m.id }}
-                className="group overflow-hidden rounded-3xl bg-black/[0.03] transition hover:bg-black/[0.05]"
+                className="group overflow-hidden rounded-3xl bg-paper-sunk transition hover:bg-paper-deep"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
@@ -139,10 +139,10 @@ function Modeles() {
             ))}
             <a
               href={lienCreation()}
-              className="flex flex-col gap-6 rounded-3xl bg-[#0d0f14] p-7 text-white transition hover:bg-black sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between lg:p-10"
+              className="flex flex-col gap-6 rounded-3xl bg-ink lueur-ink p-7 text-white transition hover:bg-ink-deep sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between lg:p-10"
             >
               <div className="flex items-start gap-5">
-                <Sparkles className="mt-1 h-6 w-6 shrink-0 text-[#c4b5fd]" />
+                <Sparkles className="mt-1 h-6 w-6 shrink-0 text-violet-on-ink" />
                 <div>
                   <div className="titre-produit text-3xl text-white">
                     Votre métier n'est pas là ?
@@ -161,7 +161,7 @@ function Modeles() {
         </section>
 
         <section className="px-4 pb-20 sm:px-6">
-          <div className="mx-auto max-w-6xl rounded-3xl bg-black/[0.03] p-7 sm:p-9">
+          <div className="mx-auto max-w-6xl rounded-3xl bg-paper-sunk p-7 sm:p-9">
             <h2 className="titre-produit text-2xl sm:text-3xl">Trois autres métiers</h2>
             <p className={`mt-3 max-w-2xl ${TEXTE_GRIS}`}>
               Ces métiers n'ont pas encore de modèle dans la grille, mais ils ont leur page, avec
@@ -172,7 +172,7 @@ function Modeles() {
                 <li key={m.to}>
                   <Link
                     to={m.to}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-semibold transition hover:bg-black hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-semibold transition hover:bg-ink hover:text-white"
                   >
                     Site internet {m.nom.toLowerCase()}
                     <ArrowRight className="h-4 w-4" />

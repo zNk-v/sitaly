@@ -13,7 +13,7 @@ import { activerSons, sons, sonsActifs } from "@/lib/sons";
  */
 
 const CARTE =
-  "block w-full rounded-2xl bg-white px-4 py-3.5 text-left shadow-[0_1px_3px_rgba(17,12,46,0.08)] ring-1 ring-black/[0.04] transition hover:shadow-[0_4px_14px_rgba(112,20,194,0.12)] hover:ring-[#7014c2]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7014c2]/50";
+  "block w-full rounded-2xl bg-white px-4 py-3.5 text-left shadow-[0_1px_3px_rgba(17,12,46,0.08)] ring-1 ring-black/[0.04] transition hover:shadow-[0_4px_14px_rgba(112,20,194,0.12)] hover:ring-violet/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/50";
 
 export function Accueil({
   surFermer,
@@ -29,7 +29,7 @@ export function Accueil({
   conversationEnCours: boolean;
 }) {
   return (
-    <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#f7f5fb]">
+    <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain bg-lavande">
       {/* Le dégradé du logo, fondu vers le fond de la page. */}
       <div
         className={`pointer-events-none absolute inset-x-0 top-0 h-[340px] ${DEGRADE}`}
@@ -63,18 +63,18 @@ export function Accueil({
                 <span className="block text-[15px] font-semibold text-black">
                   {conversationEnCours ? "Reprendre la conversation" : "Posez-nous une question"}
                 </span>
-                <span className="mt-0.5 block text-[13px] leading-snug text-black/55">
+                <span className="mt-0.5 block text-[13px] leading-snug text-black/60">
                   L'IA répond tout de suite. Ted prend le relais si besoin.
                 </span>
               </span>
-              <SendHorizontal className="h-5 w-5 shrink-0 text-[#7014c2]" aria-hidden="true" />
+              <SendHorizontal className="h-5 w-5 shrink-0 text-violet" aria-hidden="true" />
             </span>
           </button>
 
           <button type="button" onClick={surChercher} className={CARTE}>
             <span className="flex items-center justify-between gap-3">
               <span className="text-[15px] font-semibold text-black">Trouver une réponse</span>
-              <Search className="h-[18px] w-[18px] shrink-0 text-[#7014c2]" aria-hidden="true" />
+              <Search className="h-[18px] w-[18px] shrink-0 text-violet" aria-hidden="true" />
             </span>
           </button>
 
@@ -85,11 +85,11 @@ export function Accueil({
                   <span className="block text-[15px] font-semibold leading-snug text-black">
                     {a.titre}
                   </span>
-                  <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-black/55">
+                  <span className="mt-1 line-clamp-2 text-[13px] leading-snug text-black/60">
                     {extrait(a)}
                   </span>
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-[#7014c2]" aria-hidden="true" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-violet" aria-hidden="true" />
               </span>
             </button>
           ))}
@@ -98,14 +98,14 @@ export function Accueil({
             <span className={`absolute inset-y-0 left-0 w-1 ${DEGRADE}`} aria-hidden="true" />
             <span className="flex items-center justify-between gap-3">
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-[#7014c2]">
+                <span className="block text-[13px] font-medium text-violet">
                   Aperçu gratuit, sans compte ni carte
                 </span>
                 <span className="mt-0.5 block text-[15px] font-semibold text-black">
                   Créer mon site maintenant
                 </span>
               </span>
-              <ArrowUpRight className="h-5 w-5 shrink-0 text-[#7014c2]" aria-hidden="true" />
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-violet" aria-hidden="true" />
             </span>
           </a>
         </div>

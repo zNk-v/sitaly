@@ -38,7 +38,7 @@ export function TableauEmpile({
         <table className="block w-full text-left text-base leading-6 md:table md:text-[15px]">
           {resume && <caption className="sr-only">{resume}</caption>}
           <thead className="hidden md:table-header-group">
-            <tr className="bg-black/[0.03]">
+            <tr className="bg-paper-sunk">
               {entetes.map((entete) => (
                 <th key={entete} scope="col" className="px-5 py-3.5 font-semibold text-black">
                   {entete}
@@ -73,7 +73,7 @@ export function TableauEmpile({
         </table>
       </div>
       {legende && (
-        <figcaption className="mt-2 px-1 text-base text-black/50 sm:text-sm">{legende}</figcaption>
+        <figcaption className="mt-2 px-1 text-base text-black/60 sm:text-sm">{legende}</figcaption>
       )}
     </figure>
   );

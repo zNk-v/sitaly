@@ -106,7 +106,7 @@ export function EnTete({
             type="button"
             onClick={surRetour}
             aria-label="Retour"
-            className={`${BOUTON_ROND} text-black/70 hover:bg-black/[0.05] focus-visible:ring-[#7014c2]/40`}
+            className={`${BOUTON_ROND} text-black/70 hover:bg-paper-deep focus-visible:ring-violet/40`}
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -130,7 +130,7 @@ export function BoutonFermer({ surFermer, clair }: { surFermer: () => void; clai
       className={`${BOUTON_ROND} ${
         clair
           ? "text-white/85 hover:bg-white/15 hover:text-white focus-visible:ring-white/60"
-          : "text-black/60 hover:bg-black/[0.05] hover:text-black focus-visible:ring-[#7014c2]/40"
+          : "text-black/60 hover:bg-paper-deep hover:text-black focus-visible:ring-violet/40"
       }`}
     >
       <X className="h-[18px] w-[18px]" aria-hidden="true" />

@@ -27,7 +27,7 @@ import type { ProduitId } from "@/data/produits";
  * d'exemple. La page Identité de marque porte un créateur de logo à essayer.
  */
 
-const PANNEAU = "rounded-3xl bg-[#0d0f14] p-4 sm:p-8";
+const PANNEAU = "rounded-3xl bg-ink lueur-ink p-4 sm:p-8";
 
 function Reservation() {
   const [jour, setJour] = useState(1);
@@ -39,9 +39,9 @@ function Reservation() {
       {/* `min-w-0` : sans lui, cette carte garde la largeur minimale de son
           contenu (335 px) et pousse la page de 47 px à 320 px de large. */}
       <div className="min-w-0 rounded-2xl bg-white p-5 sm:p-6">
-        <div className="text-xs font-medium text-black/50">Atelier Lina · Coiffure à Nantes</div>
+        <div className="text-xs font-medium text-black/60">Atelier Lina · Coiffure à Nantes</div>
         <div className="mt-1 text-lg font-bold">Coupe femme</div>
-        <div className="text-sm text-black/55">45 min · 38 €</div>
+        <div className="text-sm text-black/60">45 min · 38 €</div>
         <div className="mt-5 text-sm font-semibold">Choisissez un jour</div>
         {/* Les jours passent à la ligne au lieu de défiler : à 390 px, deux des
             cinq restaient hors écran. */}
@@ -52,7 +52,7 @@ function Reservation() {
               type="button"
               onClick={() => setJour(i)}
               aria-pressed={jour === i}
-              className={`min-h-11 shrink-0 rounded-xl px-3 text-sm font-medium transition ${jour === i ? "bg-[#7c3aed] text-white" : "bg-black/[0.04] hover:bg-black/[0.08]"}`}
+              className={`min-h-11 shrink-0 rounded-xl px-3 text-sm font-medium transition ${jour === i ? "bg-violet text-white" : "bg-paper-deep hover:bg-paper-deep"}`}
             >
               {j}
             </button>
@@ -69,7 +69,7 @@ function Reservation() {
                 disabled={pris}
                 onClick={() => setHeure(h)}
                 aria-pressed={heure === h}
-                className={`min-h-11 rounded-xl text-sm font-medium transition disabled:text-black/25 disabled:line-through ${heure === h && !pris ? "bg-black/85 text-white" : "bg-black/[0.04] hover:bg-black/[0.08]"}`}
+                className={`min-h-11 rounded-xl text-sm font-medium transition disabled:text-black/25 disabled:line-through ${heure === h && !pris ? "bg-ink text-white" : "bg-paper-deep hover:bg-paper-deep"}`}
               >
                 {h}
               </button>
@@ -79,7 +79,7 @@ function Reservation() {
       </div>
       <div className="min-w-0 space-y-3">
         <div className="rounded-2xl bg-white/[0.06] p-5 text-white">
-          <div className="flex items-center gap-2 text-sm text-[#c4b5fd]">
+          <div className="flex items-center gap-2 text-sm text-violet-on-ink">
             <CalendarCheck className="h-4 w-4" aria-hidden="true" /> Nouveau rendez-vous
           </div>
           <div className="mt-2 font-semibold">
@@ -107,7 +107,7 @@ function Blog() {
   return (
     <div className={`${PANNEAU} grid gap-4 md:grid-cols-[1fr_1.3fr]`}>
       <div className="rounded-2xl bg-white/[0.06] p-5 text-white">
-        <div className="flex items-center gap-2 text-sm text-[#c4b5fd]">
+        <div className="flex items-center gap-2 text-sm text-violet-on-ink">
           <Lightbulb className="h-4 w-4" aria-hidden="true" /> Idées tirées de votre site
         </div>
         <div className="mt-4 space-y-2">
@@ -123,12 +123,12 @@ function Blog() {
             </button>
           ))}
         </div>
-        <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#7c3aed] px-4 py-2.5 text-sm font-medium">
+        <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-violet px-4 py-2.5 text-sm font-medium">
           <Sparkles className="h-4 w-4" aria-hidden="true" /> Écrire l'article
         </div>
       </div>
       <article className="rounded-2xl bg-white p-5 sm:p-7">
-        <div className="text-xs font-medium text-black/45">plomberie-garnier.fr/blog/ · Brouillon</div>
+        <div className="text-xs font-medium text-black/60">plomberie-garnier.fr/blog/ · Brouillon</div>
         <p className="mt-2 text-xl leading-snug font-bold sm:text-2xl">{idees[choisie]}</p>
         <p className="mt-3 text-[15px] leading-6 text-black/60">
           Les bons réflexes, ce qu'ils coûtent et le moment où appeler un professionnel.
@@ -142,7 +142,7 @@ function Blog() {
           <li>Photographier la fuite pour votre assurance.</li>
         </ul>
         <div className="mt-6 flex flex-wrap gap-2">
-          <span className="rounded-xl bg-black/85 px-4 py-2 text-sm font-medium text-white">Publier sur mon site</span>
+          <span className="rounded-xl bg-ink px-4 py-2 text-sm font-medium text-white">Publier sur mon site</span>
           <span className="rounded-xl border border-black/10 px-4 py-2 text-sm font-medium">Modifier le texte</span>
         </div>
       </article>
@@ -171,7 +171,7 @@ function Visibilite() {
               cy="60"
               r="50"
               fill="none"
-              stroke="#7c3aed"
+              stroke="#7429c3"
               strokeWidth="12"
               strokeLinecap="round"
               strokeDasharray={`${(score / 100) * 314} 314`}
@@ -183,7 +183,7 @@ function Visibilite() {
           </svg>
           <div>
             <div className="text-lg font-bold">Votre visibilité</div>
-            <div className="text-sm text-black/55">Deux points pour passer au-dessus de 90.</div>
+            <div className="text-sm text-black/60">Deux points pour passer au-dessus de 90.</div>
           </div>
         </div>
         <ul className="mt-5 space-y-2 text-[15px]">
@@ -192,13 +192,13 @@ function Visibilite() {
               <span className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${ok ? "bg-[#16a34a] text-white" : "border border-black/20"}`}>
                 {ok && <Check className="h-3 w-3" aria-hidden="true" />}
               </span>
-              <span className={ok ? "" : "text-black/55"}>{t}</span>
+              <span className={ok ? "" : "text-black/60"}>{t}</span>
             </li>
           ))}
         </ul>
       </div>
       <div className="min-w-0 rounded-2xl bg-white/[0.06] p-5 text-white">
-        <div className="text-sm text-[#c4b5fd]">plomberie-garnier.fr/llms.txt</div>
+        <div className="text-sm text-violet-on-ink">plomberie-garnier.fr/llms.txt</div>
         <pre className="mt-3 overflow-x-auto font-mono text-[12.5px] leading-6 whitespace-pre-wrap text-white/80">
 {`# Plomberie Garnier
 
@@ -231,7 +231,7 @@ function Factures() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="text-base font-bold">Plomberie Garnier</div>
-            <div className="text-black/50">SIRET 123 456 789 00012</div>
+            <div className="text-black/60">SIRET 123 456 789 00012</div>
           </div>
           <div className="text-right">
             <div className="text-lg font-bold">Devis</div>
@@ -240,7 +240,7 @@ function Factures() {
         </div>
         <table className="mt-5 w-full text-left">
           <thead>
-            <tr className="border-b-2 border-black text-[11px] text-black/50 uppercase">
+            <tr className="border-b-2 border-black text-[11px] text-black/60 uppercase">
               <th className="py-1.5 font-semibold">Désignation</th>
               <th className="py-1.5 text-right font-semibold">Qté</th>
               <th className="py-1.5 text-right font-semibold">Total HT</th>
@@ -268,28 +268,28 @@ function Factures() {
             </div>
           </div>
         </div>
-        <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#16a34a]/10 px-3 py-1 font-medium text-[#15803d]">
+        <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-obtenu-fond px-3 py-1 font-medium text-obtenu">
           <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Accepté en ligne par Julie Martin
         </div>
       </div>
       <div className="space-y-3">
         <div className="rounded-2xl bg-white p-5">
-          <div className="text-xs font-medium text-black/50">Facture F-2026-0012 · Plomberie Garnier</div>
+          <div className="text-xs font-medium text-black/60">Facture F-2026-0012 · Plomberie Garnier</div>
           <div className="mt-1 text-3xl font-bold tracking-tight">1 168,75 €</div>
           {paye ? (
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#16a34a]/10 px-3 py-1.5 text-sm font-medium text-[#15803d]">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-obtenu-fond px-3 py-1.5 text-sm font-medium text-obtenu">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Payée. Merci !
             </div>
           ) : (
             <button
               type="button"
               onClick={() => setPaye(true)}
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-black/85 px-4 text-sm font-medium text-white hover:bg-black"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-4 text-sm font-medium text-white hover:bg-ink-deep"
             >
               <CreditCard className="h-4 w-4" aria-hidden="true" /> Payer par carte
             </button>
           )}
-          <div className="mt-3 text-xs text-black/50">Ou par virement : IBAN FR76 3000 6000 0112 …</div>
+          <div className="mt-3 text-xs text-black/60">Ou par virement : IBAN FR76 3000 6000 0112 …</div>
         </div>
         <div className="grid grid-cols-2 gap-3 text-white">
           <div className="rounded-2xl bg-white/[0.06] p-4">
@@ -298,7 +298,7 @@ function Factures() {
           </div>
           <div className="rounded-2xl bg-white/[0.06] p-4">
             <div className="text-xs text-white/55">Encaissé ce mois</div>
-            <div className="mt-1 text-lg font-bold text-[#c4b5fd]">{paye ? "5 368,75 €" : "4 200,00 €"}</div>
+            <div className="mt-1 text-lg font-bold text-violet-on-ink">{paye ? "5 368,75 €" : "4 200,00 €"}</div>
           </div>
         </div>
       </div>
@@ -371,7 +371,7 @@ function Marque() {
               onClick={() => setSymbole(-1)}
               aria-pressed={symbole === -1}
               aria-label="Initiale"
-              className={`h-11 w-11 rounded-xl border text-sm font-bold ${symbole === -1 ? "border-black bg-black text-white" : "border-black/10 hover:bg-black/[0.04]"}`}
+              className={`h-11 w-11 rounded-xl border text-sm font-bold ${symbole === -1 ? "border-ink bg-ink text-white" : "border-black/10 hover:bg-black/[0.04]"}`}
             >
               {affiche.charAt(0).toUpperCase()}
             </button>
@@ -382,7 +382,7 @@ function Marque() {
                 onClick={() => setSymbole(k)}
                 aria-pressed={symbole === k}
                 aria-label={n}
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${symbole === k ? "border-black bg-black text-white" : "border-black/10 hover:bg-black/[0.04]"}`}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${symbole === k ? "border-ink bg-ink text-white" : "border-black/10 hover:bg-black/[0.04]"}`}
               >
                 <I className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -392,7 +392,7 @@ function Marque() {
         <div className="flex flex-wrap gap-x-8 gap-y-5">
           <div>
             <div className="text-sm font-semibold">Forme</div>
-            <div className="mt-2 inline-flex rounded-xl bg-black/[0.05] p-1 text-sm">
+            <div className="mt-2 inline-flex rounded-xl bg-paper-deep p-1 text-sm">
               {[
                 [false, "Carré"],
                 [true, "Rond"],
@@ -402,7 +402,7 @@ function Marque() {
                   type="button"
                   onClick={() => setRond(v as boolean)}
                   aria-pressed={rond === v}
-                  className={`min-h-9 rounded-lg px-3 font-medium ${rond === v ? "bg-white shadow-sm" : "text-black/55"}`}
+                  className={`min-h-9 rounded-lg px-3 font-medium ${rond === v ? "bg-white shadow-sm" : "text-black/60"}`}
                 >
                   {l as string}
                 </button>
@@ -411,14 +411,14 @@ function Marque() {
           </div>
           <div>
             <div className="text-sm font-semibold">Police</div>
-            <div className="mt-2 inline-flex rounded-xl bg-black/[0.05] p-1 text-sm">
+            <div className="mt-2 inline-flex rounded-xl bg-paper-deep p-1 text-sm">
               {POLICES.map(([l], k) => (
                 <button
                   key={l}
                   type="button"
                   onClick={() => setPolice(k)}
                   aria-pressed={police === k}
-                  className={`min-h-9 rounded-lg px-3 font-medium ${police === k ? "bg-white shadow-sm" : "text-black/55"}`}
+                  className={`min-h-9 rounded-lg px-3 font-medium ${police === k ? "bg-white shadow-sm" : "text-black/60"}`}
                 >
                   {l}
                 </button>
@@ -458,7 +458,7 @@ function Marque() {
               {pastille("1.8rem")}
               {ecrit("1.05rem")}
             </div>
-            <div className="mt-4 text-xs leading-5 text-black/55">
+            <div className="mt-4 text-xs leading-5 text-black/60">
               Coiffure à Nantes
               <br />
               02 40 00 00 00
@@ -512,30 +512,30 @@ function Agents() {
             aria-pressed={onglet === i}
             className={`flex min-h-14 w-full items-center gap-3 rounded-2xl px-4 text-left transition ${onglet === i ? "bg-white text-black" : "bg-white/[0.06] text-white hover:bg-white/[0.1]"}`}
           >
-            <Sparkles className={`h-4 w-4 shrink-0 ${onglet === i ? "text-[#7c3aed]" : "text-[#c4b5fd]"}`} aria-hidden="true" />
+            <Sparkles className={`h-4 w-4 shrink-0 ${onglet === i ? "text-violet" : "text-violet-on-ink"}`} aria-hidden="true" />
             <span className="font-semibold">{o.nom}</span>
-            <span className={`ml-auto text-xs ${onglet === i ? "text-black/50" : "text-white/50"}`}>Agent actif</span>
+            <span className={`ml-auto text-xs ${onglet === i ? "text-black/60" : "text-white/50"}`}>Agent actif</span>
           </button>
         ))}
       </div>
       <div className="rounded-2xl bg-white p-5 sm:p-6">
-        <div className="flex items-center gap-2 text-xs font-medium text-black/50">
+        <div className="flex items-center gap-2 text-xs font-medium text-black/60">
           {a.source}
-          {a.urgent && <span className="rounded-full bg-[#fee2e2] px-2 py-0.5 text-[11px] font-semibold text-[#b91c1c]">Urgent</span>}
+          {a.urgent && <span className="rounded-full bg-alerte-fond px-2 py-0.5 text-[11px] font-semibold text-alerte">Urgent</span>}
         </div>
         <div className="mt-2 font-semibold">{a.de}</div>
         <p className="mt-1 text-sm leading-6 text-black/70">{a.message}</p>
-        <div className="mt-4 rounded-2xl bg-[#f5f3ff] p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#6d28d9]">
+        <div className="mt-4 rounded-2xl bg-lavande p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-violet">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Réponse préparée par l'agent
           </div>
           <p className="mt-2 text-sm leading-6 text-black/80">{a.reponse}</p>
         </div>
         <div className="mt-4 flex gap-2">
-          <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-black/85 text-sm font-semibold text-white">
+          <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-ink text-sm font-semibold text-white">
             {onglet === 2 ? "Publier l'article" : "Envoyer"}
           </span>
-          <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-black/[0.05] px-4 text-sm font-medium">Corriger</span>
+          <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-paper-deep px-4 text-sm font-medium">Corriger</span>
         </div>
       </div>
     </div>
@@ -544,7 +544,7 @@ function Agents() {
 
 function Etoiles5({ classe = "h-3.5 w-3.5" }: { classe?: string }) {
   return (
-    <span className="inline-flex text-[#f5a623]" aria-label="5 étoiles sur 5">
+    <span className="inline-flex text-etoile" aria-label="5 étoiles sur 5">
       {Array.from({ length: 5 }, (_, i) => (
         <Star key={i} className={`${classe} fill-current`} aria-hidden="true" />
       ))}
@@ -560,34 +560,34 @@ function AvisGoogle() {
         <div className="flex items-center justify-between gap-3 border-b border-black/10 pb-4">
           <div>
             <div className="font-semibold">Durand Plomberie</div>
-            <div className="text-xs text-black/50">Fiche Google connectée · relevée ce matin</div>
+            <div className="text-xs text-black/60">Fiche Google connectée · relevée ce matin</div>
           </div>
           <div className="text-right">
             <div className="text-2xl font-bold tracking-tight tabular-nums">
               4,9<span className="text-sm font-semibold text-black/40">/5</span>
             </div>
-            <div className="text-xs text-black/50">37 avis</div>
+            <div className="text-xs text-black/60">37 avis</div>
           </div>
         </div>
-        <div className="mt-4 flex items-center gap-2 text-xs text-black/50">
+        <div className="mt-4 flex items-center gap-2 text-xs text-black/60">
           <Etoiles5 /> Claire M. · ce matin
         </div>
         <p className="mt-1.5 text-sm leading-6 text-black/75">Intervention rapide et propre, le chauffe-eau a été changé dans la matinée. Je recommande.</p>
-        <div className="mt-4 rounded-2xl bg-[#f5f3ff] p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#6d28d9]">
+        <div className="mt-4 rounded-2xl bg-lavande p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-violet">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Réponse prête
           </div>
           <p className="mt-2 text-sm leading-6 text-black/80">
             Merci Claire ! Ravi que le nouveau chauffe-eau soit en place avant le week-end. À votre service pour l'entretien. Thomas, Durand Plomberie
           </p>
         </div>
-        <span className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-black/85 text-sm font-semibold text-white">
+        <span className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-sm font-semibold text-white">
           <Send className="h-4 w-4" aria-hidden="true" /> Publier sur Google
         </span>
       </div>
       <div className="flex flex-col gap-3">
         <div className="rounded-2xl bg-white/[0.06] p-5 text-white">
-          <div className="text-xs font-semibold text-[#c4b5fd]">Demande d'avis envoyée</div>
+          <div className="text-xs font-semibold text-violet-on-ink">Demande d'avis envoyée</div>
           <div className="mt-2 font-semibold">Mme Lopez</div>
           <p className="mt-1 text-sm text-white/60">Le lendemain de la facture F-2026-0031, payée par carte.</p>
         </div>

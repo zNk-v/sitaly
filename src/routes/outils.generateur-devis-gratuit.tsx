@@ -86,7 +86,7 @@ const FAQ = [
 ];
 
 const CHAMP =
-  "mt-2 h-11 w-full rounded-2xl bg-black/[0.04] px-4 outline-none placeholder:text-black/40 focus:ring-2 focus:ring-black/15";
+  "mt-2 h-11 w-full rounded-2xl bg-paper-deep px-4 outline-none placeholder:text-black/40 focus:ring-2 focus:ring-black/15";
 
 export const Route = createFileRoute("/outils/generateur-devis-gratuit")({
   head: () => ({
@@ -267,7 +267,7 @@ function GenerateurDevis() {
     <div>
       <label htmlFor={`${id}-${cle}`} className="text-sm font-semibold">
         {label}
-        {extra?.facultatif && <span className="font-normal text-black/50"> (facultatif)</span>}
+        {extra?.facultatif && <span className="font-normal text-black/60"> (facultatif)</span>}
       </label>
       <input
         id={`${id}-${cle}`}
@@ -283,7 +283,7 @@ function GenerateurDevis() {
   );
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-14 pb-10 sm:px-6 sm:pt-20">
           <div className="mx-auto max-w-4xl text-center">
@@ -353,8 +353,8 @@ function GenerateurDevis() {
                           onClick={() => setTaux(t.valeur)}
                           className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${
                             taux === t.valeur
-                              ? "bg-black/85 text-white"
-                              : "bg-black/[0.04] text-black/70 hover:bg-black/[0.08]"
+                              ? "bg-ink text-white"
+                              : "bg-paper-deep text-black/70 hover:bg-paper-deep"
                           }`}
                         >
                           {t.label}
@@ -389,7 +389,7 @@ function GenerateurDevis() {
                 <div className="space-y-3">
                   <div className="text-sm font-semibold">Les prestations</div>
                   {lignes.map((l, k) => (
-                    <div key={l.cle} className="rounded-2xl bg-black/[0.03] p-3">
+                    <div key={l.cle} className="rounded-2xl bg-paper-sunk p-3">
                       <div className="flex items-center gap-2">
                         <input
                           aria-label={`Désignation de la ligne ${k + 1}`}
@@ -404,7 +404,7 @@ function GenerateurDevis() {
                           aria-label={`Supprimer la ligne ${k + 1}`}
                           disabled={lignes.length === 1}
                           onClick={() => setLignes((avant) => avant.filter((x) => x.cle !== l.cle))}
-                          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-black/50 transition hover:text-black disabled:opacity-30 sm:h-10 sm:w-10"
+                          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-black/60 transition hover:text-black disabled:opacity-30 sm:h-10 sm:w-10"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

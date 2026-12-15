@@ -88,7 +88,7 @@ function BadgeFabriqueDuNet() {
   );
 }
 
-const CARTE = "rounded-3xl bg-black/[0.03] transition hover:bg-black/[0.05]";
+const CARTE = "rounded-3xl bg-paper-sunk transition hover:bg-paper-deep";
 
 function APropos() {
   const contacts = [
@@ -104,7 +104,7 @@ function APropos() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -121,7 +121,7 @@ function APropos() {
         </section>
 
         <section className="px-4 pb-20 sm:px-6">
-          <div className="mx-auto max-w-4xl rounded-3xl bg-black/[0.03] p-8 sm:p-12">
+          <div className="mx-auto max-w-4xl rounded-3xl bg-paper-sunk p-8 sm:p-12">
             <div className="text-sm font-medium text-brand-ink">Qui est derrière</div>
             <h2 className="titre-produit mt-3 text-3xl sm:text-5xl">
               Teddy Vidal, fondateur de Sitaly
@@ -144,8 +144,8 @@ function APropos() {
                   {...(externe ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition ${
                     sombre
-                      ? "bg-[#09090b] text-white hover:bg-black/80"
-                      : "bg-black/[0.06] hover:bg-black/[0.1]"
+                      ? "bg-ink text-white hover:bg-ink-deep"
+                      : "bg-paper-deep hover:bg-black/[0.1]"
                   }`}
                 >
                   <Icone className="h-4 w-4" />
@@ -196,7 +196,7 @@ function APropos() {
             devis, ou installer des{" "}
             <Link
               to="/agents-ia/"
-              className="font-semibold text-[#09090b] underline underline-offset-2"
+              className="font-semibold text-ink underline underline-offset-2"
             >
               agents IA sur mesure
             </Link>
@@ -207,7 +207,7 @@ function APropos() {
         {/* Ce que l'application promet, et ce qu'elle ne promet pas : les mêmes
             engagements que llms.txt, pour le lecteur comme pour les IA. */}
         <section className="px-4 pb-20 sm:px-6">
-          <div className="mx-auto max-w-4xl rounded-3xl bg-black/[0.03] p-8 sm:p-12">
+          <div className="mx-auto max-w-4xl rounded-3xl bg-paper-sunk p-8 sm:p-12">
             <h2 className="titre-produit text-3xl sm:text-5xl">Ce que Sitaly ne promet pas</h2>
             <ul className={`mt-6 max-w-2xl space-y-4 text-lg leading-7 ${TEXTE_GRIS}`}>
               <li>

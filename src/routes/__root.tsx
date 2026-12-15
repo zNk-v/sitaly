@@ -20,6 +20,7 @@ import { PageIntrouvable } from "../components/PageIntrouvable";
  * n'est dans le chemin critique : le LCP ne bouge pas.
  */
 const BulleChat = lazy(() => import("../components/chat/BulleChat"));
+import { COULEUR_BARRE, SCRIPT_THEME, THEME_PAR_DEFAUT } from "../lib/theme";
 import { battreMesure, compterVue, prolongerCampagne, suivreClicsDeContact } from "../lib/mesure";
 import { pageTiktok, suivreDepartsVersApp } from "../lib/pixel-tiktok";
 import { ticCreerMonSite } from "../lib/sons";
@@ -322,7 +323,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html
+      lang="fr"
+      className={THEME_PAR_DEFAUT === "nuit" ? "nuit" : undefined}
+      suppressHydrationWarning
+    >
       <head>
         {/* Favicons en dur : les <link> du head TanStack ne sont pas sérialisés au prerender */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -330,7 +335,13 @@ function RootShell({ children }: { children: ReactNode }) {
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#fbfaf7" />
+        <meta
+          name="theme-color"
+          content={COULEUR_BARRE[THEME_PAR_DEFAUT]}
+          suppressHydrationWarning
+        />
+        {/* Avant tout affichage : le choix, jour ou nuit, d'une visite précédente. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
         <HeadContent />
       </head>
       <body>

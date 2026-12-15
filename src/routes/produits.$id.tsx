@@ -94,7 +94,7 @@ function PageProduit() {
   const guide = PILIER_PAR_PRODUIT[p.id];
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <BoutonCollant libelle={p.cta} href={lienCreation()} />
         <section className="px-4 pt-10 pb-10 sm:px-6 sm:pt-16">
@@ -160,7 +160,7 @@ function PageProduit() {
             <ol className="mt-12 grid gap-4 md:grid-cols-3">
               {p.etapes.map((e, k) => (
                 <li key={e.titre} className={`${CARTE} p-7`}>
-                  <span className="titre-produit text-5xl text-[#7c3aed]">{k + 1}</span>
+                  <span className="titre-produit text-5xl text-violet">{k + 1}</span>
                   <h3 className="mt-5 text-xl font-semibold">{e.titre}</h3>
                   <p className={`mt-2 leading-7 ${TEXTE_GRIS}`}>{e.texte}</p>
                 </li>
@@ -195,7 +195,7 @@ function PageProduit() {
                 return (
                   <div
                     key={nom}
-                    className={k === 0 ? "rounded-3xl bg-[#0d0f14] p-7 text-white" : `${CARTE} p-7`}
+                    className={k === 0 ? "rounded-3xl bg-ink lueur-ink p-7 text-white" : `${CARTE} p-7`}
                   >
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="text-lg font-semibold">{nom}</span>
@@ -205,7 +205,7 @@ function PageProduit() {
                       {v ? (
                         <>
                           <Check
-                            className={`h-5 w-5 ${k === 0 ? "text-[#c4b5fd]" : "text-black/80"}`}
+                            className={`h-5 w-5 ${k === 0 ? "text-violet-on-ink" : "text-black/80"}`}
                             aria-hidden="true"
                           />
                           {v}
@@ -242,7 +242,7 @@ function PageProduit() {
                 <ArticlesALire
                   slugs={p.articles}
                   titre=""
-                  classeCarte={`${CARTE} p-6 transition hover:bg-black/[0.05]`}
+                  classeCarte={`${CARTE} p-6 transition hover:bg-paper-deep`}
                   classeLien="text-black"
                 />
               </div>
@@ -276,7 +276,7 @@ function PageProduit() {
                   key={x.id}
                   to="/produits/$id/"
                   params={{ id: x.id }}
-                  className={`${CARTE} group flex items-start justify-between gap-3 p-5 transition hover:bg-black/[0.05]`}
+                  className={`${CARTE} group flex items-start justify-between gap-3 p-5 transition hover:bg-paper-deep`}
                 >
                   <span>
                     <span className="block font-semibold">{x.nom}</span>

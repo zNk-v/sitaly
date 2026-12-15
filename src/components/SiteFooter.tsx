@@ -172,7 +172,7 @@ function Ligne({ e }: { e: Entree }) {
     return (
       <span className="flex min-h-11 items-center gap-2 text-black/40 lg:min-h-0 lg:py-1">
         <span className="min-w-0">{e.label}</span>
-        <span className="shrink-0 rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-medium text-black/50">
+        <span className="shrink-0 rounded-full bg-paper-deep px-2 py-0.5 text-[11px] font-medium text-black/60">
           Bientôt
         </span>
       </span>
@@ -194,11 +194,12 @@ function Ligne({ e }: { e: Entree }) {
 
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden border-t border-black/[0.06] bg-white pt-16 text-[#09090b]">
+    <footer className="overflow-hidden border-t border-black/[0.06] bg-white pt-16 text-ink">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(5,1fr)]">
           <div>
-            <SitalyLogo />
+            <SitalyLogo className="logo-jour" />
+            <SitalyLogo variant="blanc" className="logo-nuit" />
             <p className="mt-4 max-w-xs text-base leading-relaxed text-black/60 sm:text-[15px]">
               Le créateur de site internet par l'IA, conçu en France pour les indépendants et les
               petites entreprises.
@@ -218,7 +219,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Sitaly sur LinkedIn"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/[0.04] transition hover:bg-black/[0.08] sm:h-10 sm:w-10"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-paper-deep transition hover:bg-paper-deep sm:h-10 sm:w-10"
                 >
                   <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" />
                 </a>
@@ -236,7 +237,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Sitaly sur ${nom}`}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/[0.04] transition hover:bg-black/[0.08] sm:h-10 sm:w-10"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-paper-deep transition hover:bg-paper-deep sm:h-10 sm:w-10"
                   >
                     <Icone className="h-[18px] w-[18px]" aria-hidden="true" />
                   </a>
@@ -257,7 +258,7 @@ export function SiteFooter() {
 
         <nav
           aria-label="Site internet par métier"
-          className="mt-12 flex flex-wrap items-center gap-x-5 border-t border-black/[0.06] pt-6 text-base text-black/50 sm:gap-y-1 sm:text-sm"
+          className="mt-12 flex flex-wrap items-center gap-x-5 border-t border-black/[0.06] pt-6 text-base text-black/60 sm:gap-y-1 sm:text-sm"
         >
           <span className="font-medium text-black/70">Site internet par métier :</span>
           {METIERS.map((m) => (
@@ -269,7 +270,7 @@ export function SiteFooter() {
 
         <nav
           aria-label="Aussi chez Sitaly"
-          className="mt-12 flex flex-wrap items-center gap-x-5 border-t border-black/[0.06] pt-6 text-base text-black/50 sm:gap-y-1 sm:text-sm"
+          className="mt-12 flex flex-wrap items-center gap-x-5 border-t border-black/[0.06] pt-6 text-base text-black/60 sm:gap-y-1 sm:text-sm"
         >
           <span className="font-medium text-black/70">Aussi chez Sitaly :</span>
           {AUSSI.map((a) => (
@@ -283,7 +284,7 @@ export function SiteFooter() {
           ))}
         </nav>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 text-sm text-black/50 sm:flex-row sm:text-xs">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 text-sm text-black/60 sm:flex-row sm:text-xs">
           <div>
             © {ANNEE_DU_BUILD} Sitaly · Entreprise française, {SITALY_VILLE_PUBLIQUE}
           </div>

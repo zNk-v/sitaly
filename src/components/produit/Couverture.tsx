@@ -13,13 +13,18 @@ import { useVisible } from "@/components/produit/Vitrine";
  * scène propre prend celle de sa rubrique.
  */
 
-const VIOLET = "#7c3aed";
+const VIOLET = "#7429c3";
 const LAVANDE = "#c4b5fd";
-const ENCRE = "#0d0f14";
+const ENCRE = "#141415"; // l'encre du site (--ink), 15/12/2026
 const VERT = "#16a34a";
 
 type Fond = "lavande" | "encre" | "gris";
-const FONDS: Record<Fond, string> = { lavande: "#f1edff", encre: ENCRE, gris: "#f4f4f5" };
+// Les fonds clairs s'éteignent en mode nuit (jetons --couv-* de styles.css).
+const FONDS: Record<Fond, string> = {
+  lavande: "var(--couv-lavande, #f1edff)",
+  encre: ENCRE,
+  gris: "var(--couv-gris, #f5f5f6)",
+};
 
 /** Une fenêtre de navigateur : la brique de la plupart des scènes. */
 function Fenetre({

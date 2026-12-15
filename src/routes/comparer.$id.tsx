@@ -154,8 +154,8 @@ function TableauDuel({ c }: { c: Comparatif }) {
       <table className="block w-full text-left text-base md:table md:text-[15px]">
         <caption className="sr-only">Sitaly ou {c.nom}, critère par critère</caption>
         <thead className="hidden md:table-header-group">
-          <tr className="bg-black/[0.03]">
-            <th scope="col" className="w-[20%] px-5 py-4 font-medium text-black/50">
+          <tr className="bg-paper-sunk">
+            <th scope="col" className="w-[20%] px-5 py-4 font-medium text-black/60">
               Critère
             </th>
             <th scope="col" className="w-[40%] px-5 py-4 font-semibold">
@@ -168,13 +168,13 @@ function TableauDuel({ c }: { c: Comparatif }) {
         </thead>
         <tbody className="block md:table-row-group">
           {c.lignes.map((l) => (
-            <tr key={l.critere} className={`${TR} bg-black/[0.03] md:bg-transparent`}>
+            <tr key={l.critere} className={`${TR} bg-paper-sunk md:bg-transparent`}>
               <th scope="row" className={`${TH_LIGNE} md:px-5 md:font-medium`}>
                 {l.critere}
               </th>
               <td
                 data-label="Sitaly :"
-                className={`${TD} rounded-2xl bg-[#f6f3ff] p-3 md:rounded-none md:px-5`}
+                className={`${TD} rounded-2xl bg-lavande p-3 md:rounded-none md:px-5`}
               >
                 {l.sitaly}
               </td>
@@ -206,8 +206,8 @@ function TableauOutils({ outils }: { outils: Outil[] }) {
       <table className="block w-full text-left text-sm md:table md:min-w-[1100px]">
         <caption className="sr-only">Huit créateurs de site comparés, relevé du {RELEVE}</caption>
         <thead className="hidden md:table-header-group">
-          <tr className="bg-black/[0.03]">
-            <th scope="col" className="px-4 py-4 font-medium text-black/50">
+          <tr className="bg-paper-sunk">
+            <th scope="col" className="px-4 py-4 font-medium text-black/60">
               Outil
             </th>
             {COLONNES_OUTILS.map((col) => (
@@ -221,7 +221,7 @@ function TableauOutils({ outils }: { outils: Outil[] }) {
           {outils.map((o) => (
             <tr
               key={o.id}
-              className={`${TR} ${o.id === "sitaly" ? "bg-[#f6f3ff]" : "bg-black/[0.03] md:bg-transparent"}`}
+              className={`${TR} ${o.id === "sitaly" ? "bg-lavande" : "bg-paper-sunk md:bg-transparent"}`}
             >
               <th scope="row" className={`${TH_LIGNE} text-base md:px-4 md:text-sm`}>
                 {o.nom}
@@ -248,7 +248,7 @@ function PageComparatif() {
   const autres = COMPARATIFS.filter((x) => x.id !== c.id);
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-12 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-4xl">
@@ -287,12 +287,12 @@ function PageComparatif() {
 
         <section className="px-4 pb-16 sm:px-6">
           <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
-            <div className="rounded-3xl bg-[#0d0f14] p-7 text-white">
-              <div className="text-sm font-medium text-[#c4b5fd]">Choisissez Sitaly si…</div>
+            <div className="rounded-3xl bg-ink lueur-ink p-7 text-white">
+              <div className="text-sm font-medium text-violet-on-ink">Choisissez Sitaly si…</div>
               <ul className="mt-4 space-y-3">
                 {c.choisirSitaly.map((x) => (
                   <li key={x} className="flex gap-3">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#c4b5fd]" />
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-violet-on-ink" />
                     <span className="text-white/85">{x}</span>
                   </li>
                 ))}
@@ -469,7 +469,7 @@ function PageComparatif() {
                   key={x.id}
                   to="/comparer/$id/"
                   params={{ id: x.id }}
-                  className={`${CARTE} group flex items-center justify-between p-5 transition hover:bg-black/[0.05]`}
+                  className={`${CARTE} group flex items-center justify-between p-5 transition hover:bg-paper-deep`}
                 >
                   <span className="font-semibold">{x.carte}</span>
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />

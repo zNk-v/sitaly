@@ -84,7 +84,7 @@ const FAQ = [
 ];
 
 const CHAMP =
-  "mt-2 h-11 w-full rounded-2xl bg-black/[0.04] px-4 outline-none placeholder:text-black/40 focus:ring-2 focus:ring-black/15";
+  "mt-2 h-11 w-full rounded-2xl bg-paper-deep px-4 outline-none placeholder:text-black/40 focus:ring-2 focus:ring-black/15";
 const VIDE = "[à compléter]";
 
 export const Route = createFileRoute("/outils/generateur-mentions-legales")({
@@ -315,7 +315,7 @@ function GenerateurMentions() {
     <div>
       <label htmlFor={`${id}-${cle}`} className="text-sm font-semibold">
         {label}
-        {extra?.facultatif && <span className="font-normal text-black/50"> (facultatif)</span>}
+        {extra?.facultatif && <span className="font-normal text-black/60"> (facultatif)</span>}
       </label>
       <input
         id={`${id}-${cle}`}
@@ -343,7 +343,7 @@ function GenerateurMentions() {
   );
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-14 pb-10 sm:px-6 sm:pt-20">
           <div className="mx-auto max-w-4xl text-center">
@@ -387,8 +387,8 @@ function GenerateurMentions() {
                       onClick={() => maj("statut", valeur)}
                       className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${
                         s.statut === valeur
-                          ? "bg-black/85 text-white"
-                          : "bg-black/[0.04] text-black/70 hover:bg-black/[0.08]"
+                          ? "bg-ink text-white"
+                          : "bg-paper-deep text-black/70 hover:bg-paper-deep"
                       }`}
                     >
                       {label}
@@ -480,8 +480,8 @@ function GenerateurMentions() {
                       onClick={() => maj("hebergeur", h.id)}
                       className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${
                         s.hebergeur === h.id
-                          ? "bg-black/85 text-white"
-                          : "bg-black/[0.04] text-black/70 hover:bg-black/[0.08]"
+                          ? "bg-ink text-white"
+                          : "bg-paper-deep text-black/70 hover:bg-paper-deep"
                       }`}
                     >
                       {h.label}
@@ -550,8 +550,8 @@ function GenerateurMentions() {
                     aria-live="polite"
                     className={`rounded-full px-2.5 py-1 text-[13px] font-medium ${
                       manquants === 0
-                        ? "bg-[#16a34a]/10 text-[#15803d]"
-                        : "bg-black/[0.05] text-black/60"
+                        ? "bg-obtenu-fond text-obtenu"
+                        : "bg-paper-deep text-black/60"
                     }`}
                   >
                     {manquants === 0

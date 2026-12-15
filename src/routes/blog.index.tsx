@@ -197,13 +197,13 @@ function BlogIndex() {
 
   const puce = (active: boolean) =>
     `inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
-      active ? "bg-black/85 text-white" : "bg-black/[0.04] text-black/70 hover:bg-black/[0.08]"
+      active ? "bg-ink text-white" : "bg-paper-deep text-black/70 hover:bg-paper-deep"
     }`;
 
   // Refonte du 30 octobre 2026 : l'allure Durable des pages produit (DESIGN.md §13),
   // à la place du voile, des sections numérotées et des filets de couleur.
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-14 pb-12 sm:px-6 sm:pt-20">
           <div className="mx-auto max-w-4xl text-center">

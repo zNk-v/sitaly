@@ -92,7 +92,7 @@ export const Route = createFileRoute("/outils/")({
 
 function OutilsIndex() {
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-14 pb-10 sm:px-6 sm:pt-20">
           <div className="mx-auto max-w-4xl text-center">
@@ -115,7 +115,7 @@ function OutilsIndex() {
                 <Link
                   key={o.to}
                   to={o.to}
-                  className={`${CARTE} group flex flex-col p-7 transition hover:bg-black/[0.05]`}
+                  className={`${CARTE} group flex flex-col p-7 transition hover:bg-paper-deep`}
                 >
                   <div className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-black/80">
                     <Icon className="h-5 w-5" />

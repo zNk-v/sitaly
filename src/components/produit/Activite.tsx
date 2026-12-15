@@ -1,7 +1,6 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Play, Send, Sparkles, Star } from "lucide-react";
-import { useVisible } from "@/components/produit/Vitrine";
 import type { ProduitId } from "@/data/produits";
 
 /**
@@ -15,7 +14,7 @@ import type { ProduitId } from "@/data/produits";
 export function FilmLancement() {
   return (
     <figure className="mx-auto max-w-5xl">
-      <div className="overflow-hidden rounded-3xl bg-[#f5f5f7] shadow-[0_30px_80px_-30px_rgba(25,20,60,0.35)] ring-1 ring-black/[0.06]">
+      <div className="overflow-hidden rounded-3xl bg-paper-sunk shadow-[0_30px_80px_-30px_rgba(25,20,60,0.35)] ring-1 ring-black/[0.06]">
         <video
           className="block aspect-video w-full"
           src="/video/sitaly-film.mp4"
@@ -26,178 +25,302 @@ export function FilmLancement() {
           aria-label="Film de présentation de Sitaly, 55 secondes"
         />
       </div>
-      <figcaption className="mt-4 flex items-center justify-center gap-2 text-sm text-black/55">
+      <figcaption className="mt-4 flex items-center justify-center gap-2 text-sm text-black/60">
         <Play className="h-3.5 w-3.5" aria-hidden="true" /> Sitaly en 55 secondes, avec le son
       </figcaption>
     </figure>
   );
 }
 
-function Carte({
-  id,
-  titre,
-  texte,
-  large = false,
-  children,
-}: {
+const PASTILLE = "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold";
+
+/* ---------------------------------------------------------------------------
+   « Votre site, et tout le reste » (15 décembre 2026, refonte demandée par
+   Teddy). La grille de cinq cartes prenait deux écrans de défilement. Elle
+   devient une scène et une liste, d'après Graphite (21st.dev, « Sites »,
+   graphite.com/04-section) : à gauche l'écran de l'app sur un fond aux
+   couleurs du logo, à droite cinq points rangés dans l'ordre d'une journée
+   d'artisan, de la demande à l'avis. Le point actif avance seul, sa barre le
+   montre ; le survol et le clavier l'arrêtent. Rien n'avance pour qui a
+   demandé moins d'animations.
+   --------------------------------------------------------------------------- */
+
+interface Point {
   id: ProduitId;
   titre: string;
   texte: string;
-  large?: boolean;
-  children: ReactNode;
-}) {
-  const { ref, classe } = useVisible<HTMLAnchorElement>(0.3);
+  badge: string;
+}
+
+const POINTS: Point[] = [
+  {
+    id: "agents-ia",
+    titre: "Chaque demande reçoit sa réponse",
+    texte:
+      "Un client écrit depuis votre site. L'agent IA prépare la réponse dans votre ton, vous la relisez et l'envoyez.",
+    badge: "Nouvelle demande",
+  },
+  {
+    id: "devis-et-factures",
+    titre: "Devis dicté, facture payée",
+    texte:
+      "Dites votre devis à voix haute sur le chantier. Le client l'accepte en ligne, paie l'acompte par carte et reçoit une facture conforme.",
+    badge: "855 € encaissés",
+  },
+  {
+    id: "prise-de-rendez-vous",
+    titre: "Vos clients réservent seuls",
+    texte:
+      "Vos prestations et vos horaires sur votre site. Chaque rendez-vous arrive par e-mail et dans votre liste de clients.",
+    badge: "Rendez-vous confirmé",
+  },
+  {
+    id: "avis-google",
+    titre: "Plus d'avis Google, une réponse à chacun",
+    texte:
+      "Chaque nouvel avis arrive le matin avec sa réponse prête. Le lendemain d'une facture payée, votre client reçoit la demande d'avis à votre nom.",
+    badge: "+6 avis ce mois-ci",
+  },
+  {
+    id: "identite-de-marque",
+    titre: "Votre marque, prête à servir",
+    texte:
+      "Deux logos dessinés par l'IA, vos couleurs, votre police et l'aperçu de votre carte de visite.",
+    badge: "2 logos proposés",
+  },
+];
+
+export function GrilleActivite({ agentsDirect = false }: { agentsDirect?: boolean }) {
+  const [actif, setActif] = useState(0);
+  const [enVue, setEnVue] = useState(false);
+  const [retenu, setRetenu] = useState(false);
+  const bloc = useRef<HTMLDivElement>(null);
+
+  // La barre n'avance que quand la section est à l'écran.
+  useEffect(() => {
+    const el = bloc.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => setEnVue(e.isIntersecting), {
+      threshold: 0.35,
+    });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const suivant = () => setActif((k) => (k + 1) % POINTS.length);
+
   return (
-    <Link
-      ref={ref}
-      to="/produits/$id/"
-      params={{ id }}
-      className={`${classe} ${large ? "md:col-span-2" : ""} group flex flex-col overflow-hidden rounded-3xl bg-black/[0.03] p-7 transition hover:bg-black/[0.05] sm:p-8`}
+    <div
+      ref={bloc}
+      className={`activite grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-10 ${enVue && !retenu ? "" : "est-retenu"}`}
+      onMouseEnter={() => setRetenu(true)}
+      onMouseLeave={() => setRetenu(false)}
+      onFocusCapture={() => setRetenu(true)}
+      onBlurCapture={() => setRetenu(false)}
     >
-      <div className="flex-1">{children}</div>
-      <h3 className="mt-7 text-xl font-semibold tracking-tight">{titre}</h3>
-      <p className="mt-1.5 leading-7 text-black/60">{texte}</p>
-      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
-        En savoir plus{" "}
-        <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
-      </span>
-    </Link>
+      <div
+        className="activite-scene"
+        id="activite-ecran"
+        role="tabpanel"
+        aria-labelledby={`activite-onglet-${actif}`}
+      >
+        {POINTS.map((p, k) => (
+          <div
+            key={p.id}
+            className={`activite-panneau ${k === actif ? "est-la" : ""}`}
+            aria-hidden={k !== actif}
+          >
+            <div className="activite-fenetre">
+              <span className="activite-badge">
+                <span className="activite-point" aria-hidden="true" />
+                {p.badge}
+              </span>
+              <Visuel id={p.id} actif={k === actif} agentsDirect={agentsDirect} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-2" role="tablist" aria-orientation="vertical" aria-label="Ce que fait l'app">
+        {POINTS.map((p, k) => {
+          const la = k === actif;
+          return (
+            <div key={p.id} className={`activite-item ${la ? "est-la" : ""}`}>
+              <button
+                type="button"
+                role="tab"
+                id={`activite-onglet-${k}`}
+                aria-selected={la}
+                aria-controls="activite-ecran"
+                tabIndex={la ? 0 : -1}
+                onClick={() => setActif(k)}
+                onKeyDown={(e) => {
+                  const pas = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+                  if (!pas) return;
+                  e.preventDefault();
+                  const n = (k + pas + POINTS.length) % POINTS.length;
+                  setActif(n);
+                  document.getElementById(`activite-onglet-${n}`)?.focus();
+                }}
+                className="flex w-full items-baseline gap-4 text-left"
+              >
+                <span className="activite-numero tabular-nums">
+                  {String(k + 1).padStart(2, "0")}
+                </span>
+                <span className="text-lg font-semibold tracking-tight sm:text-xl">{p.titre}</span>
+              </button>
+              <div className="activite-detail">
+                <div className="overflow-hidden">
+                  <p className="pt-2 pl-10 leading-7 text-black/65">{p.texte}</p>
+                  <Link
+                    to="/produits/$id/"
+                    params={{ id: p.id }}
+                    tabIndex={la ? 0 : -1}
+                    className="group mt-3 ml-10 inline-flex items-center gap-1.5 text-sm font-semibold text-violet"
+                  >
+                    En savoir plus{" "}
+                    <ArrowRight
+                      className="h-4 w-4 transition group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </div>
+              <span className="activite-barre" aria-hidden="true">
+                {la && <span key={actif} className="activite-progres" onAnimationEnd={suivant} />}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
-const PASTILLE = "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold";
+const CARTE = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(20,10,50,0.06)]";
 
-export function GrilleActivite({ agentsDirect = false }: { agentsDirect?: boolean }) {
-  return (
-    <div className="rail-mobile grid gap-5 md:grid-cols-2">
-      <Carte
-        id="devis-et-factures"
-        titre="Devis dicté, facture payée"
-        texte="Dites votre devis à voix haute sur le chantier. Le client l'accepte en ligne, paie l'acompte par carte et reçoit une facture conforme."
-      >
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-between rounded-2xl bg-white p-4">
-            <div>
-              <div className="text-xs text-black/50">D-2026-0014 · Mme Lopez</div>
-              <div className="text-2xl font-bold tracking-tight tabular-nums">2 850,00 €</div>
-            </div>
-            <span className={`${PASTILLE} bg-[#dcfce7] text-[#15803d]`}>Accepté</span>
+function Visuel({
+  id,
+  actif,
+  agentsDirect,
+}: {
+  id: ProduitId;
+  actif: boolean;
+  agentsDirect: boolean;
+}) {
+  if (id === "agents-ia")
+    return agentsDirect && actif ? (
+      <AgentsEnDirect />
+    ) : (
+      <div className="space-y-2.5">
+        <div className={`${CARTE} text-sm`}>
+          <div className="flex items-center gap-2 text-xs text-black/60">
+            Sophie B. · il y a 4 min{" "}
+            <span className={`${PASTILLE} bg-alerte-fond text-alerte`}>Urgent</span>
           </div>
-          <div className="flex items-center justify-between rounded-2xl bg-white p-4">
-            <div className="text-sm">
-              <div className="text-xs text-black/50">Acompte 30 % · carte bancaire</div>
-              <div className="font-semibold">855,00 € encaissés</div>
+          <p className="mt-1 text-black/75">
+            Une fuite sous l'évier, vous pouvez passer aujourd'hui ?
+          </p>
+        </div>
+        <div className="rounded-2xl bg-lavande p-4 text-sm">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-violet">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Réponse prête
+          </div>
+          <p className="mt-1 text-black/80">
+            Bonjour Sophie, je peux venir aujourd'hui entre 14 h et 16 h.
+          </p>
+        </div>
+      </div>
+    );
+  if (id === "devis-et-factures")
+    return (
+      <div className="space-y-2.5">
+        <div className={`${CARTE} flex items-center justify-between`}>
+          <div>
+            <div className="text-xs text-black/60">D-2026-0014 · Mme Lopez</div>
+            <div className="text-3xl font-bold tracking-tight tabular-nums">2 850,00 €</div>
+          </div>
+          <span className={`${PASTILLE} bg-obtenu-fond text-obtenu`}>Accepté</span>
+        </div>
+        <div className={`${CARTE} space-y-1.5 text-sm`}>
+          {[
+            ["Peinture séjour, 2 couches", "1 640,00 €"],
+            ["Préparation des murs", "780,00 €"],
+            ["Fournitures", "430,00 €"],
+          ].map(([l, m]) => (
+            <div key={l} className="flex justify-between gap-3">
+              <span className="text-black/65">{l}</span>
+              <span className="font-medium tabular-nums">{m}</span>
             </div>
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#16a34a] text-white">
-              <Check className="h-4 w-4" aria-hidden="true" />
+          ))}
+        </div>
+        <div className={`${CARTE} flex items-center justify-between`}>
+          <div className="text-sm">
+            <div className="text-xs text-black/60">Acompte 30 % · carte bancaire</div>
+            <div className="font-semibold">855,00 € encaissés</div>
+          </div>
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#16a34a] text-white">
+            <Check className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </div>
+      </div>
+    );
+  if (id === "prise-de-rendez-vous")
+    return (
+      <div className={CARTE}>
+        <div className="text-sm font-semibold">Diagnostic à domicile · 1 h</div>
+        <div className="text-xs text-black/60">Jeudi 5 novembre</div>
+        <div className="mt-3 grid grid-cols-3 gap-1.5 text-center text-sm font-medium">
+          {["9:00", "10:00", "11:30", "14:00", "15:30", "17:00"].map((h) => (
+            <span
+              key={h}
+              className={`rounded-xl py-2.5 ${h === "10:00" ? "bg-[var(--violet)] text-white" : "bg-paper-deep"}`}
+            >
+              {h}
             </span>
-          </div>
+          ))}
         </div>
-      </Carte>
-      <Carte
-        id="prise-de-rendez-vous"
-        titre="Vos clients réservent seuls"
-        texte="Vos prestations et vos horaires sur votre site. Chaque rendez-vous arrive par e-mail et dans votre liste de clients."
-      >
-        <div className="rounded-2xl bg-white p-4">
-          <div className="text-sm font-semibold">Diagnostic à domicile · 1 h</div>
-          <div className="text-xs text-black/50">Jeudi 5 novembre</div>
-          <div className="mt-3 grid grid-cols-3 gap-1.5 text-center text-sm font-medium">
-            {["9:00", "10:00", "11:30", "14:00", "15:30", "17:00"].map((h) => (
-              <span
-                key={h}
-                className={`rounded-xl py-2 ${h === "10:00" ? "bg-black/85 text-white" : "bg-black/[0.04]"}`}
-              >
-                {h}
-              </span>
-            ))}
-          </div>
-          <div className="mt-3 rounded-xl bg-[#16a34a] py-2 text-center text-sm font-semibold text-white">
-            Rendez-vous confirmé
-          </div>
+        <div className="mt-3 rounded-xl bg-[#16a34a] py-2.5 text-center text-sm font-semibold text-white">
+          Rendez-vous confirmé
         </div>
-      </Carte>
-      <Carte
-        id="agents-ia"
-        titre="Des agents IA qui répondent"
-        texte="Demandes du site, avis Google, articles de blog : la réponse est prête dans votre ton, vous la validez."
-      >
-        {agentsDirect ? (
-          <AgentsEnDirect />
-        ) : (
-          <div className="space-y-2.5">
-            <div className="rounded-2xl bg-white p-4 text-sm">
-              <div className="flex items-center gap-2 text-xs text-black/50">
-                Sophie B. · il y a 4 min{" "}
-                <span className={`${PASTILLE} bg-[#fee2e2] text-[#b91c1c]`}>Urgent</span>
-              </div>
-              <p className="mt-1 text-black/75">
-                Une fuite sous l'évier, vous pouvez passer aujourd'hui ?
-              </p>
-            </div>
-            <div className="rounded-2xl bg-[#f5f3ff] p-4 text-sm">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#6d28d9]">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Réponse prête
-              </div>
-              <p className="mt-1 text-black/80">
-                Bonjour Sophie, je peux venir aujourd'hui entre 14 h et 16 h.
-              </p>
-            </div>
-          </div>
-        )}
-      </Carte>
-      <Carte
-        id="identite-de-marque"
-        titre="Votre marque, prête à servir"
-        texte="Deux logos dessinés par l'IA, vos couleurs, votre police et l'aperçu de votre carte de visite."
-      >
-        <PlancheMarque />
-      </Carte>
-      <Carte
-        id="avis-google"
-        large
-        titre="Plus d'avis Google, et une réponse à chacun"
-        texte="Connectez votre fiche : chaque nouvel avis arrive le matin avec sa réponse prête, vous la publiez d'un clic. Le lendemain d'une facture payée, votre client reçoit la demande d'avis à votre nom."
-      >
-        <div className="grid gap-2.5 md:grid-cols-[1fr_1fr_auto]">
-          <div className="rounded-2xl bg-white p-4 text-sm">
-            <div className="flex items-center gap-2 text-xs text-black/50">
-              <span className="inline-flex text-[#f5a623]" aria-label="5 étoiles sur 5">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                ))}
-              </span>
-              Claire M. · ce matin
-            </div>
-            <p className="mt-1 text-black/75">
-              Intervention rapide et propre, le devis a été respecté. Je recommande.
-            </p>
-          </div>
-          <div className="rounded-2xl bg-[#f0fdf4] p-4 text-sm">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#15803d]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Réponse prête
-            </div>
-            <p className="mt-1 text-black/80">
-              Merci Claire, ravi que le chantier se soit bien passé. À bientôt !
-            </p>
-            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-black/85 px-3 py-1.5 text-xs font-semibold text-white">
-              <Send className="h-3.5 w-3.5" aria-hidden="true" /> Publier sur Google
+      </div>
+    );
+  if (id === "avis-google")
+    return (
+      <div className="space-y-2.5">
+        <div className={`${CARTE} text-sm`}>
+          <div className="flex items-center gap-2 text-xs text-black/60">
+            <span className="inline-flex text-etoile" aria-label="5 étoiles sur 5">
+              {Array.from({ length: 5 }, (_, i) => (
+                <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              ))}
             </span>
+            Claire M. · ce matin
           </div>
-          <div className="flex items-center gap-4 rounded-2xl bg-white p-4 md:flex-col md:justify-center md:text-center">
-            <div className="text-3xl font-bold tracking-tight tabular-nums">
-              4,9<span className="text-base font-semibold text-black/45">/5</span>
-            </div>
-            <div className="text-xs text-black/50">
-              37 avis
-              <br />
-              +6 ce mois-ci
-            </div>
-          </div>
+          <p className="mt-1 text-black/75">
+            Intervention rapide et propre, le devis a été respecté. Je recommande.
+          </p>
         </div>
-      </Carte>
-    </div>
-  );
+        <div className="rounded-2xl bg-obtenu-fond p-4 text-sm">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-obtenu">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Réponse prête
+          </div>
+          <p className="mt-1 text-black/80">
+            Merci Claire, ravi que le chantier se soit bien passé. À bientôt !
+          </p>
+          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-white">
+            <Send className="h-3.5 w-3.5" aria-hidden="true" /> Publier sur Google
+          </span>
+        </div>
+        <div className={`${CARTE} flex items-center gap-4`}>
+          <div className="text-3xl font-bold tracking-tight tabular-nums">
+            4,9<span className="text-base font-semibold text-black/60">/5</span>
+          </div>
+          <div className="text-xs text-black/60">37 avis · +6 ce mois-ci</div>
+        </div>
+      </div>
+    );
+  return <PlancheMarque />;
 }
 
 /* ---------------------------------------------------------------------------
@@ -270,7 +393,7 @@ function PlancheMarque() {
               PLOMBERIE
             </span>
           </span>
-          <span className="absolute top-2 right-2 grid h-4 w-4 place-items-center rounded-full bg-black text-white">
+          <span className="absolute top-2 right-2 grid h-4 w-4 place-items-center rounded-full bg-ink text-white">
             <Check className="h-2.5 w-2.5" aria-hidden="true" />
           </span>
         </div>
@@ -324,7 +447,7 @@ function PlancheMarque() {
             <span className="font-display text-xl leading-none font-bold" style={{ color: MARINE }}>
               Aa
             </span>
-            <span className="hidden text-[11px] text-black/45 sm:inline">Jakarta</span>
+            <span className="hidden text-[11px] text-black/60 sm:inline">Jakarta</span>
           </span>
         </div>
       </div>
@@ -407,7 +530,7 @@ function AgentsEnDirect() {
         {AGENTS_IA.map((a, i) => (
           <span
             key={a.nom}
-            className={`inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium transition ${(k === 2 ? 1 : 0) === i ? "text-black ring-1 ring-black/10" : "text-black/55"}`}
+            className={`inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium transition ${(k === 2 ? 1 : 0) === i ? "text-black ring-1 ring-black/10" : "text-black/60"}`}
           >
             <span
               aria-hidden="true"
@@ -420,14 +543,14 @@ function AgentsEnDirect() {
       </div>
       <div key={k} className="echange-direct mt-3 h-[178px] space-y-2.5" aria-hidden="true">
         <div className="rounded-2xl bg-white p-4 text-sm">
-          <div className="flex items-center gap-2 text-xs text-black/50">
+          <div className="flex items-center gap-2 text-xs text-black/60">
             {e.de} · à l'instant
-            {e.urgent && <span className={`${PASTILLE} bg-[#fee2e2] text-[#b91c1c]`}>Urgent</span>}
+            {e.urgent && <span className={`${PASTILLE} bg-alerte-fond text-alerte`}>Urgent</span>}
           </div>
           <p className="mt-1 text-black/75">{e.texte}</p>
         </div>
-        <div className="rounded-2xl bg-[#f5f3ff] p-4 text-sm">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#6d28d9]">
+        <div className="rounded-2xl bg-lavande p-4 text-sm">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-violet">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             {tape < e.reponse.length ? "L'agent écrit…" : "Réponse prête"}
           </div>

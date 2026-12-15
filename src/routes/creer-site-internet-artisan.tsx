@@ -125,7 +125,7 @@ function PageCreerSite() {
   const nomDe = (id: string) => MODELES.find((m) => m.id === id)?.nom ?? id;
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-6 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-3xl">
@@ -316,7 +316,7 @@ function PageCreerSite() {
                 <Link
                   to="/modeles/$id/"
                   params={{ id }}
-                  className={`${CARTE} group flex w-full items-center justify-between gap-3 p-4 transition hover:bg-black/[0.05]`}
+                  className={`${CARTE} group flex w-full items-center justify-between gap-3 p-4 transition hover:bg-paper-deep`}
                 >
                   <span className="font-medium first-letter:uppercase">
                     Site internet pour {nomDe(id)}
@@ -373,7 +373,7 @@ function PageCreerSite() {
             <ArticlesALire
               slugs={ARTICLES}
               titre=""
-              classeCarte={`${CARTE} p-6 transition hover:bg-black/[0.05]`}
+              classeCarte={`${CARTE} p-6 transition hover:bg-paper-deep`}
               classeLien="text-black"
             />
           </div>

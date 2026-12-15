@@ -96,7 +96,7 @@ export function MobileMenu({
         type="button"
         onClick={() => setOuvert((v) => !v)}
         className={`relative z-[70] grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors active:scale-95 lg:hidden ${
-          ouvert ? "bg-white/10 text-white" : "bg-black/[0.05] text-foreground"
+          ouvert ? "bg-white/10 text-white" : "bg-paper-deep text-foreground"
         }`}
         aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
         aria-expanded={ouvert}
@@ -111,7 +111,7 @@ export function MobileMenu({
       {ouvert && (
         <div
           id="menu-mobile"
-          className="menu-plein pointer-events-auto fixed inset-0 -z-10 flex flex-col overflow-y-auto overscroll-contain bg-[#0d0f14] text-white lg:hidden"
+          className="menu-plein pointer-events-auto fixed inset-0 -z-10 flex flex-col overflow-y-auto overscroll-contain bg-ink text-white lg:hidden"
           style={{ paddingTop: haut + 8 }}
         >
           <nav className="flex-1 px-6 pb-6" aria-label="Navigation principale">
@@ -169,7 +169,7 @@ export function MobileMenu({
               vend son offre (questionnaire, téléphone) ; partout ailleurs,
               l'action est de créer son site dans l'application. */}
           <div
-            className="menu-ligne sticky bottom-0 border-t border-white/10 bg-[#0d0f14]/90 p-5 backdrop-blur"
+            className="menu-ligne sticky bottom-0 border-t border-white/10 bg-ink/90 p-5 backdrop-blur"
             style={{ animationDelay: "320ms" }}
           >
             {appel ? (

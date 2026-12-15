@@ -48,7 +48,7 @@ export const Route = createFileRoute("/guides/")({
 
 function PageGuides() {
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-12 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-4xl text-center">
@@ -79,7 +79,7 @@ function PageGuides() {
                 <Link
                   to="/guides/$id/"
                   params={{ id: g.id }}
-                  className="group block overflow-hidden rounded-3xl bg-black/[0.03] transition hover:bg-black/[0.05]"
+                  className="group block overflow-hidden rounded-3xl bg-paper-sunk transition hover:bg-paper-deep"
                 >
                   <span className="relative block aspect-[16/10] overflow-hidden">
                     <img
@@ -90,7 +90,7 @@ function PageGuides() {
                       height={350}
                       className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/85 px-2.5 py-1 text-xs font-medium text-white">
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-white">
                       <PlayCircle className="h-3.5 w-3.5" /> {g.etapes.length} étapes · {g.duree}
                     </span>
                   </span>

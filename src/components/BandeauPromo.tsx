@@ -21,7 +21,7 @@ export function BandeauPromo() {
   useEffect(() => setBlackFriday(blackFridayActif()), []);
 
   return (
-    <div className="bandeau-promo pointer-events-auto flex h-8 items-center justify-center gap-2 bg-[#0d0f14] px-3 text-[12.5px] leading-none text-white sm:gap-3 sm:text-[13px]">
+    <div className="bandeau-promo pointer-events-auto flex h-8 items-center justify-center gap-2 bg-ink px-3 text-[12.5px] leading-none text-white sm:gap-3 sm:text-[13px]">
       {blackFriday ? (
         <span className="truncate">
           <strong className="font-semibold">Black Friday</strong>

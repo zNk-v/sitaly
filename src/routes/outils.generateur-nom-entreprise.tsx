@@ -164,7 +164,7 @@ function Generateur() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-14 pb-10 sm:px-6 sm:pt-20">
           <div className="mx-auto max-w-4xl text-center">
@@ -194,7 +194,7 @@ function Generateur() {
               onChange={(e) => setActivite(e.target.value)}
               maxLength={300}
               placeholder="Ex. : fleuriste, bouquets de mariage et livraison"
-              className="mt-2 h-12 w-full rounded-2xl bg-black/[0.04] px-4 text-base outline-none placeholder:text-black/40 focus:ring-2 focus:ring-black/15"
+              className="mt-2 h-12 w-full rounded-2xl bg-paper-deep px-4 text-base outline-none placeholder:text-black/40 focus:ring-2 focus:ring-black/15"
             />
             <div className="mt-2 flex flex-wrap gap-2">
               {EXEMPLES.map((x) => (
@@ -202,7 +202,7 @@ function Generateur() {
                   key={x}
                   type="button"
                   onClick={() => setActivite(x)}
-                  className="rounded-full bg-black/[0.04] px-3 py-1 text-[13px] text-black/60 transition hover:bg-black/[0.08]"
+                  className="rounded-full bg-paper-deep px-3 py-1 text-[13px] text-black/60 transition hover:bg-paper-deep"
                 >
                   {x}
                 </button>
@@ -221,8 +221,8 @@ function Generateur() {
                       onClick={() => setStyle(s.id)}
                       className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${
                         style === s.id
-                          ? "bg-black/85 text-white"
-                          : "bg-black/[0.04] text-black/70 hover:bg-black/[0.08]"
+                          ? "bg-ink text-white"
+                          : "bg-paper-deep text-black/70 hover:bg-paper-deep"
                       }`}
                     >
                       {s.label}
@@ -232,7 +232,7 @@ function Generateur() {
               </fieldset>
               <div>
                 <label htmlFor={`${id}-ville`} className="text-sm font-semibold">
-                  Ville <span className="font-normal text-black/50">(facultatif)</span>
+                  Ville <span className="font-normal text-black/60">(facultatif)</span>
                 </label>
                 <input
                   id={`${id}-ville`}
@@ -240,7 +240,7 @@ function Generateur() {
                   onChange={(e) => setVille(e.target.value)}
                   maxLength={60}
                   placeholder="Ex. : Nantes"
-                  className="mt-2 h-11 w-full rounded-2xl bg-black/[0.04] px-4 outline-none placeholder:text-black/40 focus:ring-2 focus:ring-black/15"
+                  className="mt-2 h-11 w-full rounded-2xl bg-paper-deep px-4 outline-none placeholder:text-black/40 focus:ring-2 focus:ring-black/15"
                 />
               </div>
             </div>
@@ -371,10 +371,10 @@ const PASTILLES: Record<
   NonNullable<Nom["fr"]>,
   { label: string; classe: string; icone: typeof Check }
 > = {
-  libre: { label: "libre", classe: "bg-[#16a34a]/10 text-[#15803d]", icone: Check },
-  pris: { label: "déjà pris", classe: "bg-black/[0.05] text-black/50", icone: X },
-  inconnu: { label: "non vérifié", classe: "bg-black/[0.05] text-black/50", icone: HelpCircle },
-  verification: { label: "vérification…", classe: "bg-black/[0.05] text-black/50", icone: Loader2 },
+  libre: { label: "libre", classe: "bg-obtenu-fond text-obtenu", icone: Check },
+  pris: { label: "déjà pris", classe: "bg-paper-deep text-black/60", icone: X },
+  inconnu: { label: "non vérifié", classe: "bg-paper-deep text-black/60", icone: HelpCircle },
+  verification: { label: "vérification…", classe: "bg-paper-deep text-black/60", icone: Loader2 },
 };
 
 function CarteNom({ n, activite }: { n: Nom; activite: string }) {

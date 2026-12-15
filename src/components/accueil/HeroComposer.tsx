@@ -1,3 +1,4 @@
+import { TraitsFond } from "@/components/TraitsFond";
 import { useEffect, useState } from "react";
 import { CircleCheck, Lock, ShieldCheck, Star } from "lucide-react";
 import { BarreIA } from "@/components/produit/Produit";
@@ -34,12 +35,7 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
 
   return (
     <section className="hero-accueil relative isolate flex min-h-[calc(100svh-var(--entete-hauteur))] items-center overflow-hidden px-4 py-16 sm:px-6">
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <span className="trait-derive absolute top-[18%] left-[-10%] h-40 w-[70%] rotate-[-8deg] rounded-full bg-[#a78bfa]/70 blur-2xl" />
-        <span className="trait-derive trait-derive--lent absolute top-[30%] right-[-12%] h-36 w-[60%] rotate-[10deg] rounded-full bg-[#93c5fd]/80 blur-2xl" />
-        <span className="trait-derive absolute bottom-[16%] left-[8%] h-32 w-[55%] rotate-[6deg] rounded-full bg-[#c4b5fd]/75 blur-2xl" />
-        <span className="trait-derive trait-derive--lent absolute right-[4%] bottom-[8%] h-28 w-[40%] rotate-[-12deg] rounded-full bg-[#b794f6]/55 blur-2xl" />
-      </div>
+      <TraitsFond />
 
       <div className="mx-auto w-full max-w-3xl text-center">
         {effets?.ile && <IleDynamique />}

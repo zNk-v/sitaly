@@ -605,3 +605,44 @@ et elle seule :
 L'en-tête et le pied de page restent ceux du site. Si le créateur IA devient
 la page d'accueil (phase 2 de docs/saas/), c'est cette allure qui
 s'étendra, et ce document sera à réécrire.
+
+### Couleurs de la vitrine (15 décembre 2026)
+
+Aucune couleur d'interface écrite en dur : tout passe par les jetons de `src/styles.css`.
+
+| Rôle | Jeton |
+| --- | --- |
+| Fond de page | blanc |
+| Cartes, champs, encarts | `bg-paper-sunk`, survol et cases `bg-paper-deep` |
+| Surfaces sombres et texte fort | `ink` #141415, un noir neutre (Teddy a écarté le noir violet) |
+| Action : boutons, liens, numéros, point actif | `violet` |
+| Titre de section | noir, un seul mot en violet (`MOT_FORT` dans `Produit.tsx`) |
+| Étoiles d'avis | `etoile` |
+| Vert | seulement un état obtenu : accepté, encaissé, confirmé |
+
+Derrière un titre (`TraitsFond`) : un halo violet lumineux qui entre par un bord
+de l'écran, d'un côté puis de l'autre. Ni trame ni points. Un seul violet, jamais
+le mélange bleu, violet et rose. Le plus vif reste au bord, hors du texte. Sur le
+noir : `lueur-ink`. Dégradés radiaux seulement, pas de `filter: blur`.
+Les faux sites clients des démonstrations gardent leurs propres couleurs.
+
+### Nuit et jour (15 décembre 2026)
+
+La nuit est l'affichage d'arrivée, le visiteur passe au jour par l'onglet du bord
+droit (ordinateur) ou le rond à côté du menu (téléphone). Son choix reste sur son
+appareil. Le réglage d'arrivée : `THEME_PAR_DEFAUT` dans `src/lib/theme.ts`.
+
+La classe `nuit` est sur `<html>` ; les couleurs sont en fin de `src/styles.css`.
+
+- Les jetons basculent, un composant ne connaît pas le mode. Fond #0c0c0d, cartes
+  #18181a, pilules et champs #2a2a2e, texte violet #bb8af0. Le violet des boutons
+  ne change pas.
+- Un panneau déjà noir le jour (`bg-ink`, `lueur-ink`, `on-ink`, `activite-scene`)
+  garde ses documents blancs : il rétablit les jetons du jour.
+- Un faux site de client ou une photo légendée reste en couleurs de jour : classe
+  `reste-jour`.
+- `--ink` est un fond, `--trait` est la même encre quand elle écrit ou trace un
+  filet. Un texte ou une icône en `var(--ink)` disparaît la nuit.
+- Une teinte claire ou un état passe par `lavande`, `obtenu`, `obtenu-fond`,
+  `alerte`, `alerte-fond`, jamais par un code écrit dans le composant.
+- Une section nouvelle se regarde dans les deux modes, la nuit d'abord.

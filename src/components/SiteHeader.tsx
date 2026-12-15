@@ -6,6 +6,7 @@ import { SitalyLogo } from "@/components/SitalyLogo";
 import { MainNav } from "@/components/MainNav";
 import { MobileMenu, type AppelPrincipal } from "@/components/MobileMenu";
 import { APP_URL, SITALY_PHONE, SITALY_PHONE_DISPLAY } from "@/lib/config";
+import { BoutonTheme, OngletTheme } from "@/components/OngletTheme";
 import { BandeauPromo } from "@/components/BandeauPromo";
 
 /**
@@ -90,12 +91,12 @@ export function SiteHeader({
             {VITRINE.annonce.lien ? (
               <a
                 href={VITRINE.annonce.lien}
-                className="truncate rounded-full bg-[#0d0f14] px-4 py-1.5 text-center text-[13px] font-medium text-white shadow-lg hover:bg-black"
+                className="truncate rounded-full bg-ink px-4 py-1.5 text-center text-[13px] font-medium text-white shadow-lg hover:bg-ink-deep"
               >
                 {VITRINE.annonce.texte} <span aria-hidden="true">→</span>
               </a>
             ) : (
-              <p className="truncate rounded-full bg-[#0d0f14] px-4 py-1.5 text-center text-[13px] font-medium text-white shadow-lg">
+              <p className="truncate rounded-full bg-ink px-4 py-1.5 text-center text-[13px] font-medium text-white shadow-lg">
                 {VITRINE.annonce.texte}
               </p>
             )}
@@ -157,10 +158,13 @@ export function SiteHeader({
                 </a>
               </>
             )}
+            <BoutonTheme />
             <MobileMenu onHome={accueil} appel={appel} />
           </div>
         </div>
       </header>
+      {/* Hors de l'en-tête : son flou deviendrait le cadre d'un élément fixe. */}
+      <OngletTheme />
     </>
   );
 }

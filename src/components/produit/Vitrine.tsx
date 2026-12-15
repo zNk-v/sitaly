@@ -1,16 +1,15 @@
 import { avecCampagne } from "@/lib/mesure";
 import { departVersAppTiktok } from "@/lib/pixel-tiktok";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowRight, ArrowUp, Lock, Sparkles, Star } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowRight, ArrowUp, Lock } from "lucide-react";
 import { lienCreation } from "@/components/produit/Produit";
 import { useBoutonCollant } from "@/components/produit/BoutonCollant";
-import { useHorsEcran } from "@/lib/ecran";
 
 /**
  * Les blocs vivants de l'accueil de sitaly.fr (30 octobre 2026), après l'étude
  * de durable.com : des métiers en action, la barre IA qui suit le visiteur,
- * des fonctions qui s'animent, une conversation avec l'IA, et les outils que
- * Sitaly remplace. Chaque animation part quand son bloc entre à l'écran et
+ * et les outils que Sitaly remplace. Les fonctions et les retouches ont leur
+ * scène plein écran (SceneImmersive.tsx et SceneRetouches.tsx). Chaque animation part quand son bloc entre à l'écran et
  * s'efface si le visiteur a demandé moins d'animations (styles.css, « Vitrine »).
  *
  * Les photos de métiers sont créées par l'IA (FLUX.2 pro, scripts/images-vitrine.ts
@@ -178,14 +177,14 @@ const vignette = (id: string) => ({
 export function MiniSite({ m, className = "" }: { m: Metier; className?: string }) {
   return (
     <div
-      className={`overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] ${className}`}
+      className={`reste-jour overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] ${className}`}
       aria-hidden="true"
     >
       <div className="flex items-center gap-1.5 border-b border-black/[0.06] px-3 py-2">
         <span className="h-1.5 w-1.5 rounded-full bg-black/15" />
         <span className="h-1.5 w-1.5 rounded-full bg-black/15" />
         <span className="h-1.5 w-1.5 rounded-full bg-black/15" />
-        <span className="ml-2 flex items-center gap-1 truncate text-[10px] text-black/50">
+        <span className="ml-2 flex items-center gap-1 truncate text-[10px] text-black/60">
           <Lock className="h-2.5 w-2.5 text-[#16a34a]" />
           {sousDomaine(m.entreprise)}.sitaly.fr
         </span>
@@ -223,7 +222,7 @@ export function MiniSite({ m, className = "" }: { m: Metier; className?: string 
         {["Services", "Avis", "Contact"].map((s) => (
           <div
             key={s}
-            className="rounded-md bg-black/[0.04] py-2 text-center text-[9px] font-medium text-black/60"
+            className="rounded-md bg-paper-deep py-2 text-center text-[9px] font-medium text-black/60"
           >
             {s}
           </div>
@@ -308,7 +307,7 @@ export function Carrousel() {
           {METIERS.map((m, k) => (
             <figure
               key={m.id}
-              className={`relative aspect-[4/5] w-[var(--diapo)] shrink-0 snap-center overflow-hidden rounded-[28px] transition-opacity duration-700 sm:aspect-[16/9] ${k === i ? "opacity-100" : "opacity-50"}`}
+              className={`reste-jour relative aspect-[4/5] w-[var(--diapo)] shrink-0 snap-center overflow-hidden rounded-[28px] transition-opacity duration-700 sm:aspect-[16/9] ${k === i ? "opacity-100" : "opacity-50"}`}
             >
               <picture>
                 <source media="(max-width: 640px)" srcSet={photo(m.id, 768)} />
@@ -520,7 +519,7 @@ export function FamillesMosaique() {
         <a
           key={f.titre}
           href={lienCreation(f.phrase)}
-          className={`group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-3xl p-6 text-white lg:min-h-0 ${MOSAIQUE[k].place}`}
+          className={`reste-jour group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-3xl p-6 text-white lg:min-h-0 ${MOSAIQUE[k].place}`}
         >
           <img
             src={photo(MOSAIQUE[k].photo, k === 0 ? 1024 : 768)}
@@ -532,7 +531,7 @@ export function FamillesMosaique() {
           />
           <span
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+            className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/45 to-transparent"
           />
           <span
             className={`font-semibold tracking-tight ${k === 0 ? "text-2xl sm:text-3xl" : "text-xl"}`}
@@ -540,7 +539,7 @@ export function FamillesMosaique() {
             {f.titre}
           </span>
           <span className="mt-1 text-sm text-white/75">{f.exemples}</span>
-          <span className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-[#09090b] transition duration-300 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
+          <span className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-ink transition duration-300 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
             Créer mon site <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>
         </a>
@@ -556,7 +555,7 @@ export function Familles() {
         <a
           key={f.titre}
           href={lienCreation(f.phrase)}
-          className="group relative flex items-center gap-4 overflow-hidden rounded-3xl bg-black/[0.03] p-3 pr-5 transition hover:bg-black/[0.06]"
+          className="group relative flex items-center gap-4 overflow-hidden rounded-3xl bg-paper-sunk p-3 pr-5 transition hover:bg-paper-deep"
         >
           <img
             src={photo(f.photo, 160)}
@@ -568,595 +567,13 @@ export function Familles() {
           />
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">{f.titre}</span>
-            <span className="mt-0.5 block text-sm text-black/55">{f.exemples}</span>
+            <span className="mt-0.5 block text-sm text-black/60">{f.exemples}</span>
           </span>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white shadow-sm transition group-hover:translate-x-0.5">
             <ArrowRight className="h-4 w-4" />
           </span>
         </a>
       ))}
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------------------
-   Les fonctions, en blocs animés
-   --------------------------------------------------------------------------- */
-
-function Bloc({
-  titre,
-  texte,
-  children,
-  className = "",
-  sombre = false,
-}: {
-  titre: string;
-  texte: string;
-  children: ReactNode;
-  className?: string;
-  sombre?: boolean;
-}) {
-  const { ref, classe } = useVisible<HTMLDivElement>(0.3);
-  return (
-    <div
-      ref={ref}
-      className={`${classe} flex flex-col overflow-hidden rounded-3xl p-7 sm:p-8 ${sombre ? "bg-[#0d0f14] text-white" : "bg-black/[0.03]"} ${className}`}
-    >
-      <div className="flex-1">{children}</div>
-      <h3 className="mt-7 text-xl font-semibold tracking-tight">{titre}</h3>
-      <p className={`mt-1.5 leading-7 ${sombre ? "text-white/60" : "text-black/60"}`}>{texte}</p>
-    </div>
-  );
-}
-
-/** Le site se construit, section par section. */
-function VisuelConstruction() {
-  const sections = [
-    {
-      h: "h-24",
-      contenu: (
-        <div className="flex h-full flex-col justify-center gap-1.5 px-4">
-          <div className="h-2.5 w-2/3 rounded-full bg-white/90" />
-          <div className="h-2 w-1/2 rounded-full bg-white/60" />
-          <div className="mt-1 h-5 w-20 rounded-full bg-[#f4471c]" />
-        </div>
-      ),
-      fond: "bg-[#0a2540]",
-    },
-    {
-      h: "h-14",
-      contenu: (
-        <div className="grid h-full grid-cols-3 gap-2 p-2.5">
-          {[0, 1, 2].map((k) => (
-            <div key={k} className="rounded-lg bg-black/[0.05]" />
-          ))}
-        </div>
-      ),
-      fond: "bg-white",
-    },
-    {
-      h: "h-12",
-      contenu: (
-        <div className="flex h-full items-center gap-2 px-3">
-          {[0, 1, 2, 3, 4].map((k) => (
-            <Star key={k} className="h-3.5 w-3.5 fill-[#f5b301] text-[#f5b301]" />
-          ))}
-          <div className="ml-2 h-2 w-24 rounded-full bg-black/10" />
-        </div>
-      ),
-      fond: "bg-[#eef4fa]",
-    },
-    {
-      h: "h-12",
-      contenu: (
-        <div className="flex h-full items-center justify-between px-3">
-          <div className="h-2 w-28 rounded-full bg-white/70" />
-          <div className="h-6 w-16 rounded-full bg-white" />
-        </div>
-      ),
-      fond: "bg-[#0a2540]",
-    },
-  ];
-  return (
-    <div className="mx-auto max-w-md overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.3)]">
-      <div className="flex items-center gap-1.5 border-b border-black/[0.06] px-3 py-2">
-        {[0, 1, 2].map((k) => (
-          <span key={k} className="h-1.5 w-1.5 rounded-full bg-black/15" />
-        ))}
-        <span className="ml-2 text-[10px] text-black/45">garnier-plomberie.sitaly.fr</span>
-      </div>
-      {sections.map((s, k) => (
-        <div
-          key={k}
-          className={`vitrine-monte ${s.h} ${s.fond}`}
-          style={{ "--delai": `${0.3 + k * 0.45}s` } as CSSProperties}
-        >
-          {s.contenu}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** Les demandes de contact qui arrivent. */
-function VisuelDemandes() {
-  const demandes = [
-    ["Julie", "une fuite sous l'évier"],
-    ["Marc", "un devis pour une salle de bain"],
-    ["Sofia", "un rendez-vous jeudi"],
-    ["Thomas", "le prix d'un chauffe-eau"],
-    ["Nadia", "une intervention samedi"],
-  ];
-  const liste = [...demandes, ...demandes];
-  const { ref, classe } = useHorsEcran<HTMLDivElement>();
-  return (
-    <div
-      ref={ref}
-      className={`${classe} relative h-44 overflow-hidden [mask-image:linear-gradient(transparent,black_20%,black_80%,transparent)]`}
-    >
-      <div className="vitrine-ticker space-y-2.5">
-        {liste.map(([nom, objet], k) => (
-          <div key={k} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#16a34a]/10 text-xs font-semibold text-[#16a34a]">
-              {nom[0]}
-            </span>
-            <span className="min-w-0 text-sm">
-              <span className="block font-semibold">Nouvelle demande</span>
-              <span className="block truncate text-black/55">
-                {nom} : {objet}
-              </span>
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Le même site, quatre des dix-neuf thèmes, qui changent d'un coup. */
-function VisuelThemes() {
-  const themes = [
-    { nom: "Franc", fond: "#0a2540", texte: "#ffffff", accent: "#f4471c", police: "font-sans" },
-    {
-      nom: "Doux",
-      fond: "#fcfaf6",
-      texte: "#2b323b",
-      accent: "#3d4d63",
-      police: "font-serif italic",
-    },
-    { nom: "Joyeux", fond: "#fafbf6", texte: "#17302a", accent: "#f2c94c", police: "font-sans" },
-    {
-      nom: "Éclat",
-      fond: "#0d0f14",
-      texte: "#ffffff",
-      accent: "#e11d48",
-      police: "font-sans uppercase tracking-tight",
-    },
-  ];
-  const [k, setK] = useState(0);
-  const { ref, visible } = useVisible<HTMLDivElement>(0.4);
-  useEffect(() => {
-    if (!visible || reduit()) return;
-    const t = setInterval(() => setK((x) => (x + 1) % themes.length), 1800);
-    return () => clearInterval(t);
-  }, [visible, themes.length]);
-  const t = themes[k];
-  return (
-    <div ref={ref}>
-      <div
-        className="overflow-hidden rounded-2xl shadow-sm transition-colors duration-500"
-        style={{ background: t.fond, color: t.texte }}
-      >
-        <div className="px-5 py-6">
-          <div className={`text-lg leading-tight font-semibold ${t.police}`}>Studio Lune</div>
-          <div className="mt-1 text-xs opacity-70">Coupe, couleur et soin</div>
-          <span
-            className="mt-4 inline-flex rounded-full px-3 py-1 text-[11px] font-semibold transition-colors duration-500"
-            style={{ background: t.accent, color: t.fond }}
-          >
-            Prendre rendez-vous
-          </span>
-        </div>
-      </div>
-      <div className="mt-3 flex gap-1.5">
-        {themes.map((x, n) => (
-          <span
-            key={x.nom}
-            className={`rounded-full px-2.5 py-1 text-xs font-medium transition ${n === k ? "bg-black/85 text-white" : "bg-white text-black/55"}`}
-          >
-            {x.nom}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Une photo créée par l'IA, en train de s'écrire. */
-function VisuelPhotoIA() {
-  return (
-    <div className="relative overflow-hidden rounded-2xl">
-      <img
-        src={photo("boulanger", 768)}
-        alt="Photo créée par l'IA : un boulanger sort ses baguettes du four"
-        width={768}
-        height={576}
-        className="aspect-[4/3] w-full object-cover"
-        loading="lazy"
-      />
-      <div className="absolute inset-x-3 bottom-3 flex items-center gap-2 rounded-xl bg-white/95 px-3 py-2 text-xs shadow">
-        <Sparkles className="h-3.5 w-3.5 shrink-0 text-brand-ink" />
-        <span className="truncate">Un boulanger sort ses baguettes du four</span>
-        <span className="ml-auto shrink-0 text-black/45">5 crédits</span>
-      </div>
-    </div>
-  );
-}
-
-/** Le site sur Google, et ses visites qui montent. */
-function VisuelGoogle() {
-  return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm">
-      <div className="text-[11px] text-black/45">studio-lune.sitaly.fr</div>
-      <div className="mt-0.5 text-[15px] font-medium text-[#1a0dab]">
-        Studio Lune, coiffeuse à Lille
-      </div>
-      <div className="mt-1 text-xs leading-5 text-black/60">
-        Coupe, couleur et soin, sur rendez-vous. Ouvert du mardi au samedi.
-      </div>
-      <svg viewBox="0 0 300 70" className="mt-4 w-full" aria-hidden="true">
-        <path
-          className="vitrine-courbe"
-          d="M0 62 C 40 60, 60 55, 90 50 S 150 40, 180 30 S 240 18, 300 6"
-          fill="none"
-          stroke="#16a34a"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </svg>
-      <div className="mt-1 text-xs text-black/50">Visites de votre site</div>
-    </div>
-  );
-}
-
-/** L'adresse qui s'écrit, puis « En ligne ». */
-function VisuelAdresse() {
-  const adresse = "votre-nom.sitaly.fr";
-  const { ref, visible } = useVisible<HTMLDivElement>(0.5);
-  const { ref: refEcran, classe } = useHorsEcran<HTMLDivElement>();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!visible) return;
-    if (reduit()) return setN(adresse.length);
-    const t = setInterval(() => setN((x) => (x >= adresse.length ? x : x + 1)), 70);
-    return () => clearInterval(t);
-  }, [visible]);
-  return (
-    <div ref={refEcran} className={classe}>
-      <div ref={ref} className="space-y-3">
-        <div className="flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-sm shadow-sm">
-          <Lock className="h-3.5 w-3.5 text-[#16a34a]" />
-          <span className="font-medium">
-            {adresse.slice(0, n)}
-            <span className="vitrine-curseur">|</span>
-          </span>
-        </div>
-        <div
-          className={`flex items-center gap-2 text-sm transition-opacity duration-500 ${n >= adresse.length ? "opacity-100" : "opacity-0"}`}
-        >
-          <span className="h-2 w-2 rounded-full bg-[#16a34a]" />
-          En ligne, sécurisé, sur tous les écrans
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * La grille des fonctionnalités en « bento » (25/11/2026, inspirée de
- * Vengeance UI et ReactBits) : les mêmes six visuels, des cases de tailles
- * variées, et une lumière douce qui suit la souris dans la carte survolée.
- * Pas de halo autour : la lumière reste à l'intérieur (styles.css, bento-carte).
- */
-export function GrilleFonctionsBento() {
-  return (
-    <div className="rail-mobile grid gap-5 lg:grid-cols-6">
-      <BlocBento
-        grand
-        className="lg:col-span-4 lg:row-span-2"
-        titre="Un site complet en une minute"
-        texte="Textes, mise en page, couleurs et photo : l'IA construit chaque section pour votre métier."
-      >
-        <VisuelConstruction />
-      </BlocBento>
-      <BlocBento
-        className="lg:col-span-2"
-        titre="Les demandes arrivent"
-        texte="Le formulaire de votre site vous envoie chaque demande par e-mail."
-      >
-        <VisuelDemandes />
-      </BlocBento>
-      <BlocBento
-        className="lg:col-span-2"
-        titre="Dix-neuf thèmes, un clic"
-        texte="Franc, Doux, Joyeux, Éclat et quinze autres : l'allure change, vos textes restent."
-      >
-        <VisuelThemes />
-      </BlocBento>
-      <BlocBento
-        className="lg:col-span-2"
-        titre="Des photos créées par l'IA"
-        texte="Pas de photo sous la main ? Décrivez-la, l'IA la crée pour vous."
-      >
-        <VisuelPhotoIA />
-      </BlocBento>
-      <BlocBento
-        className="lg:col-span-2"
-        titre="Prêt pour Google"
-        texte="Titre, description, fiche de votre entreprise et plan du site, dès la publication."
-      >
-        <VisuelGoogle />
-      </BlocBento>
-      <BlocBento
-        className="lg:col-span-2"
-        titre="En ligne en un clic"
-        texte="Publié sur votre-nom.sitaly.fr. Avec Essentiel et Pro, votre nom de domaine est offert."
-      >
-        <VisuelAdresse />
-      </BlocBento>
-    </div>
-  );
-}
-
-function BlocBento({
-  titre,
-  texte,
-  children,
-  className = "",
-  grand = false,
-}: {
-  titre: string;
-  texte: string;
-  children: ReactNode;
-  className?: string;
-  /** La grande case : le visuel centré et agrandi, pour remplir ses deux rangées. */
-  grand?: boolean;
-}) {
-  const { ref, classe } = useVisible<HTMLDivElement>(0.3);
-  return (
-    <div
-      ref={ref}
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--bx", `${e.clientX - r.left}px`);
-        e.currentTarget.style.setProperty("--by", `${e.clientY - r.top}px`);
-      }}
-      className={`${classe} bento-carte relative isolate flex flex-col overflow-hidden rounded-3xl bg-black/[0.03] p-7 sm:p-8 ${className}`}
-    >
-      {grand ? (
-        <div className="flex flex-1 items-center justify-center py-4 lg:py-10">
-          <div className="w-full lg:scale-150">{children}</div>
-        </div>
-      ) : (
-        <div className="flex-1">{children}</div>
-      )}
-      <h3 className="mt-7 text-xl font-semibold tracking-tight">{titre}</h3>
-      <p className="mt-1.5 leading-7 text-black/60">{texte}</p>
-    </div>
-  );
-}
-
-export function GrilleFonctions() {
-  return (
-    <div className="rail-mobile grid gap-5 lg:grid-cols-3">
-      <Bloc
-        className="lg:col-span-2"
-        titre="Un site complet en une minute"
-        texte="Textes, mise en page, couleurs et photo : l'IA construit chaque section pour votre métier."
-      >
-        <VisuelConstruction />
-      </Bloc>
-      <Bloc
-        titre="Les demandes arrivent"
-        texte="Le formulaire de votre site vous envoie chaque demande par e-mail."
-      >
-        <VisuelDemandes />
-      </Bloc>
-      <Bloc
-        titre="Dix-neuf thèmes, un clic"
-        texte="Franc, Doux, Joyeux, Éclat et quinze autres, rangés par métier : l'allure change, vos textes restent."
-      >
-        <VisuelThemes />
-      </Bloc>
-      <Bloc
-        titre="Des photos créées par l'IA"
-        texte="Pas de photo sous la main ? Décrivez-la, l'IA la crée pour vous."
-      >
-        <VisuelPhotoIA />
-      </Bloc>
-      <Bloc
-        titre="Prêt pour Google"
-        texte="Titre, description, fiche de votre entreprise et plan du site, dès la publication."
-      >
-        <VisuelGoogle />
-      </Bloc>
-      <Bloc
-        className="lg:col-span-3"
-        titre="En ligne en un clic"
-        texte="Votre site est publié sur votre-nom.sitaly.fr. Avec Essentiel et Pro, votre propre nom de domaine est offert."
-      >
-        <div className="max-w-md">
-          <VisuelAdresse />
-        </div>
-      </Bloc>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------------------
-   La conversation avec l'IA
-   --------------------------------------------------------------------------- */
-
-const ECHANGES: {
-  de: "client" | "ia";
-  texte: string;
-  titre?: string;
-  tarifs?: boolean;
-  ton?: boolean;
-}[] = [
-  { de: "client", texte: "Ajoute mes tarifs : coupe femme 38 €, couleur 55 €." },
-  {
-    de: "ia",
-    texte: "C'est fait : une section Tarifs avec vos deux prix, juste après vos services.",
-    tarifs: true,
-  },
-  { de: "client", texte: "Et un titre plus chaleureux en haut ?" },
-  {
-    de: "ia",
-    texte: "Voici : « Prenez soin de vous, on s'occupe du reste ».",
-    titre: "Prenez soin de vous, on s'occupe du reste",
-    tarifs: true,
-  },
-  { de: "client", texte: "Passe le site en thème Doux." },
-  {
-    de: "ia",
-    texte: "Thème Doux appliqué : tons crème et titres élégants. Vos textes n'ont pas bougé.",
-    titre: "Prenez soin de vous, on s'occupe du reste",
-    tarifs: true,
-    ton: true,
-  },
-];
-
-export function Conversation() {
-  const { ref, visible } = useVisible<HTMLDivElement>(0.35);
-  const [n, setN] = useState(0);
-  const [ecrit, setEcrit] = useState(false);
-  useEffect(() => {
-    if (!visible) return;
-    if (reduit()) return setN(ECHANGES.length);
-    let k = 0;
-    let arret = false;
-    const suivant = () => {
-      if (arret) return;
-      if (k >= ECHANGES.length) {
-        setTimeout(() => {
-          if (arret) return;
-          k = 0;
-          setN(0);
-          setTimeout(suivant, 900);
-        }, 4500);
-        return;
-      }
-      const ia = ECHANGES[k].de === "ia";
-      setEcrit(ia);
-      setTimeout(
-        () => {
-          if (arret) return;
-          setEcrit(false);
-          k += 1;
-          setN(k);
-          setTimeout(suivant, ia ? 1600 : 700);
-        },
-        ia ? 1300 : 600,
-      );
-    };
-    const t = setTimeout(suivant, 500);
-    return () => {
-      arret = true;
-      clearTimeout(t);
-    };
-  }, [visible]);
-
-  const dernier = [...ECHANGES.slice(0, n)].reverse().find((e) => e.de === "ia");
-  const titre = dernier?.titre ?? "Coupe, couleur et soin, sur rendez-vous";
-  const doux = dernier?.ton;
-
-  return (
-    <div ref={ref} className="grid items-center gap-10 lg:grid-cols-2">
-      <div className="min-h-[26rem] space-y-3" aria-live="polite">
-        {ECHANGES.slice(0, n).map((e, k) => (
-          <div key={k} className={`flex ${e.de === "client" ? "justify-end" : "justify-start"}`}>
-            <div
-              className={`max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-6 ${e.de === "client" ? "bg-white text-black" : "bg-white/10 text-white"}`}
-              style={{ animation: "vitrine-monte 0.4s ease-out" }}
-            >
-              {e.de === "ia" && <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-[#c4b5fd]" />}
-              {e.texte}
-            </div>
-          </div>
-        ))}
-        {ecrit && (
-          <div
-            className="flex gap-1 rounded-2xl bg-white/10 px-4 py-3.5"
-            style={{ width: "fit-content" }}
-          >
-            {[0, 1, 2].map((k) => (
-              <span
-                key={k}
-                className="vitrine-point h-1.5 w-1.5 rounded-full bg-white"
-                style={{ animationDelay: `${k * 0.15}s` }}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-      <div
-        className="overflow-hidden rounded-2xl bg-white text-black shadow-2xl"
-        aria-hidden="true"
-      >
-        <div className="flex items-center gap-1.5 border-b border-black/[0.06] px-3 py-2">
-          {[0, 1, 2].map((k) => (
-            <span key={k} className="h-1.5 w-1.5 rounded-full bg-black/15" />
-          ))}
-          <span className="ml-2 text-[10px] text-black/45">studio-lune.sitaly.fr</span>
-        </div>
-        <div
-          className="px-6 py-8 transition-colors duration-700"
-          style={{ background: doux ? "#fcfaf6" : "#2b323b", color: doux ? "#2b323b" : "#fff" }}
-        >
-          <div className="text-[10px] font-semibold tracking-wide uppercase opacity-70">
-            Studio Lune
-          </div>
-          <div
-            className={`mt-2 text-2xl leading-tight font-semibold transition-all duration-500 ${doux ? "font-serif italic" : ""}`}
-          >
-            {titre}
-          </div>
-          <span
-            className="mt-4 inline-flex rounded-full px-3 py-1.5 text-xs font-semibold"
-            style={{ background: doux ? "#3d4d63" : "#c48b9f", color: "#fff" }}
-          >
-            Prendre rendez-vous
-          </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2 p-4">
-          {["Coupe", "Couleur", "Soin"].map((s) => (
-            <div
-              key={s}
-              className="rounded-lg bg-black/[0.04] py-3 text-center text-xs font-medium"
-            >
-              {s}
-            </div>
-          ))}
-        </div>
-        <div
-          className={`grid transition-all duration-700 ${dernier?.tarifs ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-        >
-          <div className="overflow-hidden">
-            <div className="border-t border-black/[0.06] px-6 py-5">
-              <div className="text-sm font-semibold">Tarifs</div>
-              <div className="mt-2 flex justify-between text-sm">
-                <span>Coupe femme</span>
-                <span className="font-semibold">38 €</span>
-              </div>
-              <div className="mt-1 flex justify-between text-sm">
-                <span>Couleur</span>
-                <span className="font-semibold">55 €</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

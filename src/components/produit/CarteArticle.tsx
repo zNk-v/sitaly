@@ -25,7 +25,7 @@ export function CarteArticle({
       to="/blog/$slug/"
       params={{ slug: post.slug }}
       className={`group flex flex-col justify-between rounded-3xl p-6 transition sm:p-7 ${
-        sombre ? "bg-[#0d0f14] text-white hover:bg-black" : "bg-black/[0.03] hover:bg-black/[0.05]"
+        sombre ? "bg-ink text-white hover:bg-ink-deep" : "bg-paper-sunk hover:bg-paper-deep"
       } ${className}`}
     >
       {/* La grande carte laisse sa couverture animée occuper toute la hauteur libre. */}
@@ -37,11 +37,11 @@ export function CarteArticle({
         />
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
           <span
-            className={`rounded-full px-3 py-1 font-medium ${sombre ? "bg-white/10 text-[#c4b5fd]" : "bg-white text-black/70"}`}
+            className={`rounded-full px-3 py-1 font-medium ${sombre ? "bg-white/10 text-violet-on-ink" : "bg-white text-black/70"}`}
           >
             {post.category}
           </span>
-          <span className={sombre ? "text-white/50" : "text-black/45"}>{post.readingTime}</span>
+          <span className={sombre ? "text-white/50" : "text-black/60"}>{post.readingTime}</span>
         </div>
         <h3
           className={
@@ -59,7 +59,7 @@ export function CarteArticle({
         </p>
       </div>
       <div
-        className={`mt-6 flex items-center justify-between text-[13px] ${sombre ? "text-white/50" : "text-black/45"}`}
+        className={`mt-6 flex items-center justify-between text-[13px] ${sombre ? "text-white/50" : "text-black/60"}`}
       >
         <span>{formatDate(post.publishedAt)}</span>
         <span

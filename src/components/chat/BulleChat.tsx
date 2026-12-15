@@ -390,7 +390,7 @@ export default function BulleChat() {
               {emailDemande && !emailLaisse && (
                 <form
                   onSubmit={noterEmail}
-                  className="space-y-2 border-t border-black/[0.07] bg-[#f7f5fb] px-4 py-3"
+                  className="space-y-2 border-t border-black/[0.07] bg-lavande px-4 py-3"
                 >
                   <label className="block text-xs text-black/60" htmlFor="bulle-chat-email">
                     {TEXTES.demandeEmail}
@@ -403,11 +403,11 @@ export default function BulleChat() {
                       onChange={(e) => setEmail(e.target.value)}
                       autoComplete="email"
                       placeholder="vous@exemple.fr"
-                      className="min-w-0 flex-1 rounded-xl border border-black/10 bg-white px-3 py-2 text-base text-black placeholder:text-black/40 focus:border-[#7014c2]/60 focus:outline-none sm:text-sm"
+                      className="min-w-0 flex-1 rounded-xl border border-black/10 bg-white px-3 py-2 text-base text-black placeholder:text-black/40 focus:border-violet/60 focus:outline-none sm:text-sm"
                     />
                     <button
                       type="submit"
-                      className="shrink-0 rounded-xl bg-[#7014c2] px-3.5 py-2 text-sm font-medium text-white transition hover:bg-[#5d2dc4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7014c2]/40"
+                      className="shrink-0 rounded-xl bg-violet px-3.5 py-2 text-sm font-medium text-white transition hover:bg-[#5d2dc4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/40"
                     >
                       Envoyer
                     </button>
@@ -448,10 +448,10 @@ export default function BulleChat() {
                     type="button"
                     onClick={() => changerOnglet(id)}
                     aria-current={actif ? "page" : undefined}
-                    className={`relative flex flex-col items-center gap-1 pb-3 pt-2.5 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7014c2]/40 ${
+                    className={`relative flex flex-col items-center gap-1 pb-3 pt-2.5 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet/40 ${
                       actif
-                        ? "font-semibold text-[#7014c2]"
-                        : "font-medium text-black/55 hover:text-black/80"
+                        ? "font-semibold text-violet"
+                        : "font-medium text-black/60 hover:text-black/80"
                     }`}
                   >
                     <span className="relative">

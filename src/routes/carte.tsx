@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Phone } from "lucide-react";
@@ -119,7 +120,8 @@ function Carte() {
         <div className="mx-auto max-w-md px-4 pb-8">
           {/* En-tête minimal : le logo, et rien d'autre. Pas de lien. */}
           <header className="flex h-16 items-center">
-            <SitalyLogo />
+            <SitalyLogo className="logo-jour" />
+            <SitalyLogo variant="blanc" className="logo-nuit" />
           </header>
 
           <div className="mt-4 flex items-center gap-4">
@@ -253,8 +255,13 @@ function Carte() {
                   />
                   <p className="flex items-baseline gap-3">
                     <span
-                      className="font-display text-sm font-extrabold tabular-nums"
-                      style={{ color: c.encre }}
+                      className="encre-etape font-display text-sm font-extrabold tabular-nums"
+                      style={
+                        {
+                          "--encre-etape": c.encre,
+                          "--encre-etape-nuit": c.surEncre,
+                        } as CSSProperties
+                      }
                     >
                       {o.num}
                     </span>

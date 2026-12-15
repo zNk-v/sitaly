@@ -165,7 +165,7 @@ export function CartePilier({ pilier }: { pilier: Pilier }) {
   return (
     <Link
       to={pilier.chemin}
-      className={`${CARTE} group flex items-start justify-between gap-4 p-6 transition hover:bg-black/[0.05]`}
+      className={`${CARTE} group flex items-start justify-between gap-4 p-6 transition hover:bg-paper-deep`}
     >
       <span>
         <span className="block font-semibold">{pilier.ancre}</span>

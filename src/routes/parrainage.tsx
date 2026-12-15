@@ -117,7 +117,7 @@ export const Route = createFileRoute("/parrainage")({
 
 function Parrainage() {
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-12 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-4xl text-center">
@@ -148,7 +148,7 @@ function Parrainage() {
 
         <section className="px-4 pb-16 sm:px-6">
           <div className="mx-auto grid max-w-5xl gap-3 md:grid-cols-3">
-            <div className="rounded-3xl bg-[#0d0f14] p-7 text-white">
+            <div className="rounded-3xl bg-ink lueur-ink p-7 text-white">
               <div className="text-sm text-white/60">Un filleul en {IA.essentiel.nom}</div>
               <div className="titre-produit mt-3 text-5xl tabular-nums text-white">{centimes(SUR_UN_AN)}</div>
               <p className="mt-3 text-sm leading-6 text-white/70">pour vous sur un an, versés au fil de ses paiements.</p>
@@ -177,7 +177,7 @@ function Parrainage() {
             <ol className="mt-12 grid gap-4 md:grid-cols-3">
               {ETAPES.map((e, k) => (
                 <li key={e.titre} className={`${CARTE} p-7`}>
-                  <span className="titre-produit text-5xl text-[#7c3aed]">{k + 1}</span>
+                  <span className="titre-produit text-5xl text-violet">{k + 1}</span>
                   <h3 className="mt-5 text-xl font-semibold">{e.titre}</h3>
                   <p className={`mt-2 leading-7 ${TEXTE_GRIS}`}>{e.texte}</p>
                 </li>

@@ -33,7 +33,7 @@ export function Etoiles({ note, taille = "h-3.5 w-3.5" }: { note: number; taille
         <Star
           key={n}
           aria-hidden="true"
-          className={`${taille} ${n < note ? "fill-[#f5b301] text-[#f5b301]" : "text-border"}`}
+          className={`${taille} ${n < note ? "fill-etoile text-etoile" : "text-border"}`}
         />
       ))}
     </span>

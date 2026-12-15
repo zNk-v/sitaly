@@ -31,7 +31,7 @@ import { TraitsFond } from "@/components/TraitsFond";
  * encore porte « Bientôt ».
  */
 
-export const CARTE = "rounded-3xl bg-black/[0.03]";
+export const CARTE = "rounded-3xl bg-paper-sunk";
 /* Le bouton principal est violet depuis le 25/11/2026 (le violet du badge
    « −15 % », seul sur l'action) ; le nom BOUTON_NOIR reste pour ne pas
    toucher à tous les appels. Le secondaire garde son contour, en pilule. */
@@ -51,6 +51,40 @@ export const lienCreation = (activite?: string) =>
     ? `${APP_URL}/?activite=${encodeURIComponent(activite.slice(0, 600))}`
     : `${APP_URL}/creer`;
 
+/** Le mot en violet de chaque titre : un seul, celui qui porte la promesse. */
+const MOT_FORT: Record<string, string> = {
+  "Voyez Sitaly travailler": "travailler",
+  "Pensé pour toutes les activités": "toutes",
+  "Tout pour lancer votre activité en ligne": "en ligne",
+  "Votre site, et tout le reste": "tout le reste",
+  "Deux formules, un aperçu gratuit": "gratuit",
+  "Questions fréquentes": "fréquentes",
+  "Votre site, dans une minute": "une minute",
+  "Toutes les fonctions, formule par formule": "formule par formule",
+  "Un lien, et c'est parti": "c'est parti",
+  "Les pages de votre site, déjà écrites": "déjà écrites",
+  "Les outils qui vont avec": "vont avec",
+  "Un bon nom d'entreprise": "bon nom",
+  "Trois étapes, quelques minutes": "quelques minutes",
+  "Ce que chaque formule comprend": "comprend",
+  "Pour aller plus loin": "plus loin",
+  "Les mentions obligatoires d'un devis": "obligatoires",
+  "Les huit outils côte à côte": "côte à côte",
+};
+
+export function TitreFort({ titre }: { titre: string }) {
+  const mot = MOT_FORT[titre];
+  if (!mot) return <>{titre}</>;
+  const [avant, apres] = titre.split(mot);
+  return (
+    <>
+      {avant}
+      <span className="text-violet">{mot}</span>
+      {apres}
+    </>
+  );
+}
+
 export function TitreSection({
   surtitre,
   titre,
@@ -60,16 +94,15 @@ export function TitreSection({
   titre: string;
   sousTitre?: string;
 }) {
-  // Les traits du hero, derrière chaque titre de section (25/11/2026). Le côté
-  // alterne d'un titre à l'autre, sans état : il suit la longueur du titre.
   return (
-    <div className="relative isolate mx-auto max-w-3xl text-center">
-      <TraitsFond sens={titre.length % 2 ? "droite" : "gauche"} />
-      <div className="text-sm font-medium text-black/45">{surtitre}</div>
-      <h2 className="titre-produit mt-3 text-[2.15rem] sm:text-5xl lg:text-6xl">{titre}</h2>
-      {sousTitre && (
-        <p className={`mx-auto mt-5 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>{sousTitre}</p>
-      )}
+    <div className="titre-bloc">
+      <TraitsFond />
+      <div className="titre-surtitre">{surtitre}</div>
+      <h2 className="titre-produit mt-4 text-[2.35rem] sm:text-5xl lg:mt-0 lg:pt-4 lg:text-7xl">
+        <TitreFort titre={titre} />
+      </h2>
+      {/* Espace insécable : jamais de « : » seul en début de ligne. */}
+      {sousTitre && <p>{sousTitre.replace(/ ([:;?!])/g, "\u00a0$1")}</p>}
     </div>
   );
 }
@@ -93,7 +126,7 @@ export function NoteGoogle({ clair = false }: { clair?: boolean }) {
       rel="noopener noreferrer"
       className={`inline-flex items-center gap-1.5 hover:underline ${clair ? "text-white/80" : ""}`}
     >
-      <span className="inline-flex text-[#16a34a]" aria-hidden="true">
+      <span className="inline-flex text-etoile" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => (
           <Star key={i} className="h-3.5 w-3.5 fill-current" />
         ))}
@@ -232,7 +265,7 @@ export function BarreIA({
         maxLength={600}
         placeholder={exemple}
         aria-describedby={`${id}-aide`}
-        className="min-h-11 w-full bg-transparent text-[17px] text-[#09090b] outline-none placeholder:text-black/40"
+        className="min-h-11 w-full bg-transparent text-[17px] text-ink outline-none placeholder:text-black/40"
       />
       <button
         type="submit"
@@ -262,7 +295,7 @@ export function BoiteApp({ idees = true }: { idees?: boolean }) {
               key={idee}
               type="button"
               onClick={() => setActivite(idee)}
-              className={`min-h-11 items-center rounded-full bg-black/[0.04] px-3.5 py-1.5 text-sm text-black/65 transition hover:bg-black/[0.08] sm:min-h-0 ${k >= 2 ? "hidden sm:inline-flex" : "inline-flex"}`}
+              className={`min-h-11 items-center rounded-full bg-paper-deep px-3.5 py-1.5 text-sm text-black/65 transition hover:bg-paper-deep sm:min-h-0 ${k >= 2 ? "hidden sm:inline-flex" : "inline-flex"}`}
             >
               {idee}
             </button>
@@ -355,7 +388,7 @@ function MiniSite({ site }: { site: (typeof EXEMPLES)[number] }) {
         <span className="h-1.5 w-1.5 rounded-full bg-black/15" />
         <span className="h-1.5 w-1.5 rounded-full bg-black/15" />
         <span className="h-1.5 w-1.5 rounded-full bg-black/15" />
-        <span className="ml-2 truncate text-[10px] text-black/45">{site.domaine}</span>
+        <span className="ml-2 truncate text-[10px] text-black/60">{site.domaine}</span>
       </div>
       <div style={{ background: site.fond, color: site.texte }} className="px-4 pt-4 pb-6">
         <div className="flex items-center justify-between gap-2 text-[10px] font-semibold">
@@ -381,7 +414,7 @@ function MiniSite({ site }: { site: (typeof EXEMPLES)[number] }) {
         {site.services.map((s) => (
           <div
             key={s}
-            className="truncate rounded-md bg-black/[0.04] px-1.5 py-2 text-center text-[9px] font-medium text-black/70"
+            className="truncate rounded-md bg-paper-deep px-1.5 py-2 text-center text-[9px] font-medium text-black/70"
           >
             {s}
           </div>
@@ -397,7 +430,7 @@ export function BarreAdresse({ adresse }: { adresse: string }) {
     <div className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm">
       <Lock className="h-3.5 w-3.5 text-[#16a34a]" aria-hidden="true" />
       <span className="font-medium">{adresse}</span>
-      <span className="ml-auto inline-flex items-center gap-1.5 text-xs text-black/55">
+      <span className="ml-auto inline-flex items-center gap-1.5 text-xs text-black/60">
         <span className="h-2 w-2 rounded-full bg-[#16a34a]" />
         En ligne
       </span>
@@ -616,7 +649,7 @@ export function GrilleTarifs({
         <div
           role="radiogroup"
           aria-label="Période de paiement"
-          className="inline-flex rounded-full bg-black/[0.05] p-1 text-sm font-medium"
+          className="inline-flex rounded-full bg-paper-deep p-1 text-sm font-medium"
         >
           {[
             [false, "Mensuel"],
@@ -628,7 +661,7 @@ export function GrilleTarifs({
               role="radio"
               aria-checked={annuel === valeur}
               onClick={() => setAnnuel(valeur as boolean)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 transition sm:min-h-10 ${annuel === valeur ? "bg-white shadow-sm" : "text-black/55 hover:text-black/80"}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 transition sm:min-h-10 ${annuel === valeur ? "bg-white shadow-sm" : "text-black/60 hover:text-black/80"}`}
             >
               {libelle as string}
               {valeur && (
@@ -641,7 +674,7 @@ export function GrilleTarifs({
         </div>
       </div>
       {!blackFriday && (
-        <p className="mt-3 text-center text-sm font-medium text-emerald-700">
+        <p className="mt-3 text-center text-sm font-medium text-violet">
           {annuel
             ? `Vous économisez ${euros(economieAnnuelle(FORMULES[0]))} par an avec ${FORMULES[0].nom}, ${euros(economieAnnuelle(FORMULES[1]))} avec ${FORMULES[1].nom}.`
             : `À l'année, jusqu'à ${euros(Math.max(...FORMULES.map(economieAnnuelle)))} d'économie.`}
@@ -760,14 +793,14 @@ function CartePrix({
         {annuel ? (
           <>
             Facturé {euros(formule.annuel)} par an ·{" "}
-            <span className="font-semibold text-emerald-700">{euros(economieAnnuelle(formule))} économisés</span>
+            <span className="font-semibold text-violet">{euros(economieAnnuelle(formule))} économisés</span>
           </>
         ) : (
           `après ${ESSAI.jours} jours d'essai gratuit`
         )}
       </p>
       {annuel && blackFriday && (
-        <p className="mt-3 rounded-xl bg-black/[0.04] px-3 py-2 text-sm font-medium">
+        <p className="mt-3 rounded-xl bg-paper-deep px-3 py-2 text-sm font-medium">
           Black Friday : 1 an à {euros(formule.blackFriday.an)} au lieu de{" "}
           <s>{euros(formule.blackFriday.barre)}</s>, jusqu'au 30 novembre
         </p>
@@ -847,7 +880,7 @@ function SurtitreColonne({ children }: { children: string }) {
 function CartePresence() {
   const o = offre("presence");
   return (
-    <div id="presence" className="flex flex-col rounded-3xl bg-black/[0.03] p-8">
+    <div id="presence" className="flex flex-col rounded-3xl bg-paper-sunk p-8">
       <h3 className="text-lg font-semibold">{o.nom}</h3>
       <div className="mt-6 flex items-baseline gap-1">
         <span className="text-5xl font-semibold tracking-tight tabular-nums">{euros(o.mensuel ?? 0)}</span>
@@ -904,7 +937,7 @@ function CartePrixCompacte({
   const gris = sombre ? "text-white/60" : TEXTE_GRIS;
   return (
     <div
-      className={`flex flex-col rounded-3xl p-8 sm:p-10 ${sombre ? "bg-[#0d0f14] text-white" : "bg-white ring-1 ring-black/[0.08]"}`}
+      className={`flex flex-col rounded-3xl p-8 sm:p-10 ${sombre ? "bg-ink lueur-ink text-white" : "bg-white ring-1 ring-black/[0.08]"}`}
     >
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xl font-semibold">{nom}</h3>
@@ -928,7 +961,7 @@ function CartePrixCompacte({
       </p>
       {annuel && blackFriday && (
         <p
-          className={`mt-3 rounded-xl px-3 py-2 text-sm font-medium ${sombre ? "bg-white/10" : "bg-black/[0.04]"}`}
+          className={`mt-3 rounded-xl px-3 py-2 text-sm font-medium ${sombre ? "bg-white/10" : "bg-paper-deep"}`}
         >
           Black Friday : 1 an à {euros(formule.blackFriday.an)} au lieu de{" "}
           <s>{euros(formule.blackFriday.barre)}</s>, jusqu'au 30 novembre
@@ -957,11 +990,11 @@ function CartePrixCompacte({
                 aria-hidden="true"
               />
             )}
-            <span className={f.bientot ? (sombre ? "text-white/50" : "text-black/50") : ""}>
+            <span className={f.bientot ? (sombre ? "text-white/50" : "text-black/60") : ""}>
               {f.titre}
               {f.bientot && (
                 <span
-                  className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-medium ${sombre ? "bg-white/10 text-white/60" : "bg-black/[0.05] text-black/55"}`}
+                  className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-medium ${sombre ? "bg-white/10 text-white/60" : "bg-paper-deep text-black/60"}`}
                 >
                   Bientôt
                 </span>
@@ -1038,7 +1071,7 @@ export function PassageEssentiel() {
         </a>
       </div>
 
-      <div className="flex flex-col rounded-3xl bg-[#0d0f14] p-8 text-white sm:p-10">
+      <div className="flex flex-col rounded-3xl bg-ink lueur-ink p-8 text-white sm:p-10">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <h3 className="text-lg font-semibold">{IA.essentiel.nom}</h3>
           <span className="text-sm text-white/60">{PHRASE_ESSAI}, sans engagement</span>
@@ -1220,7 +1253,7 @@ function CelluleValeur({ v }: { v: Valeur }) {
     );
   if (typeof v === "string") return <span className="text-[15px] font-medium">{v}</span>;
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-2.5 py-0.5 text-xs font-medium text-black/55">
+    <span className="inline-flex items-center gap-1 rounded-full bg-paper-deep px-2.5 py-0.5 text-xs font-medium text-black/60">
       <Clock className="h-3 w-3" aria-hidden="true" />
       {v.bientot}
     </span>
@@ -1242,7 +1275,7 @@ export function TableauFormules() {
               {NOMS_COMPARES.map((nom, k) => (
                 <th key={nom} scope="col" className="px-3 pb-6 text-center font-normal">
                   <div
-                    className={`rounded-3xl p-5 ${k === 0 ? "bg-[#0d0f14] text-white" : "bg-black/[0.03]"}`}
+                    className={`rounded-3xl p-5 ${k === 0 ? "bg-ink lueur-ink text-white" : "bg-paper-sunk"}`}
                   >
                     <div className="text-lg font-semibold">{nom}</div>
                     <div className={`mt-1 text-sm ${k === 0 ? "text-white/60" : TEXTE_GRIS}`}>
@@ -1266,7 +1299,7 @@ export function TableauFormules() {
                 <th
                   colSpan={3}
                   scope="colgroup"
-                  className="pt-8 pb-3 text-sm font-semibold text-black/45"
+                  className="pt-8 pb-3 text-sm font-semibold text-black/60"
                 >
                   {g.titre}
                 </th>
@@ -1280,7 +1313,7 @@ export function TableauFormules() {
                   {l.valeurs.map((v, k) => (
                     <td
                       key={k}
-                      className={`px-3 py-4 text-center align-top ${k === 0 ? "bg-black/[0.02]" : ""}`}
+                      className={`px-3 py-4 text-center align-top ${k === 0 ? "bg-paper-sunk" : ""}`}
                     >
                       <CelluleValeur v={v} />
                     </td>
@@ -1297,7 +1330,7 @@ export function TableauFormules() {
         <div
           role="tablist"
           aria-label="Formule à comparer"
-          className="sticky top-[calc(var(--entete-hauteur)+0.5rem)] z-10 grid grid-cols-2 rounded-full bg-black/[0.05] p-1 text-sm font-medium backdrop-blur"
+          className="sticky top-[calc(var(--entete-hauteur)+0.5rem)] z-10 grid grid-cols-2 rounded-full bg-paper-deep p-1 text-sm font-medium backdrop-blur"
         >
           {NOMS_COMPARES.map((nom, k) => (
             <button
@@ -1306,7 +1339,7 @@ export function TableauFormules() {
               role="tab"
               aria-selected={choix === k}
               onClick={() => setChoix(k)}
-              className={`min-h-11 rounded-full transition sm:min-h-10 ${choix === k ? "bg-white shadow-sm" : "text-black/55"}`}
+              className={`min-h-11 rounded-full transition sm:min-h-10 ${choix === k ? "bg-white shadow-sm" : "text-black/60"}`}
             >
               {nom}
             </button>
@@ -1315,7 +1348,7 @@ export function TableauFormules() {
         <p className={`mt-4 text-center text-sm ${TEXTE_GRIS}`}>{PRIX_COMPARES[choix]}</p>
         {GROUPES_COMPARES.map((g) => (
           <div key={g.titre} className="mt-6">
-            <div className="text-sm font-semibold text-black/45">{g.titre}</div>
+            <div className="text-sm font-semibold text-black/60">{g.titre}</div>
             <ul className="mt-2">
               {g.lignes.map((l) => (
                 <li
@@ -1356,7 +1389,7 @@ export function Faq() {
   return (
     <div className="space-y-3">
       {FAQ_PRODUIT.map((f) => (
-        <details key={f.q} className="group rounded-2xl bg-black/[0.03]">
+        <details key={f.q} className="group rounded-2xl bg-paper-sunk">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-left font-medium marker:content-none">
             {f.q}
             <span

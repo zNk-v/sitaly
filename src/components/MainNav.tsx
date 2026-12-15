@@ -222,7 +222,7 @@ export function MainNav() {
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-0 h-9 -translate-y-1/2 rounded-full bg-black/[0.05] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="pointer-events-none absolute top-1/2 left-0 h-9 -translate-y-1/2 rounded-full bg-paper-deep transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{
           transform: `translateX(${pastille.x}px)`,
           width: pastille.largeur,

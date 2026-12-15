@@ -8,22 +8,16 @@ import {
   FAQ_PRODUIT,
   GrilleTarifs,
   TEXTE_GRIS,
+  TitreFort,
   TitreSection,
 } from "@/components/produit/Produit";
-import {
-  BarreCollante,
-  Carrousel,
-  Conversation,
-  Familles,
-  FamillesMosaique,
-  GrilleFonctions,
-  GrilleFonctionsBento,
-} from "@/components/produit/Vitrine";
+import { BarreCollante, Carrousel, Familles, FamillesMosaique } from "@/components/produit/Vitrine";
+import { SceneImmersive } from "@/components/produit/SceneImmersive";
 import { FilmLancement, GrilleActivite } from "@/components/produit/Activite";
 import { ESSAI, offresStructurees } from "@/data/offres";
 import { HeroComposer } from "@/components/accueil/HeroComposer";
 import { SCRIPT_METIER } from "@/data/metiers-annonce";
-import { RetouchesDemo } from "@/components/produit/RetouchesDemo";
+import { SceneRetouches } from "@/components/produit/SceneRetouches";
 import { PanneauEffets, useEffets } from "@/components/accueil/EffetsAccueil";
 import { TraitsFond } from "@/components/TraitsFond";
 import { EncartFranceNum } from "@/components/FranceNum";
@@ -116,7 +110,7 @@ function Accueil() {
   // Les effets du 25/11/2026 : en local, un panneau les allume un par un.
   const [effets, changerEffets] = useEffets();
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="min-h-screen bg-white text-ink">
       <SiteHeader accueil />
       <div id="top" className="pt-[var(--entete-hauteur)]">
         <PanneauEffets effets={effets} changer={changerEffets} />
@@ -154,38 +148,22 @@ function Accueil() {
           </div>
         </section>
 
-        <section id="fonctionnalites" className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-28">
-          <div className="mx-auto max-w-6xl">
+        {/* La scène plein écran touche la section noire des retouches : sa photo y fond. */}
+        <section id="fonctionnalites" className="scroll-mt-28 pt-12 sm:pt-28">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <TitreSection
               surtitre="Fonctionnalités"
               titre="Tout pour lancer votre activité en ligne"
-              sousTitre="Un site complet, vos demandes de contact, Google, vos photos : l'IA s'occupe du travail."
+              sousTitre="Suivez l'Atelier Sauge, un peintre imaginé pour l'exemple, de sa première phrase à ses premières demandes."
             />
-            <div className="mt-8 sm:mt-14">
-              {effets.bento ? <GrilleFonctionsBento /> : <GrilleFonctions />}
-            </div>
+          </div>
+          <div className="mt-8 sm:mt-14">
+            <SceneImmersive />
           </div>
         </section>
 
-        <section
-          id="retouches"
-          className="scroll-mt-28 bg-[#0d0f14] px-4 py-12 text-white sm:px-6 sm:py-28"
-        >
-          <div className="mx-auto max-w-6xl">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="text-sm font-medium text-white/50">Retouches</div>
-              <h2 className="titre-produit mt-3 text-[2.15rem] text-white sm:text-5xl lg:text-6xl">
-                Votre site change quand vous lui parlez
-              </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-lg leading-7 text-white/60">
-                Écrivez ce que vous voulez, comme à une personne. L'IA modifie votre site en
-                quelques secondes, et un clic annule.
-              </p>
-            </div>
-            <div className="mt-8 sm:mt-14">
-              {effets.retouches ? <RetouchesDemo /> : <Conversation />}
-            </div>
-          </div>
+        <section id="retouches" className="bg-ink text-white">
+          <SceneRetouches />
         </section>
 
         <section id="activite" className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-28">
@@ -229,10 +207,10 @@ function Accueil() {
         </section>
 
         <section className="relative isolate overflow-x-clip px-4 pt-10 pb-32 sm:px-6">
-          <TraitsFond sens="droite" />
+          <TraitsFond />
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">
-              Votre site, dans une minute
+              <TitreFort titre="Votre site, dans une minute" />
             </h2>
             <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Décrivez votre activité en une phrase. L'aperçu est gratuit.

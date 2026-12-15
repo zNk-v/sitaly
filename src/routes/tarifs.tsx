@@ -88,7 +88,7 @@ export const Route = createFileRoute("/tarifs")({
 
 function Tarifs() {
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-14 sm:px-6 sm:pt-24 sm:pb-32">
           <div className="mx-auto max-w-4xl text-center">

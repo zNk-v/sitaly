@@ -76,7 +76,7 @@ export function EncartFranceNum() {
           <LogoFranceNum className="h-24 w-auto sm:h-28" />
         </LienFranceNum>
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-[#09090b] sm:text-2xl">
+          <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
             Sitaly est Activateur France Num
           </h2>
           <p className="mt-2 text-base leading-relaxed text-black/60">
@@ -87,7 +87,7 @@ export function EncartFranceNum() {
           <Link
             to="/blog/$slug/"
             params={{ slug: "sitaly-activateur-france-num" }}
-            className="mt-3 inline-flex min-h-11 items-center text-base font-semibold text-[#09090b] underline-offset-4 hover:underline sm:min-h-0"
+            className="mt-3 inline-flex min-h-11 items-center text-base font-semibold text-ink underline-offset-4 hover:underline sm:min-h-0"
           >
             Ce que ça veut dire pour vous
           </Link>

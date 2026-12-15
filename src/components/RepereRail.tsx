@@ -76,7 +76,7 @@ export function RepereRail({
           />
         ))}
       </span>
-      <span className="text-xs font-medium text-black/45 tabular-nums">
+      <span className="text-xs font-medium text-black/60 tabular-nums">
         {index + 1}/{total}
       </span>
     </div>

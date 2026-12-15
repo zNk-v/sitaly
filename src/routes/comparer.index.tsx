@@ -75,7 +75,7 @@ function Vers({ id, children }: { id: string; children: ReactNode }) {
     <Link
       to="/comparer/$id/"
       params={{ id }}
-      className="font-semibold text-[#09090b] underline underline-offset-2"
+      className="font-semibold text-ink underline underline-offset-2"
     >
       {children}
     </Link>
@@ -84,7 +84,7 @@ function Vers({ id, children }: { id: string; children: ReactNode }) {
 
 function Comparer() {
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -101,7 +101,7 @@ function Comparer() {
 
         <section className="px-4 pb-16 sm:px-6">
           <div className={`mx-auto max-w-3xl space-y-5 text-lg leading-8 ${TEXTE_GRIS}`}>
-            <h2 className="titre-produit text-3xl text-[#09090b] sm:text-4xl">
+            <h2 className="titre-produit text-3xl text-ink sm:text-4xl">
               Comment choisir l'outil de votre site
             </h2>
             <p>
@@ -158,7 +158,7 @@ function Comparer() {
                 key={c.id}
                 to="/comparer/$id/"
                 params={{ id: c.id }}
-                className="group flex flex-col justify-between rounded-3xl bg-black/[0.03] p-7 transition hover:bg-black/[0.05]"
+                className="group flex flex-col justify-between rounded-3xl bg-paper-sunk p-7 transition hover:bg-paper-deep"
               >
                 <div>
                   <div className={`text-sm ${TEXTE_GRIS}`}>Comparatif</div>

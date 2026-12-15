@@ -62,7 +62,7 @@ function Carte({ p, ouverte }: { p: OffrePartenaire; ouverte: boolean }) {
       />
       <p className={`mt-4 ${TEXTE_GRIS}`}>{p.description}</p>
       {ouverte && p.avantage && (
-        <p className="mt-4 w-fit rounded-full bg-[#0d0f14] px-3 py-1 text-sm font-semibold text-white">
+        <p className="mt-4 w-fit rounded-full bg-ink px-3 py-1 text-sm font-semibold text-white">
           {p.avantage}
         </p>
       )}
@@ -73,7 +73,7 @@ function Carte({ p, ouverte }: { p: OffrePartenaire; ouverte: boolean }) {
         </span>
       ) : (
         <span className="mt-auto pt-6">
-          <span className="rounded-full bg-black/[0.06] px-2.5 py-1 text-xs font-medium">
+          <span className="rounded-full bg-paper-deep px-2.5 py-1 text-xs font-medium">
             Bientôt
           </span>
         </span>
@@ -84,7 +84,7 @@ function Carte({ p, ouverte }: { p: OffrePartenaire; ouverte: boolean }) {
 
 function Partenaires() {
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -110,7 +110,7 @@ function Partenaires() {
                       href={p.lien}
                       target="_blank"
                       rel="sponsored noopener"
-                      className={`${CARTE} group flex flex-col p-6 transition hover:bg-black/[0.05]`}
+                      className={`${CARTE} group flex flex-col p-6 transition hover:bg-paper-deep`}
                     >
                       <Carte p={p} ouverte />
                     </a>

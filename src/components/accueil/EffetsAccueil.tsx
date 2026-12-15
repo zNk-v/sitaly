@@ -18,11 +18,9 @@ export type Effets = {
   mot: boolean;
   ile: boolean;
   chiffres: boolean;
-  bento: boolean;
   agents: boolean;
   prix: boolean;
   familles: boolean;
-  retouches: boolean;
   tarifs: boolean;
 };
 
@@ -32,11 +30,9 @@ export const EFFETS_EN_LIGNE: Effets = {
   ile: true,
   chiffres: true,
   // Sections, validées par Teddy le 25/11/2026.
-  bento: true,
   agents: true,
   prix: true,
   familles: true,
-  retouches: true,
   // Tarifs compacts, validés par Teddy le 25/11/2026.
   tarifs: true,
 };
@@ -44,12 +40,10 @@ export const EFFETS_EN_LIGNE: Effets = {
 /** En local, tout est allumé tant qu'on n'a rien décoché. */
 const TOUT_ALLUME: Effets = {
   familles: true,
-  retouches: true,
   tarifs: true,
   mot: true,
   ile: true,
   chiffres: true,
-  bento: true,
   agents: true,
   prix: true,
 };
@@ -88,11 +82,9 @@ export function PanneauEffets({
   const lignes: [keyof Effets, string][] = [
     ["mot", "1. Métier qui change dans le titre"],
     ["ile", "2. Notifications en direct"],
-    ["bento", "4. Fonctionnalités en bento"],
     ["agents", "5. Agents IA en direct"],
     ["prix", "6. Prix qui glisse (tarifs)"],
     ["familles", "7. Activités en mosaïque photo"],
-    ["retouches", "8. Démo Retouches spectaculaire"],
     ["tarifs", "9. Tarifs compacts, Essentiel en sombre"],
   ];
   return (
@@ -165,7 +157,7 @@ function MotTournant({ suffixe = "" }: { suffixe?: string }) {
           className={`mot-tournant absolute top-0 left-0 whitespace-nowrap text-violet ${i === k ? "mot-tournant--la" : i === avant ? "mot-tournant--part" : ""}`}
         >
           {m}
-          <span className="text-[#09090b]">{suffixe}</span>
+          <span className="text-ink">{suffixe}</span>
         </span>
       ))}
     </span>
@@ -253,7 +245,7 @@ export function IleDynamique() {
   return (
     <div className="ile-accueil mb-7 flex justify-center" aria-hidden="true">
       <div
-        className="ile-dynamique flex h-11 items-center overflow-hidden rounded-full bg-[#09090b] text-white"
+        className="ile-dynamique flex h-11 items-center overflow-hidden rounded-full bg-ink text-white"
         style={{ width: ouverte ? (largeur ?? undefined) : 132 }}
       >
         <div
@@ -347,7 +339,7 @@ export function ChiffresQuiComptent() {
       <dl className="mx-auto grid max-w-3xl grid-cols-3 gap-4 text-center">
         {chiffres.map((c) => (
           <div key={c.legende} className="flex flex-col-reverse">
-            <dt className="mt-1.5 text-[13px] leading-snug text-black/55 sm:text-sm">
+            <dt className="mt-1.5 text-[13px] leading-snug text-black/60 sm:text-sm">
               {c.legende}
             </dt>
             <dd className="titre-produit text-3xl sm:text-5xl">{c.valeur}</dd>

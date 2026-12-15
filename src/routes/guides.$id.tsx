@@ -87,7 +87,7 @@ function PageGuide() {
   const autres = GUIDES.filter((x) => x.id !== g.id).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-6 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-5xl">
@@ -125,7 +125,7 @@ function PageGuide() {
                 className="grid scroll-mt-24 items-start gap-6 md:grid-cols-[1fr_1.45fr] md:gap-10"
               >
                 <div className="md:sticky md:top-24">
-                  <span className="inline-grid h-9 w-9 place-items-center rounded-full bg-black text-sm font-bold text-white">
+                  <span className="inline-grid h-9 w-9 place-items-center rounded-full bg-violet text-sm font-bold text-white">
                     {k + 1}
                   </span>
                   <h2 className="mt-4 text-2xl font-semibold tracking-tight">{e.titre}</h2>
@@ -140,9 +140,9 @@ function PageGuide() {
         </section>
 
         <section className="px-4 py-16 sm:px-6">
-          <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 rounded-3xl bg-[#0d0f14] p-8 text-white sm:flex-row sm:items-center sm:p-10">
+          <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 rounded-3xl bg-ink lueur-ink p-8 text-white sm:flex-row sm:items-center sm:p-10">
             <div>
-              <h2 className="titre-produit text-3xl sm:text-4xl">À vous de jouer</h2>
+              <h2 className="titre-produit text-3xl text-white sm:text-4xl">À vous de jouer</h2>
               <p className="mt-2 text-white/70">
                 Votre site en une minute, puis tout le reste dans la même application.
               </p>
@@ -165,7 +165,7 @@ function PageGuide() {
                   key={x.id}
                   to="/guides/$id/"
                   params={{ id: x.id }}
-                  className="group flex items-start justify-between gap-3 rounded-3xl bg-black/[0.03] p-5 transition hover:bg-black/[0.05]"
+                  className="group flex items-start justify-between gap-3 rounded-3xl bg-paper-sunk p-5 transition hover:bg-paper-deep"
                 >
                   <span>
                     <span className="block font-semibold">{x.titre}</span>

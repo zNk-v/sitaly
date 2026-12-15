@@ -94,10 +94,10 @@ export function Fil({
                 {dernierDeSuite && (ted ? <AvatarTed taille={28} /> : <AvatarSitaly taille={28} />)}
               </span>
               <div className="min-w-0 max-w-[82%]">
-                {ted && <p className="mb-1 text-xs font-medium text-[#7014c2]">Ted, Sitaly</p>}
+                {ted && <p className="mb-1 text-xs font-medium text-violet">Ted, Sitaly</p>}
                 <p
                   className={`whitespace-pre-wrap rounded-[20px] rounded-bl-md px-3.5 py-2.5 text-sm leading-relaxed text-black/85 ${
-                    ted ? "bg-violet-50 ring-1 ring-violet-200" : "bg-[#f3f0f9]"
+                    ted ? "bg-lavande ring-1 ring-violet/30" : "bg-lavande"
                   }`}
                 >
                   {l.texte}
@@ -106,7 +106,7 @@ export function Fil({
                   <button
                     type="button"
                     onClick={surParlerATed}
-                    className={`mt-2 inline-flex min-h-10 items-center gap-2 rounded-full py-1 pl-1 pr-4 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7014c2]/40 ${DEGRADE}`}
+                    className={`mt-2 inline-flex min-h-10 items-center gap-2 rounded-full py-1 pl-1 pr-4 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/40 ${DEGRADE}`}
                   >
                     <AvatarTed taille={30} />
                     Parler à Ted
@@ -120,11 +120,11 @@ export function Fil({
         {attente && (
           <div className="flex items-end gap-2" aria-label="Sitaly écrit">
             <AvatarSitaly taille={28} />
-            <span className="flex gap-1 rounded-[20px] rounded-bl-md bg-[#f3f0f9] px-4 py-3.5">
+            <span className="flex gap-1 rounded-[20px] rounded-bl-md bg-lavande px-4 py-3.5">
               {[0, 150, 300].map((d) => (
                 <span
                   key={d}
-                  className="h-1.5 w-1.5 rounded-full bg-[#7014c2]/50 motion-safe:animate-bounce"
+                  className="h-1.5 w-1.5 rounded-full bg-violet/50 motion-safe:animate-bounce"
                   style={{ animationDelay: `${d}ms` }}
                 />
               ))}
@@ -140,7 +140,7 @@ export function Fil({
                 type="button"
                 onClick={() => envoyer(q)}
                 disabled={desactive}
-                className="rounded-full border border-[#7014c2]/30 bg-white px-3.5 py-2 text-left text-sm font-medium text-[#5d2dc4] transition hover:border-[#7014c2]/60 hover:bg-[#f7f5fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7014c2]/30 disabled:opacity-50"
+                className="rounded-full border border-violet/30 bg-white px-3.5 py-2 text-left text-sm font-medium text-violet transition hover:border-violet/60 hover:bg-lavande focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/30 disabled:opacity-50"
               >
                 {q}
               </button>
@@ -151,7 +151,7 @@ export function Fil({
       </div>
 
       <form onSubmit={soumettre} className="border-t border-black/[0.06] bg-white p-3">
-        <div className="flex items-center gap-2 rounded-2xl border border-black/10 bg-white py-1 pl-3.5 pr-1 transition focus-within:border-[#7014c2]/50 focus-within:ring-2 focus-within:ring-[#7014c2]/15">
+        <div className="flex items-center gap-2 rounded-2xl border border-black/10 bg-white py-1 pl-3.5 pr-1 transition focus-within:border-violet/50 focus-within:ring-2 focus-within:ring-violet/15">
           <label className="min-w-0 flex-1">
             <span className="sr-only">Votre question</span>
             <input
@@ -170,7 +170,7 @@ export function Fil({
             type="submit"
             aria-label="Envoyer la question"
             disabled={attente || desactive || !texte.trim()}
-            className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7014c2]/40 disabled:opacity-30 ${DEGRADE}`}
+            className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/40 disabled:opacity-30 ${DEGRADE}`}
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </button>

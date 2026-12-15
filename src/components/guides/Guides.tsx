@@ -58,7 +58,7 @@ export function ExtraitGuide({ guide, etape }: { guide: Guide; etape: number }) 
       width={1120}
       height={700}
       aria-label={`${guide.titre}, étape ${etape + 1} : ${guide.etapes[etape].titre}`}
-      className="aspect-[1120/700] h-auto w-full rounded-2xl border border-black/10 bg-black/[0.03]"
+      className="aspect-[1120/700] h-auto w-full rounded-2xl border border-black/10 bg-paper-sunk"
     />
   );
 }

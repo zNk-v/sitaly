@@ -13,13 +13,19 @@ import { ArrowRight } from "lucide-react";
  * --bouton-collant donne sa hauteur, comme --bandeau-cookies donne celle du
  * bandeau des cookies (16 novembre 2026, SITA-22).
  */
+let demandeurs = 0;
+
 export function useBoutonCollant(montre: boolean) {
   useEffect(() => {
+    if (!montre) return;
+    // Deux barres peuvent se croiser (accueil) : la place n'est rendue que
+    // lorsque la dernière s'en va.
+    demandeurs += 1;
     const racine = document.documentElement;
-    if (montre) racine.style.setProperty("--bouton-collant", "4rem");
-    else racine.style.removeProperty("--bouton-collant");
+    racine.style.setProperty("--bouton-collant", "4rem");
     return () => {
-      racine.style.removeProperty("--bouton-collant");
+      demandeurs -= 1;
+      if (demandeurs === 0) racine.style.removeProperty("--bouton-collant");
     };
   }, [montre]);
 }
@@ -43,7 +49,7 @@ export function BoutonCollant({ libelle, href }: { libelle: string; href: string
       <a
         href={href}
         tabIndex={montre ? 0 : -1}
-        className="inline-flex min-h-12 w-full max-w-sm items-center justify-center gap-2 rounded-full bg-black/90 px-6 text-base font-medium text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.45)] backdrop-blur hover:bg-black"
+        className="inline-flex min-h-12 w-full max-w-sm items-center justify-center gap-2 rounded-full bg-violet px-6 text-base font-medium text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.45)] backdrop-blur hover:bg-ink-deep"
       >
         {libelle} <ArrowRight className="h-4 w-4" />
       </a>

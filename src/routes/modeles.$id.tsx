@@ -69,7 +69,7 @@ function BarreModele({ lien, bouton }: { lien: string; bouton: string }) {
       <a
         href={lien}
         tabIndex={montre ? 0 : -1}
-        className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-black/90 px-5 text-[15px] font-medium text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.45)] backdrop-blur"
+        className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-violet px-5 text-[15px] font-medium text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.45)] backdrop-blur"
       >
         {bouton}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -258,7 +258,7 @@ function PageModele() {
   const bouton = renfort?.bouton ?? (metier.phrase ? "Utiliser ce modèle" : "Créer mon site");
 
   return (
-    <div className="min-h-screen bg-white text-[#09090b]">
+    <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-16 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-6xl">
@@ -550,7 +550,7 @@ function PageModele() {
                       key={p.id}
                       to="/produits/$id/"
                       params={{ id: p.id }}
-                      className={`${CARTE} group flex flex-col p-6 transition hover:bg-black/[0.05]`}
+                      className={`${CARTE} group flex flex-col p-6 transition hover:bg-paper-deep`}
                     >
                       <div className="text-lg font-semibold">{p.nom}</div>
                       <p className={`mt-1 ${TEXTE_GRIS}`}>{p.menuDesc}</p>
@@ -613,7 +613,7 @@ function PageModele() {
                 <ArticlesALire
                   slugs={guidesDuMetier(modele.id)}
                   titre=""
-                  classeCarte="rounded-3xl bg-black/[0.03] p-6 transition hover:bg-black/[0.05]"
+                  classeCarte="rounded-3xl bg-paper-sunk p-6 transition hover:bg-paper-deep"
                   classeLien="text-black"
                 />
               </div>
@@ -643,7 +643,7 @@ function PageModele() {
                     key={m.id}
                     to="/modeles/$id/"
                     params={{ id: m.id }}
-                    className="group overflow-hidden rounded-3xl bg-black/[0.03] transition hover:bg-black/[0.05]"
+                    className="group overflow-hidden rounded-3xl bg-paper-sunk transition hover:bg-paper-deep"
                   >
                     <img
                       src={photo(m.id, 768)}

@@ -60,6 +60,13 @@
   --color-red-acquisition: var(--red-acquisition);
   --color-signal: var(--signal);
   --color-signal-ink: var(--signal-ink);
+  --color-paper-deep: var(--paper-deep);
+  --color-etoile: var(--etoile);
+  --color-lavande: var(--lavande);
+  --color-obtenu: var(--obtenu);
+  --color-obtenu-fond: var(--obtenu-fond);
+  --color-alerte: var(--alerte);
+  --color-alerte-fond: var(--alerte-fond);
 
   --shadow-soft: 0 1px 2px oklch(0.2 0.04 302 / 0.04), 0 4px 16px oklch(0.2 0.04 302 / 0.06);
   --shadow-elevated: 0 10px 30px -10px oklch(0.25 0.08 302 / 0.18);
@@ -74,9 +81,25 @@
      et l'encre, violet profond. Le lavande froid est écarté : c'est la signature
      de Linov. Aucune teinte du site ne descend sous 300, le bleu leur appartient. */
   --paper: oklch(0.985 0.004 85);
-  --paper-sunk: oklch(0.965 0.008 302);
-  --ink: oklch(0.165 0.045 302);
-  --ink-deep: oklch(0.115 0.032 302);
+  --paper-sunk: #f5f5f6;
+  /* Un cran sous le papier creusé : survol des cartes, cases d'un planning.
+     Remplace les gris neutres bg-black/[0.04 à 0.08] (15/12/2026). */
+  --paper-deep: #ebebed;
+  /* Les étoiles d'avis, partout la même : elles étaient vertes, orange ou
+     jaunes selon la section (15/12/2026). */
+  --etoile: #f5a623;
+  /* Fond d'une bulle ou d'une ligne Sitaly, état obtenu, état urgent : des
+     jetons, pour qu'ils suivent le mode nuit (15/12/2026). */
+  --lavande: #f5f3ff;
+  --obtenu: #15803d;
+  --obtenu-fond: #dcfce7;
+  --alerte: #b91c1c;
+  --alerte-fond: #fee2e2;
+  --ink: #141415;
+  --ink-deep: #0a0a0b;
+  /* L'encre quand elle trace ou écrit (filets, contours, pictogrammes) :
+     --ink reste un fond sombre la nuit, --trait s'éclaircit. */
+  --trait: var(--ink);
 
   /* Triade bleu / violet / rose. Le violet et le rose sont ceux du logo ;
      le bleu les prolonge d'un cran. Toutes les valeurs de section, de titre
@@ -170,18 +193,18 @@
 
   /* ---- Tokens sémantiques shadcn, câblés sur le socle ---- */
   --background: var(--paper);
-  --foreground: oklch(0.2 0.045 302);
+  --foreground: var(--ink);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.045 302);
+  --card-foreground: var(--ink);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.045 302);
+  --popover-foreground: var(--ink);
   /* Surfaces sombres : sections encre, pied de page. */
   --primary: var(--ink);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: var(--paper-sunk);
   --secondary-foreground: var(--brand-ink);
   --muted: var(--paper-sunk);
-  --muted-foreground: oklch(0.48 0.03 302);
+  --muted-foreground: #5f5f64;
   /* Accent d'action : le bleu de la triade, 6.2:1 avec le blanc de son
      libellé. Le violet et le rose restent à l'ornement et au texte. */
   --accent: var(--blue);
@@ -190,8 +213,8 @@
   --success-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.6 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.92 0.008 302);
-  --input: oklch(0.92 0.008 302);
+  --border: #e4e4e7;
+  --input: #e4e4e7;
   --ring: var(--blue);
 
   /* Le dégradé de marque va du violet au rose, jamais vers le bleu.
@@ -215,7 +238,7 @@
     radial-gradient(ellipse 65% 50% at 52% -8%, oklch(0.55 0.22 300 / 0.16), transparent 60%),
     radial-gradient(ellipse 60% 45% at 90% 2%, oklch(0.62 0.2 22 / 0.16), transparent 60%),
     linear-gradient(180deg, oklch(0.975 0.012 300), var(--paper) 58%);
-  --gradient-primary: linear-gradient(135deg, var(--ink), oklch(0.28 0.1 305));
+  --gradient-primary: linear-gradient(135deg, var(--ink), #2c2c2f);
   --gradient-accent: var(--gradient-brand);
 }
 
@@ -420,7 +443,7 @@ body {
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
-  color: oklab(0 0 0 / 0.88);
+  color: var(--titre, oklab(0 0 0 / 0.88));
   text-wrap: balance;
 }
 
@@ -894,7 +917,7 @@ body {
       letter-spacing: -0.02em;
       line-height: normal;
       white-space: nowrap;
-      color: var(--ink);
+      color: var(--trait);
       /* Origine et échelle posées par ZoomIntro, d'après la mesure du « t ».
          Pas de `will-change` : Chrome figerait la trame à l'échelle 1 et les
          lettres agrandies 30 fois seraient floues. */
@@ -1056,12 +1079,12 @@ body {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: color-mix(in oklab, var(--paper) 82%, transparent);
+  background: color-mix(in oklab, #ffffff 92%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
   box-shadow:
     0 1px 2px oklch(0.2 0.03 300 / 0.05),
     0 12px 30px -18px oklch(0.2 0.03 300 / 0.5);
-  border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--trait) 8%, transparent);
 }
 
 /* Là où la timeline existe, la pastille s'efface en haut de page : le champ du
@@ -1276,7 +1299,7 @@ body {
   font-weight: 600;
   color: var(--foreground);
   background: var(--paper);
-  border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--trait) 14%, transparent);
   transition:
     border-color 0.25s ease,
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1284,7 +1307,7 @@ body {
 }
 @media (hover: hover) {
   .bouton-secondaire:hover {
-    border-color: color-mix(in oklab, var(--ink) 30%, transparent);
+    border-color: color-mix(in oklab, var(--trait) 30%, transparent);
     transform: translateY(-2px);
     box-shadow: 0 10px 22px -14px oklch(0.2 0.05 300 / 0.6);
   }
@@ -1293,7 +1316,7 @@ body {
   transform: translateY(0);
 }
 .bouton-secondaire:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--trait);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1320,7 +1343,7 @@ body {
   transform: translateY(0);
 }
 .bouton:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--trait);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1364,7 +1387,7 @@ body {
 /* Le losange suit le fond, plus le texte : sur papier, une réserve blanche
    serait invisible. */
 .ruban .defile-losange {
-  background: color-mix(in oklab, var(--ink) 28%, transparent);
+  background: color-mix(in oklab, var(--trait) 28%, transparent);
 }
 
 .defile-piste {
@@ -2006,7 +2029,7 @@ body {
   inset: 0;
 }
 .carte-article:focus-within {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--trait);
   outline-offset: 3px;
 }
 .carte-article-lien:focus-visible {
@@ -2062,7 +2085,7 @@ body {
   }
 }
 .puce-rubrique:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--trait);
   outline-offset: 2px;
 }
 
@@ -2195,15 +2218,15 @@ body.menu-ouvert .logo-nuit {
 /* Les menus déroulants du bureau : pictogrammes neutres, qui passent à l'encre
    au survol de leur ligne (25/11/2026, à la place des carrés violets). */
 .menu-neutre .pastille-famille {
-  background: color-mix(in oklab, var(--ink) 5%, transparent);
-  color: color-mix(in oklab, var(--ink) 75%, transparent);
+  background: color-mix(in oklab, var(--trait) 5%, transparent);
+  color: color-mix(in oklab, var(--trait) 75%, transparent);
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
 }
 .menu-neutre a:hover .pastille-famille,
 .menu-neutre a:focus-visible .pastille-famille {
-  background: var(--ink);
+  background: var(--trait);
   color: var(--paper);
 }
 
@@ -2256,7 +2279,7 @@ body.menu-ouvert .logo-nuit {
 .frise-rail {
   top: calc(var(--pastille) / 2);
   bottom: calc(var(--pastille) / 2);
-  background: color-mix(in oklab, var(--ink) 14%, transparent);
+  background: color-mix(in oklab, var(--trait) 14%, transparent);
 }
 .frise-faisceau {
   top: calc(var(--pastille) / 2);
@@ -2292,7 +2315,7 @@ body.menu-ouvert .logo-nuit {
   height: var(--pastille);
   border-radius: 999px;
   background: var(--paper);
-  border: 2px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  border: 2px solid color-mix(in oklab, var(--trait) 14%, transparent);
 }
 .frise-pastille-fond,
 .frise-pastille-halo {
@@ -2356,7 +2379,7 @@ body.menu-ouvert .logo-nuit {
    sombre dans son propre fond et paraît barrée de gris. */
 body.menu-ouvert .entete-plaque::before {
   /* Menu mobile ouvert : la pastille se fond dans le menu sombre. */
-  background: #0d0f14;
+  background: var(--ink);
   border-color: rgb(255 255 255 / 0.1);
   backdrop-filter: none;
   box-shadow: none;
@@ -2749,7 +2772,7 @@ body.menu-ouvert .entete-plaque .lien-entete {
 }
 
 .vitrine-voile {
-  background: oklch(0.165 0.045 302 / 0.35);
+  background: rgb(20 20 21 / 0.35);
   transition: background 0.6s ease;
 }
 .vitrine-panneau.est-ouvert .vitrine-voile {
@@ -2890,8 +2913,8 @@ body.menu-ouvert .entete-plaque .lien-entete {
   color: var(--foreground);
 }
 .tf-onglet[aria-selected="true"] {
-  background: var(--ink);
-  color: white;
+  background: var(--trait);
+  color: var(--background);
   box-shadow:
     0 1px 2px oklch(0.2 0.04 302 / 0.12),
     0 8px 20px -10px oklch(0.2 0.05 302 / 0.6);
@@ -3782,23 +3805,48 @@ body.menu-ouvert .entete-plaque .lien-entete {
     animation: badge-etoile 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   @keyframes badge-cadenas {
-    0%, 100% { transform: rotate(0); }
-    25% { transform: rotate(-14deg); }
-    50% { transform: rotate(10deg); }
-    75% { transform: rotate(-5deg); }
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(-14deg);
+    }
+    50% {
+      transform: rotate(10deg);
+    }
+    75% {
+      transform: rotate(-5deg);
+    }
   }
   @keyframes badge-bouclier {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.3); }
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.3);
+    }
   }
   @keyframes badge-coche {
-    0%, 100% { transform: translateY(0); }
-    45% { transform: translateY(-4px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    45% {
+      transform: translateY(-4px);
+    }
   }
   @keyframes badge-etoile {
-    from { transform: rotate(0) scale(1); }
-    50% { transform: rotate(36deg) scale(1.25); }
-    to { transform: rotate(72deg) scale(1); }
+    from {
+      transform: rotate(0) scale(1);
+    }
+    50% {
+      transform: rotate(36deg) scale(1.25);
+    }
+    to {
+      transform: rotate(72deg) scale(1);
+    }
   }
 }
 
@@ -3887,36 +3935,6 @@ body.menu-ouvert .entete-plaque .lien-entete {
   }
 }
 
-/* Grille bento des fonctionnalités (25/11/2026, GrilleFonctionsBento) : une
-   lumière violette très douce suit la souris à l'intérieur de la carte, et
-   son bord s'éclaire d'un trait. Rien ne déborde de la carte. */
-.bento-carte::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    320px circle at var(--bx, 50%) var(--by, 50%),
-    color-mix(in oklab, var(--violet) 9%, transparent),
-    transparent 70%
-  );
-  transition: opacity 0.3s ease;
-}
-.bento-carte {
-  transition: box-shadow 0.3s ease;
-}
-@media (hover: hover) {
-  .bento-carte:hover::before {
-    opacity: 1;
-  }
-  .bento-carte:hover {
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--violet) 18%, transparent);
-  }
-}
-
 /* Agents IA en direct (25/11/2026, AgentsEnDirect) : chaque échange arrive
    par le haut. */
 @media (prefers-reduced-motion: no-preference) {
@@ -3938,36 +3956,1668 @@ body.menu-ouvert .entete-plaque .lien-entete {
   }
 }
 
-/* Démo « Retouches » (25/11/2026, RetouchesDemo) : la zone que l'IA vient de
-   modifier s'entoure de violet, avec l'étiquette « Modifié », le temps de la
-   repérer. */
-.retouche-zone {
-  position: relative;
-  transition: box-shadow 0.3s ease;
+/* ---------------------------------------------------------------------------
+   La scène immersive de l'accueil (15 décembre 2026, SceneImmersive.tsx)
+
+   Une piste haute, une scène collée plein écran. Le script pose sur .scene :
+   --entree (0 à 1, la scène s'ouvre jusqu'aux bords), --coupe (la ligne de
+   l'avant/après), --avance (le défilement entier) et --fin (le bas fond dans
+   la section noire qui suit).
+   --------------------------------------------------------------------------- */
+.scene-piste {
+  /* Un peu plus d'un demi-écran par chapitre (15/12/2026 : Teddy trouvait
+     qu'il fallait trop défiler), plus celui de la sortie. */
+  height: 400svh;
 }
-.retouche-zone--active {
-  box-shadow:
-    0 0 0 2px var(--violet),
-    0 0 0 6px color-mix(in oklab, var(--violet) 18%, transparent);
+.scene {
+  --entree: 0;
+  --coupe: 100%;
+  --avance: 0;
+  --fin: 0;
+  --reste: calc(1 - var(--entree));
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+  clip-path: inset(
+    0 calc(var(--reste) * 7vw) calc(var(--reste) * 6vh) round calc(var(--reste) * 2.5rem)
+  );
 }
-.retouche-zone--active::after {
-  content: "Modifié";
+.scene-decor {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 5;
-  border-radius: 9999px;
-  background: var(--violet);
-  padding: 2px 8px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: #fff;
-  animation: vitrine-monte 0.3s ease-out;
+  inset: 0;
+  z-index: -1;
+  /* Un recul lent tout au long de la scène : la photo n'est jamais figée. */
+  transform: scale(calc(1.1 - var(--avance) * 0.08));
 }
-/* Sur le titre, l'étiquette passe au-dessus pour ne pas cacher le texte. */
-.retouche-zone.inline-block.retouche-zone--active::after {
-  top: -24px;
-  right: auto;
-  left: 0;
+.scene-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cadrage) 50%;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.scene-photo.est-la {
+  opacity: 1;
+}
+.scene-photo.est-immediat {
+  transition: none;
+}
+.scene-avant {
+  clip-path: inset(0 calc(100% - var(--coupe)) 0 0);
+}
+/* La couleur du mur descend comme un coup de rouleau. */
+.scene-peinture {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    opacity 0.5s ease,
+    clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.scene-peinture.est-peint {
+  clip-path: inset(0);
+}
+.scene-voile {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(20 20 21 / 0.9) 4%, rgb(20 20 21 / 0.72) 26%, transparent 62%),
+    linear-gradient(to bottom, rgb(20 20 21 / 0.28), transparent 22%);
+}
+.scene-fondu {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to top, var(--ink) 12%, transparent);
+  opacity: var(--fin);
+}
+
+.scene-ligne {
+  position: absolute;
+  inset: 0 auto 0 var(--coupe);
+  width: 3px;
+  margin-left: -1.5px;
+  background: linear-gradient(#fff 52%, transparent 66%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.scene-ligne.est-la {
+  opacity: 1;
+}
+.scene-poignee,
+.scene-mini-ligne > span {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+  color: #09090b;
+  transform: translate(-50%, -50%);
+}
+.scene-etiquette {
+  position: absolute;
+  top: calc(42% - 1.1rem);
+  margin-inline: 1rem;
+  border-radius: 999px;
+  background: rgb(20 20 21 / 0.78);
+  padding: 0.45rem 1rem;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.scene-mini-ligne {
+  position: absolute;
+  inset: 0 auto 0 var(--coupe);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+}
+.scene-mini-ligne > span {
+  top: 50%;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* Téléphone : l'objet, puis le texte, posés au-dessus de la barre collante. */
+.scene-plan {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: calc(var(--entete-hauteur) + 1rem) 1rem calc(var(--bandeau-cookies, 0px) + 5.25rem);
+}
+.scene-objets {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  container-type: size;
+}
+.scene-avis,
+.scene-detail {
+  display: none;
+}
+/* Le bas de page que la barre recouvre. */
+.scene-pied {
+  height: 2rem;
+}
+.scene-hero {
+  /* La place qui reste au-dessus du texte, une fois le reste de la page posé. */
+  height: clamp(5rem, calc(100cqh - 14rem), 11rem);
+}
+/* Petit écran, ou bandeau des cookies ouvert : le site montré perd ses détails. */
+@container (max-height: 19rem) {
+  .scene-services {
+    display: none;
+  }
+  .scene-hero {
+    height: clamp(5rem, calc(100cqh - 10rem), 11rem);
+  }
+}
+@container (max-height: 16rem) {
+  .scene-entete,
+  .scene-extrait {
+    display: none;
+  }
+  .scene-objet .scene-demande {
+    padding-block: 0.4rem;
+  }
+  .scene-hero {
+    height: clamp(5rem, calc(100cqh - 8.5rem), 11rem);
+    margin-top: 0.75rem;
+  }
+}
+.scene-objet {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(2.5rem) scale(0.97);
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s 0.35s;
+}
+.scene-objet.est-la {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.12s, 0.12s, 0s;
+}
+.scene-textes {
+  position: relative;
+}
+.scene-texte {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.25s ease,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.scene-texte.est-passe {
+  transform: translateY(-1.5rem);
+}
+.scene-texte.est-la {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+.scene-etape {
+  display: grid;
+  width: 2.75rem;
+  height: 1.75rem;
+  align-items: center;
+}
+.scene-etape > span {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.35);
+}
+.scene-etape > span::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transform: scaleX(clamp(0, calc(var(--avance) * 5 - var(--k)), 1));
+  transform-origin: left;
+}
+.scene-etape:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.scene-fenetre {
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #fff;
+  opacity: 0;
+  box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.7);
+  transform: translateY(4rem) scale(0.94);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.4s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.scene-fenetre.est-la {
+  opacity: 1;
+  transform: none;
+}
+.scene-page {
+  position: relative;
+  background: var(--s-fond);
+  transition: background-color 0.6s ease;
+}
+.scene-page * {
+  transition-property: background-color, color, opacity, transform;
+  transition-duration: 0.6s;
+}
+.scene-nom {
+  font-family: var(--s-titre, var(--font-display));
+  font-weight: var(--s-graisse, 700);
+  letter-spacing: -0.02em;
+}
+.scene-bloc {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.scene-bloc.est-la {
+  opacity: 1;
+  transform: none;
+}
+.scene-barre {
+  display: flex;
+  grid-area: 1 / 1;
+  width: min(100% - 1.5rem, 30rem);
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  color: #09090b;
+  font-size: 0.95rem;
+  opacity: 0;
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.55);
+  transition: opacity 0.3s ease;
+}
+.scene-barre--themes {
+  width: auto;
+  gap: 0.15rem;
+  padding: 0.35rem;
+}
+.scene-barre.est-la {
+  opacity: 1;
+}
+.scene-demande {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 0.96);
+  padding: 0.75rem;
+  color: #09090b;
+  opacity: 0;
+  transform: translateY(-1.5rem) scale(0.94);
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.scene-demande.est-la {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .scene-piste {
+    height: 440svh;
+  }
+  .scene-photo {
+    object-position: 50% 50%;
+  }
+  .scene-voile {
+    background:
+      radial-gradient(80% 95% at 0% 100%, rgb(20 20 21 / 0.9) 12%, transparent 74%),
+      linear-gradient(to top, rgb(20 20 21 / 0.55), transparent 40%);
+  }
+  .scene-plan {
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: calc(var(--entete-hauteur) + 2.5rem) max(3rem, calc((100vw - 80rem) / 2))
+      calc(var(--bandeau-cookies, 0px) + 7rem);
+  }
+  .scene-objets {
+    align-self: stretch;
+    align-items: center;
+  }
+  .scene-detail {
+    display: block;
+  }
+  .scene-avis {
+    display: flex;
+  }
+  .scene-pied {
+    display: none;
+  }
+  .scene-hero {
+    height: clamp(9rem, calc(100cqh - 18rem), 17rem);
+  }
+  .scene-mini {
+    height: clamp(9rem, calc(100cqh - 14rem), 20rem);
+  }
+  .scene-horloge {
+    padding: 3.5rem 0 2rem;
+  }
+  /* Écran d'ordinateur bas : même règle, la page montrée se simplifie. */
+  @container (max-height: 28rem) {
+    .scene-avis,
+    .scene-detail {
+      display: none;
+    }
+    .scene-pied {
+      display: block;
+    }
+    .scene-hero {
+      height: clamp(7.5rem, calc(100cqh - 15.5rem), 17rem);
+    }
+    .scene-mini {
+      height: clamp(9rem, calc(100cqh - 11.5rem), 20rem);
+    }
+    .scene-horloge {
+      padding: 1.25rem 0 1rem;
+    }
+  }
+  @container (max-height: 23rem) {
+    .scene-services {
+      display: none;
+    }
+    .scene-hero {
+      height: clamp(7.5rem, calc(100cqh - 10rem), 17rem);
+    }
+  }
+  .scene-ligne {
+    background: linear-gradient(#fff 78%, transparent 92%);
+  }
+  .scene-textes {
+    width: 27rem;
+    flex: none;
+  }
+  .scene-telephone {
+    position: relative;
+    width: 18.5rem;
+    overflow: hidden;
+    border: 9px solid var(--ink);
+    border-radius: 2.75rem;
+    box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.75);
+  }
+  .scene-telephone--nuit {
+    height: min(34rem, 100cqh);
+    background: linear-gradient(160deg, #3c4a63, #171b26 70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    clip-path: none;
+  }
+  .scene-decor,
+  .scene-objet,
+  .scene-texte,
+  .scene-fenetre,
+  .scene-bloc,
+  .scene-demande {
+    transform: none !important;
+  }
+  .scene-peinture {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   « Votre site change quand vous lui parlez » (15 décembre 2026,
+   SceneRetouches.tsx). Le script pose sur .parle : --ouvre et --allume
+   (l'appareil), --titre et --conclusion (les textes), --motsN, --laN et
+   --chuteN (la demande N), --rN (la retouche N, de 0 à 1), --voile et --defile.
+   --------------------------------------------------------------------------- */
+.parle-piste {
+  height: 420svh;
+  background: var(--ink);
+}
+.parle {
+  --ouvre: 1;
+  --allume: 1;
+  --titre: 1;
+  --conclusion: 0;
+  --voile: 0;
+  --defile: 0;
+  --r1: 0;
+  --r2: 0;
+  --r3: 0;
+  --r4: 0;
+  --marge-bas: calc(var(--bandeau-cookies, 0px) + 5.5rem);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--ink);
+}
+.parle-titre,
+.parle-conclusion {
+  position: absolute;
+  inset: calc(var(--entete-hauteur) + 2rem) 0 auto;
+  z-index: 3;
+  margin-inline: auto;
+  max-width: 56rem;
+  padding-inline: 1.25rem;
+  text-align: center;
+}
+.parle-titre {
+  opacity: var(--titre);
+  transform: translateY(calc((1 - var(--titre)) * -3rem));
+}
+.parle-conclusion {
+  opacity: var(--conclusion);
+  transform: translateY(calc((1 - var(--conclusion)) * 3rem));
+}
+
+/* L'appareil : un téléphone d'abord, un ordinateur à partir de 1024 px. */
+.parle-camera {
+  --place: calc(100svh - var(--entete-hauteur) - var(--marge-bas) - 1.5rem);
+  position: absolute;
+  top: calc(var(--entete-hauteur) + 0.75rem);
+  left: 50%;
+  width: min(84vw, calc(var(--place) / 1.75));
+  margin-left: calc(min(84vw, calc(var(--place) / 1.75)) / -2);
+}
+.parle-appareil {
+  border-radius: 2.6rem;
+  background: #050609;
+  padding: 0.55rem;
+  box-shadow:
+    inset 0 0 0 1px #6b707b,
+    inset 0 0 0 3px #1c1f26;
+  transform: perspective(70rem) rotateX(calc((1 - var(--ouvre)) * 64deg));
+}
+.parle-ecran {
+  position: relative;
+  aspect-ratio: 1 / 1.78;
+  overflow: hidden;
+  border-radius: 2.1rem;
+  background: #000;
+  container-type: inline-size;
+}
+.parle-nuit {
+  position: absolute;
+  inset: 0;
+  background: #050609;
+  /* L'écran s'éteint aussi pendant une demande : plus aucun texte derrière. */
+  opacity: max(1 - var(--allume), var(--voile));
+}
+.parle-socle {
+  display: none;
+}
+.parle-voile {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(20 20 21 / 0.72);
+  opacity: var(--voile);
+  pointer-events: none;
+}
+
+/* La demande, en très grand : les mots s'allument, puis tombent dans la barre. */
+.parle-phrase {
+  position: absolute;
+  inset: calc(var(--entete-hauteur) + 1rem) 0 var(--marge-bas);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  align-content: center;
+  justify-content: center;
+  column-gap: 0.26em;
+  color: #fff;
+  font-size: clamp(2.5rem, 11.5vw, 3.6rem);
+  line-height: 1.06;
+  text-align: center;
+  opacity: var(--la);
+  pointer-events: none;
+  transform: translateY(calc(var(--chute) * 34svh)) scale(calc(1 - var(--chute) * 0.72));
+}
+.parle-phrase > span {
+  opacity: clamp(0.14, calc(0.14 + (var(--mots) * (var(--n) + 1) - var(--k)) * 0.86), 1);
+}
+
+.parle-barre-zone {
+  position: absolute;
+  inset: auto 0 calc(var(--bandeau-cookies, 0px) + 1.5rem);
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+.parle-barre {
+  display: flex;
+  width: min(100%, 34rem);
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.4rem 0.5rem 0.4rem 1.35rem;
+  color: #09090b;
+  font-size: 1rem;
+  opacity: 0;
+  box-shadow:
+    0 0 0 1px rgb(9 9 11 / 0.08),
+    0 20px 50px -14px rgb(0 0 0 / 0.75);
+  transform: translateY(0.75rem) scale(0.96);
+  transition:
+    opacity 0.25s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.parle-barre.est-la {
+  opacity: 1;
+  transform: none;
+}
+.parle-barre.est-faite {
+  padding-left: 0.9rem;
+  font-weight: 500;
+}
+.parle-arrive {
+  animation: vitrine-monte 0.4s ease-out;
+}
+.parle-envoi {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: none;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #fff;
+}
+.parle-barre.est-la .parle-envoi {
+  animation: parle-appui 0.5s 0.25s ease-out;
+}
+@keyframes parle-appui {
+  40% {
+    transform: scale(0.82);
+  }
+}
+.parle-annuler {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+  border-radius: 999px;
+  background: rgb(9 9 11 / 0.07);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.3s ease,
+    transform 0.2s ease;
+}
+.parle-annuler.est-presse {
+  background: #09090b;
+  color: #fff;
+  transform: scale(0.95);
+}
+.parle-annuler.est-parti {
+  opacity: 0;
+}
+.parle-curseur {
+  position: absolute;
+  top: 58%;
+  left: 62%;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: #09090b;
+  opacity: 0;
+  stroke: #fff;
+  stroke-width: 1.5;
+  transform: translate(2.5rem, 2.5rem);
+  transition:
+    opacity 0.2s ease,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.est-presse .parle-curseur {
+  opacity: 1;
+  transform: none;
+}
+
+/* Le site de Studio Lune. Tout est en --u, une fraction de la largeur de
+   l'écran : il garde ses proportions quelle que soit la taille de l'appareil. */
+.lune {
+  --u: 2.5cqw;
+  --fond: #ffffff;
+  --encre: #1d1219;
+  --marque: #4a2340;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--fond);
+  color: var(--encre);
+  font-size: calc(var(--u) * 1.5);
+  line-height: 1.35;
+}
+.lune--doux {
+  --fond: #fbf4ea;
+  --encre: #3a281d;
+  --marque: #a64b25;
+}
+.parle-onde {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(calc(var(--r3) * 125%) at 50% 100%);
+}
+.lune-onglet {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: calc(var(--u) * 4.6);
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+  background: #f4f4f5;
+  color: #52525b;
+  font-size: calc(var(--u) * 1.35);
+}
+.lune-onglet > i {
+  display: none;
+}
+.lune-onglet > span {
+  display: flex;
+  align-items: center;
+}
+.lune-onglet svg {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.45em;
+  color: #15803d;
+}
+.lune-onglet b {
+  color: #09090b;
+  opacity: var(--r4);
+}
+.lune-page {
+  transform: translateY(calc(var(--defile) * var(--u) * -17));
+}
+.lune-nav {
+  display: flex;
+  height: calc(var(--u) * 6.4);
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: calc(var(--u) * 2.4);
+}
+.lune-nav strong {
+  font-family: var(--font-display);
+  font-size: calc(var(--u) * 2.1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.lune-liens {
+  display: none;
+}
+.lune-menu {
+  width: calc(var(--u) * 2.6);
+  height: calc(var(--u) * 2.6);
+}
+.lune-haut {
+  position: relative;
+  display: flex;
+  height: calc(var(--u) * 45);
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--marque);
+  color: #fff;
+}
+/* La photo s'ouvre depuis son centre et se pose. */
+.lune-photo {
+  --reste: calc(1 - var(--r1));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(
+    calc(var(--reste) * 50%) calc(var(--reste) * 34%) calc(var(--reste) * 50%)
+      calc(var(--reste) * 66%) round calc(var(--reste) * var(--u) * 4)
+  );
+}
+.lune-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% 50%;
+  transform: scale(calc(1.25 - var(--r1) * 0.25));
+}
+.lune-photo > div {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(46 18 38 / 0.94) 14%, transparent 72%);
+}
+.lune-texte {
+  position: relative;
+  padding: calc(var(--u) * 2.6);
+}
+.lune-titre {
+  font-family: var(--font-sans);
+  font-size: calc(var(--u) * 4.4);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.lune-sous {
+  margin-top: calc(var(--u) * 1);
+  opacity: 0.9;
+}
+.lune-bouton {
+  display: inline-flex;
+  margin-top: calc(var(--u) * 1.8);
+  border-radius: calc(var(--u) * 0.5);
+  background: #fff;
+  padding: calc(var(--u) * 0.9) calc(var(--u) * 1.8);
+  color: var(--marque);
+  font-weight: 700;
+}
+.lune-tarifs {
+  height: calc(var(--r2) * var(--u) * 20);
+  overflow: hidden;
+  opacity: clamp(0, calc(var(--r2) * 2 - 0.6), 1);
+}
+.lune-tarifs > div {
+  height: calc(var(--u) * 20);
+  padding: calc(var(--u) * 2.8) calc(var(--u) * 2.6) 0;
+}
+.lune-inter {
+  font-family: var(--font-sans);
+  font-size: calc(var(--u) * 3);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.lune-lignes {
+  display: grid;
+  margin-top: calc(var(--u) * 1);
+}
+.lune-lignes > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid color-mix(in oklab, var(--encre) 16%, transparent);
+  padding-block: calc(var(--u) * 1.25);
+  font-size: calc(var(--u) * 1.8);
+}
+.lune-lignes b {
+  font-size: calc(var(--u) * 2.2);
+}
+.lune-cartes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 1);
+  padding: calc(var(--u) * 1.6) calc(var(--u) * 2.6);
+}
+.lune-cartes > div {
+  border-radius: calc(var(--u) * 0.6);
+  background: color-mix(in oklab, var(--marque) 9%, var(--fond));
+  padding: calc(var(--u) * 2.2) calc(var(--u) * 1.4);
+  font-weight: 700;
+}
+
+.lune-avis {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.9);
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 2.6);
+}
+.lune-avis > span:first-child {
+  display: flex;
+  color: #f5b301;
+}
+.lune-avis svg {
+  width: calc(var(--u) * 1.7);
+  height: calc(var(--u) * 1.7);
+  fill: currentColor;
+}
+
+/* Le thème Doux : une autre mise en page, les mêmes textes. */
+.lune--doux .lune-nav strong,
+.lune--doux .lune-titre,
+.lune--doux .lune-inter {
+  font-family: var(--font-accent);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.lune--doux .lune-nav strong {
+  font-size: calc(var(--u) * 2.9);
+}
+.lune--doux .lune-titre {
+  font-size: calc(var(--u) * 5.2);
+}
+.lune--doux .lune-inter {
+  font-size: calc(var(--u) * 3.6);
+}
+.lune--doux .lune-haut {
+  height: calc(var(--u) * 43.4);
+  margin: 0 calc(var(--u) * 1.6) calc(var(--u) * 1.6);
+  border-radius: calc(var(--u) * 3);
+  background: #efe0cc;
+  color: var(--encre);
+}
+.lune--doux .lune-photo > div {
+  background: linear-gradient(to top, #fbf1e3 30%, rgb(251 241 227 / 0.82) 46%, transparent 70%);
+}
+.lune--doux .lune-bouton {
+  border-radius: 999px;
+  background: var(--marque);
+  color: #fff;
+}
+.lune--doux .lune-cartes > div {
+  border-radius: 999px;
+  text-align: center;
+}
+
+.lune-bi {
+  --e: clamp(0, calc(var(--r4) * 2.1 - var(--rang) * 0.18), 1);
+  display: inline-grid;
+  overflow: hidden;
+  margin-block: -0.14em;
+  padding-block: 0.14em;
+  vertical-align: bottom;
+}
+.lune-bi > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.lune-bi > span:first-child {
+  transform: translateY(calc(var(--e) * -130%));
+}
+.lune-bi > span:last-child {
+  transform: translateY(calc((1 - var(--e)) * 130%));
+}
+.lune-bouton > .lune-bi,
+.lune--doux .lune-cartes .lune-bi {
+  justify-items: center;
+}
+.lune-titre > .lune-bi {
+  display: grid;
+}
+
+@media (min-width: 1024px) {
+  .parle-piste {
+    height: 480svh;
+  }
+  .parle-titre,
+  .parle-conclusion {
+    top: calc(var(--entete-hauteur) + 3rem);
+  }
+  .parle-camera {
+    --large: min(88vw, calc(var(--place) * 1.54), 90rem);
+    width: var(--large);
+    margin-left: calc(var(--large) / -2);
+  }
+  /* L'écran se lève autour de sa charnière. */
+  .parle-appareil {
+    border-radius: 1.6rem 1.6rem 0 0;
+    padding: 0.8rem 0.8rem 1.1rem;
+    transform: perspective(110rem) rotateX(calc((1 - var(--ouvre)) * -78deg));
+    transform-origin: 50% 100%;
+  }
+  .parle-ecran {
+    aspect-ratio: 16 / 9.6;
+    border-radius: 0.9rem 0.9rem 0.3rem 0.3rem;
+  }
+  .parle-socle {
+    position: relative;
+    display: block;
+    height: 1.35rem;
+    margin-inline: -5.5%;
+    border-radius: 0.25rem 0.25rem 1.4rem 1.4rem;
+    background: linear-gradient(#b9bdc6, #8b909b 30%, #555a65 80%, #2c3038);
+  }
+  .parle-socle::after {
+    content: "";
+    position: absolute;
+    inset: 0 43% auto;
+    height: 0.5rem;
+    border-radius: 0 0 0.6rem 0.6rem;
+    background: #6c717c;
+  }
+  .parle-phrase {
+    font-size: clamp(4rem, 7.2vw, 7rem);
+    line-height: 1.02;
+  }
+  .parle-barre {
+    font-size: 1.1rem;
+  }
+  .lune {
+    --u: 1cqw;
+    font-size: calc(var(--u) * 1.35);
+  }
+  .lune-onglet {
+    height: calc(var(--u) * 3.2);
+    justify-content: flex-start;
+    gap: calc(var(--u) * 0.5);
+    padding-inline: calc(var(--u) * 1.4);
+    font-size: calc(var(--u) * 1.05);
+  }
+  .lune-onglet > i {
+    display: block;
+    width: calc(var(--u) * 0.8);
+    height: calc(var(--u) * 0.8);
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.16);
+  }
+  .lune-onglet > span {
+    margin-left: calc(var(--u) * 1);
+  }
+  .lune-nav {
+    padding-inline: calc(var(--u) * 4);
+  }
+  .lune-liens {
+    display: flex;
+    gap: calc(var(--u) * 2.4);
+  }
+  .lune-menu {
+    display: none;
+  }
+  .lune-haut {
+    height: calc(var(--u) * 39);
+    align-items: center;
+  }
+  .lune-photo > img {
+    object-position: 50% 42%;
+  }
+  .lune-photo > div {
+    background: linear-gradient(
+      to right,
+      rgb(46 18 38 / 0.94) 12%,
+      rgb(46 18 38 / 0.72) 40%,
+      transparent 68%
+    );
+  }
+  .lune-texte {
+    padding: 0 calc(var(--u) * 4);
+  }
+  .lune-titre {
+    font-size: calc(var(--u) * 5.4);
+  }
+  .lune-sous {
+    margin-top: calc(var(--u) * 1.4);
+    font-size: calc(var(--u) * 1.6);
+  }
+  .lune-bouton {
+    margin-top: calc(var(--u) * 2.4);
+  }
+  .lune-page {
+    transform: translateY(calc(var(--defile) * var(--u) * -22));
+  }
+  .lune-tarifs {
+    height: calc(var(--r2) * var(--u) * 22);
+  }
+  .lune-tarifs > div {
+    display: grid;
+    height: calc(var(--u) * 22);
+    grid-template-columns: 1fr 1.6fr;
+    padding: calc(var(--u) * 4) calc(var(--u) * 4) 0;
+  }
+  .lune-inter {
+    font-size: calc(var(--u) * 4);
+  }
+  .lune-lignes {
+    align-content: start;
+    margin-top: 0;
+  }
+  .lune-lignes > p {
+    padding-block: calc(var(--u) * 1.5);
+    font-size: calc(var(--u) * 1.9);
+  }
+  .lune-cartes,
+  .lune-avis {
+    padding: calc(var(--u) * 1.8) calc(var(--u) * 4);
+  }
+  .lune--doux .lune-haut {
+    height: calc(var(--u) * 37.4);
+    margin: 0 calc(var(--u) * 2) calc(var(--u) * 1.6);
+  }
+  .lune--doux .lune-titre {
+    font-size: calc(var(--u) * 6.6);
+  }
+  .lune--doux .lune-inter {
+    font-size: calc(var(--u) * 4.8);
+  }
+  .lune--doux .lune-photo > div {
+    background: linear-gradient(to right, #fbf1e3 16%, rgb(251 241 227 / 0.8) 38%, transparent 64%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parle-titre,
+  .parle-conclusion,
+  .parle-barre {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   « Votre site, et tout le reste » (15 décembre 2026, Activite.tsx) : l'écran
+   de l'app sur un fond aux couleurs du logo (bleu, violet, rouge du dégradé
+   de favicon.svg), et la liste des cinq points. La barre du point actif
+   avance en 7 s ; à la fin de son animation, le point suivant prend la main.
+   .est-retenu (survol, clavier, section hors de l'écran) la met en pause.
+   --------------------------------------------------------------------------- */
+.activite-scene {
+  position: relative;
+  display: grid;
+  min-height: 27rem;
+  overflow: hidden;
+  border-radius: 2rem;
+  isolation: isolate;
+  background: var(--ink);
+}
+@media (min-width: 1024px) {
+  .activite-scene {
+    min-height: 34rem;
+  }
+}
+.activite-panneau {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1rem 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px) scale(0.97);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.6s;
+}
+.activite-panneau.est-la {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.08s, 0.08s, 0s;
+}
+@media (min-width: 640px) {
+  .activite-panneau {
+    padding: 3rem 2.5rem 2rem;
+  }
+}
+.activite-fenetre {
+  position: relative;
+  width: 100%;
+  max-width: 29rem;
+  border-radius: 1.6rem;
+  background: var(--paper-sunk);
+  padding: 1.6rem 0.75rem 0.75rem;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.35),
+    0 40px 80px -28px rgb(12 2 40 / 0.75);
+}
+.activite-badge {
+  position: absolute;
+  top: -1rem;
+  left: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  background: var(--ink);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
+}
+.activite-point {
+  height: 0.45rem;
+  width: 0.45rem;
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgb(74 222 128 / 0.25);
+}
+
+.activite-item {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1rem 1.25rem 1.1rem;
+  color: rgb(0 0 0 / 0.6);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.activite-item:hover {
+  color: rgb(0 0 0 / 0.8);
+}
+.activite-item.est-la {
+  background: var(--paper-sunk);
+  color: #09090b;
+}
+.activite-numero {
+  width: 1.5rem;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgb(0 0 0 / 0.6);
+}
+.activite-item.est-la .activite-numero {
+  color: var(--violet);
+}
+.activite-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.activite-item.est-la .activite-detail {
+  grid-template-rows: 1fr;
+}
+.activite-barre {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0;
+  left: 1.25rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.activite-item.est-la .activite-barre {
+  background: rgb(116 41 195 / 0.12);
+}
+.activite-progres {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  background: var(--violet);
+  animation: activite-progres 7s linear both;
+}
+.est-retenu .activite-progres {
+  animation-play-state: paused;
+}
+@keyframes activite-progres {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activite-progres {
+    animation: none;
+  }
+  .activite-panneau,
+  .activite-detail {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Titres de section (15 décembre 2026). Teddy a écarté les halos : trop doux,
+   hors de sa DA. Titre noir net, un seul mot en violet. Ni trame ni points
+   (il les a fait retirer).
+   --------------------------------------------------------------------------- */
+.titre-bloc {
+  position: relative;
+  isolation: isolate;
+  max-width: 56rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.titre-bloc h2,
+.hero-accueil h1 {
+  letter-spacing: -0.035em;
+  word-spacing: 0.04em;
+  color: var(--ink);
+}
+.titre-surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.titre-surtitre::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--violet);
+}
+.titre-bloc > p {
+  margin: 1.25rem auto 0;
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: rgb(0 0 0 / 0.64);
+}
+/* ---------------------------------------------------------------------------
+   Halos violets (15 décembre 2026, demande de Teddy : « chaleureux et brandé »).
+   Des dégradés radiaux, sans filtre blur : rien à recalculer au défilement.
+   Le plus vif est au bord de l'écran, le texte reste sur du presque blanc.
+   --------------------------------------------------------------------------- */
+:root {
+  --halo-vif: 146 40 222;
+  --halo-doux: 208 92 240;
+}
+.halo {
+  --cote: 0%;
+  position: absolute;
+  inset-block: -7rem -22rem;
+  left: 50%;
+  z-index: -2;
+  width: 100vw;
+  translate: -50% 0;
+  background:
+    radial-gradient(
+      26% 46% at var(--cote) 46%,
+      rgb(var(--halo-vif) / 0.5),
+      rgb(var(--halo-vif) / 0.2) 45%,
+      transparent
+    ),
+    radial-gradient(46% 62% at var(--cote) 50%, rgb(var(--halo-doux) / 0.32), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+}
+section:nth-of-type(even) .halo {
+  --cote: 100%;
+}
+/* Posé à même une section (dernier appel), il n'en sort pas. */
+section > .halo {
+  inset-block: 0;
+}
+/* Ce qui suit un titre passe devant son halo : la lumière sort de derrière. */
+.titre-bloc + * {
+  position: relative;
+}
+.hero-accueil .halo {
+  inset-block: 0;
+  background:
+    radial-gradient(
+      30% 48% at 0% 72%,
+      rgb(var(--halo-vif) / 0.55),
+      rgb(var(--halo-vif) / 0.22) 45%,
+      transparent
+    ),
+    radial-gradient(48% 64% at 0% 78%, rgb(var(--halo-doux) / 0.34), transparent),
+    radial-gradient(
+      28% 44% at 100% 30%,
+      rgb(var(--halo-vif) / 0.5),
+      rgb(var(--halo-vif) / 0.2) 45%,
+      transparent
+    ),
+    radial-gradient(44% 60% at 100% 28%, rgb(var(--halo-doux) / 0.32), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
+}
+@media (max-width: 1023px) {
+  .halo {
+    inset-block: -3rem -14rem;
+    background:
+      radial-gradient(60% 40% at var(--cote) 52%, rgb(var(--halo-vif) / 0.36), transparent),
+      radial-gradient(95% 55% at var(--cote) 55%, rgb(var(--halo-doux) / 0.24), transparent);
+  }
+  .hero-accueil .halo {
+    background:
+      radial-gradient(75% 32% at 0% 82%, rgb(var(--halo-vif) / 0.42), transparent),
+      radial-gradient(75% 30% at 100% 16%, rgb(var(--halo-vif) / 0.38), transparent);
+  }
+}
+
+/* Sur le noir : la même lumière, plus franche. */
+.lueur-ink {
+  background-image:
+    radial-gradient(60% 90% at 100% 0%, rgb(var(--halo-vif) / 0.5), transparent 75%),
+    radial-gradient(50% 70% at 0% 100%, rgb(var(--halo-doux) / 0.16), transparent 75%);
+}
+.activite-scene {
+  background:
+    radial-gradient(
+      75% 55% at 50% 108%,
+      rgb(var(--halo-vif) / 0.85),
+      rgb(var(--halo-vif) / 0.28) 50%,
+      transparent
+    ),
+    var(--ink);
+}
+.parle {
+  background:
+    radial-gradient(
+      62% 48% at 50% 104%,
+      rgb(var(--halo-vif) / 0.6),
+      rgb(var(--halo-vif) / 0.18) 50%,
+      transparent
+    ),
+    radial-gradient(38% 46% at 50% 52%, rgb(var(--halo-doux) / 0.2), transparent), var(--ink);
+}
+
+/* Le haut des autres pages : la même lumière, peinte dans le fond de la page,
+   donc toujours derrière les cartes et les textes. */
+@media screen {
+  .page-halo {
+    background-image:
+      radial-gradient(
+        26% 44% at 0% 58%,
+        rgb(var(--halo-vif) / 0.46),
+        rgb(var(--halo-vif) / 0.17) 45%,
+        transparent
+      ),
+      radial-gradient(42% 50% at 0% 56%, rgb(var(--halo-doux) / 0.28), transparent),
+      radial-gradient(
+        24% 40% at 100% 42%,
+        rgb(var(--halo-vif) / 0.4),
+        rgb(var(--halo-vif) / 0.15) 45%,
+        transparent
+      ),
+      radial-gradient(40% 42% at 100% 42%, rgb(var(--halo-doux) / 0.26), transparent);
+    background-repeat: no-repeat;
+    background-size: 100% 62rem;
+  }
+  @media (max-width: 1023px) {
+    .page-halo {
+      background-image:
+        radial-gradient(70% 34% at 0% 66%, rgb(var(--halo-vif) / 0.3), transparent),
+        radial-gradient(70% 34% at 100% 34%, rgb(var(--halo-vif) / 0.28), transparent);
+      background-size: 100% 48rem;
+    }
+  }
+}
+
+.encre-etape {
+  color: var(--encre-etape);
+}
+
+/* ---------------------------------------------------------------------------
+   Mode nuit (15 décembre 2026, demande de Teddy, d'après la scène « Votre site
+   change quand vous lui parlez »). La classe « nuit » est sur <html>
+   (src/lib/theme.ts).
+
+   Trois règles :
+   - les jetons basculent, les composants n'ont rien à savoir ;
+   - un panneau déjà noir le jour garde ses couleurs : il rétablit les jetons
+     du jour pour ce qu'il contient (documents, cartes blanches) ;
+   - une capture ou un faux site de client reste clair : classe « reste-jour ».
+   --------------------------------------------------------------------------- */
+.onglet-theme {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .onglet-theme {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 0.625rem 1rem;
+    /* Seule l'icône dépasse ; le libellé attend derrière le bord. */
+    translate: calc(100% - 2.25rem) -50%;
+    border-radius: 0.875rem 0 0 0.875rem;
+    border: 1px solid rgb(0 0 0 / 0.1);
+    border-right: 0;
+    background: #fff;
+    color: #5f5f64;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      translate 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms ease;
+  }
+  .onglet-theme:hover,
+  .onglet-theme:focus-visible {
+    translate: 0 -50%;
+    color: #141415;
+  }
+  .onglet-theme:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+  }
+}
+.bouton-theme:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .onglet-theme {
+    transition: none;
+  }
+}
+@media print {
+  .onglet-theme,
+  .bouton-theme {
+    display: none;
+  }
+}
+.theme-en-fondu::view-transition-old(root),
+.theme-en-fondu::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+
+@media screen {
+  .nuit {
+    color-scheme: dark;
+    --fond-blanc: #0c0c0d;
+    --fond-pilule: #2a2a2e;
+    --texte-encre: #f4f4f5;
+    --titre: #f4f4f5;
+    --trait: #f4f4f5;
+    --texte-violet: #bb8af0;
+    --texte-accent: #bb8af0;
+    --couv-lavande: #3b2a63;
+    --couv-gris: #3a3a42;
+    --lavande: #221a2e;
+    --obtenu: #4ade80;
+    --obtenu-fond: rgb(74 222 128 / 0.14);
+    --alerte: #fca5a5;
+    --alerte-fond: rgb(248 113 113 / 0.16);
+    --wash-from: #14131c;
+    --wash-via: #1d1529;
+    --wash-to: #24163a;
+    --gradient-hero:
+      radial-gradient(ellipse 60% 70% at 100% 0%, rgb(112 32 194 / 0.5), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 0% 100%, rgb(112 32 194 / 0.22), transparent 70%), #0c0c0d;
+    --color-black: #fff;
+    --ink: #1a1a1c;
+    --ink-deep: #242427;
+    --paper: #0c0c0d;
+    --paper-sunk: #18181a;
+    --paper-deep: #242427;
+    --background: #0c0c0d;
+    --foreground: #f4f4f5;
+    --card: #141415;
+    --card-foreground: #f4f4f5;
+    --popover: #18181a;
+    --popover-foreground: #f4f4f5;
+    --secondary: #18181a;
+    --secondary-foreground: #d5b8f7;
+    --muted: #18181a;
+    --muted-foreground: #a8a8b0;
+    --border: rgb(255 255 255 / 0.13);
+    --input: rgb(255 255 255 / 0.18);
+    --brand-ink: #bb8af0;
+    --signal-ink: oklch(0.78 0.15 165);
+    --destructive: oklch(0.7 0.19 25);
+  }
+  .nuit :is(.reste-jour, .bg-ink, .bg-ink-deep, .lueur-ink, .on-ink, .parle, .activite-scene) {
+    --fond-blanc: #fff;
+    --fond-pilule: #fff;
+    --texte-encre: #141415;
+    --titre: initial;
+    --trait: #141415;
+    --texte-violet: var(--violet);
+    --texte-accent: var(--accent);
+    --lavande: #f5f3ff;
+    --obtenu: #15803d;
+    --obtenu-fond: #dcfce7;
+    --alerte: #b91c1c;
+    --alerte-fond: #fee2e2;
+    --color-black: #000;
+    --paper: oklch(0.985 0.004 85);
+    --paper-sunk: #f5f5f6;
+    --paper-deep: #ebebed;
+    --background: oklch(0.985 0.004 85);
+    --card: #fff;
+    --card-foreground: #141415;
+    --popover: #fff;
+    --popover-foreground: #141415;
+    --brand-ink: var(--violet);
+    --signal-ink: oklch(0.48 0.13 165);
+    --destructive: oklch(0.6 0.22 27);
+  }
+  /* Ceux-ci n'ont pas déjà leurs propres textes clairs, comme .on-ink. */
+  .nuit :is(.reste-jour, .bg-ink, .bg-ink-deep, .lueur-ink, .parle, .activite-scene):not(.on-ink) {
+    --foreground: #141415;
+    --secondary: #f5f5f6;
+    --secondary-foreground: var(--violet);
+    --muted: #f5f5f6;
+    --muted-foreground: #5f5f64;
+    --border: #e4e4e7;
+    --input: #e4e4e7;
+  }
+  .nuit .reste-jour {
+    color-scheme: light;
+    --ink: #141415;
+    --ink-deep: #0a0a0b;
+  }
+  /* La scène se fond dans la page : même noir autour et dedans. */
+  .nuit :is(.scene, .parle) {
+    --ink: #0c0c0d;
+  }
+  .nuit body {
+    background: #0c0c0d;
+  }
+  .nuit .bg-white {
+    background-color: var(--fond-blanc);
+  }
+  /* Pilules et champs : un cran au-dessus de la carte qui les porte. */
+  .nuit .bg-white.rounded-full {
+    background-color: var(--fond-pilule);
+  }
+  /* Un voile sur une photo assombrit, le jour comme la nuit. */
+  .nuit
+    :is(
+      [class*="from-black"],
+      [class*="via-black"],
+      [class*="to-black"],
+      [class*="bg-black/80"]
+    ):not(.rounded-full) {
+    --color-black: #000;
+  }
+  .nuit .activite-item {
+    color: rgb(255 255 255 / 0.55);
+  }
+  .nuit .activite-item:hover {
+    color: rgb(255 255 255 / 0.85);
+  }
+  .nuit .activite-item.est-la {
+    color: #f4f4f5;
+  }
+  .nuit .activite-numero {
+    color: rgb(255 255 255 / 0.5);
+  }
+  .nuit .activite-item.est-la .activite-numero {
+    color: var(--texte-violet);
+  }
+  .nuit .text-ink,
+  .nuit .titre-bloc h2,
+  .nuit .hero-accueil h1,
+  .nuit .titre-surtitre {
+    color: var(--texte-encre);
+  }
+  .nuit .text-violet,
+  .nuit .text-violet-ink {
+    color: var(--texte-violet);
+  }
+  .nuit .bg-brand-ink {
+    background-color: var(--violet);
+  }
+  /* Les anciennes pages écrivent en --accent et --primary, deux teintes
+     faites pour porter du blanc : en texte, elles passent à la version claire. */
+  .nuit .text-accent,
+  .nuit .text-blue-ink {
+    color: var(--texte-accent);
+  }
+  .nuit .text-primary,
+  .nuit .prose :is(a, a:hover) {
+    color: var(--texte-encre);
+  }
+  .nuit .encre-etape {
+    color: var(--encre-etape-nuit);
+  }
+  .nuit :is(.ai-gradient-text, .brand-gradient-text) {
+    background-image: linear-gradient(100deg, #d5b8f7, #a766ef);
+  }
+  .nuit .text-red-ink {
+    color: var(--alerte);
+  }
+  .nuit :is(.ambiance-site, .ambiance-acquisition, .ambiance-automatisation),
+  .nuit :is(.ambiance-site, .ambiance-acquisition, .ambiance-automatisation) .on-ink {
+    --brand-ink: var(--ambiance-sur-encre);
+    --texte-accent: var(--ambiance-sur-encre);
+  }
+  .nuit :is(.ambiance-site, .ambiance-acquisition, .ambiance-automatisation) .bg-brand-ink {
+    background-color: var(--ambiance);
+  }
+  .nuit .titre-bloc > p {
+    color: var(--muted-foreground);
+  }
+  .nuit .entete-plaque::before {
+    background: rgb(20 20 21 / 0.9);
+    border-color: rgb(255 255 255 / 0.12);
+  }
+  .nuit .logo-jour {
+    display: none;
+  }
+  .nuit .logo-nuit {
+    display: inline;
+  }
+  .nuit .onglet-theme {
+    border-color: rgb(255 255 255 / 0.16);
+    background: #18181a;
+    color: #a8a8b0;
+  }
+  .nuit .onglet-theme:hover,
+  .nuit .onglet-theme:focus-visible {
+    color: #fff;
+  }
+}
+
+/* Dans la couche de base : ces encres cèdent à toute classe de texte. Elles
+   servent aux documents blancs qui héritaient leur couleur de la page. */
+@layer base {
+  @media screen {
+    .nuit .reste-jour,
+    .nuit
+      :is(.reste-jour, .bg-ink, .bg-ink-deep, .lueur-ink, .on-ink, .activite-scene)
+      :is(.bg-white, .bg-paper-sunk, .bg-card, .bg-paper) {
+      color: #141415;
+    }
+  }
 }
