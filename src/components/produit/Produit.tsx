@@ -934,10 +934,13 @@ function CartePrixCompacte({
   const { nom, mensuel, pour, intro, fonctions, bouton, badge } = formule;
   const prix = annuel ? formule.annuel : mensuel;
   const sombre = Boolean(badge);
+  // Téléphone (15/12/2026) : cinq fonctions, les autres au toucher.
+  const [deplie, setDeplie] = useState(false);
+  const tout = deplie || fonctions.length <= 6;
   const gris = sombre ? "text-white/60" : TEXTE_GRIS;
   return (
     <div
-      className={`flex flex-col rounded-3xl p-8 sm:p-10 ${sombre ? "bg-ink lueur-ink text-white" : "bg-white ring-1 ring-black/[0.08]"}`}
+      className={`flex flex-col rounded-3xl p-6 sm:p-10 ${sombre ? "bg-ink lueur-ink text-white" : "bg-white ring-1 ring-black/[0.08]"}`}
     >
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xl font-semibold">{nom}</h3>
@@ -977,8 +980,11 @@ function CartePrixCompacte({
         {intro ?? "Tout compris :"}
       </p>
       <ul className="mt-4 space-y-3">
-        {fonctions.map((f) => (
-          <li key={f.titre} className="flex items-start gap-2.5 text-[15px] leading-6">
+        {fonctions.map((f, k) => (
+          <li
+            key={f.titre}
+            className={`flex items-start gap-2.5 text-[15px] leading-6 ${!tout && k >= 5 ? "max-sm:hidden" : ""}`}
+          >
             {f.bientot ? (
               <Clock
                 className={`mt-1 h-4 w-4 shrink-0 ${sombre ? "text-white/35" : "text-black/35"}`}
@@ -1003,6 +1009,15 @@ function CartePrixCompacte({
           </li>
         ))}
       </ul>
+      {!tout && (
+        <button
+          type="button"
+          onClick={() => setDeplie(true)}
+          className={`mt-3 flex min-h-11 items-center text-left text-[15px] font-semibold sm:hidden ${sombre ? "text-white" : "text-violet"}`}
+        >
+          Voir les {fonctions.length - 5} autres fonctions
+        </button>
+      )}
     </div>
   );
 }
@@ -1385,11 +1400,18 @@ export function TableauFormules() {
 // pas importer ce fichier. Réexportées ici, où l'accueil et /tarifs/ les prennent.
 export { FAQ_PRODUIT };
 
+/** Sur téléphone, les premières questions suffisent : les autres au toucher (15/12/2026). */
+const QUESTIONS_MOBILE = 5;
+
 export function Faq() {
+  const [toutes, setToutes] = useState(false);
   return (
     <div className="space-y-3">
-      {FAQ_PRODUIT.map((f) => (
-        <details key={f.q} className="group rounded-2xl bg-paper-sunk">
+      {FAQ_PRODUIT.map((f, k) => (
+        <details
+          key={f.q}
+          className={`group rounded-2xl bg-paper-sunk ${!toutes && k >= QUESTIONS_MOBILE ? "max-sm:hidden" : ""}`}
+        >
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-left font-medium marker:content-none">
             {f.q}
             <span
@@ -1411,6 +1433,15 @@ export function Faq() {
           <p className={`px-6 pb-6 leading-7 ${TEXTE_GRIS}`}>{f.a}</p>
         </details>
       ))}
+      {!toutes && FAQ_PRODUIT.length > QUESTIONS_MOBILE && (
+        <button
+          type="button"
+          onClick={() => setToutes(true)}
+          className="flex min-h-12 w-full items-center justify-center text-[15px] font-semibold text-violet sm:hidden"
+        >
+          Voir les {FAQ_PRODUIT.length - QUESTIONS_MOBILE} autres questions
+        </button>
+      )}
       <p className={`pt-5 text-center text-sm ${TEXTE_GRIS}`}>
         Une autre question ?{" "}
         <a href={`tel:${SITALY_PHONE}`} className="font-medium text-black/85 underline">

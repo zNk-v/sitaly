@@ -142,7 +142,7 @@ function ColonnePied({ colonne }: { colonne: (typeof COLONNES)[number] }) {
       className="border-b border-black/[0.06] sm:border-0"
     >
       <summary
-        className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold sm:min-h-0 sm:cursor-default [&::-webkit-details-marker]:hidden"
+        className="flex min-h-14 cursor-pointer list-none items-center justify-between text-sm font-semibold sm:min-h-0 sm:cursor-default [&::-webkit-details-marker]:hidden"
         /* Sans repli, le titre n'est plus un bouton : la souris ne doit rien
            ouvrir ni fermer sur grand écran. */
         onClick={(e) => {
@@ -156,7 +156,7 @@ function ColonnePied({ colonne }: { colonne: (typeof COLONNES)[number] }) {
           aria-hidden="true"
         />
       </summary>
-      <ul className="mt-3 pb-2 text-[15px] sm:pb-0">
+      <ul className="pb-3 text-[15px] sm:mt-3 sm:pb-0">
         {colonne.entrees.map((e) => (
           <li key={e.label}>
             <Ligne e={e} />
@@ -192,12 +192,51 @@ function Ligne({ e }: { e: Entree }) {
   );
 }
 
+/**
+ * Une rangée de liens du bas de page : repliée sur téléphone comme les
+ * rubriques (15/12/2026), en ligne au-delà. Les liens restent dans le HTML.
+ */
+function RangeePied({ titre, liens }: { titre: string; liens: { label: string; to: string }[] }) {
+  const [ouverte, setOuverte] = useState(false);
+  return (
+    <nav
+      aria-label={titre}
+      className="border-b border-black/[0.06] text-base text-black/60 sm:mt-12 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1 sm:border-t sm:border-b-0 sm:pt-6 sm:text-sm"
+    >
+      <button
+        type="button"
+        aria-expanded={ouverte}
+        onClick={() => setOuverte(!ouverte)}
+        className="flex min-h-14 w-full items-center justify-between text-sm font-semibold text-ink sm:hidden"
+      >
+        {titre}
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-black/40 transition-transform duration-200 ${ouverte ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+      <span className="hidden font-medium text-black/70 sm:inline">{titre} :</span>
+      <div className={`flex-wrap gap-x-5 pb-3 sm:contents ${ouverte ? "flex" : "hidden"}`}>
+        {liens.map((l) => (
+          <Link
+            key={l.to}
+            to={l.to}
+            className="inline-flex min-h-11 items-center transition hover:text-black sm:min-h-0 sm:py-1"
+          >
+            {l.label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="overflow-hidden border-t border-black/[0.06] bg-white pt-16 text-ink">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(5,1fr)]">
-          <div>
+        <div className="grid sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.2fr_repeat(5,1fr)]">
+          <div className="mb-10 sm:mb-0">
             <SitalyLogo className="logo-jour" />
             <SitalyLogo variant="blanc" className="logo-nuit" />
             <p className="mt-4 max-w-xs text-base leading-relaxed text-black/60 sm:text-[15px]">
@@ -256,33 +295,8 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <nav
-          aria-label="Site internet par métier"
-          className="mt-12 flex flex-wrap items-center gap-x-5 border-t border-black/[0.06] pt-6 text-base text-black/60 sm:gap-y-1 sm:text-sm"
-        >
-          <span className="font-medium text-black/70">Site internet par métier :</span>
-          {METIERS.map((m) => (
-            <Link key={m.to} to={m.to} className="inline-flex min-h-11 items-center transition hover:text-black sm:min-h-0">
-              {m.label}
-            </Link>
-          ))}
-        </nav>
-
-        <nav
-          aria-label="Aussi chez Sitaly"
-          className="mt-12 flex flex-wrap items-center gap-x-5 border-t border-black/[0.06] pt-6 text-base text-black/60 sm:gap-y-1 sm:text-sm"
-        >
-          <span className="font-medium text-black/70">Aussi chez Sitaly :</span>
-          {AUSSI.map((a) => (
-            <Link
-              key={a.to}
-              to={a.to}
-              className="inline-flex min-h-11 items-center transition hover:text-black sm:min-h-0 sm:py-1"
-            >
-              {a.label}
-            </Link>
-          ))}
-        </nav>
+        <RangeePied titre="Site internet par métier" liens={METIERS} />
+        <RangeePied titre="Aussi chez Sitaly" liens={AUSSI} />
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-sm text-black/60 sm:flex-row sm:text-xs">
           <div>

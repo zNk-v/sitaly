@@ -295,6 +295,25 @@ export default function BulleChat() {
 
   /* --------------------------------------------- l'affichage */
 
+  // Sur téléphone, elle s'efface quand on descend, pour laisser lire, et
+  // revient dès qu'on remonte (15/12/2026). Une réponse non lue la garde.
+  const [retiree, setRetiree] = useState(false);
+  useEffect(() => {
+    const telephone = window.matchMedia("(max-width: 639px)");
+    let repere = window.scrollY;
+    const suivre = () => {
+      const y = window.scrollY;
+      if (!telephone.matches || y < 120) setRetiree(false);
+      else if (y > repere + 12) setRetiree(true);
+      else if (y < repere - 80) setRetiree(false);
+      else return;
+      repere = y;
+    };
+    window.addEventListener("scroll", suivre, { passive: true });
+    return () => window.removeEventListener("scroll", suivre);
+  }, []);
+  const effacee = retiree && !nonLu && !ouvert;
+
   const message =
     codeErreur === "LIMITE"
       ? TEXTES.limite
@@ -319,7 +338,7 @@ export default function BulleChat() {
         // sur ordinateur pour le refermer ; sur téléphone, le panneau prend
         // tout l'écran et a sa propre croix.
         style={{ bottom: "calc(var(--bandeau-cookies, 0px) + var(--bouton-collant, 0px) + 1rem)" }}
-        className={`bulle-chat fixed right-5 z-[70] h-14 w-14 place-items-center rounded-full text-white shadow-[0_8px_24px_-10px_rgba(9,9,11,0.45)] transition hover:scale-105 motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/50 focus-visible:ring-offset-2 ${DEGRADE} ${ouvert ? "hidden sm:grid" : "grid"}`}
+        className={`bulle-chat fixed right-4 z-[70] h-12 w-12 place-items-center sm:right-5 sm:h-14 sm:w-14 rounded-full text-white shadow-[0_8px_24px_-10px_rgba(9,9,11,0.45)] transition-all hover:scale-105 motion-reduce:hover:scale-100 ${effacee ? "invisible translate-y-4 opacity-0" : ""} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/50 focus-visible:ring-offset-2 ${DEGRADE} ${ouvert ? "hidden sm:grid" : "grid"}`}
       >
         {ouvert ? (
           <ChevronDown className="h-6 w-6" aria-hidden="true" />

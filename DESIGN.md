@@ -646,3 +646,13 @@ La classe `nuit` est sur `<html>` ; les couleurs sont en fin de `src/styles.css`
 - Une teinte claire ou un état passe par `lavande`, `obtenu`, `obtenu-fond`,
   `alerte`, `alerte-fond`, jamais par un code écrit dans le composant.
 - Une section nouvelle se regarde dans les deux modes, la nuit d'abord.
+
+## Téléphone : rien de collé en bas (15 décembre 2026)
+
+Retour de Teddy : « serré », « dérangé par la bulle », « trop long pour un scroll d'iPhone ». Sous 640 px :
+
+- Aucune barre ni bouton collé en bas. « Créer mon site » vit dans l'en-tête dès 500 px de défilement, à la place du bouton jour/nuit, qui revient en haut de page.
+- Le bandeau promo s'efface au défilement. La bulle de chat s'efface en descendant et revient en remontant.
+- Une démo et le texte qui l'explique tiennent dans le même écran (390 × 664, barres de Safari comprises). Sinon : cartes à glisser (`rail-mobile` + `RepereRail`), jamais l'un sous l'autre.
+- Listes longues repliées (fonctions des formules, FAQ, pied de page), le reste au toucher et présent dans le HTML.
+- Rubriques de l'accueil : `px-5`, 64 px en haut et en bas.

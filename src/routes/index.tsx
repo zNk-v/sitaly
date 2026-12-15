@@ -122,42 +122,42 @@ function Accueil() {
           <Carrousel />
         </div>
 
-        <section id="film" className="scroll-mt-28 px-4 pt-12 sm:px-6 sm:pt-28">
+        <section id="film" className="scroll-mt-28 px-5 pt-20 sm:px-6 sm:pt-28">
           <div className="mx-auto max-w-6xl">
             <TitreSection
               surtitre="En vidéo"
               titre="Voyez Sitaly travailler"
               sousTitre="Une phrase, un site en ligne, puis les devis, les rendez-vous et les réponses aux clients."
             />
-            <div className="mt-8 sm:mt-12">
+            <div className="mt-10 sm:mt-12">
               <FilmLancement />
             </div>
           </div>
         </section>
 
-        <section className="px-4 py-12 sm:px-6 sm:py-28">
+        <section className="px-5 py-16 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-6xl">
             <TitreSection
               surtitre="Pour qui"
               titre="Pensé pour toutes les activités"
               sousTitre="Artisan, commerçant, soignant ou créatif : choisissez la vôtre, l'IA démarre avec."
             />
-            <div className="mt-8 sm:mt-12">
+            <div className="mt-10 sm:mt-12">
               {effets.familles ? <FamillesMosaique /> : <Familles />}
             </div>
           </div>
         </section>
 
         {/* La scène plein écran touche la section noire des retouches : sa photo y fond. */}
-        <section id="fonctionnalites" className="scroll-mt-28 pt-12 sm:pt-28">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <section id="fonctionnalites" className="scroll-mt-28 pt-16 sm:pt-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <TitreSection
               surtitre="Fonctionnalités"
               titre="Tout pour lancer votre activité en ligne"
               sousTitre="Suivez l'Atelier Sauge, un peintre imaginé pour l'exemple, de sa première phrase à ses premières demandes."
             />
           </div>
-          <div className="mt-8 sm:mt-14">
+          <div className="mt-10 sm:mt-14">
             <SceneImmersive />
           </div>
         </section>
@@ -166,14 +166,14 @@ function Accueil() {
           <SceneRetouches />
         </section>
 
-        <section id="activite" className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-28">
+        <section id="activite" className="scroll-mt-28 px-5 py-16 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-6xl">
             <TitreSection
               surtitre="Gérer votre activité"
               titre="Votre site, et tout le reste"
               sousTitre="Devis, rendez-vous, réponses aux clients : ce qui vous prenait vos soirées tient dans la même app."
             />
-            <div className="mt-8 sm:mt-14">
+            <div className="mt-10 sm:mt-14">
               <GrilleActivite agentsDirect={effets.agents} />
             </div>
           </div>
@@ -182,14 +182,14 @@ function Accueil() {
         {/* Accueil allégé le 25/11/2026 : « Moins d'outils à assembler » et
             « De l'aperçu à la mise en ligne » sont retirés. Leur prix et leur
             aperçu gratuit se trouvent déjà dans les tarifs juste en dessous. */}
-        <section id="tarifs" className="scroll-mt-28 px-4 py-12 sm:px-6 sm:py-28">
+        <section id="tarifs" className="scroll-mt-28 px-5 py-16 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-6xl">
             <TitreSection
               surtitre="Tarifs"
               titre="Deux formules, un aperçu gratuit"
               sousTitre={`Payez seulement si votre site vous plaît. Au mois ou à l'année, 15 % moins cher. ${ESSAI.jours} jours d'essai gratuit.`}
             />
-            <div className="mt-8 sm:mt-14">
+            <div className="mt-10 sm:mt-14">
               <GrilleTarifs prixAnime={effets.prix} compact={effets.tarifs} />
             </div>
           </div>
@@ -197,16 +197,16 @@ function Accueil() {
 
         <EncartFranceNum />
 
-        <section className="px-4 py-12 sm:px-6 sm:py-28">
+        <section className="px-5 py-16 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-3xl">
             <TitreSection surtitre="Questions" titre="Questions fréquentes" />
-            <div className="mt-8 sm:mt-12">
+            <div className="mt-10 sm:mt-12">
               <Faq />
             </div>
           </div>
         </section>
 
-        <section className="relative isolate overflow-x-clip px-4 pt-10 pb-32 sm:px-6">
+        <section className="relative isolate overflow-x-clip px-5 pt-16 pb-24 sm:pt-10 sm:pb-32 sm:px-6">
           <TraitsFond />
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">

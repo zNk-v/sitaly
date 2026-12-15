@@ -380,7 +380,8 @@ export function Carrousel() {
    --------------------------------------------------------------------------- */
 
 /**
- * Collée en bas de l'écran pendant le défilement, comme chez Durable. Elle se
+ * Collée en bas de l'écran pendant le défilement, comme chez Durable, sauf sur
+ * téléphone où l'en-tête porte le bouton (15/12/2026). Elle se
  * cache tant qu'une autre boîte IA (attribut data-boite-ia) est visible, et en
  * haut de page.
  */
@@ -411,7 +412,7 @@ export function BarreCollante() {
     <div
       /* `hors-ecran` tant que la barre est cachée : sa lueur respirait quand
          même, en haut de page comme sur les pages où elle ne vient jamais. */
-      className={`fixed inset-x-0 z-40 flex justify-center px-3 transition-all duration-500 ${montre ? "translate-y-0 opacity-100" : "hors-ecran pointer-events-none translate-y-6 opacity-0"}`}
+      className={`fixed inset-x-0 z-40 hidden justify-center px-3 transition-all sm:flex duration-500 ${montre ? "translate-y-0 opacity-100" : "hors-ecran pointer-events-none translate-y-6 opacity-0"}`}
       style={{ bottom: "calc(var(--bandeau-cookies, 0px) + 1rem)" }}
       aria-hidden={!montre}
     >

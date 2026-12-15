@@ -101,7 +101,7 @@ export function SceneRetouches() {
   const bas = useRef<HTMLDivElement>(null);
   const [barre, setBarre] = useState<Barre>({ demande: 0, etat: "cachee" });
   // La bulle d'aide monte : sur téléphone, elle couvrait « Annuler ».
-  useBoutonCollant(barre.etat !== "cachee");
+  useBoutonCollant(barre.etat !== "cachee", true);
 
   useEffect(() => {
     const p = piste.current;

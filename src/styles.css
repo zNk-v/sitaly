@@ -3693,8 +3693,8 @@ body.menu-ouvert .entete-plaque .lien-entete {
     scroll-snap-type: x mandatory;
     /* Le rail déborde des marges de la section (px-4), sinon la première carte
        s'arrête à 16 px du bord et la suivante se devine à peine. */
-    margin-inline: -1rem;
-    padding-inline: 1rem;
+    margin-inline: calc(var(--rail-marge, 1rem) * -1);
+    padding-inline: var(--rail-marge, 1rem);
     scroll-padding-inline: 1rem;
     padding-bottom: 0.25rem;
     overscroll-behavior-x: contain;
@@ -5175,6 +5175,61 @@ body.menu-ouvert .entete-plaque .lien-entete {
   .activite-detail {
     transition: none;
   }
+}
+
+/* Téléphone (15/12/2026) : une carte par point, démo et texte dans le même
+   écran. Toutes à la même hauteur, pour que le texte ne saute pas au glissé. */
+@media (max-width: 639px) {
+  .activite-rail {
+    --rail-marge: 1.25rem;
+    --rail-carte: 86%;
+  }
+  .rail-mobile.activite-rail {
+    align-items: stretch;
+  }
+  .activite-carte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 1.75rem;
+    background: var(--paper-sunk);
+    padding: 0.5rem 1.25rem 0.75rem;
+  }
+  .activite-carte .activite-scene {
+    width: calc(100% + 1.5rem);
+    height: 17rem;
+    min-height: 0;
+    margin: 0 -0.75rem 1.35rem;
+    border-radius: 1.35rem;
+    place-items: center;
+    padding: 1.25rem 0.75rem 0.5rem;
+  }
+  /* La démo entière tient dans le cadre : réduite, elle garde ses lignes. */
+  .activite-carte .activite-fenetre {
+    zoom: 0.76;
+    border-radius: 1.5rem;
+    padding: 1.5rem 0.7rem 0.7rem;
+  }
+
+  /* L'accueil en scènes plein écran : moins de défilement, et le texte descend
+     au bord, la barre collante n'y est plus. */
+  .scene-piste {
+    height: 330svh;
+  }
+  .parle-piste {
+    height: 340svh;
+  }
+  .scene-plan {
+    padding-inline: 1.25rem;
+    padding-bottom: calc(var(--bandeau-cookies, 0px) + env(safe-area-inset-bottom) + 2rem);
+  }
+  .parle {
+    --marge-bas: calc(var(--bandeau-cookies, 0px) + 5rem);
+  }
+}
+/* Menu ouvert : il a son propre bouton. */
+.menu-ouvert .bouton-entete-mobile {
+  display: none;
 }
 
 /* ---------------------------------------------------------------------------

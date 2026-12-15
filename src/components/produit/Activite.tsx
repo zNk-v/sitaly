@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Play, Send, Sparkles, Star } from "lucide-react";
 import type { ProduitId } from "@/data/produits";
+import { RepereRail } from "@/components/RepereRail";
 
 /**
  * Deux blocs de l'accueil ajoutés le 4 novembre 2026, avec la sortie du film
@@ -110,89 +111,136 @@ export function GrilleActivite({ agentsDirect = false }: { agentsDirect?: boolea
   const suivant = () => setActif((k) => (k + 1) % POINTS.length);
 
   return (
-    <div
-      ref={bloc}
-      className={`activite grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-10 ${enVue && !retenu ? "" : "est-retenu"}`}
-      onMouseEnter={() => setRetenu(true)}
-      onMouseLeave={() => setRetenu(false)}
-      onFocusCapture={() => setRetenu(true)}
-      onBlurCapture={() => setRetenu(false)}
-    >
+    <>
+      <ActiviteMobile agentsDirect={agentsDirect} />
       <div
-        className="activite-scene"
-        id="activite-ecran"
-        role="tabpanel"
-        aria-labelledby={`activite-onglet-${actif}`}
+        ref={bloc}
+        className={`activite hidden gap-6 sm:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-10 ${enVue && !retenu ? "" : "est-retenu"}`}
+        onMouseEnter={() => setRetenu(true)}
+        onMouseLeave={() => setRetenu(false)}
+        onFocusCapture={() => setRetenu(true)}
+        onBlurCapture={() => setRetenu(false)}
       >
-        {POINTS.map((p, k) => (
-          <div
-            key={p.id}
-            className={`activite-panneau ${k === actif ? "est-la" : ""}`}
-            aria-hidden={k !== actif}
-          >
-            <div className="activite-fenetre">
-              <span className="activite-badge">
-                <span className="activite-point" aria-hidden="true" />
-                {p.badge}
-              </span>
-              <Visuel id={p.id} actif={k === actif} agentsDirect={agentsDirect} />
+        <div
+          className="activite-scene"
+          id="activite-ecran"
+          role="tabpanel"
+          aria-labelledby={`activite-onglet-${actif}`}
+        >
+          {POINTS.map((p, k) => (
+            <div
+              key={p.id}
+              className={`activite-panneau ${k === actif ? "est-la" : ""}`}
+              aria-hidden={k !== actif}
+            >
+              <div className="activite-fenetre">
+                <span className="activite-badge">
+                  <span className="activite-point" aria-hidden="true" />
+                  {p.badge}
+                </span>
+                <Visuel id={p.id} actif={k === actif} agentsDirect={agentsDirect} />
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
+
+        <div
+          className="flex flex-col gap-2"
+          role="tablist"
+          aria-orientation="vertical"
+          aria-label="Ce que fait l'app"
+        >
+          {POINTS.map((p, k) => {
+            const la = k === actif;
+            return (
+              <div key={p.id} className={`activite-item ${la ? "est-la" : ""}`}>
+                <button
+                  type="button"
+                  role="tab"
+                  id={`activite-onglet-${k}`}
+                  aria-selected={la}
+                  aria-controls="activite-ecran"
+                  tabIndex={la ? 0 : -1}
+                  onClick={() => setActif(k)}
+                  onKeyDown={(e) => {
+                    const pas = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+                    if (!pas) return;
+                    e.preventDefault();
+                    const n = (k + pas + POINTS.length) % POINTS.length;
+                    setActif(n);
+                    document.getElementById(`activite-onglet-${n}`)?.focus();
+                  }}
+                  className="flex w-full items-baseline gap-4 text-left"
+                >
+                  <span className="activite-numero tabular-nums">
+                    {String(k + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-lg font-semibold tracking-tight sm:text-xl">{p.titre}</span>
+                </button>
+                <div className="activite-detail">
+                  <div className="overflow-hidden">
+                    <p className="pt-2 pl-10 leading-7 text-black/65">{p.texte}</p>
+                    <Link
+                      to="/produits/$id/"
+                      params={{ id: p.id }}
+                      tabIndex={la ? 0 : -1}
+                      className="group mt-3 ml-10 inline-flex items-center gap-1.5 text-sm font-semibold text-violet"
+                    >
+                      En savoir plus{" "}
+                      <ArrowRight
+                        className="h-4 w-4 transition group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+                </div>
+                <span className="activite-barre" aria-hidden="true">
+                  {la && <span key={actif} className="activite-progres" onAnimationEnd={suivant} />}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+}
+
+/**
+ * Sur téléphone (15/12/2026) : une carte par point, la démo et son texte dans
+ * le même écran, à faire glisser du doigt. Empilées, la scène et la liste ne
+ * se lisaient jamais ensemble. Rien n'avance seul : le visiteur lit à son
+ * rythme.
+ */
+function ActiviteMobile({ agentsDirect }: { agentsDirect: boolean }) {
+  const rail = useRef<HTMLDivElement>(null);
+  return (
+    <div className="sm:hidden">
+      <div ref={rail} className="rail-mobile activite-rail gap-3">
+        {POINTS.map((p) => (
+          <article key={p.id} className="activite-carte">
+            <div className="activite-scene">
+              <div className="activite-fenetre" aria-hidden="true">
+                <span className="activite-badge">
+                  <span className="activite-point" />
+                  {p.badge}
+                </span>
+                <Visuel id={p.id} actif agentsDirect={agentsDirect} />
+              </div>
+            </div>
+            <h3 className="text-xl font-semibold tracking-tight">{p.titre}</h3>
+            <p className="mt-2 leading-[1.6] text-black/65">{p.texte}</p>
+            <Link
+              to="/produits/$id/"
+              params={{ id: p.id }}
+              className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-2 text-sm font-semibold text-violet"
+            >
+              En savoir plus <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
         ))}
       </div>
-
-      <div className="flex flex-col gap-2" role="tablist" aria-orientation="vertical" aria-label="Ce que fait l'app">
-        {POINTS.map((p, k) => {
-          const la = k === actif;
-          return (
-            <div key={p.id} className={`activite-item ${la ? "est-la" : ""}`}>
-              <button
-                type="button"
-                role="tab"
-                id={`activite-onglet-${k}`}
-                aria-selected={la}
-                aria-controls="activite-ecran"
-                tabIndex={la ? 0 : -1}
-                onClick={() => setActif(k)}
-                onKeyDown={(e) => {
-                  const pas = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
-                  if (!pas) return;
-                  e.preventDefault();
-                  const n = (k + pas + POINTS.length) % POINTS.length;
-                  setActif(n);
-                  document.getElementById(`activite-onglet-${n}`)?.focus();
-                }}
-                className="flex w-full items-baseline gap-4 text-left"
-              >
-                <span className="activite-numero tabular-nums">
-                  {String(k + 1).padStart(2, "0")}
-                </span>
-                <span className="text-lg font-semibold tracking-tight sm:text-xl">{p.titre}</span>
-              </button>
-              <div className="activite-detail">
-                <div className="overflow-hidden">
-                  <p className="pt-2 pl-10 leading-7 text-black/65">{p.texte}</p>
-                  <Link
-                    to="/produits/$id/"
-                    params={{ id: p.id }}
-                    tabIndex={la ? 0 : -1}
-                    className="group mt-3 ml-10 inline-flex items-center gap-1.5 text-sm font-semibold text-violet"
-                  >
-                    En savoir plus{" "}
-                    <ArrowRight
-                      className="h-4 w-4 transition group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </div>
-              <span className="activite-barre" aria-hidden="true">
-                {la && <span key={actif} className="activite-progres" onAnimationEnd={suivant} />}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      <RepereRail rail={rail} total={POINTS.length} />
     </div>
   );
 }
@@ -250,7 +298,7 @@ function Visuel({
           ].map(([l, m]) => (
             <div key={l} className="flex justify-between gap-3">
               <span className="text-black/65">{l}</span>
-              <span className="font-medium tabular-nums">{m}</span>
+              <span className="font-medium whitespace-nowrap tabular-nums">{m}</span>
             </div>
           ))}
         </div>
@@ -312,7 +360,7 @@ function Visuel({
             <Send className="h-3.5 w-3.5" aria-hidden="true" /> Publier sur Google
           </span>
         </div>
-        <div className={`${CARTE} flex items-center gap-4`}>
+        <div className={`${CARTE} hidden items-center gap-4 sm:flex`}>
           <div className="text-3xl font-bold tracking-tight tabular-nums">
             4,9<span className="text-base font-semibold text-black/60">/5</span>
           </div>
@@ -541,7 +589,7 @@ function AgentsEnDirect() {
           </span>
         ))}
       </div>
-      <div key={k} className="echange-direct mt-3 h-[178px] space-y-2.5" aria-hidden="true">
+      <div key={k} className="echange-direct mt-3 h-[196px] space-y-2.5" aria-hidden="true">
         <div className="rounded-2xl bg-white p-4 text-sm">
           <div className="flex items-center gap-2 text-xs text-black/60">
             {e.de} · à l'instant

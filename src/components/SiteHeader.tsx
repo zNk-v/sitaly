@@ -68,8 +68,15 @@ export function SiteHeader({
   /* Dès qu'on quitte le haut de page, la pastille se resserre au centre
      (25/11/2026) : sur bureau, elle passe de 80 à 64 rem. */
   const [resserre, setResserre] = useState(false);
+  /* Sur téléphone (15/12/2026), le bandeau rend sa place dès le défilement, et
+     « Créer mon site » prend celle du bouton jour/nuit une fois le premier
+     écran passé : il remplace la barre collée en bas, qui couvrait le texte. */
+  const [avance, setAvance] = useState(false);
   useEffect(() => {
-    const mesurer = () => setResserre(window.scrollY > 120);
+    const mesurer = () => {
+      setResserre(window.scrollY > 120);
+      setAvance(window.scrollY > 500);
+    };
     mesurer();
     window.addEventListener("scroll", mesurer, { passive: true });
     return () => window.removeEventListener("scroll", mesurer);
@@ -82,7 +89,9 @@ export function SiteHeader({
       {/* La gouttière ne doit pas intercepter les clics destinés au hero. */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
         {/* Le bandeau fin de l'essai gratuit (le Black Friday du 27 au 30 novembre), d'un bord à l'autre de la fenêtre, au-dessus de la pastille. */}
-        <div className="-mx-3 -mt-3 mb-2 sm:-mx-4 sm:-mt-4">
+        <div
+          className={`-mx-3 mb-2 transition-[margin] duration-300 ease-out motion-reduce:transition-none sm:-mx-4 sm:-mt-4 ${resserre ? "-mt-11" : "-mt-3"}`}
+        >
           <BandeauPromo />
         </div>
         {/* Le bandeau d'annonce, réglé depuis le centre de pilotage de l'app (src/data/vitrine.ts). */}
@@ -158,7 +167,17 @@ export function SiteHeader({
                 </a>
               </>
             )}
-            <BoutonTheme />
+            {!appel && avance && (
+              <a
+                href={`${APP_URL}/creer`}
+                className="bouton bouton-entete-mobile h-10 px-4 text-sm whitespace-nowrap motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-300 sm:hidden"
+              >
+                Créer mon site
+              </a>
+            )}
+            <span className={!appel && avance ? "hidden sm:contents" : "contents"}>
+              <BoutonTheme />
+            </span>
             <MobileMenu onHome={accueil} appel={appel} />
           </div>
         </div>

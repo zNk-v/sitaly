@@ -15,9 +15,15 @@ import { ArrowRight } from "lucide-react";
  */
 let demandeurs = 0;
 
-export function useBoutonCollant(montre: boolean) {
+/**
+ * Sur téléphone, plus rien ne reste collé en bas (15 décembre 2026, Teddy :
+ * « on est vite dérangé ») : l'en-tête porte le bouton. `telephone` garde la
+ * place pour une barre qui, elle, s'y affiche encore (SceneRetouches).
+ */
+export function useBoutonCollant(montre: boolean, telephone = false) {
   useEffect(() => {
     if (!montre) return;
+    if (!telephone && window.matchMedia("(max-width: 639px)").matches) return;
     // Deux barres peuvent se croiser (accueil) : la place n'est rendue que
     // lorsque la dernière s'en va.
     demandeurs += 1;
@@ -27,7 +33,7 @@ export function useBoutonCollant(montre: boolean) {
       demandeurs -= 1;
       if (demandeurs === 0) racine.style.removeProperty("--bouton-collant");
     };
-  }, [montre]);
+  }, [montre, telephone]);
 }
 
 export function BoutonCollant({ libelle, href }: { libelle: string; href: string }) {
@@ -42,7 +48,7 @@ export function BoutonCollant({ libelle, href }: { libelle: string; href: string
 
   return (
     <div
-      className={`fixed inset-x-0 z-40 flex justify-center px-3 transition-all duration-500 ${montre ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
+      className={`fixed inset-x-0 z-40 hidden justify-center sm:flex px-3 transition-all duration-500 ${montre ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
       style={{ bottom: "calc(var(--bandeau-cookies, 0px) + 1rem)" }}
       aria-hidden={!montre}
     >
