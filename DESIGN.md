@@ -657,3 +657,4 @@ Retour de Teddy : « serré », « dérangé par la bulle », « trop long pour 
 - Listes longues repliées (fonctions des formules, FAQ, pied de page), le reste au toucher et présent dans le HTML.
 - Rubriques de l'accueil : `px-5`, 64 px en haut et en bas.
 - Les deux scènes plein écran ont leur version sous 1024 px (`ScenesMobile.tsx`) : un titre court sur le fond de la page, un seul cadre dessous, un seul sujet dans le cadre. Jamais de texte sur une photo, jamais de phrase géante par-dessus le site montré. Le défilement choisit l'étape, l'animation joue seule.
+- Les cartes de « Votre site, et tout le reste » se verrouillent à l'écran : le défilement vertical les fait passer de droite à gauche jusqu'à la cinquième. Carte et repère tiennent entre l'en-tête et le bas de l'écran dès 553 px de haut. Rail à glisser si les animations sont réduites.

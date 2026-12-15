@@ -5212,6 +5212,61 @@ body.menu-ouvert .entete-plaque .lien-entete {
   }
 }
 
+/* Les cartes se verrouillent à l'écran et défilent de droite à gauche
+   (Activite.tsx, même condition dans VERROU). Écran trop bas ou animations
+   réduites : elles restent un rail à glisser du doigt. */
+@media (max-width: 639px) and (min-height: 520px) and (prefers-reduced-motion: no-preference) {
+  .activite-piste {
+    /* 60 % d'écran par carte : un coup de pouce chacune. */
+    height: 340svh;
+    margin-top: -3.75rem;
+  }
+  .activite-verrou {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 0 calc(var(--bandeau-cookies, 0px) + 0.75rem);
+    touch-action: pan-y;
+  }
+  .rail-mobile.activite-rail {
+    /* C'est la page qui fait avancer le rail, l'aimantation la gênerait. */
+    flex-shrink: 0;
+    overflow-x: hidden;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+  /* Carte et repère tiennent entre l'en-tête et le bas de l'écran : la démo
+     prend ce que le texte laisse, les lignes du texte se resserrent un peu. */
+  .activite-carte {
+    padding-bottom: 0.35rem;
+  }
+  .activite-carte > p {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .activite-carte .activite-scene {
+    height: clamp(11rem, calc(100svh - 24.25rem), 19rem);
+    margin-bottom: 1.1rem;
+  }
+}
+@media (max-width: 639px) and (min-height: 520px) and (max-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .activite-verrou {
+    padding-top: 4.75rem;
+  }
+  .activite-carte .activite-fenetre {
+    zoom: 0.58;
+  }
+}
+@media (max-width: 639px) and (min-height: 520px) and (max-height: 580px) and (prefers-reduced-motion: no-preference) {
+  .activite-carte .activite-fenetre {
+    zoom: 0.48;
+  }
+}
+
 /* ---------------------------------------------------------------------------
    Les deux scènes sur téléphone et tablette (15/12/2026, ScenesMobile.tsx).
    Un sujet par écran, jamais un texte sur autre chose : le titre en haut sur le

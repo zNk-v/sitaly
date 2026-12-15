@@ -206,41 +206,112 @@ export function GrilleActivite({ agentsDirect = false }: { agentsDirect?: boolea
   );
 }
 
+/** Même condition que dans styles.css : sinon, les cartes se glissent au doigt. */
+const VERROU =
+  "(max-width: 639px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)";
+
 /**
  * Sur téléphone (15/12/2026) : une carte par point, la démo et son texte dans
- * le même écran, à faire glisser du doigt. Empilées, la scène et la liste ne
- * se lisaient jamais ensemble. Rien n'avance seul : le visiteur lit à son
- * rythme.
+ * le même écran. La rubrique se verrouille et le défilement vertical fait
+ * passer les cartes de droite à gauche : sans cela, les visiteurs ne voyaient
+ * que la première. Chaque carte marque un temps d'arrêt avant la suivante. Un
+ * glissé du doigt vers la gauche ou la droite avance ou recule d'une carte.
  */
 function ActiviteMobile({ agentsDirect }: { agentsDirect: boolean }) {
+  const piste = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
+  const aller = useRef<(pas: number) => void>(() => {});
+  const doigt = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const p = piste.current;
+    const r = rail.current;
+    if (!p || !r) return;
+    const verrou = window.matchMedia(VERROU);
+    const dernier = POINTS.length - 1;
+    let image = 0;
+
+    /** La course de la page pendant le verrou, et la part qui revient à une carte. */
+    const course = () => p.clientHeight - (r.parentElement as HTMLElement).clientHeight;
+    const place = () => {
+      const avance = Math.max(0, Math.min(1, -p.getBoundingClientRect().top / course()));
+      return avance * dernier;
+    };
+    const lire = () => {
+      image = 0;
+      if (!verrou.matches || course() <= 0) return;
+      const ou = place();
+      const k = Math.min(dernier - 1, Math.floor(ou));
+      // La carte reste posée, glisse dans le milieu de sa course, puis se repose.
+      const t = Math.max(0, Math.min(1, (ou - k - 0.28) / 0.44));
+      const glisse = t * t * (3 - 2 * t);
+      const pas =
+        (r.children[1] as HTMLElement).offsetLeft - (r.children[0] as HTMLElement).offsetLeft;
+      r.scrollLeft = (k + glisse) * pas;
+    };
+    const demander = () => {
+      image ||= requestAnimationFrame(lire);
+    };
+    aller.current = (pas) => {
+      if (!verrou.matches) return;
+      const k = Math.max(0, Math.min(dernier, Math.round(place()) + pas));
+      const haut = p.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: haut + (k / dernier) * course(), behavior: "smooth" });
+    };
+    lire();
+    window.addEventListener("scroll", demander, { passive: true });
+    window.addEventListener("resize", demander);
+    return () => {
+      cancelAnimationFrame(image);
+      window.removeEventListener("scroll", demander);
+      window.removeEventListener("resize", demander);
+    };
+  }, []);
+
   return (
-    <div className="sm:hidden">
-      <div ref={rail} className="rail-mobile activite-rail gap-3">
-        {POINTS.map((p) => (
-          <article key={p.id} className="activite-carte">
-            <div className="activite-scene">
-              <div className="activite-fenetre" aria-hidden="true">
-                <span className="activite-badge">
-                  <span className="activite-point" />
-                  {p.badge}
-                </span>
-                <Visuel id={p.id} actif agentsDirect={agentsDirect} />
+    <div ref={piste} className="activite-piste sm:hidden" data-scene-mobile>
+      <div
+        className="activite-verrou"
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          doigt.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+        }}
+        onTouchEnd={(e) => {
+          const d = doigt.current;
+          doigt.current = null;
+          if (!d) return;
+          const dx = e.changedTouches[0].clientX - d.x;
+          const dy = e.changedTouches[0].clientY - d.y;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy))
+            aller.current(dx < 0 ? 1 : -1);
+        }}
+      >
+        <div ref={rail} className="rail-mobile activite-rail gap-3">
+          {POINTS.map((p) => (
+            <article key={p.id} className="activite-carte">
+              <div className="activite-scene">
+                <div className="activite-fenetre" aria-hidden="true">
+                  <span className="activite-badge">
+                    <span className="activite-point" />
+                    {p.badge}
+                  </span>
+                  <Visuel id={p.id} actif agentsDirect={agentsDirect} />
+                </div>
               </div>
-            </div>
-            <h3 className="text-xl font-semibold tracking-tight">{p.titre}</h3>
-            <p className="mt-2 leading-[1.6] text-black/65">{p.texte}</p>
-            <Link
-              to="/produits/$id/"
-              params={{ id: p.id }}
-              className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-2 text-sm font-semibold text-violet"
-            >
-              En savoir plus <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </article>
-        ))}
+              <h3 className="text-xl font-semibold tracking-tight">{p.titre}</h3>
+              <p className="mt-2 leading-[1.6] text-black/65">{p.texte}</p>
+              <Link
+                to="/produits/$id/"
+                params={{ id: p.id }}
+                className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-2 text-sm font-semibold text-violet"
+              >
+                En savoir plus <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </div>
+        <RepereRail rail={rail} total={POINTS.length} />
       </div>
-      <RepereRail rail={rail} total={POINTS.length} />
     </div>
   );
 }
