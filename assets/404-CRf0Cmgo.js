@@ -1,0 +1,1 @@
+import{vn as e}from"./index-DI1Vccwa.js";var t=e;export{t as component};
