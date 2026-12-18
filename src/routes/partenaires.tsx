@@ -124,7 +124,7 @@ function Partenaires() {
               </div>
             ) : (
               // Rubrique fermée (PARTENAIRES_EN_LIGNE) : aucune marque, aucun logo.
-              <div className={`${CARTE} mx-auto max-w-2xl px-6 py-12 text-center`}>
+              <div className={`${CARTE} mx-auto max-w-2xl px-6 py-12`}>
                 <div className="text-lg font-semibold">Les premières offres arrivent</div>
                 <p className={`mt-2 ${TEXTE_GRIS}`}>
                   Nous choisissons les partenaires un par un. Revenez dans quelques jours.
@@ -141,11 +141,11 @@ function Partenaires() {
         </section>
 
         <section className="px-4 pt-4 pb-28 sm:px-6">
-          <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14 text-center`}>
+          <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14`}>
             <h2 className="titre-produit text-[2rem] sm:text-5xl">
               Et votre site, dans une minute
             </h2>
-            <p className={`mx-auto mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Décrivez votre activité en une phrase : l'IA crée votre site. L'aperçu est gratuit.
             </p>
             <a href={lienCreation()} className={`${BOUTON_NOIR} mt-8 px-6 py-3.5 text-base`}>

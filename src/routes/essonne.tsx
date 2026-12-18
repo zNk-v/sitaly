@@ -507,7 +507,7 @@ function Essonne() {
 
         <section className="relative overflow-hidden py-20 sm:py-28">
           <div className="absolute inset-0 -z-10 hero-bg" aria-hidden="true" />
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <h2 className="display-section">
               {insecable("Votre site, ")}
               <span className="accent-word">en une minute</span>
@@ -516,7 +516,7 @@ function Essonne() {
               Décrivez votre activité, relisez ce que l'IA a écrit, publiez. L'aperçu est gratuit
               et ne demande ni compte ni carte. Une question d'abord ? Appelez Teddy.
             </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <div className="mt-9 flex flex-wrap gap-3">
               <a href={lienCreation()} className="bouton px-7 py-3.5">
                 Voir mon site gratuitement
                 <ArrowRight className="bouton-fleche h-4 w-4" />

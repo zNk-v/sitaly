@@ -321,7 +321,7 @@ export function ExpertiseLanding({ e }: { e: Expertise }) {
             l'application, qui ne promet aucun rappel. */}
         <section className="on-ink relative isolate overflow-hidden bg-ink py-20 sm:py-28">
           <div aria-hidden="true" className="foyer-ambiance absolute inset-0 -z-10" />
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             {e.appel ? (
               <>
                 <h2 className="display-section">
@@ -351,7 +351,7 @@ export function ExpertiseLanding({ e }: { e: Expertise }) {
                 </p>
               </>
             )}
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <div className="mt-9 flex flex-wrap gap-3">
               <BoutonPrincipal e={e} />
               <BoutonSecondaire e={e} />
             </div>

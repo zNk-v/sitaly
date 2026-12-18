@@ -139,7 +139,7 @@ export function NoteGoogle({ clair = false }: { clair?: boolean }) {
 export function Confiance() {
   return (
     <p
-      className={`mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-base sm:text-sm ${TEXTE_GRIS}`}
+      className={`mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-base sm:text-sm ${TEXTE_GRIS}`}
     >
       <span>Aperçu gratuit, sans compte ni carte</span>
       <span aria-hidden="true" className="hidden sm:inline">
@@ -1446,7 +1446,7 @@ export function Faq() {
           Voir les {FAQ_PRODUIT.length - QUESTIONS_MOBILE} autres questions
         </button>
       )}
-      <p className={`pt-5 text-center text-sm ${TEXTE_GRIS}`}>
+      <p className={`pt-5 text-sm ${TEXTE_GRIS}`}>
         Une autre question ?{" "}
         <a href={`tel:${SITALY_PHONE}`} className="font-medium text-black/85 underline">
           {SITALY_PHONE_DISPLAY}

@@ -28,7 +28,7 @@ export function MetierLinksSection({
       }
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="max-w-2xl">
           <div className="text-xs font-semibold uppercase tracking-wider text-accent">
             Par métier
           </div>
@@ -69,7 +69,7 @@ export function MetierLinksSection({
           })}
         </div>
 
-        <p className="mt-8 text-center text-sm text-muted-foreground">
+        <p className="mt-8 text-sm text-muted-foreground">
           Votre métier n'est pas listé ?{" "}
           <Link to="/" hash="contact" className="font-semibold text-accent hover:underline">
             Dites-nous lequel

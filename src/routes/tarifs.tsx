@@ -127,7 +127,7 @@ function Tarifs() {
               </div>
               {/* Les devis et les factures sont comparés ligne par ligne au-dessus :
                   le guide comparatif prolonge cette rubrique (16 novembre 2026). */}
-              <p className={`mt-10 text-center text-base leading-6 sm:text-sm ${TEXTE_GRIS}`}>
+              <p className={`mt-10 text-base leading-6 sm:text-sm ${TEXTE_GRIS}`}>
                 Devis et factures :{" "}
                 <Link
                   to={PILIER_DEVIS.chemin}
@@ -166,7 +166,9 @@ function Tarifs() {
             <div className="mx-auto mt-10 max-w-3xl">
               <BoiteApp idees={false} />
             </div>
-            <Confiance />
+            <div className="mx-auto max-w-3xl">
+              <Confiance />
+            </div>
           </section>
         </Apparition>
       </SiteChrome>

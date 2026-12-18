@@ -840,7 +840,7 @@ function System() {
           ))}
         </ol>
 
-        <div className="mt-12 text-center" data-reveal>
+        <div className="mt-12" data-reveal>
           <PrimaryCta />
         </div>
       </div>
@@ -1145,7 +1145,7 @@ function Automations() {
           ))}
         </div>
 
-        <div className="mt-12 text-center" data-reveal>
+        <div className="mt-12" data-reveal>
           <PrimaryCta />
         </div>
       </div>
@@ -1252,7 +1252,7 @@ function Deployment() {
 
         <div
           data-reveal
-          className="ai-card mx-auto mt-10 flex max-w-3xl flex-col items-center gap-4 p-6 text-center sm:flex-row sm:justify-between sm:text-left"
+          className="ai-card mx-auto mt-10 flex max-w-3xl flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between"
         >
           <div>
             <div className="font-display text-lg font-bold">
@@ -1684,7 +1684,7 @@ function DiagnosticForm() {
         {etat === "envoi" ? "Envoi…" : CTA_LABEL}
         <ArrowRight className="h-5 w-5" aria-hidden="true" />
       </button>
-      <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
         {FORM_ENDPOINT
           ? "Vos informations ne sont utilisées que pour préparer le diagnostic."
           : "L'envoi ouvre votre messagerie avec le récapitulatif pré-rempli. Vos informations ne sont utilisées que pour préparer le diagnostic."}
@@ -1790,7 +1790,7 @@ function SectionHeader({
   subtitle?: string;
 }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className="max-w-2xl">
       <span className="inline-flex items-center rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
         {eyebrow}
       </span>

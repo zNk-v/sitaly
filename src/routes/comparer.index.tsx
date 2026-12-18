@@ -186,7 +186,9 @@ function Comparer() {
           <div className="mx-auto mt-10 max-w-3xl">
             <BoiteApp idees={false} />
           </div>
-          <Confiance />
+          <div className="mx-auto max-w-3xl">
+            <Confiance />
+          </div>
         </section>
       </SiteChrome>
     </div>

@@ -325,7 +325,7 @@ function RealisationPage() {
 
         {/* ---- Appel final ---- */}
         <section className="bg-paper-sunk py-20 sm:py-28">
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <h2 data-split className="display-section">
               Le vôtre pourrait être <span className="accent-word text-brand-ink">le prochain</span>
             </h2>

@@ -478,9 +478,9 @@ function PageDOffre() {
 
         {/* ---------- Le questionnaire ---------- */}
         <section id="rappel" className="border-t border-border bg-paper-sunk py-16 sm:py-20">
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <h2 className="font-display text-3xl font-bold tracking-tight">On démarre ?</h2>
-            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+            <p className="mt-3 max-w-xl text-muted-foreground">
               Deux écrans : votre activité, puis vos coordonnées. Vous recevez l'offre par e-mail,
               avec le lien pour réserver un appel de 30 minutes.
             </p>

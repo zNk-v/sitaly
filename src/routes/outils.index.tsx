@@ -133,9 +133,9 @@ function OutilsIndex() {
         </section>
 
         <section className="px-4 pt-8 pb-28 sm:px-6">
-          <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14 text-center`}>
+          <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14`}>
             <h2 className="titre-produit text-[2rem] sm:text-5xl">Et votre site internet ?</h2>
-            <p className={`mx-auto mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Décrivez votre activité en une phrase. Sitaly écrit votre site et vous le montre en
               une minute, avant même de créer un compte.
             </p>

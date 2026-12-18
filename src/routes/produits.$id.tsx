@@ -223,7 +223,7 @@ function PageProduit() {
             <p className={`mt-6 max-w-2xl text-base leading-6 sm:text-sm ${TEXTE_GRIS}`}>
               {p.noteInclus}
             </p>
-            <p className={`mt-3 text-center text-sm ${TEXTE_GRIS}`}>
+            <p className={`mt-3 text-sm ${TEXTE_GRIS}`}>
               {MENTION_TVA}.{" "}
               <Link to="/tarifs/" className="font-medium text-black underline underline-offset-2">
                 Comparer les formules
@@ -311,7 +311,9 @@ function PageProduit() {
           <div className="mx-auto mt-10 max-w-3xl">
             <BoiteApp idees={false} />
           </div>
-          <Confiance />
+          <div className="mx-auto max-w-3xl">
+            <Confiance />
+          </div>
         </section>
       </SiteChrome>
     </div>

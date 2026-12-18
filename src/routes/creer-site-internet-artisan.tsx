@@ -395,7 +395,9 @@ function PageCreerSite() {
           <div className="mx-auto mt-10 max-w-3xl">
             <BoiteApp idees={false} />
           </div>
-          <Confiance />
+          <div className="mx-auto max-w-3xl">
+            <Confiance />
+          </div>
           <p className={`mt-6 text-center ${TEXTE_GRIS}`}>
             <LienTexte to="/tarifs/" seul>
               Voir les tarifs

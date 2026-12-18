@@ -8,14 +8,14 @@ import { suivreEvenement } from "@/lib/mesure";
 export function AppelPremium() {
   return (
     <section aria-labelledby="appel-titre" className="bg-paper-sunk py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <h2
           id="appel-titre"
           className="font-display text-[clamp(2rem,4.6vw,3.75rem)] font-extrabold leading-[1.04] tracking-[-0.04em]"
         >
           Parlons de <span className="accent-word">votre</span> site
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
           Quatre questions sur votre projet, puis vos coordonnées. Teddy lit chaque projet et vous
           répond sous 24 heures. Si une offre au mois vous suffit, il vous le dit, avec son prix.
         </p>

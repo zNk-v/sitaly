@@ -668,11 +668,11 @@ function PageModele() {
 
         <Apparition>
           <section className="px-4 pt-4 pb-28 sm:px-6">
-            <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14 text-center`}>
+            <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14`}>
               <h2 className="titre-produit text-[2rem] sm:text-5xl">
                 {renfort?.finTitre ?? `Votre site ${deMetier(modele.nom)}, dans une minute`}
               </h2>
-              <p className={`mx-auto mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
+              <p className={`mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
                 {renfort?.finTexte ??
                   "L'IA part de ce modèle et l'écrit pour votre activité, votre ville et vos services."}
               </p>

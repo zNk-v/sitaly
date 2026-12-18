@@ -117,7 +117,7 @@ function RealisationsIndex() {
         </section>
 
         <section className="bg-paper-sunk py-20 sm:py-28">
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <h2 data-split className="display-section">
               Et si le prochain <span className="accent-word text-brand-ink">était le vôtre</span>
             </h2>

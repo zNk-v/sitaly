@@ -361,13 +361,13 @@ export function SecteurLanding({ s }: { s: Secteur }) {
 
         <section className="on-ink relative isolate overflow-hidden bg-ink py-20 sm:py-28">
           <div aria-hidden="true" className="foyer-ambiance absolute inset-0 -z-10" />
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <h2 className="display-section">{insecable(s.ctaTitre)}</h2>
             <p className="mt-5 text-lg text-muted-foreground">
               Trente minutes pour regarder où se perdent vos demandes et ce qu'un agent peut en
               reprendre. Le diagnostic est offert, le chiffrage arrive par écrit, sans engagement.
             </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href={CALENDLY_URL}
                 target="_blank"

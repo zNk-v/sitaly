@@ -637,16 +637,16 @@ function GenerateurDevis() {
         </section>
 
         <section className="px-4 pt-8 pb-28 sm:px-6">
-          <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14 text-center`}>
+          <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14`}>
             <h2 className="titre-produit text-[2rem] sm:text-5xl">
               Vos devis sans limite, avec votre site
             </h2>
-            <p className={`mx-auto mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Dans Sitaly, vos coordonnées et vos clients sont déjà là. Votre client accepte le
               devis en ligne, et le devis devient une facture en un clic. Devis et factures
               illimités avec Essentiel et Pro.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a href={lienCreation()} className={`${BOUTON_NOIR} px-6 py-3.5 text-base`}>
                 Créer mon compte gratuit <ArrowRight className="h-4 w-4" />
               </a>

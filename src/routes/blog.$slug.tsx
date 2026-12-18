@@ -578,17 +578,19 @@ function FinalCTA({ cta }: { cta: CtaArticle }) {
         <div className="mx-auto mt-10 max-w-3xl">
           <BoiteApp idees={false} />
         </div>
-        <Confiance />
+        <div className="mx-auto max-w-3xl">
+          <Confiance />
+        </div>
       </section>
     );
   }
   return (
     <section data-cta={cta} className="px-4 pt-4 pb-12 sm:px-6">
-      <div className={`${CARTE} mx-auto max-w-3xl p-8 text-center sm:p-10`}>
+      <div className={`${CARTE} mx-auto max-w-3xl p-8 sm:p-10`}>
         <h2 className="titre-produit text-[1.9rem] leading-tight sm:text-4xl">
           {appel.titre.replace(/ ([:;?!])/g, "\u00a0$1")}
         </h2>
-        <p className={`mx-auto mt-4 max-w-xl text-[16px] leading-7 ${TEXTE_GRIS}`}>{appel.texte}</p>
+        <p className={`mt-4 max-w-xl text-[16px] leading-7 ${TEXTE_GRIS}`}>{appel.texte}</p>
         <BoutonAppel appel={appel} className={`${BOUTON_NOIR} mt-7 px-6 py-3.5`} />
       </div>
     </section>

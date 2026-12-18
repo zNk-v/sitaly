@@ -348,9 +348,9 @@ function Generateur() {
         </section>
 
         <section className="px-4 pt-8 pb-28 sm:px-6">
-          <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14 text-center`}>
+          <div className={`${CARTE} mx-auto max-w-4xl px-6 py-14`}>
             <h2 className="titre-produit text-[2rem] sm:text-5xl">Votre nom est trouvé ?</h2>
-            <p className={`mx-auto mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-4 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Sitaly crée le site internet qui va avec, en une minute. L'aperçu est gratuit.
             </p>
             <a

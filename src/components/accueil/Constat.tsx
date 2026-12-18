@@ -72,7 +72,7 @@ export function Constat() {
   return (
     <section className="bg-paper-sunk pt-14 pb-16 sm:pt-16 sm:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div data-reveal className="mx-auto max-w-2xl text-center">
+        <div data-reveal className="mx-auto max-w-2xl">
           <h2 data-split className="display-section">
             Vos clients vous cherchent <span className="accent-word">avant de vous appeler</span>
           </h2>

@@ -21,7 +21,7 @@ export function Avis() {
 
   return (
     <section id="avis" className="overflow-hidden bg-paper pt-12 pb-16 sm:pt-14 sm:pb-20">
-      <div data-reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <div data-reveal className="mx-auto max-w-3xl px-4 sm:px-6">
         <h2 data-split className="display-section">
           La confiance de dirigeants{" "}
           <span className="accent-word">qui veulent se concentrer sur leur métier</span>
@@ -30,7 +30,7 @@ export function Avis() {
           href={FICHE_GOOGLE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-border bg-card px-5 py-2.5 text-sm shadow-soft transition hover:border-foreground/30"
+          className="mt-8 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-border bg-card px-5 py-2.5 text-sm shadow-soft transition hover:border-foreground/30"
         >
           <Etoiles className="h-3.5 w-3.5" />
           <span>

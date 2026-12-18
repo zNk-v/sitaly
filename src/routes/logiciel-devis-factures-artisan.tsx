@@ -344,11 +344,11 @@ function PageLogicielDevis() {
         </Bloc>
 
         <section className="px-4 pt-10 pb-28 sm:px-6">
-          <div className={`${CARTE} mx-auto max-w-3xl px-6 py-14 text-center`}>
+          <div className={`${CARTE} mx-auto max-w-3xl px-6 py-14`}>
             <h2 className="titre-produit text-[2rem] sm:text-5xl">
               Votre premier devis, en deux minutes
             </h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Les devis et les factures sont dans la même application que votre site, illimités
               avec {IA.essentiel.nom} et {IA.pro.nom}.
             </p>

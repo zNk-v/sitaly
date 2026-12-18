@@ -335,7 +335,7 @@ export function MetierLanding(props: MetierLandingProps) {
       {/* Testimonial */}
       {testimonial && (
         <section className="border-y border-border bg-secondary/30 py-14">
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <div className="inline-flex gap-0.5 text-accent">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-5 w-5 fill-current" />
@@ -405,7 +405,7 @@ export function MetierLanding(props: MetierLandingProps) {
 
       {/* Final CTA */}
       <section className="bg-primary py-16 text-primary-foreground sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
             Prêt à recevoir plus d'appels qualifiés ?
           </h2>

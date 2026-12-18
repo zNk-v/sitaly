@@ -71,7 +71,7 @@ export function LienFranceNum({
 export function EncartFranceNum() {
   return (
     <section className="px-4 sm:px-6">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-3xl border border-black/[0.06] bg-white p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+      <div className="mx-auto flex max-w-3xl flex-col items-start gap-6 rounded-3xl border border-black/[0.06] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
         <LienFranceNum className="shrink-0">
           <LogoFranceNum className="h-24 w-auto sm:h-28" />
         </LienFranceNum>

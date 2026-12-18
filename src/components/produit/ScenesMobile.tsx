@@ -414,11 +414,11 @@ export function RetouchesMobile() {
 
   return (
     <div className="parler-fond lg:hidden">
-      <div className="px-5 pt-20 text-center">
+      <div className="px-5 pt-20">
         <h2 className="titre-produit text-[2.35rem] text-white sm:text-5xl">
           Votre site change quand vous lui parlez
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-lg leading-7 text-balance text-white/65">
+        <p className="mt-4 max-w-md text-lg leading-7 text-balance text-white/65">
           Écrivez ce que vous voulez, l'IA s'en charge.
         </p>
       </div>
