@@ -383,11 +383,11 @@ function PageCreerSite() {
         </Bloc>
 
         <section className="px-4 pt-10 pb-28 sm:px-6">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-3xl">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">
               Votre site d'artisan, dans une minute
             </h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Décrivez votre métier, votre ville et vos services en une phrase : l'IA écrit le site,
               vous le relisez, vous le publiez.
             </p>

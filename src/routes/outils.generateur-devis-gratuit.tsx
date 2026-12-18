@@ -286,7 +286,7 @@ function GenerateurDevis() {
     <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-14 pb-10 sm:px-6 sm:pt-20">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <div className="text-sm font-medium text-brand-ink">
               <Link
                 to="/outils/"
@@ -298,7 +298,7 @@ function GenerateurDevis() {
             <h1 className="titre-produit mt-3 text-[2.4rem] sm:text-6xl lg:text-7xl">
               Créer un devis en ligne gratuit
             </h1>
-            <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
+            <p className={`mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
               Faites un devis en ligne gratuitement : vous remplissez vos lignes, et le modèle se
               met en page avec les mentions obligatoires, prêt à imprimer ou à enregistrer en PDF.
               Sans inscription, et rien ne quitte votre navigateur.

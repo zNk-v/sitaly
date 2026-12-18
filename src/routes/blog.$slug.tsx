@@ -571,9 +571,9 @@ function FinalCTA({ cta }: { cta: CtaArticle }) {
   if (cta === "app") {
     return (
       <section data-cta={cta} className="px-4 pt-8 pb-16 sm:px-6">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-3xl">
           <h2 className="titre-produit text-[2.15rem] sm:text-5xl">{appel.titre}</h2>
-          <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>{appel.texte}</p>
+          <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>{appel.texte}</p>
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
           <BoiteApp idees={false} />

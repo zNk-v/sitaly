@@ -213,11 +213,11 @@ function Accueil() {
 
         <section className="relative isolate overflow-x-clip px-5 pt-16 pb-24 sm:pt-10 sm:pb-32 sm:px-6">
           <TraitsFond />
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-3xl">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">
               <TitreFort titre="Votre site, dans une minute" />
             </h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Décrivez votre activité en une phrase. L'aperçu est gratuit.
             </p>
           </div>

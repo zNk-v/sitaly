@@ -358,7 +358,7 @@ function PageModele() {
                       </div>
                     ))}
                   </div>
-                  <p className={`mt-10 text-center ${TEXTE_GRIS}`}>
+                  <p className={`mt-10 ${TEXTE_GRIS}`}>
                     La réservation de table et les rendez-vous sont détaillés sur la page{" "}
                     <Link
                       to="/produits/$id/"
@@ -402,12 +402,12 @@ function PageModele() {
 
         <Apparition>
           <section className="px-4 pt-16 pb-4 sm:px-6 sm:pt-24">
-            <div className="mx-auto max-w-3xl text-center">
+            <div className="mx-auto max-w-6xl">
               <div className="text-sm font-medium text-brand-ink">Avant le premier contact</div>
               <h2 className="titre-produit mt-3 text-[2rem] sm:text-4xl">
                 Ce que vos clients veulent savoir
               </h2>
-              <p className={`mt-6 text-lg leading-8 ${TEXTE_GRIS}`}>{modele.attentes}</p>
+              <p className={`mt-6 max-w-2xl text-lg leading-8 ${TEXTE_GRIS}`}>{modele.attentes}</p>
             </div>
           </section>
         </Apparition>
@@ -512,7 +512,7 @@ function PageModele() {
         <Apparition>
           <section className="px-4 py-12 sm:px-6 sm:py-24" style={{ background: metier.couleur }}>
             <div className="mx-auto max-w-6xl text-white">
-              <div className="mx-auto max-w-3xl text-center">
+              <div className="mx-auto max-w-6xl">
                 <div className="text-sm font-medium" style={{ color: metier.accent }}>
                   Conseils
                 </div>

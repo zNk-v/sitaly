@@ -87,12 +87,12 @@ function Comparer() {
     <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <div className="text-sm font-medium text-brand-ink">Comparer</div>
             <h1 className="titre-produit mt-3 text-[2.5rem] sm:text-6xl lg:text-7xl">
               Sitaly ou un autre outil ?
             </h1>
-            <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
+            <p className={`mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
               Chaque outil a ses forces. Ces comparatifs disent ce qui change pour vous, ce que
               coûte chaque choix sur trois ans, et quand l'autre choix est le meilleur.
             </p>
@@ -175,11 +175,11 @@ function Comparer() {
         </section>
 
         <section className="px-4 pt-8 pb-28 sm:px-6">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-3xl">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">
               Le plus simple : essayer
             </h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Décrivez votre activité en une phrase. L'aperçu est gratuit.
             </p>
           </div>

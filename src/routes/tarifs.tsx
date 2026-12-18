@@ -91,12 +91,12 @@ function Tarifs() {
     <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-14 sm:px-6 sm:pt-24 sm:pb-32">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <div className="text-sm font-medium text-brand-ink">Tarifs</div>
             <h1 className="titre-produit mt-3 text-[2.5rem] sm:text-6xl lg:text-7xl">
               Voyez votre site, puis publiez-le
             </h1>
-            <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
+            <p className={`mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
               {PHRASE_APERCU} {IA.essentiel.nom} vous offre votre nom de domaine, à{" "}
               {IA.essentiel.mensuel} € par mois, après {ESSAI.jours} jours d'essai gratuit. Artisan ?{" "}
               <Link
@@ -154,11 +154,11 @@ function Tarifs() {
 
         <Apparition>
           <section className="px-4 pt-8 pb-28 sm:px-6">
-            <div className="mx-auto max-w-4xl text-center">
+            <div className="mx-auto max-w-3xl">
               <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">
                 Voyez votre site avant de payer
               </h2>
-              <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+              <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
                 Décrivez votre activité en une phrase : votre site est prêt une minute plus tard,
                 sans compte ni carte.
               </p>

@@ -87,12 +87,12 @@ function Partenaires() {
     <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <div className="text-sm font-medium text-brand-ink">Partenaires</div>
             <h1 className="titre-produit mt-3 text-[2.5rem] sm:text-6xl">
               Les outils pour lancer votre activité
             </h1>
-            <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
+            <p className={`mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
               Votre site ne fait pas tout. Voici ce que nous recommandons pour créer votre
               structure, ouvrir votre compte professionnel et tenir votre comptabilité.
             </p>
@@ -132,7 +132,7 @@ function Partenaires() {
               </div>
             )}
             {PARTENAIRES_EN_LIGNE && OFFRES_ACTIVES.length > 0 && (
-              <p className={`mx-auto mt-8 max-w-2xl text-center text-sm ${TEXTE_GRIS}`}>
+              <p className={`mt-8 max-w-2xl text-sm ${TEXTE_GRIS}`}>
                 Liens partenaires : Sitaly peut recevoir une commission quand vous ouvrez un compte
                 en les suivant. Le prix ne change pas pour vous.
               </p>

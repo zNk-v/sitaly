@@ -167,12 +167,12 @@ function Generateur() {
     <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-14 pb-10 sm:px-6 sm:pt-20">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <div className="text-sm font-medium text-brand-ink">Outil gratuit</div>
             <h1 className="titre-produit mt-3 text-[2.4rem] sm:text-6xl lg:text-7xl">
               Générateur de nom d'entreprise
             </h1>
-            <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
+            <p className={`mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
               Décrivez votre activité : l'IA propose douze noms, et vérifie si le nom de domaine en
               .fr est libre. Gratuit, sans inscription.
             </p>
@@ -300,7 +300,7 @@ function Generateur() {
                     </li>
                   ))}
                 </ul>
-                <p className={`mt-6 text-center text-sm ${TEXTE_GRIS}`}>
+                <p className={`mt-6 text-sm ${TEXTE_GRIS}`}>
                   Avant de choisir, vérifiez qu'aucune entreprise proche n'utilise déjà le nom
                   (Google, annuaire des entreprises, base des marques de l'INPI).
                 </p>

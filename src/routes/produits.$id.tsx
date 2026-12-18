@@ -98,10 +98,10 @@ function PageProduit() {
       <SiteChrome>
         <BoutonCollant libelle={p.cta} href={lienCreation()} />
         <section className="px-4 pt-10 pb-10 sm:px-6 sm:pt-16">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <nav
               aria-label="Fil d'Ariane"
-              className={`flex items-center justify-center gap-1.5 text-sm ${TEXTE_GRIS}`}
+              className={`flex items-center gap-1.5 text-sm ${TEXTE_GRIS}`}
             >
               <Link to="/" className="hover:text-black">
                 Sitaly App
@@ -110,8 +110,8 @@ function PageProduit() {
               <span className="text-black">{p.nom}</span>
             </nav>
             <h1 className="titre-produit mt-6 text-[2.5rem] sm:text-6xl lg:text-7xl">{p.titre}</h1>
-            <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>{p.intro}</p>
-            <div className="mt-8 flex flex-col items-center gap-3">
+            <p className={`mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>{p.intro}</p>
+            <div className="mt-8 flex flex-col items-start gap-3">
               <a href={lienCreation()} className={`${BOUTON_NOIR} min-h-12 px-6 text-base`}>
                 {p.cta} <ArrowRight className="h-4 w-4" />
               </a>
@@ -220,9 +220,7 @@ function PageProduit() {
                 );
               })}
             </div>
-            <p
-              className={`mx-auto mt-6 max-w-2xl text-center text-base leading-6 sm:text-sm ${TEXTE_GRIS}`}
-            >
+            <p className={`mt-6 max-w-2xl text-base leading-6 sm:text-sm ${TEXTE_GRIS}`}>
               {p.noteInclus}
             </p>
             <p className={`mt-3 text-center text-sm ${TEXTE_GRIS}`}>
@@ -301,11 +299,11 @@ function PageProduit() {
         </section>
 
         <section className="px-4 pt-8 pb-28 sm:px-6">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-3xl">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">
               Commencez par votre site
             </h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Décrivez votre activité en une phrase. Votre site est prêt une minute plus tard, avec
               tous ces outils dans la même application.
             </p>

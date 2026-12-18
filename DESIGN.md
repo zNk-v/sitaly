@@ -244,6 +244,16 @@ Expertises la portent en attendant qu'un endroit se dégage.
 
 Ancrage à gauche, jamais de section entièrement centrée hors CTA final.
 
+**Le centré tient sur une ligne** (18 décembre 2026, reel « Arrête de centrer
+ton texte ») : un titre court, un bouton, une mention d'une ligne. Dès qu'un
+texte passe à la ligne, il part à gauche, du même bord que le contenu dessous :
+en-têtes de page, titres de section (`.titre-bloc`), notes grises sous les
+grilles. Un texte centré sur plusieurs lignes fait chercher à l'œil le début de
+chaque ligne.
+
+Dans une carte, rapprocher ce qui va ensemble : le nom avec ce qu'il sert, le
+prix avec son bouton. Rien ne s'intercale entre le prix et le bouton.
+
 Chaque section porte une colonne de repères sur sa gauche : numéro de section en
 tabulaire (`01`, `02`, `03`), filet vertical d'un pixel, libellé court en capitales
 espacées. Le contenu occupe la colonne large. Cette structure vient du rapport

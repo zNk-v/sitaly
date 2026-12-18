@@ -5736,18 +5736,29 @@ body.menu-ouvert .entete-plaque .lien-entete {
    hors de sa DA. Titre noir net, un seul mot en violet. Ni trame ni points
    (il les a fait retirer).
    --------------------------------------------------------------------------- */
+/* Aligné à gauche (18 décembre 2026, reel « Arrête de centrer ton texte ») :
+   chaque ligne part du même bord que le contenu dessous. Le bloc garde toute
+   la largeur de son conteneur pour que le halo, centré sur lui, reste centré
+   sur l'écran ; la mesure se règle sur le titre et le paragraphe. */
 .titre-bloc {
   position: relative;
   isolation: isolate;
+  text-align: left;
+}
+.titre-bloc h2 {
   max-width: 56rem;
-  margin-inline: auto;
-  text-align: center;
 }
 .titre-bloc h2,
 .hero-accueil h1 {
   letter-spacing: -0.035em;
   word-spacing: 0.04em;
   color: var(--ink);
+}
+/* Le mot coloré des titres de section : #7429C3, le violet du logo, en jour
+   comme en nuit (18 décembre 2026, demande de Teddy). */
+.mot-fort,
+.nuit .mot-fort {
+  color: #7429c3;
 }
 .titre-surtitre {
   display: inline-flex;
@@ -5765,7 +5776,7 @@ body.menu-ouvert .entete-plaque .lien-entete {
   background: var(--violet);
 }
 .titre-bloc > p {
-  margin: 1.25rem auto 0;
+  margin: 1.25rem 0 0;
   max-width: 40rem;
   font-size: 1.125rem;
   line-height: 1.65;

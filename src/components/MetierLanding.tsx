@@ -322,7 +322,7 @@ export function MetierLanding(props: MetierLandingProps) {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-center text-sm text-muted-foreground">
+          <p className="mt-6 text-sm text-muted-foreground">
             Payé à l'année, c'est 15 % de moins. Le détail des deux formules :{" "}
             <Link to="/tarifs/" className="font-semibold text-accent hover:underline">
               voir tous les tarifs

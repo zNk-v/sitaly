@@ -120,8 +120,8 @@ function Parrainage() {
     <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-10 pb-12 sm:px-6 sm:pt-16">
-          <div className="mx-auto max-w-4xl text-center">
-            <nav aria-label="Fil d'Ariane" className={`flex items-center justify-center gap-1.5 text-sm ${TEXTE_GRIS}`}>
+          <div className="mx-auto max-w-6xl">
+            <nav aria-label="Fil d'Ariane" className={`flex items-center gap-1.5 text-sm ${TEXTE_GRIS}`}>
               <Link to="/" className="hover:text-black">
                 Sitaly
               </Link>
@@ -131,11 +131,11 @@ function Parrainage() {
             <h1 className="titre-produit mt-6 text-[2.5rem] sm:text-6xl lg:text-7xl">
               Recommandez Sitaly, touchez {REGLES.commission} %
             </h1>
-            <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
+            <p className={`mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
               Vous connaissez un artisan, un commerçant ou un indépendant qui a besoin d'un site ? Avec votre lien, il paie {REGLES.remiseFilleul} % de moins
               pendant {REGLES.moisRemise} mois, et vous touchez {REGLES.commission} % de ses paiements pendant {REGLES.moisCommission} mois.
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
               <a href={LIEN_APP} className={`${BOUTON_NOIR} min-h-12 px-6 text-base`}>
                 Obtenir mon lien <ArrowRight className="h-4 w-4" />
               </a>
@@ -166,7 +166,7 @@ function Parrainage() {
               <p className={`mt-3 text-sm leading-6 ${TEXTE_GRIS}`}>par mois pour vous, sur son abonnement à {centimes(MOIS)}.</p>
             </div>
           </div>
-          <p className={`mx-auto mt-4 max-w-5xl text-center text-sm ${TEXTE_GRIS}`}>
+          <p className={`mx-auto mt-4 max-w-5xl text-sm ${TEXTE_GRIS}`}>
             Exemple pour un abonnement {IA.essentiel.nom} payé au mois. Un filleul en {IA.pro.nom} vous rapporte deux fois plus.
           </p>
         </section>
@@ -226,12 +226,12 @@ function Parrainage() {
         </section>
 
         <section className="px-4 pt-8 pb-28 sm:px-6">
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-6xl">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">Votre lien vous attend</h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Connectez-vous à Sitaly, ouvrez la rubrique Parrainage et copiez votre lien. Sans compte, la création prend une minute.
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
               <a href={LIEN_APP} className={`${BOUTON_NOIR} min-h-12 px-6 text-base`}>
                 Obtenir mon lien <ArrowRight className="h-4 w-4" />
               </a>

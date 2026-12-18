@@ -24,7 +24,7 @@ import { TraitsFond } from "@/components/TraitsFond";
 /**
  * Les blocs de la vitrine de Sitaly App (30 octobre 2026), partagés par
  * l'accueil et /tarifs/. Allure de durable.com (DESIGN.md §13) : fond blanc,
- * titres centrés `titre-produit`, cartes gris très clair, boutons presque
+ * titres à gauche `titre-produit` (DESIGN.md §5), cartes gris très clair, boutons presque
  * noirs, couleur réservée aux surtitres.
  *
  * Tout ce qui est promis ici existe dans l'application. Ce qui n'existe pas
@@ -79,7 +79,7 @@ export function TitreFort({ titre }: { titre: string }) {
   return (
     <>
       {avant}
-      <span className="text-violet">{mot}</span>
+      <span className="mot-fort">{mot}</span>
       {apres}
     </>
   );
@@ -741,7 +741,7 @@ export function GrilleTarifs({
           </a>
         </p>
       )}
-      <p className={`mx-auto mt-6 max-w-2xl text-center text-sm ${TEXTE_GRIS}`}>
+      <p className={`mt-6 max-w-2xl text-sm ${TEXTE_GRIS}`}>
         {MENTION_TVA}. Sans engagement au mois ; l'annuel se paie pour un an. L'essai gratuit de{" "}
         {ESSAI.jours} jours vaut pour le premier abonnement d'un compte, au mois comme à l'année. « Bientôt » : fonctions en préparation, ajoutées à
         votre formule dès leur ouverture. Une retouche coûte 1 ou 2 crédits, une photo créée par
@@ -780,6 +780,9 @@ function CartePrix({
         </span>
       )}
       <h3 className="text-lg font-semibold">{nom}</h3>
+      {/* Le nom avec ce qu'il sert, le prix avec le bouton (reel du 18 décembre
+          2026) : la description passe au-dessus du prix, rien ne les sépare plus. */}
+      <p className={`mt-2 min-h-14 ${TEXTE_GRIS}`}>{pour}</p>
       <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         {annuel && (
           <s className={`text-lg ${TEXTE_GRIS}`} aria-label={`au lieu de ${euros(mensuel)} par mois`}>
@@ -807,8 +810,7 @@ function CartePrix({
           <s>{euros(formule.blackFriday.barre)}</s>, jusqu'au 30 novembre
         </p>
       )}
-      <p className={`mt-3 min-h-14 ${TEXTE_GRIS}`}>{pour}</p>
-      <a href={lienCreation()} className={`${badge ? BOUTON_NOIR : BOUTON_CLAIR} mt-6`}>
+      <a href={lienCreation()} className={`${badge ? BOUTON_NOIR : BOUTON_CLAIR} mt-5`}>
         {bouton}
       </a>
       {/* Ce qui se passe au clic : l'aperçu d'abord, la carte à la mise en ligne. */}
@@ -884,16 +886,16 @@ function CartePresence() {
   return (
     <div id="presence" className="flex flex-col rounded-3xl bg-paper-sunk p-8">
       <h3 className="text-lg font-semibold">{o.nom}</h3>
+      <p className={`mt-2 min-h-14 ${TEXTE_GRIS}`}>{o.pour}</p>
       <div className="mt-6 flex items-baseline gap-1">
         <span className="text-5xl font-semibold tracking-tight tabular-nums">{euros(o.mensuel ?? 0)}</span>
         <span className={TEXTE_GRIS}>/mois</span>
       </div>
       <p className={`mt-1 min-h-5 text-sm ${TEXTE_GRIS}`}>{ligneDepart(o)}</p>
-      <p className={`mt-3 min-h-14 ${TEXTE_GRIS}`}>{o.pour}</p>
-      <a href={o.page} className={`${BOUTON_CLAIR} mt-6`}>
+      <a href={o.page} className={`${BOUTON_CLAIR} mt-5`}>
         Être rappelé
       </a>
-      <p className={`mt-3 text-center text-sm ${TEXTE_GRIS}`}>Un appel de 30 minutes, puis on s'occupe de tout.</p>
+      <p className={`mt-3 text-sm ${TEXTE_GRIS}`}>Un appel de 30 minutes, puis on s'occupe de tout.</p>
       <ul className="mt-8 space-y-4 border-t border-black/[0.06] pt-8">
         {lignesIncluses(o).map((ligne) => (
           <li key={ligne} className="flex gap-3 text-[15px] leading-6">

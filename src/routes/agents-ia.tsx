@@ -1015,7 +1015,7 @@ function ServiceClient() {
 
         <p
           data-reveal
-          className="mx-auto mt-10 max-w-3xl text-center text-base leading-relaxed text-muted-foreground sm:text-sm"
+          className="mt-10 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-sm"
         >
           L'agent se présente comme une IA dès le début de l'échange, comme l'exige l'article 50 du
           règlement européen sur l'IA depuis le 2 août 2026.{" "}
@@ -1095,7 +1095,7 @@ function Sectors() {
 
         <p
           data-reveal
-          className="mx-auto mt-10 max-w-2xl text-center text-base leading-relaxed text-muted-foreground sm:text-sm"
+          className="mt-10 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-sm"
         >
           Votre métier n'est pas dans la liste ? Le diagnostic part de vos demandes réelles, pas
           d'un modèle préétabli.

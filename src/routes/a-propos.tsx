@@ -107,12 +107,12 @@ function APropos() {
     <div className="page-halo min-h-screen bg-white text-ink">
       <SiteChrome>
         <section className="px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <div className="text-sm font-medium text-brand-ink">À propos</div>
             <h1 className="titre-produit mt-3 text-[2.5rem] sm:text-6xl lg:text-7xl">
               Le site des petites entreprises, écrit par l'IA
             </h1>
-            <p className={`mx-auto mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
+            <p className={`mt-6 max-w-2xl text-lg leading-7 ${TEXTE_GRIS}`}>
               Sitaly est une application française pour les artisans, les indépendants et les TPE.
               Vous décrivez votre activité en une phrase, l'IA écrit votre site en une minute
               environ, et vous le relisez avant de le publier.
@@ -157,11 +157,11 @@ function APropos() {
         </section>
 
         <section className="px-4 pb-20 sm:px-6">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">
               Une seule application
             </h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Votre site, vos devis et factures, vos rendez-vous, vos avis Google et votre
               référencement, au même endroit.
             </p>
@@ -191,7 +191,7 @@ function APropos() {
               </Link>
             ))}
           </div>
-          <p className={`mx-auto mt-8 max-w-2xl text-center ${TEXTE_GRIS}`}>
+          <p className={`mt-8 max-w-2xl ${TEXTE_GRIS}`}>
             Vous préférez déléguer ? Sitaly peut aussi créer et suivre votre site à votre place, sur
             devis, ou installer des{" "}
             <Link
@@ -233,9 +233,9 @@ function APropos() {
         </section>
 
         <section className="px-4 pb-20 sm:px-6">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-6xl">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl">Des sites déjà en ligne</h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               Des sites que j'ai conçus à la main, avant l'application.
             </p>
           </div>
@@ -260,9 +260,7 @@ function APropos() {
         </section>
 
         <section className="px-4 pb-16 sm:px-6">
-          <div
-            className={`mx-auto max-w-2xl space-y-4 text-center text-sm leading-6 ${TEXTE_GRIS}`}
-          >
+          <div className={`mx-auto max-w-2xl space-y-4 text-sm leading-6 ${TEXTE_GRIS}`}>
             <p>
               Sitaly est le nom commercial de Teddy Vidal, entrepreneur individuel, immatriculé sous
               le numéro SIREN 833 848 831. Les mentions complètes figurent dans les{" "}
@@ -276,11 +274,11 @@ function APropos() {
         </section>
 
         <section className="px-4 pt-8 pb-28 sm:px-6">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-3xl">
             <h2 className="titre-produit text-[2.15rem] sm:text-5xl lg:text-6xl">
               Créez votre site en une phrase
             </h2>
-            <p className={`mx-auto mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
+            <p className={`mt-5 max-w-xl text-lg ${TEXTE_GRIS}`}>
               L'aperçu est gratuit, sans compte ni carte.
             </p>
           </div>
