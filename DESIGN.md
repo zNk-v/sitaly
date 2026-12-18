@@ -254,6 +254,11 @@ chaque ligne.
 Dans une carte, rapprocher ce qui va ensemble : le nom avec ce qu'il sert, le
 prix avec son bouton. Rien ne s'intercale entre le prix et le bouton.
 
+Le mot coloré des titres de section (`.mot-fort`) est en #7429C3, le violet du
+logo, en jour comme en nuit. La nuit, il ne fait que 2,5:1 sur le fond sombre :
+Teddy le garde ainsi en connaissance de cause (18 décembre 2026). Ne pas
+l'éclaircir.
+
 Chaque section porte une colonne de repères sur sa gauche : numéro de section en
 tabulaire (`01`, `02`, `03`), filet vertical d'un pixel, libellé court en capitales
 espacées. Le contenu occupe la colonne large. Cette structure vient du rapport
