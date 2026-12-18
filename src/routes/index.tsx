@@ -17,6 +17,7 @@ import { SceneImmersive } from "@/components/produit/SceneImmersive";
 import { FilmLancement, GrilleActivite } from "@/components/produit/Activite";
 import { ESSAI, offresStructurees } from "@/data/offres";
 import { HeroComposer } from "@/components/accueil/HeroComposer";
+import { PrixEnClair } from "@/components/accueil/PrixEnClair";
 import { SCRIPT_METIER } from "@/data/metiers-annonce";
 import { SceneRetouches } from "@/components/produit/SceneRetouches";
 import { PanneauEffets, useEffets } from "@/components/accueil/EffetsAccueil";
@@ -116,6 +117,7 @@ function Accueil() {
       <div id="top" className="pt-[var(--entete-hauteur)]">
         <PanneauEffets effets={effets} changer={changerEffets} />
         <HeroComposer effets={effets} />
+        <PrixEnClair />
         {/* Les trois chiffres sous le hero (1 min, 5,0/5, 19 €) retirés le
             25/11/2026 à la demande de Teddy. */}
 

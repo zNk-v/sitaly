@@ -40,16 +40,15 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
       <div className="mx-auto w-full max-w-3xl text-center">
         {effets?.ile && <IleDynamique />}
         {/* Sur /?offre=prix seulement : Teddy l'a demandé en avant le 13/12/2026. */}
-        <div className="accueil-prix mb-6">
-          <LienFranceNum className="inline-flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white py-2.5 pr-5 pl-3 text-left transition hover:border-black/15">
-            <LogoFranceNum className="h-16 w-auto" decoratif />
-            <p className="text-sm leading-snug text-black/60">
-              <strong className="block text-[15px] font-semibold text-black">
+        <div className="accueil-prix mb-4">
+          {/* Une ligne au lieu de trois : le bouton et l'exemple remontent d'autant. */}
+          <LienFranceNum className="inline-flex items-center gap-2.5 rounded-xl border border-black/[0.06] bg-white py-1.5 pr-3.5 pl-2 text-left transition hover:border-black/15">
+            <LogoFranceNum className="h-9 w-auto" decoratif />
+            <p className="text-[13px] leading-tight text-black/60">
+              <strong className="block text-sm font-semibold text-black">
                 Activateur France Num
               </strong>
               Référencé par l'initiative de l'État
-              <br />
-              pour le numérique des TPE
             </p>
           </LienFranceNum>
         </div>
@@ -75,17 +74,33 @@ export function HeroComposer({ effets }: { effets?: Effets }) {
           </span>
         </p>
 
-        <div className="mx-auto mt-10 max-w-xl">
+        <div className="hero-barre mx-auto mt-10 max-w-xl">
           <BarreIA activite={activite} setActivite={setActivite} />
         </div>
         <p className="accueil-annonce mt-3 text-[15px] font-semibold text-black/80">
           Aperçu gratuit, sans compte ni carte
         </p>
-        <p className="accueil-prix mx-auto mt-4 max-w-lg text-[15px] text-balance text-black/80">
-          <strong className="font-semibold">Aperçu gratuit, sans compte ni carte.</strong> Nom de
-          domaine, hébergement, devis et factures compris dans le prix.
+        <p className="accueil-prix mt-3 text-[15px] font-semibold text-black/80">
+          Aperçu gratuit, sans compte ni carte.
         </p>
-        <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-black/60 lg:-mx-16">
+        {/* Un site fini dès le premier écran. `lazy` : l'accueil ordinaire, où
+            ce bloc reste caché, ne télécharge pas l'image. */}
+        <figure className="accueil-prix mx-auto mt-6 max-w-2xl">
+          <img
+            src="/vitrine/exemple/paysagiste-760.webp"
+            srcSet="/vitrine/exemple/paysagiste-760.webp 760w, /vitrine/exemple/paysagiste-1520.webp 1520w"
+            sizes="(min-width: 704px) 672px, calc(100vw - 32px)"
+            width={760}
+            height={440}
+            loading="lazy"
+            alt="Le site d'un paysagiste fait avec Sitaly : son titre, sa photo, un bouton pour appeler et un bouton pour demander un devis."
+            className="h-auto w-full rounded-2xl border border-black/10"
+          />
+          <figcaption className="mt-2 text-[13px] text-black/60">
+            Un site fait avec Sitaly. Entreprise fictive.
+          </figcaption>
+        </figure>
+        <ul className="badges-hero mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-black/60 lg:-mx-16">
           <li className={BADGE}>
             <Lock className={`${ICONE} badge-icone--cadenas`} aria-hidden="true" />
             Paiement sécurisé par Stripe

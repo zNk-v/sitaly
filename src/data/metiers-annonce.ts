@@ -46,16 +46,29 @@ const REGLES = [
   "@media (max-width:639px){html[data-metier] .ile-accueil{display:none}}",
 ].join("");
 
+/** Le titre de /?offre=prix, écrit ici une seule fois. */
+export const TITRE_PRIX = {
+  debut: "Votre site internet à ",
+  montant: `${euros(CREATEUR_IA.essentiel.mensuel)} par mois`,
+};
+
 /**
- * L'accueil au prix : le hero perd sa pleine hauteur, pour que les premiers
- * exemples de sites dépassent en bas de l'écran.
+ * L'accueil au prix : le hero perd sa pleine hauteur, pour que l'exemple de
+ * site dépasse en bas de l'écran, et la flèche devient un bouton qui dit ce
+ * qu'il fait. `titre-prix--css` affiche le titre avant que React soit prêt ;
+ * ensuite, le vrai texte le remplace (TitrePrix, EffetsAccueil.tsx).
  */
+const BARRE_PRIX = "html[data-offre] .hero-accueil [data-boite-ia]";
 const REGLES_PRIX = [
-  "html[data-offre] :is(.titre-prix,.accueil-prix){display:revert}",
+  "html[data-offre] :is(.titre-prix,.accueil-prix,.barre-ia-prix){display:revert}",
   "html[data-offre] :is(.titre-ordinaire,.accueil-ordinaire,.ile-accueil){display:none}",
-  '.titre-prix::before{content:"Votre site internet à "}',
-  `.titre-prix-montant::before{content:"${euros(CREATEUR_IA.essentiel.mensuel)} par mois"}`,
-  "html[data-offre] .hero-accueil{min-height:0;padding-block:2rem}",
+  `.titre-prix--css::before{content:"${TITRE_PRIX.debut}"}`,
+  `.titre-prix--css .titre-prix-montant::before{content:"${TITRE_PRIX.montant}"}`,
+  "html[data-offre] .hero-accueil{min-height:0;padding-block:1rem 2rem}",
+  "html[data-offre] .hero-accueil .hero-barre{margin-top:1.25rem}",
+  "html[data-offre] .hero-accueil :is(.barre-ia-nom,.barre-ia-fleche){display:none}",
+  `${BARRE_PRIX} button{display:flex;align-items:center;justify-content:center;width:auto;height:2.75rem;padding-inline:1.25rem;font-weight:600;font-size:1rem;white-space:nowrap}`,
+  `@media (max-width:639px){${BARRE_PRIX}{flex-wrap:wrap;border-radius:1.75rem;padding:.5rem}${BARRE_PRIX} input{padding-inline:1rem}${BARRE_PRIX} button{width:100%;height:3.25rem;font-size:1.0625rem}}`,
 ].join("");
 
 /** Seules les valeurs de la liste passent : rien de l'adresse n'est recopié dans la page. */

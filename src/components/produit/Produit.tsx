@@ -269,10 +269,12 @@ export function BarreIA({
       />
       <button
         type="submit"
-        aria-label="Créer mon site"
         className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-violet text-white transition hover:-translate-y-0.5 hover:bg-[color-mix(in_oklab,var(--violet)_85%,black)] active:translate-y-0"
       >
-        <ArrowUp className="h-5 w-5" aria-hidden="true" />
+        <ArrowUp className="barre-ia-fleche h-5 w-5" aria-hidden="true" />
+        <span className="barre-ia-nom sr-only">Créer mon site</span>
+        {/* Sur /?offre=prix seulement (src/data/metiers-annonce.ts). */}
+        <span className="barre-ia-prix">Voir mon site gratuitement</span>
       </button>
     </form>
   );

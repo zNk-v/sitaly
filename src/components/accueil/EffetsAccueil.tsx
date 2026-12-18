@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendarCheck, Inbox, ReceiptText, Star } from "lucide-react";
 import { NOTE_GOOGLE } from "@/data/avis-google";
+import { TITRE_PRIX } from "@/data/metiers-annonce";
 import { ESSAI } from "@/data/offres";
 
 /**
@@ -117,6 +118,29 @@ export function PanneauEffets({
 const METIERS = ["plombier", "fleuriste", "coiffeuse", "couvreur", "boulanger", "paysagiste"];
 
 /**
+ * Venu d'une recherche de prix (/?offre=prix). Le fichier statique ne porte
+ * que le CSS : écrit dans le HTML, Google le lirait dans le titre de l'accueil
+ * ordinaire. Une fois la page ouverte par l'annonce, le vrai texte prend la
+ * place, pour les lecteurs d'écran et pour Google quand il note la page.
+ */
+function TitrePrix() {
+  const [venuDuPrix, setVenuDuPrix] = useState(false);
+  useEffect(() => {
+    if (document.documentElement.dataset.offre !== "prix") return;
+    setVenuDuPrix(true);
+    document.title = `Site internet à ${TITRE_PRIX.montant}, domaine compris | Sitaly`;
+  }, []);
+  return (
+    <span className={`titre-prix ${venuDuPrix ? "" : "titre-prix--css"}`}>
+      {venuDuPrix && TITRE_PRIX.debut}
+      <span className="titre-prix-montant whitespace-nowrap text-violet">
+        {venuDuPrix && TITRE_PRIX.montant}
+      </span>
+    </span>
+  );
+}
+
+/**
  * « Votre site de plombier », puis fleuriste, puis coiffeuse… Le mot sort
  * vers le haut et le suivant monte de dessous, en violet. Les lecteurs d'écran
  * et Google lisent une phrase fixe (TitreTournant).
@@ -167,12 +191,7 @@ function MotTournant({ suffixe = "" }: { suffixe?: string }) {
 export function TitreTournant() {
   return (
     <>
-      {/* Venu d'une recherche de prix (/?offre=prix). Le texte vient du CSS posé
-          par src/data/metiers-annonce.ts : écrit ici, Google le lirait dans le
-          titre de l'accueil ordinaire. */}
-      <span className="titre-prix">
-        <span className="titre-prix-montant whitespace-nowrap text-violet" />
-      </span>
+      <TitrePrix />
       <span className="titre-ordinaire sr-only">
         Votre site internet, créé par l'IA en une minute
       </span>

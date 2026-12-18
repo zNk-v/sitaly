@@ -3920,6 +3920,7 @@ body.menu-ouvert .entete-plaque .lien-entete {
 .titre-annonce,
 .accueil-annonce,
 .titre-prix,
+.barre-ia-prix,
 .accueil-prix {
   display: none;
 }
