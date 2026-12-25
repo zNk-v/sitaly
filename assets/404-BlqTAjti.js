@@ -1,0 +1,1 @@
+import{vn as e}from"./index-CtLM-o4a.js";var t=e;export{t as component};
