@@ -26,7 +26,7 @@ export const Route = createFileRoute("/politique-confidentialite")({
 
 function PolitiqueConfidentialite() {
   return (
-    <LegalLayout title="Politique de confidentialité" updated="16 novembre 2026">
+    <LegalLayout title="Politique de confidentialité" updated="25 décembre 2026">
       <p>
         La présente politique de confidentialité informe les utilisateurs du site et de
         l'application <strong>Sitaly</strong> sur la manière dont leurs données personnelles sont
@@ -121,8 +121,10 @@ function PolitiqueConfidentialite() {
         <strong>Connexion à Google (fonctionnalité optionnelle) :</strong> si l'utilisateur relie sa
         fiche d'établissement Google, Sitaly accède, sur son instruction et via l'API officielle de
         Google, à ses avis Google afin de les afficher, de lui proposer une réponse et de publier
-        la réponse qu'il valide. Aucune réponse n'est publiée sans son action. S'il le choisit, sa
-        note et une sélection de ses avis apparaissent aussi sur son propre site Sitaly.
+        la réponse qu'il valide. Aucune réponse n'est publiée sans son action, sauf s'il active les
+        réponses automatiques : il autorise alors expressément Sitaly à rédiger et à publier, en son
+        nom et sans relecture, les réponses aux nouveaux avis de sa fiche. Il peut retirer cet accord
+        à tout moment. S'il le choisit, sa note et ses avis apparaissent aussi sur son propre site.
       </p>
 
       <h2>4. Finalités du traitement</h2>
@@ -197,8 +199,8 @@ function PolitiqueConfidentialite() {
         , y compris ses exigences d'<strong>utilisation limitée</strong> (Limited Use). Les données
         de la fiche Google et les avis auxquels l'application accède sont utilisés uniquement pour
         fournir les fonctionnalités visibles par l'utilisateur : afficher ses avis, lui proposer une
-        réponse, publier la réponse qu'il valide et, s'il le demande, afficher ses avis sur son
-        site. Pour proposer une réponse, le texte de l'avis est transmis à notre prestataire
+        réponse, publier la réponse qu'il valide ou, s'il a activé les réponses automatiques, celle
+        rédigée pour lui et, s'il le demande, afficher ses avis sur son site. Pour proposer une réponse, le texte de l'avis est transmis à notre prestataire
         d'intelligence artificielle (Anthropic), qui n'a pas le droit de s'en servir pour entraîner
         ses modèles. Ces données ne sont ni vendues, ni utilisées à des fins publicitaires, ni
         exploitées pour entraîner des modèles d'intelligence artificielle. Les avis gardés dans
