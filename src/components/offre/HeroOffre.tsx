@@ -54,28 +54,40 @@ export function HeroOffre() {
   );
 }
 
-/** Ce que le visiteur obtient, juste après la promesse : un seul site, en grand. */
+/**
+ * Ce que le visiteur obtient : un seul site, le plus beau. Rendu par le moteur de
+ * l'app (tenue « ardoise », DA du 26 décembre 2026). Sur téléphone, sa version
+ * mobile, dans un cadre : sans lui, on toucherait ses boutons pour les nôtres.
+ */
 export function ExempleOffre() {
   return (
     <section className="relative isolate overflow-x-clip px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-28">
       <TraitsFond />
       <figure className="mx-auto max-w-5xl">
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight text-ink sm:mb-10 sm:text-3xl">
+        <h2 className="mb-7 text-2xl font-semibold tracking-tight text-ink sm:mb-10 sm:text-3xl">
           Voici un site <span className="mot-fort">créé avec Sitaly</span>
         </h2>
-        <img
-          src={image("site-paysagiste", 640)}
-          srcSet={`${image("site-paysagiste", 640)} 640w, ${image("site-paysagiste", 1280)} 1280w`}
-          sizes="(min-width: 1088px) 1024px, 92vw"
-          width={1280}
-          height={780}
-          loading="lazy"
-          decoding="async"
-          alt="Le site d'un paysagiste : son titre, sa photo, un bouton pour appeler et un bouton pour demander un devis."
-          className="h-auto w-full rounded-xl border border-black/15"
-        />
-        <figcaption className="mt-3 text-[13px] text-black/60">
-          Entreprise fictive, photos créées par l'IA.
+        <picture>
+          <source
+            media="(max-width: 639px)"
+            srcSet={image("site-couvreur-telephone", 780)}
+            width={780}
+            height={1596}
+          />
+          <img
+            src={image("site-couvreur", 1280)}
+            srcSet={[768, 1280, 1920].map((l) => `${image("site-couvreur", l)} ${l}w`).join(", ")}
+            sizes="(min-width: 1088px) 1024px, 92vw"
+            width={1920}
+            height={1439}
+            loading="lazy"
+            decoding="async"
+            alt="Le site d'un couvreur : une photo de lui sur un toit d'ardoise, son métier et sa ville en grand, un bouton pour appeler et un bouton pour demander un devis."
+            className="mx-auto h-auto w-[17.5rem] rounded-[2.25rem] border-[6px] border-[#17171a] shadow-[0_30px_60px_-24px_rgb(60_20_110/0.55)] sm:w-full sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-[0_50px_100px_-40px_rgb(60_20_110/0.55)]"
+          />
+        </picture>
+        <figcaption className="mt-5 text-center text-[13px] text-black/60 sm:text-left">
+          Entreprise fictive, photo créée par l'IA.
         </figcaption>
       </figure>
     </section>
