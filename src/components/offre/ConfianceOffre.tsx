@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { LienFranceNum, LogoFranceNum } from "@/components/FranceNum";
+import { Etoiles, LogoGoogle } from "@/components/accueil/communs";
+import { TraitsFond } from "@/components/TraitsFond";
 import { SitalyLogo } from "@/components/SitalyLogo";
 import { FICHE_GOOGLE_URL, NOTE_GOOGLE } from "@/data/avis-google";
 import { ESSAI } from "@/data/offres";
-import { BENEFICES, FACTURATION, FAQ_OFFRE, insecable, lienOffre } from "@/data/offre";
+import { BENEFICES, FACTURATION, FAQ_OFFRE, insecable } from "@/data/offre";
 import { SITALY_EMAIL } from "@/lib/config";
 import { suivreEtapeOffre } from "@/lib/mesure";
 
@@ -14,6 +16,26 @@ const RANGEE =
 const ATOUT = "text-[17px] font-semibold text-ink sm:text-lg";
 const LIEN_ATOUT = "underline decoration-black/25 underline-offset-4 hover:decoration-black";
 
+function DrapeauFrancais() {
+  return (
+    <svg viewBox="0 0 30 20" aria-hidden="true" className="h-5 w-[30px] shrink-0 rounded-[3px]">
+      <path fill="#000091" d="M0 0h10v20H0z" />
+      <path fill="#fff" d="M10 0h10v20H10z" />
+      <path fill="#e1000f" d="M20 0h10v20H20z" />
+      <rect
+        x=".5"
+        y=".5"
+        width="29"
+        height="19"
+        rx="2.5"
+        fill="none"
+        stroke="#000"
+        strokeOpacity=".15"
+      />
+    </svg>
+  );
+}
+
 /** Les trois atouts demandés par Teddy ; les deux qui se vérifient mènent à leur preuve. */
 export function AtoutsOffre() {
   return (
@@ -22,12 +44,17 @@ export function AtoutsOffre() {
       className="px-5 pt-8 sm:px-8 lg:border-b lg:border-black/10 lg:py-9"
     >
       <ul className="mx-auto grid max-w-5xl border-t border-black/15 sm:grid-cols-3 sm:border-0 [&>li]:flex [&>li]:min-h-16 [&>li]:items-center [&>li]:gap-3 [&>li]:border-b [&>li]:border-black/15 sm:[&>li]:border-0">
-        <li className={ATOUT}>Entreprise française</li>
+        <li className={ATOUT}>
+          <DrapeauFrancais />
+          Entreprise française
+        </li>
         <li className={`${ATOUT} sm:justify-center`}>
           <LogoFranceNum className="h-10 w-auto rounded" decoratif />
           <LienFranceNum className={LIEN_ATOUT}>Activateur France Num</LienFranceNum>
         </li>
         <li className={`${ATOUT} sm:justify-end`}>
+          <LogoGoogle className="h-6 w-6 shrink-0" />
+          <Etoiles className="h-5 w-5" />
           <a href={FICHE_GOOGLE_URL} target="_blank" rel="noopener" className={LIEN_ATOUT}>
             {NOTE_GOOGLE.note.replace(",0", "")}/5 sur Google
           </a>
@@ -87,7 +114,8 @@ function Depliable({
 
 export function QuestionsOffre() {
   return (
-    <section className="px-5 pb-20 sm:px-8 sm:pb-32">
+    <section className="relative isolate overflow-x-clip px-5 pb-20 sm:px-8 sm:pb-32">
+      <TraitsFond />
       <div className={RANGEE}>
         <h2 className={TITRE}>Questions</h2>
         <div>
@@ -114,14 +142,22 @@ export function QuestionsOffre() {
 
 export function FinOffre() {
   return (
-    <section className="px-5 pb-24 sm:px-8 sm:pb-36">
+    <section className="relative isolate overflow-x-clip px-5 pt-10 pb-24 sm:px-8 sm:pt-20 sm:pb-36">
+      <TraitsFond />
       <div className="mx-auto max-w-5xl">
         <h2 className="titre-produit max-w-xl text-[2rem] sm:text-5xl">
-          Voyez votre site avant de décider
+          Voyez votre site <span className="mot-fort">avant de décider</span>
         </h2>
         <a
-          href={lienOffre()}
-          onClick={() => suivreEtapeOffre("trial_cta_clicked")}
+          href="#creer"
+          onClick={(e) => {
+            // Même chemin pour tous : le formulaire du haut, curseur dans le champ.
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "instant" });
+            document
+              .querySelector<HTMLElement>("#creer textarea, #creer input[type=email]")
+              ?.focus({ preventScroll: true });
+          }}
           className="mt-8 inline-flex min-h-13 w-full items-center justify-center rounded-xl bg-violet px-7 text-base font-semibold text-white transition hover:bg-[color-mix(in_oklab,var(--violet)_85%,black)] focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 focus-visible:outline-none sm:w-auto"
         >
           Voir mon site gratuitement

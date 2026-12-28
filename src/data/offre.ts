@@ -57,7 +57,7 @@ const nb = (n: number) => n.toLocaleString("fr-FR");
 
 /** Ce que le prix ne dit pas en une ligne, replié sous lui. */
 export const FACTURATION = [
-  `Voir votre site ne demande ni compte ni carte. La carte s'enregistre quand vous le mettez en ligne : c'est là que commencent les ${ESSAI.jours} jours gratuits.`,
+  `Voir votre site ne demande pas de carte. Elle s'enregistre quand vous le mettez en ligne : c'est là que commencent les ${ESSAI.jours} jours gratuits.`,
   `À la fin de l'essai, votre carte est débitée automatiquement chaque mois, sauf si vous avez résilié avant. L'essai vaut pour le premier abonnement d'un compte.`,
   `${IA.essentiel.nom}, ${euros(IA.essentiel.mensuel)} par mois ou ${euros(IA.essentiel.annuel)} par an : tous les outils, 4 pages et ${nb(IA.essentiel.credits)} crédits IA par mois.`,
   `${IA.pro.nom}, ${euros(IA.pro.mensuel)} par mois ou ${euros(IA.pro.annuel)} par an : 8 pages, ${nb(IA.pro.credits)} crédits IA par mois, le modèle d'IA le plus avancé et une mise en place avec un expert. Le même essai s'applique.`,

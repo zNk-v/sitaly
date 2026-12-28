@@ -1,3 +1,4 @@
+import { TraitsFond } from "@/components/TraitsFond";
 import { SitalyLogo } from "@/components/SitalyLogo";
 import { ESSAI } from "@/data/offres";
 import { image, PHOTO_OFFRE } from "@/data/offre";
@@ -11,7 +12,7 @@ import { FormulaireSite } from "@/components/offre/FormulaireSite";
 export function HeroOffre() {
   return (
     <section className="relative lg:flex lg:min-h-[min(100svh,56rem)] lg:items-center lg:px-8 lg:py-24">
-      <div className="relative h-[clamp(6.5rem,calc(100svh-31rem),19rem)] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+      <div className="relative h-[clamp(5.5rem,calc(100svh-33rem),18rem)] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
         <img
           {...PHOTO_OFFRE}
           width={1536}
@@ -35,17 +36,17 @@ export function HeroOffre() {
       <div className="relative -mt-6 rounded-t-3xl bg-white px-5 pt-7 pb-4 sm:px-8 lg:mt-0 lg:mr-[max(0rem,calc((100vw-76rem)/2))] lg:ml-auto lg:w-[35rem] lg:rounded-3xl lg:p-11">
         <div className="mx-auto max-w-xl lg:max-w-none">
           <h1 className="titre-produit text-[min(2.15rem,8.9vw)] leading-[1.1] lg:text-[2.6rem]">
-            Créez votre site professionnel avec l'IA en une&nbsp;minute
+            Créez votre site professionnel avec l'IA{" "}
+            <span className="mot-fort whitespace-nowrap">en une minute</span>
           </h1>
           <p className="mt-3 text-[17px] leading-[1.55] text-black/70 lg:mt-4 lg:text-lg">
-            À partir de votre métier et de votre ville, Sitaly écrit les textes et met le site en
-            page.
+            Sitaly écrit les textes et met le site en page.
           </p>
-          <div className="mt-5 lg:mt-7">
+          <div id="creer" className="mt-4 lg:mt-6">
             <FormulaireSite />
           </div>
           <p className="mt-4 text-[15px] leading-6 text-black/70">
-            Sans compte ni carte pour l'aperçu. Puis {ESSAI.jours}&nbsp;jours d'essai gratuit.
+            Sans carte bancaire pour voir votre site. {ESSAI.jours}&nbsp;jours d'essai gratuit.
           </p>
         </div>
       </div>
@@ -56,10 +57,11 @@ export function HeroOffre() {
 /** Ce que le visiteur obtient, juste après la promesse : un seul site, en grand. */
 export function ExempleOffre() {
   return (
-    <section className="px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-28">
+    <section className="relative isolate overflow-x-clip px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-28">
+      <TraitsFond />
       <figure className="mx-auto max-w-5xl">
         <h2 className="mb-6 text-2xl font-semibold tracking-tight text-ink sm:mb-10 sm:text-3xl">
-          Voici un site créé avec Sitaly
+          Voici un site <span className="mot-fort">créé avec Sitaly</span>
         </h2>
         <img
           src={image("site-paysagiste", 640)}

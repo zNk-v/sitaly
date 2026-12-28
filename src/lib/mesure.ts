@@ -87,14 +87,18 @@ let premiereVue = true;
 
 function envoyerMesure(corps: Record<string, unknown>): void {
   try {
-    const donnees = new Blob([JSON.stringify({ s: "sitaly.fr", ...corps })], { type: "text/plain" });
-    if (!navigator.sendBeacon?.(MESURE, donnees)) void fetch(MESURE, { method: "POST", body: donnees, keepalive: true }).catch(() => {});
+    const donnees = new Blob([JSON.stringify({ s: "sitaly.fr", ...corps })], {
+      type: "text/plain",
+    });
+    if (!navigator.sendBeacon?.(MESURE, donnees))
+      void fetch(MESURE, { method: "POST", body: donnees, keepalive: true }).catch(() => {});
   } catch {
     // La mesure ne doit jamais casser la page.
   }
 }
 
-const mesureActive = () => typeof window !== "undefined" && /(^|\.)sitaly\.fr$/.test(window.location.hostname);
+const mesureActive = () =>
+  typeof window !== "undefined" && /(^|\.)sitaly\.fr$/.test(window.location.hostname);
 
 export function compterVue(chemin: string): void {
   if (!mesureActive()) return;
@@ -123,6 +127,7 @@ export function compterVue(chemin: string): void {
 export type EtapeOffre =
   | "landing_page_view"
   | "pricing_section_view"
+  | "activity_described"
   | "trial_cta_clicked";
 
 const etapesComptees = new Set<string>();
