@@ -15,7 +15,9 @@ export const COULEUR_BARRE: Record<Theme, string> = { jour: "#ffffff", nuit: "#0
 const CLE = "sitaly-theme";
 const CHANGEMENT = "sitaly:theme";
 
-export const SCRIPT_THEME = `try{var t=localStorage.getItem("${CLE}");if(t==="jour"||t==="nuit"){document.documentElement.classList.toggle("nuit",t==="nuit");document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="nuit"?"${COULEUR_BARRE.nuit}":"${COULEUR_BARRE.jour}")}}catch(e){}`;
+/** /offre/ garde un seul affichage, quel que soit le réglage du visiteur. « jour » la remet en clair. */
+const THEME_OFFRE: Theme = "nuit";
+export const SCRIPT_THEME = `try{var t=/^\\/offre\\/?$/.test(location.pathname)?"${THEME_OFFRE}":localStorage.getItem("${CLE}");if(t==="jour"||t==="nuit"){document.documentElement.classList.toggle("nuit",t==="nuit");document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="nuit"?"${COULEUR_BARRE.nuit}":"${COULEUR_BARRE.jour}")}}catch(e){}`;
 
 const lire = (): Theme => (document.documentElement.classList.contains("nuit") ? "nuit" : "jour");
 

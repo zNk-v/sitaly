@@ -33,6 +33,7 @@ import { Route as PubliciteReseauxSociauxRouteImport } from './routes/publicite-
 import { Route as PolitiqueConfidentialiteRouteImport } from './routes/politique-confidentialite'
 import { Route as PartenairesRouteImport } from './routes/partenaires'
 import { Route as ParrainageRouteImport } from './routes/parrainage'
+import { Route as OffreRouteImport } from './routes/offre'
 import { Route as MonProjetRouteImport } from './routes/mon-projet'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as LogicielMetierRouteImport } from './routes/logiciel-metier'
@@ -204,6 +205,11 @@ const PartenairesRoute = PartenairesRouteImport.update({
 const ParrainageRoute = ParrainageRouteImport.update({
   id: '/parrainage',
   path: '/parrainage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffreRoute = OffreRouteImport.update({
+  id: '/offre',
+  path: '/offre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MonProjetRoute = MonProjetRouteImport.update({
@@ -489,6 +495,7 @@ export interface FileRoutesByFullPath {
   '/logiciel-metier': typeof LogicielMetierRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mon-projet': typeof MonProjetRoute
+  '/offre': typeof OffreRoute
   '/parrainage': typeof ParrainageRoute
   '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
@@ -564,6 +571,7 @@ export interface FileRoutesByTo {
   '/logiciel-metier': typeof LogicielMetierRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mon-projet': typeof MonProjetRoute
+  '/offre': typeof OffreRoute
   '/parrainage': typeof ParrainageRoute
   '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
@@ -641,6 +649,7 @@ export interface FileRoutesById {
   '/logiciel-metier': typeof LogicielMetierRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mon-projet': typeof MonProjetRoute
+  '/offre': typeof OffreRoute
   '/parrainage': typeof ParrainageRoute
   '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
@@ -719,6 +728,7 @@ export interface FileRouteTypes {
     | '/logiciel-metier'
     | '/mentions-legales'
     | '/mon-projet'
+    | '/offre'
     | '/parrainage'
     | '/partenaires'
     | '/politique-confidentialite'
@@ -794,6 +804,7 @@ export interface FileRouteTypes {
     | '/logiciel-metier'
     | '/mentions-legales'
     | '/mon-projet'
+    | '/offre'
     | '/parrainage'
     | '/partenaires'
     | '/politique-confidentialite'
@@ -870,6 +881,7 @@ export interface FileRouteTypes {
     | '/logiciel-metier'
     | '/mentions-legales'
     | '/mon-projet'
+    | '/offre'
     | '/parrainage'
     | '/partenaires'
     | '/politique-confidentialite'
@@ -947,6 +959,7 @@ export interface RootRouteChildren {
   LogicielMetierRoute: typeof LogicielMetierRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   MonProjetRoute: typeof MonProjetRoute
+  OffreRoute: typeof OffreRoute
   ParrainageRoute: typeof ParrainageRoute
   PartenairesRoute: typeof PartenairesRoute
   PolitiqueConfidentialiteRoute: typeof PolitiqueConfidentialiteRoute
@@ -1167,6 +1180,13 @@ declare module '@tanstack/react-router' {
       path: '/parrainage'
       fullPath: '/parrainage'
       preLoaderRoute: typeof ParrainageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offre': {
+      id: '/offre'
+      path: '/offre'
+      fullPath: '/offre'
+      preLoaderRoute: typeof OffreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mon-projet': {
@@ -1557,6 +1577,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogicielMetierRoute: LogicielMetierRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   MonProjetRoute: MonProjetRoute,
+  OffreRoute: OffreRoute,
   ParrainageRoute: ParrainageRoute,
   PartenairesRoute: PartenairesRoute,
   PolitiqueConfidentialiteRoute: PolitiqueConfidentialiteRoute,

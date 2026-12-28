@@ -166,6 +166,11 @@ export const TOUTES_LES_PAGES: SitemapEntry[] = [
     path: "/tarifs",
     source: [route("tarifs.tsx"), "src/data/offres.ts"],
   },
+  // La page des annonces ChatGPT (28 décembre 2026).
+  {
+    path: "/offre",
+    source: [route("offre.tsx"), "src/data/offre.ts", "src/data/offres.ts"],
+  },
   // /creer-son-site-ia/ redirige vers l'accueil depuis le 30 octobre 2026 : hors plan du site.
   // La page locale, hors familles d'expertise (décision du 28 septembre 2026).
   { path: "/essonne", source: [route("essonne.tsx")] },

@@ -25,6 +25,8 @@ export async function envoyerDemande(
   try {
     const reponse = await fetch(FORM_ENDPOINT, {
       method: "POST",
+      // La page peut changer juste après : la demande va quand même au bout.
+      keepalive: true,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(champs),
     });

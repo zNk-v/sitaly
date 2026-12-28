@@ -1259,7 +1259,7 @@ const GROUPES_COMPARES: { titre: string; lignes: LigneComparee[] }[] = [
 const NOMS_COMPARES = [IA.essentiel.nom, IA.pro.nom] as const;
 const PRIX_COMPARES = [
   `${euros(IA.essentiel.mensuel)}/mois après ${ESSAI.jours} jours d'essai gratuit`,
-  `${euros(IA.pro.mensuel)}/mois`,
+  `${euros(IA.pro.mensuel)}/mois après ${ESSAI.jours} jours d'essai gratuit`,
 ] as const;
 
 function CelluleValeur({ v }: { v: Valeur }) {
