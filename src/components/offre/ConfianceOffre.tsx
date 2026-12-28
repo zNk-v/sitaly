@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { LienFranceNum, LogoFranceNum } from "@/components/FranceNum";
 import { Etoiles, LogoGoogle } from "@/components/accueil/communs";
 import { TraitsFond } from "@/components/TraitsFond";
-import { LogoUni } from "@/components/offre/LogoUni";
+import { LogoOffre } from "@/components/offre/LogoOffre";
 import { NOTE_GOOGLE } from "@/data/avis-google";
 import { ESSAI } from "@/data/offres";
 import { BENEFICES, FACTURATION, FAQ_OFFRE, insecable } from "@/data/offre";
@@ -142,8 +142,8 @@ export function FinOffre() {
   return (
     <section className="relative isolate overflow-x-clip px-5 pt-10 pb-24 sm:px-8 sm:pt-20 sm:pb-36">
       <TraitsFond />
-      <div className="mx-auto max-w-5xl">
-        <h2 className="titre-produit max-w-xl text-[2rem] sm:text-5xl">
+      <div className="mx-auto max-w-5xl text-center">
+        <h2 className="titre-produit mx-auto max-w-xl text-[2rem] sm:text-5xl">
           Voyez votre site <span className="mot-fort">avant de décider</span>
         </h2>
         <a
@@ -171,8 +171,8 @@ export function PiedOffre() {
     <footer className="px-5 py-8 text-sm text-black/60 sm:px-8">
       <div className="mx-auto flex max-w-5xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div>
-          <LogoUni variant="encre" className="logo-jour" />
-          <LogoUni className="logo-nuit" />
+          <LogoOffre className="logo-jour" />
+          <LogoOffre nomBlanc className="logo-nuit" />
         </div>
         <nav aria-label="Informations légales" className="flex flex-wrap gap-x-6">
           {[

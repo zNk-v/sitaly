@@ -1,5 +1,5 @@
 import { TraitsFond } from "@/components/TraitsFond";
-import { LogoUni } from "@/components/offre/LogoUni";
+import { LogoOffre } from "@/components/offre/LogoOffre";
 import { ESSAI } from "@/data/offres";
 import { image, PHOTO_OFFRE } from "@/data/offre";
 import { FormulaireSite } from "@/components/offre/FormulaireSite";
@@ -19,19 +19,19 @@ export function HeroOffre() {
           height={864}
           fetchPriority="high"
           alt="Un menuisier au travail dans son atelier."
-          className="h-full w-full object-cover object-[25%_20%]"
+          className="h-full w-full object-cover object-[0%_20%] lg:object-[25%_20%]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#1a0f08]/85 to-transparent"
+          className="absolute top-0 left-0 h-28 w-52 bg-[radial-gradient(ellipse_at_top_left,rgb(255_255_255/0.92),rgb(255_255_255/0.6)_45%,transparent_72%)] lg:h-64 lg:w-[34rem]"
         />
       </div>
       <a
         href="/"
         aria-label="Sitaly, accueil"
-        className="absolute top-3 right-5 inline-flex min-h-11 items-center sm:right-8 lg:top-7 lg:right-[max(2rem,calc((100vw-72rem)/2))]"
+        className="absolute top-3 left-5 inline-flex min-h-11 items-center sm:left-8 lg:top-7 lg:left-[max(2rem,calc((100vw-72rem)/2))]"
       >
-        <LogoUni className="drop-shadow-[0_1px_5px_rgb(0_0_0/0.55)]" />
+        <LogoOffre className="drop-shadow-[0_1px_6px_rgb(255_255_255/0.9)]" />
       </a>
       <div className="relative -mt-6 rounded-t-3xl bg-white px-5 pt-7 pb-4 sm:px-8 lg:mt-0 lg:mr-[max(0rem,calc((100vw-76rem)/2))] lg:ml-auto lg:w-[35rem] lg:rounded-3xl lg:p-11">
         <div className="mx-auto max-w-xl lg:max-w-none">
