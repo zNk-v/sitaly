@@ -145,7 +145,7 @@ export function FormulaireSite() {
           />
         </div>
       )}
-      <p id={`${id}-e`} role="alert" className="text-sm text-red-700 not-empty:mt-2">
+      <p id={`${id}-e`} role="alert" className="text-sm text-red-ink not-empty:mt-2">
         {erreur}
       </p>
       <button type="submit" disabled={envoi} className={`${BOUTON} mt-2`}>

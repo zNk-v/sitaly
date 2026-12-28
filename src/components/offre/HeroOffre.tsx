@@ -37,7 +37,7 @@ export function HeroOffre() {
         <div className="mx-auto max-w-xl lg:max-w-none">
           <h1 className="titre-produit text-[min(2.15rem,8.9vw)] leading-[1.1] lg:text-[2.6rem]">
             Créez votre site professionnel avec l'IA{" "}
-            <span className="mot-fort whitespace-nowrap">en une minute</span>
+            <span className="whitespace-nowrap text-violet">en une minute</span>
           </h1>
           <p className="mt-3 text-[17px] leading-[1.55] text-black/70 lg:mt-4 lg:text-lg">
             Sitaly écrit les textes et met le site en page.
@@ -83,7 +83,7 @@ export function ExempleOffre() {
             loading="lazy"
             decoding="async"
             alt="Le site d'un couvreur : une photo de lui sur un toit d'ardoise, son métier et sa ville en grand, un bouton pour appeler et un bouton pour demander un devis."
-            className="mx-auto h-auto w-[17.5rem] rounded-[2.25rem] border-[6px] border-[#17171a] shadow-[0_30px_60px_-24px_rgb(60_20_110/0.55)] sm:w-full sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-[0_50px_100px_-40px_rgb(60_20_110/0.55)]"
+            className="mx-auto h-auto w-[17.5rem] rounded-[2.25rem] border-[6px] border-[#3a3a42] shadow-[0_30px_60px_-24px_rgb(60_20_110/0.55)] sm:w-full sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-[0_50px_100px_-40px_rgb(60_20_110/0.55)]"
           />
         </picture>
         <figcaption className="mt-5 text-center text-[13px] text-black/60 sm:text-left">

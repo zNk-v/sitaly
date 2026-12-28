@@ -8,7 +8,7 @@ import {
 import { ExempleOffre, HeroOffre } from "@/components/offre/HeroOffre";
 
 /**
- * La page /offre/ (28 décembre 2026) : en clair, sans menu ni bulle de chat. Le
+ * La page /offre/ (28 décembre 2026) : sans menu ni bulle de chat. Le
  * violet est réservé à ce qui se clique.
  */
 export function PageOffre() {

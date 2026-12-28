@@ -173,7 +173,8 @@ export function PiedOffre() {
     <footer className="px-5 py-8 text-sm text-black/60 sm:px-8">
       <div className="mx-auto flex max-w-5xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div>
-          <SitalyLogo />
+          <SitalyLogo className="logo-jour" />
+          <SitalyLogo variant="blanc" className="logo-nuit" />
         </div>
         <nav aria-label="Informations légales" className="flex flex-wrap gap-x-6">
           {[
