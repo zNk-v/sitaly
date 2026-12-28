@@ -191,6 +191,8 @@ function moteurDe(referent: string): string | null {
 
 /** Les noms qu'une annonce ChatGPT peut porter dans utm_source. */
 const ANNONCE_CHATGPT = /^(chatgpt[-_. ]?ads|openai([-_. ]?ads)?)$/;
+/** Les supports payants : `utm_source=chatgpt` seul peut aussi venir d'une réponse. */
+const SUPPORT_PAYANT = /^(paid|cpc|ppc)$/;
 const valeurUtm = (v: string | null) => v?.trim().slice(0, 60) || null;
 
 /**
@@ -198,7 +200,8 @@ const valeurUtm = (v: string | null) => v?.trim().slice(0, 60) || null;
  *
  * - Annonce ChatGPT : `oppref`, la référence de clic qu'OpenAI ajoute à
  *   l'adresse, suffit à la reconnaître, avec ou sans utm_. Elle devient
- *   utm_source=chatgpt-ads. La référence elle-même n'est ni gardée ni
+ *   utm_source=chatgpt-ads, comme utm_source=chatgpt avec un support payant.
+ *   utm_content, le nom de l'annonce, suit jusqu'au compte. La référence elle-même n'est ni gardée ni
  *   transmise : c'est un identifiant publicitaire, il demande l'accord du
  *   visiteur.
  * - Réponse de ChatGPT, sans annonce : ChatGPT ajoute de lui-même
@@ -213,8 +216,21 @@ export function campagneDeVisite(recherche: string, referent: string): URLSearch
   const range = (s: string, moyen: string, campagne: string) =>
     new URLSearchParams({ utm_source: s, utm_medium: moyen, utm_campaign: campagne });
 
-  if (arrivee.has("oppref") || (source && ANNONCE_CHATGPT.test(source.toLowerCase()))) {
-    return range("chatgpt-ads", "cpc", valeurUtm(arrivee.get("utm_campaign")) ?? "sans-nom");
+  const support = valeurUtm(arrivee.get("utm_medium"))?.toLowerCase() ?? "";
+  const annonceChatGPT =
+    arrivee.has("oppref") ||
+    (source !== null &&
+      (ANNONCE_CHATGPT.test(source.toLowerCase()) ||
+        (source.toLowerCase() === "chatgpt" && SUPPORT_PAYANT.test(support))));
+  if (annonceChatGPT) {
+    const annonce = range(
+      "chatgpt-ads",
+      "cpc",
+      valeurUtm(arrivee.get("utm_campaign")) ?? "sans-nom",
+    );
+    const contenu = valeurUtm(arrivee.get("utm_content"));
+    if (contenu) annonce.set("utm_content", contenu);
+    return annonce;
   }
   if (source && /^(www\.)?chatgpt\.com$/i.test(source)) return range("seo", "organique", "chatgpt");
   if (source) {
