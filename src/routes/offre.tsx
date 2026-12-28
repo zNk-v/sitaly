@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { PageOffre } from "@/components/offre/PageOffre";
-import { ESSAI, offresStructurees } from "@/data/offres";
+import { offresStructurees } from "@/data/offres";
 import { FAQ_OFFRE, PHOTO_OFFRE } from "@/data/offre";
 import { BASE_URL } from "@/lib/config";
 import { suivreEtapeOffre } from "@/lib/mesure";
@@ -16,7 +16,7 @@ import { suivreEtapeOffre } from "@/lib/mesure";
  */
 const URL = `${BASE_URL}/offre/`;
 const TITRE = "Site internet, devis et factures pour indépendants | Sitaly";
-const DESCRIPTION = `Sitaly crée votre site professionnel avec l'IA et réunit clients, devis, factures et rendez-vous. Aperçu gratuit, ${ESSAI.jours} jours d'essai.`;
+const DESCRIPTION = `Sitaly crée votre site professionnel avec l'IA et réunit clients, devis, factures et rendez-vous. Aperçu gratuit, sans carte bancaire.`;
 
 export const Route = createFileRoute("/offre")({
   head: () => ({

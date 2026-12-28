@@ -1,6 +1,5 @@
 import { TraitsFond } from "@/components/TraitsFond";
 import { LogoOffre } from "@/components/offre/LogoOffre";
-import { ESSAI } from "@/data/offres";
 import { image, PHOTO_OFFRE } from "@/data/offre";
 import { FormulaireSite } from "@/components/offre/FormulaireSite";
 
@@ -46,7 +45,7 @@ export function HeroOffre() {
             <FormulaireSite />
           </div>
           <p className="mt-4 text-[15px] leading-6 text-black/70">
-            Sans carte bancaire pour voir votre site. {ESSAI.jours}&nbsp;jours d'essai gratuit.
+            Sans carte bancaire pour voir votre site.
           </p>
         </div>
       </div>

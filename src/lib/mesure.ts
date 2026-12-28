@@ -128,6 +128,7 @@ export type EtapeOffre =
   | "landing_page_view"
   | "pricing_section_view"
   | "activity_described"
+  | "google_chosen"
   | "trial_cta_clicked";
 
 const etapesComptees = new Set<string>();

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { LogoGoogle } from "@/components/accueil/communs";
 import { APP_URL } from "@/lib/config";
 import { envoyerDemande } from "@/lib/formulaire";
 import { avecCampagne, campagneDeVisite, suivreEtapeOffre } from "@/lib/mesure";
@@ -27,10 +28,11 @@ export function FormulaireSite() {
   const [email, setEmail] = useState("");
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
-  const champEmail = useRef<HTMLInputElement>(null);
+  const boutonGoogle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (etape === 2) champEmail.current?.focus({ preventScroll: true });
+    // Pas le champ e-mail : le clavier du téléphone cacherait le bouton Google.
+    if (etape === 2) boutonGoogle.current?.focus({ preventScroll: true });
   }, [etape]);
   // Retour du navigateur depuis l'app : la page peut revenir telle quelle, bouton grisé.
   useEffect(() => {
@@ -76,6 +78,14 @@ export function FormulaireSite() {
     window.location.href = `${avecCampagne(lienOffre(activite))}#email=${encodeURIComponent(adresse)}`;
   }
 
+  /** Le compte s'ouvre chez Google, l'activité part avec : l'app la reprend au retour. */
+  function continuerAvecGoogle() {
+    setEnvoi(true);
+    suivreEtapeOffre("google_chosen");
+    departVersAppTiktok("google-offre");
+    window.location.href = `${avecCampagne(lienOffre(activite))}#google`;
+  }
+
   return (
     <form
       action={`${APP_URL}/`}
@@ -118,11 +128,26 @@ export function FormulaireSite() {
       </div>
       {etape === 2 && (
         <div className="mt-1">
-          <label htmlFor={`${id}-m`} className="block text-[17px] font-semibold text-ink">
-            Votre e-mail, pour créer votre compte gratuit
+          <p className="text-[17px] font-semibold text-ink">Créez votre compte gratuit</p>
+          <button
+            ref={boutonGoogle}
+            type="button"
+            disabled={envoi}
+            onClick={continuerAvecGoogle}
+            className="mt-3 flex h-14 w-full items-center justify-center gap-3 rounded-xl border border-[#747775] bg-[#fff] px-5 text-base font-semibold text-[#1f1f1f] transition hover:bg-[#f2f2f2] focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-70"
+          >
+            <LogoGoogle className="h-5 w-5" />
+            Continuer avec Google
+          </button>
+          <div className="my-3 flex items-center gap-3 text-sm text-black/60">
+            <span className="h-px flex-1 bg-black/15" />
+            ou
+            <span className="h-px flex-1 bg-black/15" />
+          </div>
+          <label htmlFor={`${id}-m`} className="block text-[15px] font-medium text-ink">
+            Votre e-mail
           </label>
           <input
-            ref={champEmail}
             id={`${id}-m`}
             type="email"
             inputMode="email"

@@ -4,7 +4,6 @@ import { Etoiles, LogoGoogle } from "@/components/accueil/communs";
 import { TraitsFond } from "@/components/TraitsFond";
 import { LogoOffre } from "@/components/offre/LogoOffre";
 import { NOTE_GOOGLE } from "@/data/avis-google";
-import { ESSAI } from "@/data/offres";
 import { BENEFICES, FACTURATION, FAQ_OFFRE, insecable } from "@/data/offre";
 import { SITALY_EMAIL } from "@/lib/config";
 import { suivreEtapeOffre } from "@/lib/mesure";
@@ -125,7 +124,7 @@ export function QuestionsOffre() {
           {/* Aucun prix apparent (Teddy, 28 décembre 2026) : il se lit ici, et l'app
               le montre avant la carte. pricing_section_view compte cette ouverture. */}
           <Depliable
-            titre={`Que se passe-t-il après les ${ESSAI.jours} jours ?`}
+            titre="Comment marche l'abonnement ?"
             surOuverture={() => suivreEtapeOffre("pricing_section_view")}
           >
             {FACTURATION.map((t) => (
