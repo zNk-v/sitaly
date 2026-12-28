@@ -98,8 +98,50 @@ const mesureActive = () => typeof window !== "undefined" && /(^|\.)sitaly\.fr$/.
 
 export function compterVue(chemin: string): void {
   if (!mesureActive()) return;
-  envoyerMesure({ p: chemin, r: premiereVue ? document.referrer : null, q: premiereVue ? window.location.search : undefined });
+  // La provenance rangée (campagneDeVisite), et non l'adresse brute : un clic
+  // sur une annonce ChatGPT sans utm_ se compte quand même comme une annonce.
+  const provenance = premiereVue
+    ? campagneDeVisite(window.location.search, document.referrer)
+    : null;
+  envoyerMesure({
+    p: chemin,
+    r: premiereVue ? document.referrer : null,
+    q: premiereVue ? (provenance ? `?${provenance}` : window.location.search) : undefined,
+  });
   premiereVue = false;
+}
+
+/**
+ * Les étapes de la page /offre/ (28 décembre 2026). Chacune part à deux
+ * endroits : GA4, si le visiteur accepte les cookies, et la mesure de Sitaly,
+ * sans cookie, qui la range comme une page (/offre/etape/…), sur le modèle de
+ * /creer/etape/… dans l'app. Une étape compte une fois par chargement.
+ *
+ * Ce sont des intentions, jamais des inscriptions : la suite du parcours
+ * (aperçu, compte, essai, paiement) se compte dans l'app et chez Stripe.
+ */
+export type EtapeOffre =
+  | "landing_page_view"
+  | "pricing_section_view"
+  | "plan_selected_essential"
+  | "plan_selected_pro"
+  | "trial_cta_clicked";
+
+const etapesComptees = new Set<string>();
+
+export function suivreEtapeOffre(nom: EtapeOffre, params: Record<string, unknown> = {}): void {
+  if (typeof window === "undefined" || etapesComptees.has(nom)) return;
+  etapesComptees.add(nom);
+  const c = campagneDeVisite(window.location.search, document.referrer);
+  suivreEvenement(nom, {
+    ...params,
+    origine: c?.get("utm_source") ?? "direct",
+    origine_detail: c?.get("utm_campaign") ?? undefined,
+  });
+  // La vue de la page est déjà comptée par compterVue : seules les suivantes s'ajoutent.
+  if (nom !== "landing_page_view" && mesureActive()) {
+    envoyerMesure({ p: `/offre/etape/${nom.replaceAll("_", "-")}` });
+  }
 }
 
 /** Le battement de présence ; renvoie de quoi l'arrêter. */
@@ -143,6 +185,46 @@ function moteurDe(referent: string): string | null {
   }
 }
 
+/** Les noms qu'une annonce ChatGPT peut porter dans utm_source. */
+const ANNONCE_CHATGPT = /^(chatgpt[-_. ]?ads|openai([-_. ]?ads)?)$/;
+const valeurUtm = (v: string | null) => v?.trim().slice(0, 60) || null;
+
+/**
+ * D'où vient la visite, en paramètres utm_ rangés, ou null si on l'ignore.
+ *
+ * - Annonce ChatGPT : `oppref`, la référence de clic qu'OpenAI ajoute à
+ *   l'adresse, suffit à la reconnaître, avec ou sans utm_. Elle devient
+ *   utm_source=chatgpt-ads. La référence elle-même n'est ni gardée ni
+ *   transmise : c'est un identifiant publicitaire, il demande l'accord du
+ *   visiteur.
+ * - Réponse de ChatGPT, sans annonce : ChatGPT ajoute de lui-même
+ *   utm_source=chatgpt.com à ses liens. Elle rejoint le référencement (seo),
+ *   avec les autres assistants : sans cela, elle passait pour une campagne.
+ * - Toute autre campagne garde ses propres paramètres.
+ * - Sinon, un moteur de recherche ou un assistant, d'après la page d'avant.
+ */
+export function campagneDeVisite(recherche: string, referent: string): URLSearchParams | null {
+  const arrivee = new URLSearchParams(recherche);
+  const source = valeurUtm(arrivee.get("utm_source"));
+  const range = (s: string, moyen: string, campagne: string) =>
+    new URLSearchParams({ utm_source: s, utm_medium: moyen, utm_campaign: campagne });
+
+  if (arrivee.has("oppref") || (source && ANNONCE_CHATGPT.test(source.toLowerCase()))) {
+    return range("chatgpt-ads", "cpc", valeurUtm(arrivee.get("utm_campaign")) ?? "sans-nom");
+  }
+  if (source && /^(www\.)?chatgpt\.com$/i.test(source)) return range("seo", "organique", "chatgpt");
+  if (source) {
+    const garder = new URLSearchParams();
+    for (const cle of ["utm_source", "utm_medium", "utm_campaign"]) {
+      const v = valeurUtm(arrivee.get(cle));
+      if (v) garder.set(cle, v);
+    }
+    return garder;
+  }
+  const moteur = moteurDe(referent);
+  return moteur ? range("seo", "organique", moteur) : null;
+}
+
 /** La campagne gardée pour la visite, ajoutée aux liens et aux formulaires vers l'app. */
 let campagneGardee: URLSearchParams | null = null;
 
@@ -151,7 +233,11 @@ export function avecCampagne(href: string): string {
   if (!campagneGardee) return href;
   try {
     const url = new URL(href);
-    if (url.hostname !== "app.sitaly.fr" || url.searchParams.has("utm_source")) return href;
+    if (url.hostname !== "app.sitaly.fr") return href;
+    // Le bandeau du haut porte utm_source=site : il effaçait la pub qui avait
+    // amené le visiteur. L'origine de la visite passe devant.
+    const deja = url.searchParams.get("utm_source");
+    if (deja && deja !== "site") return href;
     campagneGardee.forEach((v, k) => url.searchParams.set(k, v));
     return url.toString();
   } catch {
@@ -168,21 +254,8 @@ export function avecCampagne(href: string): string {
  */
 export function prolongerCampagne(): () => void {
   if (typeof document === "undefined") return () => {};
-  const arrivee = new URLSearchParams(window.location.search);
-  const garder = new URLSearchParams();
-  for (const cle of ["utm_source", "utm_medium", "utm_campaign"]) {
-    const v = arrivee.get(cle)?.trim().slice(0, 60);
-    if (v) garder.set(cle, v);
-  }
-  if (!garder.has("utm_source")) {
-    const moteur = moteurDe(document.referrer);
-    if (moteur) {
-      garder.set("utm_source", "seo");
-      garder.set("utm_medium", "organique");
-      garder.set("utm_campaign", moteur);
-    }
-  }
-  if (!garder.has("utm_source")) return () => {};
+  const garder = campagneDeVisite(window.location.search, document.referrer);
+  if (!garder) return () => {};
   campagneGardee = garder;
   const completer = (event: MouseEvent) => {
     const lien = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;

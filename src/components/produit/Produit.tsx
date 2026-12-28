@@ -70,6 +70,16 @@ const MOT_FORT: Record<string, string> = {
   "Pour aller plus loin": "plus loin",
   "Les mentions obligatoires d'un devis": "obligatoires",
   "Les huit outils côte à côte": "côte à côte",
+  // La page /offre/ (28 décembre 2026).
+  "Votre site professionnel créé en une minute": "une minute",
+  "Bien plus qu'un modèle de site internet": "Bien plus",
+  "Votre site travaille. Sitaly vous aide à gérer la suite.": "la suite",
+  "Vous travaillez. L'IA vous aide à avancer.": "avancer",
+  "Votre métier, notre point de départ": "Votre métier",
+  "Choisissez selon vos besoins": "vos besoins",
+  "Essayez avant de vous engager": "Essayez",
+  "À qui vous confiez votre site": "À qui",
+  "Vos questions, nos réponses": "nos réponses",
 };
 
 export function TitreFort({ titre }: { titre: string }) {
@@ -1259,7 +1269,7 @@ const GROUPES_COMPARES: { titre: string; lignes: LigneComparee[] }[] = [
 const NOMS_COMPARES = [IA.essentiel.nom, IA.pro.nom] as const;
 const PRIX_COMPARES = [
   `${euros(IA.essentiel.mensuel)}/mois après ${ESSAI.jours} jours d'essai gratuit`,
-  `${euros(IA.pro.mensuel)}/mois`,
+  `${euros(IA.pro.mensuel)}/mois après ${ESSAI.jours} jours d'essai gratuit`,
 ] as const;
 
 function CelluleValeur({ v }: { v: Valeur }) {
@@ -1280,8 +1290,21 @@ function CelluleValeur({ v }: { v: Valeur }) {
 }
 
 /** Les deux formules ligne par ligne : un tableau sur ordinateur, une formule à la fois sur téléphone. */
-export function TableauFormules() {
-  const [choix, setChoix] = useState(0);
+/**
+ * `vedette` : la colonne mise en avant (0 Essentiel, 1 Pro). `lien` et `surChoix` :
+ * /offre/ envoie la formule choisie jusqu'au paiement ; ailleurs, rien ne change.
+ */
+export function TableauFormules({
+  vedette = 0,
+  lien = () => lienCreation(),
+  surChoix,
+}: {
+  vedette?: 0 | 1;
+  lien?: (formule: "essentiel" | "pro") => string;
+  surChoix?: (formule: "essentiel" | "pro") => void;
+} = {}) {
+  const [choix, setChoix] = useState<number>(vedette);
+  const id = (k: number) => (k === 0 ? "essentiel" : "pro") as "essentiel" | "pro";
   return (
     <div>
       {/* Ordinateur */}
@@ -1294,19 +1317,20 @@ export function TableauFormules() {
               {NOMS_COMPARES.map((nom, k) => (
                 <th key={nom} scope="col" className="px-3 pb-6 text-center font-normal">
                   <div
-                    className={`rounded-3xl p-5 ${k === 0 ? "bg-ink lueur-ink text-white" : "bg-paper-sunk"}`}
+                    className={`rounded-3xl p-5 ${k === vedette ? "bg-ink lueur-ink text-white" : "bg-paper-sunk"}`}
                   >
                     <div className="text-lg font-semibold">{nom}</div>
-                    <div className={`mt-1 text-sm ${k === 0 ? "text-white/60" : TEXTE_GRIS}`}>
+                    <div className={`mt-1 text-sm ${k === vedette ? "text-white/60" : TEXTE_GRIS}`}>
                       {PRIX_COMPARES[k]}
                     </div>
                     <a
-                      href={lienCreation()}
+                      href={lien(id(k))}
+                      onClick={() => surChoix?.(id(k))}
                       className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-violet px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[color-mix(in_oklab,var(--violet)_85%,black)]"
                     >
                       Essayez {ESSAI.jours} jours
                     </a>
-                    <LigneGarantie clair={k === 0} />
+                    <LigneGarantie clair={k === vedette} />
                   </div>
                 </th>
               ))}
@@ -1332,7 +1356,7 @@ export function TableauFormules() {
                   {l.valeurs.map((v, k) => (
                     <td
                       key={k}
-                      className={`px-3 py-4 text-center align-top ${k === 0 ? "bg-paper-sunk" : ""}`}
+                      className={`px-3 py-4 text-center align-top ${k === vedette ? "bg-paper-sunk" : ""}`}
                     >
                       <CelluleValeur v={v} />
                     </td>
@@ -1386,7 +1410,11 @@ export function TableauFormules() {
             </ul>
           </div>
         ))}
-        <a href={lienCreation()} className={`${BOUTON_NOIR} mt-6 w-full`}>
+        <a
+          href={lien(id(choix))}
+          onClick={() => surChoix?.(id(choix))}
+          className={`${BOUTON_NOIR} mt-6 w-full`}
+        >
           Essayez {NOMS_COMPARES[choix]} {ESSAI.jours} jours
         </a>
         <LigneGarantie />

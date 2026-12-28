@@ -105,6 +105,9 @@ export default defineConfig(({ mode }) => {
           // page du site ne la lie : sans cette ligne, le prérendu par liens ne la
           // trouve pas et le sitemap annonce une adresse absente de dist/client.
           { path: "/essonne" },
+          // /offre/ : la page des annonces ChatGPT (28 décembre 2026). Aucune page
+          // du site ne la lie, pour que ses chiffres restent ceux des annonces.
+          { path: "/offre" },
           // /creation-site-internet/ : même cas depuis le 20 novembre 2026
           // (SITA-90, décision de Ted), sortie de PAGES_AGENCE_HORS_INDEX. Les
           // trois composants de src/components/accueil/ qui la liaient ne sont
