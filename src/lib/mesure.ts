@@ -123,8 +123,6 @@ export function compterVue(chemin: string): void {
 export type EtapeOffre =
   | "landing_page_view"
   | "pricing_section_view"
-  | "plan_selected_essential"
-  | "plan_selected_pro"
   | "trial_cta_clicked";
 
 const etapesComptees = new Set<string>();

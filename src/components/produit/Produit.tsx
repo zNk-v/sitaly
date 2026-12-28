@@ -70,11 +70,6 @@ const MOT_FORT: Record<string, string> = {
   "Pour aller plus loin": "plus loin",
   "Les mentions obligatoires d'un devis": "obligatoires",
   "Les huit outils côte à côte": "côte à côte",
-  // La page /offre/ (28 décembre 2026).
-  "Votre site professionnel créé en une minute": "une minute",
-  "Votre site travaille. Sitaly vous aide à gérer la suite.": "la suite",
-  "Choisissez selon vos besoins": "vos besoins",
-  "Vos questions, nos réponses": "nos réponses",
 };
 
 export function TitreFort({ titre }: { titre: string }) {
@@ -748,9 +743,9 @@ export function GrilleTarifs({
       )}
       <p className={`mt-6 max-w-2xl text-sm ${TEXTE_GRIS}`}>
         {MENTION_TVA}. Sans engagement au mois ; l'annuel se paie pour un an. L'essai gratuit de{" "}
-        {ESSAI.jours} jours vaut pour le premier abonnement d'un compte, au mois comme à l'année. «
-        Bientôt » : fonctions en préparation, ajoutées à votre formule dès leur ouverture. Une
-        retouche coûte 1 ou 2 crédits, une photo créée par l'IA 5.
+        {ESSAI.jours} jours vaut pour le premier abonnement d'un compte, au mois comme à l'année. « Bientôt » : fonctions en préparation, ajoutées à
+        votre formule dès leur ouverture. Une retouche coûte 1 ou 2 crédits, une photo créée par
+        l'IA 5.
         {avecPresence &&
           " Présence : au mois, sans engagement, sans essai gratuit ; la mise en service se paie à la signature et n'est plus remboursable une fois le travail lancé."}
       </p>
@@ -790,10 +785,7 @@ function CartePrix({
       <p className={`mt-2 min-h-14 ${TEXTE_GRIS}`}>{pour}</p>
       <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         {annuel && (
-          <s
-            className={`text-lg ${TEXTE_GRIS}`}
-            aria-label={`au lieu de ${euros(mensuel)} par mois`}
-          >
+          <s className={`text-lg ${TEXTE_GRIS}`} aria-label={`au lieu de ${euros(mensuel)} par mois`}>
             {euros(mensuel)}
           </s>
         )}
@@ -806,9 +798,7 @@ function CartePrix({
         {annuel ? (
           <>
             Facturé {euros(formule.annuel)} par an ·{" "}
-            <span className="font-semibold text-violet">
-              {euros(economieAnnuelle(formule))} économisés
-            </span>
+            <span className="font-semibold text-violet">{euros(economieAnnuelle(formule))} économisés</span>
           </>
         ) : (
           `après ${ESSAI.jours} jours d'essai gratuit`
@@ -882,11 +872,7 @@ function ReassuranceTarifs() {
 
 /** Le titre au-dessus d'un bloc de cartes, sur /tarifs/ quand Présence s'y ajoute. */
 function SurtitreColonne({ children }: { children: string }) {
-  return (
-    <div className="mb-4 text-center text-sm font-medium text-brand-ink lg:text-left">
-      {children}
-    </div>
-  );
+  return <div className="mb-4 text-center text-sm font-medium text-brand-ink lg:text-left">{children}</div>;
 }
 
 /**
@@ -902,18 +888,14 @@ function CartePresence() {
       <h3 className="text-lg font-semibold">{o.nom}</h3>
       <p className={`mt-2 min-h-14 ${TEXTE_GRIS}`}>{o.pour}</p>
       <div className="mt-6 flex items-baseline gap-1">
-        <span className="text-5xl font-semibold tracking-tight tabular-nums">
-          {euros(o.mensuel ?? 0)}
-        </span>
+        <span className="text-5xl font-semibold tracking-tight tabular-nums">{euros(o.mensuel ?? 0)}</span>
         <span className={TEXTE_GRIS}>/mois</span>
       </div>
       <p className={`mt-1 min-h-5 text-sm ${TEXTE_GRIS}`}>{ligneDepart(o)}</p>
       <a href={o.page} className={`${BOUTON_CLAIR} mt-5`}>
         Être rappelé
       </a>
-      <p className={`mt-3 text-sm ${TEXTE_GRIS}`}>
-        Un appel de 30 minutes, puis on s'occupe de tout.
-      </p>
+      <p className={`mt-3 text-sm ${TEXTE_GRIS}`}>Un appel de 30 minutes, puis on s'occupe de tout.</p>
       <ul className="mt-8 space-y-4 border-t border-black/[0.06] pt-8">
         {lignesIncluses(o).map((ligne) => (
           <li key={ligne} className="flex gap-3 text-[15px] leading-6">
@@ -923,17 +905,11 @@ function CartePresence() {
         ))}
       </ul>
       <div className="mt-8 space-y-2 border-t border-black/[0.06] pt-6 text-sm">
-        <a
-          href="/realisations/"
-          className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black"
-        >
+        <a href="/realisations/" className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black">
           Les sites que nous avons faits
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
-        <a
-          href="/offres/presence-pro/"
-          className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black"
-        >
+        <a href="/offres/presence-pro/" className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black">
           Plus de pages et de suivi : Présence Pro
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
@@ -1304,21 +1280,8 @@ function CelluleValeur({ v }: { v: Valeur }) {
 }
 
 /** Les deux formules ligne par ligne : un tableau sur ordinateur, une formule à la fois sur téléphone. */
-/**
- * `vedette` : la colonne mise en avant (0 Essentiel, 1 Pro). `lien` et `surChoix` :
- * /offre/ envoie la formule choisie jusqu'au paiement ; ailleurs, rien ne change.
- */
-export function TableauFormules({
-  vedette = 0,
-  lien = () => lienCreation(),
-  surChoix,
-}: {
-  vedette?: 0 | 1;
-  lien?: (formule: "essentiel" | "pro") => string;
-  surChoix?: (formule: "essentiel" | "pro") => void;
-} = {}) {
-  const [choix, setChoix] = useState<number>(vedette);
-  const id = (k: number) => (k === 0 ? "essentiel" : "pro") as "essentiel" | "pro";
+export function TableauFormules() {
+  const [choix, setChoix] = useState(0);
   return (
     <div>
       {/* Ordinateur */}
@@ -1331,20 +1294,19 @@ export function TableauFormules({
               {NOMS_COMPARES.map((nom, k) => (
                 <th key={nom} scope="col" className="px-3 pb-6 text-center font-normal">
                   <div
-                    className={`rounded-3xl p-5 ${k === vedette ? "bg-ink lueur-ink text-white" : "bg-paper-sunk"}`}
+                    className={`rounded-3xl p-5 ${k === 0 ? "bg-ink lueur-ink text-white" : "bg-paper-sunk"}`}
                   >
                     <div className="text-lg font-semibold">{nom}</div>
-                    <div className={`mt-1 text-sm ${k === vedette ? "text-white/60" : TEXTE_GRIS}`}>
+                    <div className={`mt-1 text-sm ${k === 0 ? "text-white/60" : TEXTE_GRIS}`}>
                       {PRIX_COMPARES[k]}
                     </div>
                     <a
-                      href={lien(id(k))}
-                      onClick={() => surChoix?.(id(k))}
+                      href={lienCreation()}
                       className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-violet px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[color-mix(in_oklab,var(--violet)_85%,black)]"
                     >
                       Essayez {ESSAI.jours} jours
                     </a>
-                    <LigneGarantie clair={k === vedette} />
+                    <LigneGarantie clair={k === 0} />
                   </div>
                 </th>
               ))}
@@ -1370,7 +1332,7 @@ export function TableauFormules({
                   {l.valeurs.map((v, k) => (
                     <td
                       key={k}
-                      className={`px-3 py-4 text-center align-top ${k === vedette ? "bg-paper-sunk" : ""}`}
+                      className={`px-3 py-4 text-center align-top ${k === 0 ? "bg-paper-sunk" : ""}`}
                     >
                       <CelluleValeur v={v} />
                     </td>
@@ -1424,11 +1386,7 @@ export function TableauFormules({
             </ul>
           </div>
         ))}
-        <a
-          href={lien(id(choix))}
-          onClick={() => surChoix?.(id(choix))}
-          className={`${BOUTON_NOIR} mt-6 w-full`}
-        >
+        <a href={lienCreation()} className={`${BOUTON_NOIR} mt-6 w-full`}>
           Essayez {NOMS_COMPARES[choix]} {ESSAI.jours} jours
         </a>
         <LigneGarantie />

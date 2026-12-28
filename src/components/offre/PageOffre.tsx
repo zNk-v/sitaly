@@ -1,17 +1,12 @@
-import { PiliersOffre } from "@/components/offre/ActiviteOffre";
-import { FaqOffre, FinOffre, PiedOffre } from "@/components/offre/ConfianceOffre";
+import { DecisionOffre, EssaiOffre, PiedOffre } from "@/components/offre/ConfianceOffre";
 import { EnteteOffre } from "@/components/offre/EnteteOffre";
-import { FormulesOffre } from "@/components/offre/FormulesOffre";
 import { HeroOffre } from "@/components/offre/HeroOffre";
-import { ExemplesOffre } from "@/components/offre/SiteOffre";
 
 /**
- * La page /offre/, de la promesse à l'essai. Ses textes : src/data/offre.ts.
- *
- * Allégée le 28 décembre 2026, téléphone d'abord : elle faisait 18 écrans et
- * ses preuves arrivaient au 15e. Les étapes de création, le bloc IA et la liste
- * des métiers (23 liens de sortie) sont partis ; l'essai et les preuves sont
- * passés sous les prix. Avant d'y ajouter une section, regarder ce qu'elle répète.
+ * La page /offre/ en cinq blocs, demandés par Teddy le 28 décembre 2026 :
+ * promesse, formulaire, démonstration (HeroOffre), réassurance (EssaiOffre),
+ * décision (DecisionOffre). Sans menu, avec un seul objectif : voir son site.
+ * La formule se choisit dans l'app, au moment de publier.
  */
 export function PageOffre() {
   return (
@@ -19,11 +14,8 @@ export function PageOffre() {
       <EnteteOffre />
       <main className="pt-[var(--entete-hauteur)]">
         <HeroOffre />
-        <ExemplesOffre />
-        <PiliersOffre />
-        <FormulesOffre />
-        <FaqOffre />
-        <FinOffre />
+        <EssaiOffre />
+        <DecisionOffre />
       </main>
       <PiedOffre />
     </div>
