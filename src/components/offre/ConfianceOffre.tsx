@@ -42,13 +42,13 @@ export function AtoutsOffre() {
       aria-label="Pourquoi nous faire confiance"
       className="px-5 pt-8 sm:px-8 lg:border-b lg:border-black/10 lg:py-9"
     >
-      <ul className="mx-auto grid max-w-5xl border-t border-black/15 sm:grid-cols-3 sm:border-0 [&>li]:flex [&>li]:min-h-[4.5rem] [&>li]:items-center [&>li]:gap-3 [&>li]:border-b [&>li]:py-3 [&>li]:border-black/15 sm:[&>li]:border-0">
+      <ul className="mx-auto grid max-w-5xl border-t border-black/15 sm:grid-cols-3 sm:border-0 [&>li]:flex [&>li]:min-h-16 [&>li]:items-center [&>li]:gap-3 [&>li]:border-b [&>li]:border-black/15 sm:[&>li]:border-0">
         <li className={ATOUT}>
           <DrapeauFrancais />
           Entreprise française
         </li>
         <li className={`${ATOUT} sm:justify-center`}>
-          <LogoFranceNum className="h-16 w-auto rounded-lg sm:h-[4.5rem]" decoratif />
+          <LogoFranceNum className="h-10 w-auto rounded" decoratif />
           <LienFranceNum className={LIEN_ATOUT}>Activateur France Num</LienFranceNum>
         </li>
         <li className={`${ATOUT} sm:justify-end`}>
