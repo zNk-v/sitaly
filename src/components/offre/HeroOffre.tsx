@@ -1,5 +1,5 @@
 import { TraitsFond } from "@/components/TraitsFond";
-import { SitalyLogo } from "@/components/SitalyLogo";
+import { LogoUni } from "@/components/offre/LogoUni";
 import { ESSAI } from "@/data/offres";
 import { image, PHOTO_OFFRE } from "@/data/offre";
 import { FormulaireSite } from "@/components/offre/FormulaireSite";
@@ -31,7 +31,7 @@ export function HeroOffre() {
         aria-label="Sitaly, accueil"
         className="absolute top-3 left-5 inline-flex min-h-11 items-center lg:top-7 lg:left-[max(2rem,calc((100vw-72rem)/2))]"
       >
-        <SitalyLogo variant="blanc" />
+        <LogoUni />
       </a>
       <div className="relative -mt-6 rounded-t-3xl bg-white px-5 pt-7 pb-4 sm:px-8 lg:mt-0 lg:mr-[max(0rem,calc((100vw-76rem)/2))] lg:ml-auto lg:w-[35rem] lg:rounded-3xl lg:p-11">
         <div className="mx-auto max-w-xl lg:max-w-none">

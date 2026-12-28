@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { LienFranceNum, LogoFranceNum } from "@/components/FranceNum";
 import { Etoiles, LogoGoogle } from "@/components/accueil/communs";
 import { TraitsFond } from "@/components/TraitsFond";
-import { SitalyLogo } from "@/components/SitalyLogo";
-import { FICHE_GOOGLE_URL, NOTE_GOOGLE } from "@/data/avis-google";
+import { LogoUni } from "@/components/offre/LogoUni";
+import { NOTE_GOOGLE } from "@/data/avis-google";
 import { ESSAI } from "@/data/offres";
 import { BENEFICES, FACTURATION, FAQ_OFFRE, insecable } from "@/data/offre";
 import { SITALY_EMAIL } from "@/lib/config";
@@ -36,7 +36,7 @@ function DrapeauFrancais() {
   );
 }
 
-/** Les trois atouts demandés par Teddy ; les deux qui se vérifient mènent à leur preuve. */
+/** Les trois atouts demandés par Teddy ; sans lien sur les avis Google, à sa demande. */
 export function AtoutsOffre() {
   return (
     <section
@@ -55,9 +55,7 @@ export function AtoutsOffre() {
         <li className={`${ATOUT} sm:justify-end`}>
           <LogoGoogle className="h-6 w-6 shrink-0" />
           <Etoiles className="h-5 w-5" />
-          <a href={FICHE_GOOGLE_URL} target="_blank" rel="noopener" className={LIEN_ATOUT}>
-            {NOTE_GOOGLE.note.replace(",0", "")}/5 sur Google
-          </a>
+          <span>{NOTE_GOOGLE.note.replace(",0", "")}/5 sur Google</span>
         </li>
       </ul>
     </section>
@@ -173,8 +171,8 @@ export function PiedOffre() {
     <footer className="px-5 py-8 text-sm text-black/60 sm:px-8">
       <div className="mx-auto flex max-w-5xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div>
-          <SitalyLogo className="logo-jour" />
-          <SitalyLogo variant="blanc" className="logo-nuit" />
+          <LogoUni variant="encre" className="logo-jour" />
+          <LogoUni className="logo-nuit" />
         </div>
         <nav aria-label="Informations légales" className="flex flex-wrap gap-x-6">
           {[
