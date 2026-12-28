@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "entreprise": {
+  "nom": "Chez Ninon",
+  "metier": "Restaurant",
+  "ville": "Dijon",
+  "telephone": "03 53 01 42 77"
+ },
+ "theme": {
+  "modele": "gourmand",
+  "couleur": "#5a2028",
+  "accent": "#a0561c",
+  "ambiance": "clair",
+  "logo": {
+   "symbole": "couverts",
+   "forme": "carre"
+  },
+  "charte": {
+   "version": 1,
+   "tenue": "atelier",
+   "signature": "epi",
+   "geste": "table",
+   "ecran": "affiche"
+  }
+ },
+ "seo": {
+  "titre": "Restaurant à Dijon, cuisine du marché | Chez Ninon",
+  "description": "Déjeuner à l'ardoise, dîner à la carte ou repas de famille : Chez Ninon, restaurant à Dijon, cuisine les produits de saison. Réservez votre table."
+ },
+ "pages": [
+  {
+   "id": "accueil",
+   "titre": "Accueil",
+   "slug": "",
+   "sections": [
+    {
+     "id": "hero",
+     "motCle": "le marché dans l'assiette",
+     "type": "hero",
+     "titre": "Restaurant à Dijon, le marché dans l'assiette",
+     "sousTitre": "À midi, entrée, plat et dessert à l'ardoise selon les arrivages. Le soir, carte courte de saison. Pour un anniversaire, menu convenu à l'avance.",
+     "bouton": {
+      "texte": "Réserver une table",
+      "action": "table"
+     },
+     "boutonSecondaire": {
+      "texte": "Appeler",
+      "action": "appeler"
+     },
+     "reassurance": [
+      {
+       "icone": "salade",
+       "texte": "Ardoise du midi",
+       "detail": "selon l'arrivage"
+      },
+      {
+       "icone": "gateau",
+       "texte": "Desserts maison",
+       "detail": "fruits de saison"
+      },
+      {
+       "icone": "verre",
+       "texte": "Vin au verre",
+       "detail": "choisi"
+      }
+     ],
+     "carte": {
+      "icone": "utilisateurs",
+      "titre": "Un repas à plusieurs ?",
+      "texte": "Indiquez la date, le nombre de couverts et les allergies."
+     },
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/19f426a2-ad5d-4e05-a430-7a013daa7777/maison-restaurant-36d81c5e-ff2f-4d2a-9a1b-ed49f20d757b.webp",
+      "alt": "Deux cuisiniers dressent les assiettes",
+      "source": "ia",
+      "foyer": [
+       100,
+       45
+      ]
+     }
+    },
+    {
+     "id": "carte",
+     "etiquette": "La carte",
+     "type": "carte",
+     "titre": "À l'ardoise, selon le marché",
+     "elements": [
+      {
+       "nom": "Entrées",
+       "plats": [
+        {
+         "nom": "Œufs en meurette",
+         "description": "Œufs pochés, sauce au vin rouge, lardons, champignons et croûtons",
+         "prix": "9,50 €"
+        },
+        {
+         "nom": "Jambon persillé",
+         "description": "Jambon en gelée au persil, cornichons et pain grillé",
+         "prix": "8,50 €"
+        },
+        {
+         "nom": "Velouté de saison",
+         "description": "Le légume arrivé du marché, mixé, avec un filet de crème",
+         "prix": "7,50 €"
+        }
+       ]
+      },
+      {
+       "nom": "Plats",
+       "plats": [
+        {
+         "nom": "Bœuf bourguignon",
+         "description": "Joue de bœuf mijotée au vin rouge, carottes et purée",
+         "prix": "19,00 €"
+        },
+        {
+         "nom": "Volaille à la moutarde",
+         "description": "Cuisse rôtie, jus à la moutarde de Dijon, légumes du moment",
+         "prix": "17,50 €"
+        },
+        {
+         "nom": "Poisson de l'arrivage",
+         "description": "Cuit à la poêle, beurre citronné et légumes verts",
+         "prix": "21,00 €"
+        },
+        {
+         "nom": "Risotto aux légumes",
+         "description": "Riz crémeux, légumes de saison et parmesan",
+         "prix": "15,50 €"
+        }
+       ]
+      },
+      {
+       "nom": "Desserts maison",
+       "plats": [
+        {
+         "nom": "Tarte aux fruits",
+         "description": "Pâte sablée et fruits de saison",
+         "prix": "8,00 €"
+        },
+        {
+         "nom": "Crème brûlée au cassis",
+         "description": "Crème cuite au four, cassis et sucre caramélisé",
+         "prix": "7,50 €"
+        },
+        {
+         "nom": "Moelleux au chocolat",
+         "description": "Cœur coulant, crème anglaise",
+         "prix": "8,50 €"
+        }
+       ]
+      }
+     ],
+     "exemple": false
+    },
+    {
+     "id": "galerie",
+     "etiquette": "En images",
+     "type": "galerie",
+     "titre": "Nos assiettes et notre salle",
+     "elements": [],
+     "aPrendre": [
+      "L'ardoise du jour remplie, prise de face",
+      "Les cagettes au retour du marché",
+      "Une assiette dressée au passe, à la lumière du jour",
+      "La salle prête avant le service du midi"
+     ]
+    },
+    {
+     "id": "apropos",
+     "etiquette": "La cuisine",
+     "type": "apropos",
+     "titre": "Une cuisine faite avec le marché",
+     "texte": "Le matin, on regarde les arrivages et on compose avec. Un légume manque chez le producteur ? Le plat change. La mise en place suit : éplucher, tailler, lancer les jus et les fonds qui demandent des heures.\n\nÀ table, demandez-nous ce qu'il y a dans une sauce ou quel vin au verre va avec votre viande. Si vous êtes pressé le midi, dites-le en arrivant : on vous indique le plat le plus vite servi.",
+     "points": []
+    },
+    {
+     "id": "horaires",
+     "etiquette": "Horaires",
+     "type": "horaires",
+     "titre": "Midi et soir",
+     "elements": [
+      {
+       "service": "Service du midi",
+       "horaire": "12h00 – 14h30"
+      },
+      {
+       "service": "Service du soir",
+       "horaire": "19h00 – 22h30"
+      }
+     ],
+     "fermeture": "dimanche soir et lundi",
+     "exemple": false
+    },
+    {
+     "id": "table",
+     "type": "table",
+     "titre": "Réservez votre table",
+     "texte": "Indiquez votre date, votre service et le nombre de couverts : nous vous confirmons par téléphone.",
+     "bouton": "Réserver une table",
+     "couvertsMax": 10
+    },
+    {
+     "id": "faq",
+     "etiquette": "Questions fréquentes",
+     "type": "faq",
+     "titre": "Vos questions avant de réserver",
+     "elements": [
+      {
+       "question": "J'ai une allergie, comment ça se passe ?",
+       "reponse": "Dites-le dès la réservation, puis rappelez-le à table avant de commander. La liste des allergènes présents dans les plats doit être à votre disposition par écrit. Demandez-nous ce qui peut être retiré ou remplacé."
+      },
+      {
+       "question": "Est-ce qu'il y a un plat sans viande ?",
+       "reponse": "Demandez-le-nous, car l'ardoise bouge avec les légumes du marché. Précisez si vous mangez des œufs, du fromage ou du poisson : un bouillon ou un jus de viande compte aussi."
+      },
+      {
+       "question": "Le plat que j'ai vu la semaine dernière sera-t-il là ?",
+       "reponse": "Pas forcément. Un arrivage se termine, la saison avance, et l'ardoise suit. Si vous venez pour un plat précis, appelez-nous le jour même."
+      },
+      {
+       "question": "Je peux emporter ce que je n'ai pas fini ?",
+       "reponse": "Oui, demandez au service. Mettez la boîte au réfrigérateur dès votre retour, mangez les restes au plus tard le lendemain et réchauffez bien à cœur les plats chauds."
+      }
+     ]
+    },
+    {
+     "id": "contact",
+     "etiquette": "Contact",
+     "type": "contact",
+     "titre": "Nous écrire ou nous appeler",
+     "texte": "Pour un menu de groupe ou un régime à prévoir, écrivez-nous avec la date et le nombre de personnes. Pour le plat du jour, appelez.",
+     "formulaire": true,
+     "exemple": "Repas d'anniversaire, la date, combien de personnes, les allergies."
+    }
+   ]
+  }
+ ]
+}

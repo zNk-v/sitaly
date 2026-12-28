@@ -1,0 +1,739 @@
+{
+ "version": 1,
+ "entreprise": {
+  "nom": "Castagné Peinture",
+  "metier": "Peintre en bâtiment",
+  "ville": "Toulouse",
+  "telephone": "05 36 49 27 81"
+ },
+ "theme": {
+  "modele": "artisan",
+  "couleur": "#1f5f86",
+  "accent": "#d9480f",
+  "ambiance": "clair",
+  "logo": {
+   "symbole": "rouleau",
+   "forme": "carre"
+  },
+  "charte": {
+   "version": 1,
+   "tenue": "claire",
+   "signature": "pinceau",
+   "geste": "devis",
+   "ecran": "miroir"
+  }
+ },
+ "seo": {
+  "titre": "Peintre en bâtiment à Toulouse, Castagné Peinture",
+  "description": "Murs, plafonds, boiseries, façade ou auréole après une fuite : Castagné Peinture, peintre en bâtiment à Toulouse. Demandez un devis."
+ },
+ "pages": [
+  {
+   "id": "accueil",
+   "titre": "Accueil",
+   "slug": "",
+   "sections": [
+    {
+     "id": "hero",
+     "motCle": "du support à la finition",
+     "type": "hero",
+     "titre": "Peintre en bâtiment à Toulouse, du support à la finition",
+     "sousTitre": "Plafond taché, murs fissurés, logement à repeindre avant d'emménager ? Je vérifie les supports, je les prépare et je passe les couches.",
+     "bouton": {
+      "texte": "Appeler maintenant",
+      "action": "appeler"
+     },
+     "boutonSecondaire": {
+      "texte": "Demander un devis",
+      "action": "devis"
+     },
+     "reassurance": [
+      {
+       "icone": "devis",
+       "texte": "Devis écrit",
+       "detail": "avec les dates"
+      },
+      {
+       "icone": "rouleau",
+       "texte": "Sous-couche",
+       "detail": "puis deux couches"
+      },
+      {
+       "icone": "balai",
+       "texte": "Sols bâchés",
+       "detail": "avant de poncer"
+      }
+     ],
+     "carte": {
+      "icone": "goutte",
+      "titre": "Une auréole au plafond ?",
+      "texte": "Faites d'abord réparer la fuite. Le plafond doit sécher avant peinture."
+     },
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/9d8e85e9-3621-4e9a-ad35-b01dec490f56/maison-peintre-48b9086b-1bba-4d38-88c5-82214c475131.webp",
+      "alt": "Peintre qui passe un mur au rouleau",
+      "source": "ia",
+      "foyer": [
+       35,
+       45
+      ]
+     }
+    },
+    {
+     "id": "services",
+     "etiquette": "Prestations",
+     "type": "services",
+     "titre": "Ce que je peins et ce que je répare",
+     "intro": "Murs, plafonds, portes, volets ou façade : chaque fond demande sa préparation avant la première couche.",
+     "elements": [
+      {
+       "icone": "rouleau",
+       "etiquette": "Intérieur",
+       "titre": "Peinture des murs et plafonds",
+       "description": "Je protège les sols, rebouche les trous et ponce. Viennent ensuite la sous-couche et deux couches de finition.",
+       "points": [
+        "Logement à rafraîchir avant meubles",
+        "Mat : il cache un peu les défauts",
+        "Velours ou satinée, plus lessivables",
+        "Rechampi : les angles au pinceau",
+        "Bâchage des sols et des meubles"
+       ]
+      },
+      {
+       "icone": "outil",
+       "etiquette": "Supports",
+       "titre": "Préparation des murs abîmés",
+       "description": "Je gratte ce qui se décolle et je traite les fissures. L'enduit de lissage, une fois poncé, donne un mur plan.",
+       "points": [
+        "Peinture qui cloque ou s'écaille",
+        "Fissures et anciens trous",
+        "Ratissage : enduit sur tout le mur"
+       ]
+      },
+      {
+       "icone": "goutte",
+       "etiquette": "Après une fuite",
+       "titre": "Reprise après dégât des eaux",
+       "description": "Je vérifie que le plafond est sec, puis je passe un produit isolant sur l'auréole pour éviter qu'elle ressorte à travers la peinture.",
+       "points": [
+        "Plafond jauni ou auréolé",
+        "Enduit sur les parties abîmées",
+        "Devis à remettre à l'assurance"
+       ]
+      },
+      {
+       "icone": "porte",
+       "etiquette": "Bois et métal",
+       "titre": "Boiseries et ferronneries",
+       "description": "Je décape ce qui ne tient plus, j'applique un primaire d'accroche adapté au bois ou au métal, puis la laque.",
+       "points": [
+        "Portes et plinthes",
+        "Volets",
+        "Garde-corps et ferronneries rouillés"
+       ]
+      },
+      {
+       "icone": "pinceau",
+       "etiquette": "Revêtements",
+       "titre": "Papier peint et toile de verre",
+       "description": "Je décolle l'ancien revêtement et je prépare le mur. Je pose ensuite les lés, les bandes du rouleau, en ajustant les raccords.",
+       "points": [
+        "Vieux papier à décoller",
+        "Toile de verre à peindre",
+        "Motifs à raccorder"
+       ]
+      },
+      {
+       "icone": "maison",
+       "etiquette": "Extérieur",
+       "titre": "Peinture de façade",
+       "description": "Après lavage et reprise des fissures, je passe un fixateur si le fond est poudreux, puis la peinture ou le revêtement.",
+       "points": [
+        "Façade qui farine sous la main",
+        "Fissures dans l'enduit",
+        "Traces noires ou vertes"
+       ]
+      }
+     ],
+     "vedette": 0
+    },
+    {
+     "id": "etapes",
+     "etiquette": "Comment ça se passe",
+     "type": "etapes",
+     "titre": "Les étapes de votre chantier",
+     "elements": [
+      {
+       "titre": "Vous m'expliquez le chantier",
+       "description": "Au téléphone, dites-moi les pièces à peindre, l'état des murs et la date que vous visez."
+      },
+      {
+       "titre": "Je viens voir les supports",
+       "description": "Je regarde les fissures, les anciennes couches et les traces d'humidité. On parle aussi des teintes."
+      },
+      {
+       "titre": "Vous lisez le devis",
+       "description": "Il détaille la préparation, le nombre de couches, le prix et les dates de début et de fin."
+      },
+      {
+       "titre": "On fait le tour ensemble",
+       "description": "Bâches et adhésifs retirés, on regarde les murs à la lumière du jour. Vous me montrez ce qui vous gêne."
+      }
+     ]
+    },
+    {
+     "id": "outil",
+     "etiquette": "Vos murs",
+     "type": "outil",
+     "genre": "diagnostic",
+     "titre": "Dans quel état sont vos murs ?",
+     "intro": "Touchez ce qui ressemble à chez vous : vous saurez quoi faire d'abord et quelle préparation prévoir.",
+     "groupes": [
+      {
+       "question": "Ce que vous voyez :",
+       "choix": [
+        {
+         "texte": "Peinture défraîchie",
+         "titre": "Passez un chiffon sombre sur le mur.",
+         "reponse": "Une trace grasse demande un lessivage. Une poudre blanche demande un fixateur, qui durcit le fond. Notez aussi les trous de chevilles et les pièces à repeindre.",
+         "icone": "rouleau",
+         "suite": "Avant d'ouvrir les pots, je démonte les caches des prises et je pose l'adhésif sur les plinthes. Les angles se font au pinceau.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "Peut attendre"
+         }
+        },
+        {
+         "texte": "Fissure au mur",
+         "titre": "Marquez les deux bouts au crayon et datez.",
+         "reponse": "Vous verrez si elle s'allonge. Si elle s'élargit, traverse le mur ou bloque une porte, faites d'abord examiner le bâti par un expert en structure.",
+         "icone": "regle",
+         "suite": "Sur une fissure stable, j'ouvre, je rebouche, je pose une bande si besoin, puis j'enduis et je ponce.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "À surveiller avant de peindre"
+         }
+        },
+        {
+         "texte": "Auréole au plafond",
+         "titre": "Trouvez et faites arrêter la fuite avant de peindre.",
+         "reponse": "Prévenez votre assurance. Si l'eau approche une lampe ou une prise, coupez le courant au disjoncteur général. Un plafond qui gonfle peut tomber : sortez de la pièce et appelez le 18.",
+         "icone": "goutte",
+         "suite": "Je vérifie que le support est sec, je bloque la tache avec une sous-couche isolante, puis je repeins.",
+         "delai": {
+          "niveau": "vite",
+          "texte": "Appelez vite si l'eau coule encore"
+         }
+        },
+        {
+         "texte": "Taches de moisissure",
+         "titre": "Aérez la pièce et évitez de gratter à sec.",
+         "reponse": "Gratter à sec disperse les spores. Cherchez la cause : buée, aération bouchée, infiltration ou remontée d'eau. Une peinture posée par-dessus laisse le problème en place.",
+         "icone": "gouttes",
+         "suite": "Une fois la cause réglée, je traite le mur, je le laisse sécher, puis je refais le fond et la finition.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "Cause à traiter sans traîner"
+         }
+        },
+        {
+         "texte": "Peinture qui cloque",
+         "titre": "Touchez le mur pour sentir s'il est humide.",
+         "reponse": "Un mur humide signale une arrivée d'eau à trouver. Sur un mur sec, le fond était souvent sale ou mal préparé. Logement construit avant 1949 : la peinture peut contenir du plomb, ne la poncez pas.",
+         "icone": "pinceau",
+         "suite": "Je gratte ce qui se décolle jusqu'au fond qui tient, je pose un primaire, j'enduis et je repeins.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "Peut attendre si le mur est sec"
+         }
+        },
+        {
+         "texte": "Façade qui farine",
+         "titre": "Frottez la façade avec la main, au pied du mur.",
+         "reponse": "Une poudre sur les doigts montre que l'ancienne peinture s'use. Regardez aussi les fissures et les traces d'humidité en partie basse. Restez au sol, sans échelle, pour ce contrôle.",
+         "icone": "maison",
+         "suite": "Je lave, je reprends les fissures, j'applique un fixateur, puis la peinture de façade.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "À prévoir par temps sec et doux"
+         }
+        }
+       ]
+      }
+     ],
+     "libelles": [
+      "En attendant",
+      "Sur le chantier"
+     ],
+     "bouton": {
+      "texte": "Décrire mes murs",
+      "action": "devis"
+     }
+    },
+    {
+     "id": "apropos",
+     "etiquette": "Ma façon de faire",
+     "type": "apropos",
+     "titre": "Préparation des murs et propreté",
+     "texte": "Avant de parler teinte, je passe la main sur le mur. Sur un fond qui poudre, cloque ou reste humide, la peinture tient mal. Je vous dis ce qu'il faut reprendre et pourquoi.\n\nPendant les travaux, je bâche les sols et les meubles restés sur place. Si je découvre un défaut sous un ancien revêtement, je vous le montre et on décide avant de continuer. Avant de partir, je vérifie qu'il ne reste pas d'éclaboussures sur les vitres ni sur les prises.",
+     "points": []
+    },
+    {
+     "id": "galerie",
+     "etiquette": "En images",
+     "type": "galerie",
+     "titre": "Murs, plafonds et boiseries",
+     "elements": [],
+     "aPrendre": [
+      "Un mur avant et après peinture, pris du même endroit",
+      "Un plafond en cours de ratissage, en lumière rasante",
+      "Un rechampi net entre mur et plafond, de près",
+      "Une pièce bâchée et protégée avant la première couche"
+     ]
+    },
+    {
+     "id": "zone",
+     "etiquette": "Secteur",
+     "type": "zone",
+     "titre": "Toulouse et les communes voisines",
+     "texte": "Je me déplace à Toulouse et autour. Votre commune manque à la liste ? Appelez-moi avec l'adresse du chantier, on verra ensemble.",
+     "communes": [
+      "Toulouse",
+      "Aucamville",
+      "Balma",
+      "Blagnac",
+      "Fonbeauzard",
+      "L'Union",
+      "Launaguet",
+      "Pechbusque",
+      "Portet-sur-Garonne",
+      "Ramonville-Saint-Agne",
+      "Saint-Orens-de-Gameville",
+      "Vieille-Toulouse"
+     ],
+     "exemple": true,
+     "carte": {
+      "vue": [
+       600,
+       600
+      ],
+      "lieux": [
+       {
+        "nom": "Toulouse",
+        "role": "base",
+        "x": 293,
+        "y": 423,
+        "trace": "M459 380L474 391L480 390L481 410L485 414L480 435L465 455L447 470L426 473L424 471L419 473L414 471L411 474L406 469L399 468L395 458L389 458L386 459L377 465L373 471L364 476L349 492L350 506L346 505L341 508L339 506L333 515L344 537L349 543L337 538L321 526L305 518L297 510L292 508L291 503L275 495L270 493L268 497L258 500L254 504L222 486L208 505L203 500L199 505L196 503L188 512L183 512L178 521L172 524L166 529L156 520L153 523L150 521L145 508L147 507L114 484L132 472L111 453L92 447L98 435L99 426L115 409L116 403L91 383L120 372L137 345L110 345L108 342L99 339L111 324L106 322L106 319L92 313L88 307L75 303L76 299L70 296L70 293L79 274L81 260L85 260L82 248L85 240L92 239L98 230L109 227L118 211L128 218L136 220L129 243L163 257L168 257L169 253L177 252L173 246L171 240L195 238L196 231L198 232L198 215L204 186L198 141L207 129L212 118L209 98L203 88L195 80L196 76L201 74L204 84L208 86L225 80L230 81L236 87L238 100L248 99L254 102L256 101L275 112L270 81L276 79L276 82L295 73L297 81L294 95L295 96L298 120L302 128L304 145L309 123L321 132L322 131L329 135L335 126L338 117L345 109L343 102L346 100L358 104L364 112L368 124L368 131L365 134L366 146L367 148L371 145L376 150L373 153L375 154L375 157L381 158L386 164L398 158L403 162L406 153L404 151L411 147L415 150L421 148L424 145L431 150L433 148L445 151L443 161L436 172L434 171L432 174L419 200L410 207L396 213L410 275L411 293L425 312L430 338L439 374Z"
+       },
+       {
+        "nom": "L'Union",
+        "role": "zone",
+        "x": 385,
+        "y": 95,
+        "trace": "M459 166L456 172L444 182L421 197L432 174L434 171L436 172L443 161L445 151L433 148L431 150L424 145L419 149L417 148L415 150L411 147L404 151L406 153L403 162L398 158L386 164L381 158L375 158L375 154L373 153L376 150L371 145L367 148L365 144L365 134L368 131L368 124L364 112L358 104L348 102L338 96L341 93L340 90L380 79L388 69L391 72L393 69L410 78L409 80L416 84L421 90L427 94L429 99L424 101L428 109L459 138L470 144L465 150L469 156L461 159Z"
+       },
+       {
+        "nom": "Launaguet",
+        "role": "zone",
+        "x": 339,
+        "y": 55,
+        "trace": "M351 20L356 26L389 47L384 55L384 66L380 79L340 90L341 93L338 96L346 100L343 102L345 109L338 117L333 129L328 135L322 131L321 132L309 123L304 145L302 128L298 120L295 96L294 95L297 81L295 73L298 73L294 65L292 49L296 44L298 45L299 42L305 43L305 42L313 45L323 22L304 25L321 15L325 14L333 20L340 21Z"
+       },
+       {
+        "nom": "Aucamville",
+        "role": "zone",
+        "x": 260,
+        "y": 70,
+        "trace": "M225 80L217 47L220 45L218 33L210 19L217 15L229 33L238 26L246 39L251 35L260 57L288 44L285 39L294 33L298 36L297 40L302 42L299 42L298 45L296 44L292 49L294 65L298 73L276 82L276 79L270 81L275 112L256 101L254 102L248 99L238 100L235 85Z"
+       },
+       {
+        "nom": "Pechbusque",
+        "role": "zone",
+        "x": 332,
+        "y": 563,
+        "trace": "M356 614L351 612L349 614L338 610L326 612L325 597L323 596L324 593L329 595L322 581L326 580L327 573L324 562L325 558L311 539L297 516L297 512L327 530L337 538L356 545L359 562L357 570L365 588L360 597L361 600L360 602L367 607L360 614Z",
+        "muet": true
+       },
+       {
+        "nom": "Ramonville-\nSaint-Agne",
+        "role": "zone",
+        "x": 403,
+        "y": 504,
+        "trace": "M433 471L439 478L444 486L443 496L447 499L446 501L448 501L448 505L452 506L446 511L445 515L432 518L428 522L427 519L415 524L398 537L390 537L384 541L382 539L373 545L373 552L364 545L356 545L347 541L333 515L339 506L341 508L346 505L350 506L349 492L364 476L373 471L377 465L387 459L395 458L399 468L406 469L411 474L414 471L419 473L424 471L426 473Z"
+       },
+       {
+        "nom": "Fonbeauzard",
+        "role": "zone",
+        "x": 287,
+        "y": 37,
+        "trace": "M252 39L257 35L271 36L271 34L279 32L272 26L273 23L276 21L277 22L285 17L295 17L306 25L323 22L313 45L298 40L298 36L294 33L285 39L288 44L260 57Z",
+        "muet": true
+       },
+       {
+        "nom": "Vieille-Toulouse",
+        "role": "zone",
+        "x": 287,
+        "y": 553,
+        "trace": "M283 598L258 594L259 586L249 582L251 580L246 575L266 564L268 558L265 556L270 528L262 518L262 505L270 493L291 503L291 508L297 510L297 516L311 539L325 558L324 562L327 573L326 580L322 581L329 595L324 593L323 596L325 597L326 612L307 609Z",
+        "muet": true
+       },
+       {
+        "nom": "Portet-sur-Garonne",
+        "role": "zone",
+        "x": 194,
+        "y": 558,
+        "trace": "M233 614L228 614L231 599L226 591L219 597L212 594L206 603L189 612L183 612L179 610L161 614L161 612L145 602L142 596L143 594L141 589L132 583L139 578L141 574L136 574L137 572L123 564L128 558L124 555L128 551L132 541L124 537L117 525L109 518L111 515L104 506L117 492L110 486L114 484L147 507L145 508L150 521L153 523L156 520L166 529L172 524L178 521L183 512L188 512L196 503L199 505L203 500L208 505L222 486L254 504L258 500L267 497L262 505L262 514L262 518L270 528L265 556L268 558L266 564L246 575L251 580L249 582L259 586L258 594L283 598L282 605L278 614Z",
+        "muet": true
+       },
+       {
+        "nom": "Balma",
+        "role": "zone",
+        "x": 450,
+        "y": 222,
+        "trace": "M421 197L443 183L456 172L460 166L474 178L476 184L482 192L486 195L490 194L516 218L513 218L500 227L498 235L493 237L503 245L499 252L505 255L501 265L499 264L495 270L496 273L514 284L512 287L513 289L512 295L499 296L489 302L497 310L502 313L506 312L514 317L509 327L512 330L495 338L512 347L510 360L505 359L498 368L495 369L483 361L486 355L484 353L476 367L473 369L465 365L463 367L465 370L459 380L439 374L430 338L425 312L411 293L410 275L396 213L411 206Z"
+       },
+       {
+        "nom": "Blagnac",
+        "role": "zone",
+        "x": 134,
+        "y": 186,
+        "trace": "M91 93L93 86L96 92L100 90L109 106L117 112L117 115L126 115L140 114L165 102L170 102L170 100L180 94L178 93L195 80L208 94L211 105L211 120L207 129L200 137L198 143L204 183L198 215L198 232L196 231L193 239L171 240L173 246L177 252L169 253L168 257L129 243L136 220L128 218L118 211L110 224L95 218L97 212L85 209L85 204L79 200L62 195L74 161L78 142L76 124L87 111Z"
+       },
+       {
+        "nom": "Saint-Orens-\nde-Gameville",
+        "role": "zone",
+        "x": 538,
+        "y": 430,
+        "trace": "M597 550L564 539L565 534L558 531L552 523L545 519L540 510L530 509L534 500L531 497L518 489L487 486L472 471L472 467L465 461L463 457L482 432L485 414L481 410L480 391L484 388L504 387L507 383L519 385L529 381L536 385L546 384L569 399L569 406L570 408L598 423L596 432L588 442L590 446L588 450L586 448L583 450L577 447L569 461L572 464L582 468L581 472L591 477L585 494L585 506L576 516L577 521L576 524L579 525L589 541L594 544Z"
+       },
+       {
+        "nom": "Saint-Jean",
+        "role": "autour",
+        "x": 451,
+        "y": 89,
+        "trace": "M504 121L514 130L502 147L476 141L470 144L459 138L443 124L424 101L429 99L427 94L409 80L410 78L393 69L391 72L388 69L393 66L401 49L405 32L416 32L425 42L450 58L469 81L490 99L485 106Z"
+       },
+       {
+        "nom": "Quint-Fonsegrives",
+        "role": "autour",
+        "x": 540,
+        "y": 378,
+        "trace": "M480 390L474 391L459 380L465 370L463 367L465 365L473 369L476 367L484 353L486 355L483 361L495 369L498 368L505 359L510 360L512 347L495 338L511 331L524 328L523 333L530 335L534 341L593 351L605 357L609 363L612 361L614 365L614 423L606 427L578 413L570 407L569 399L543 383L536 385L529 381L519 385L507 383L504 387L485 387Z"
+       },
+       {
+        "nom": "Beauzelle",
+        "role": "autour",
+        "x": 133,
+        "y": 76,
+        "trace": "M71 37L87 46L100 60L112 65L115 58L127 57L133 49L131 45L151 36L155 41L156 48L152 67L158 77L174 81L195 80L170 102L140 114L117 115L109 106L100 90L95 91L71 44Z"
+       },
+       {
+        "nom": "Cugnaux",
+        "role": "autour",
+        "x": 52,
+        "y": 502,
+        "trace": "M15 452L25 443L40 451L67 457L84 468L92 461L92 447L111 453L127 466L132 472L110 486L117 492L104 506L111 515L109 518L117 525L124 537L117 547L109 551L105 558L100 555L92 559L86 558L76 561L39 540L35 546L24 539L21 542L-14 530L-14 466Z"
+       },
+       {
+        "nom": "Tournefeuille",
+        "role": "autour",
+        "x": 28,
+        "y": 398,
+        "trace": "M92 447L92 461L84 468L67 457L40 451L25 443L15 452L3 427L3 409L-4 408L-10 417L-14 418L-14 328L41 329L54 336L59 343L71 333L92 348L99 339L108 342L110 345L137 345L120 372L91 383L116 403L115 409L99 426Z"
+       },
+       {
+        "nom": "Colomiers",
+        "role": "autour",
+        "x": 5,
+        "y": 270,
+        "trace": "M-14 203L-9 212L1 218L15 212L35 207L50 199L54 193L67 195L85 204L86 209L97 212L95 218L110 224L109 227L98 230L92 239L85 240L82 248L85 260L81 260L79 274L70 296L76 299L75 303L88 307L111 324L92 348L71 333L59 343L54 336L41 329L-14 328Z"
+       },
+       {
+        "nom": "Fenouillet",
+        "role": "autour",
+        "x": 169,
+        "y": 12,
+        "trace": "M210 19L218 33L220 45L217 47L225 80L208 86L204 84L201 74L196 76L194 80L174 81L158 77L152 67L156 48L155 41L151 36L131 45L116 20L113 8L114 -14L199 -14Z"
+       },
+       {
+        "nom": "Labège",
+        "role": "autour",
+        "x": 499,
+        "y": 519,
+        "trace": "M452 507L448 505L448 501L446 501L444 486L433 471L448 470L463 457L472 467L472 471L487 486L518 489L528 494L534 500L530 509L540 510L545 519L565 535L556 554L537 568L530 567L524 573L521 572L506 581L495 571L495 568L484 562L486 556L477 546L466 523L466 517L455 513L457 510Z"
+       },
+       {
+        "nom": "Auzeville-Tolosane",
+        "role": "autour",
+        "x": 421,
+        "y": 558,
+        "trace": "M396 604L389 602L385 606L378 603L376 608L360 602L365 588L357 570L359 562L356 545L364 545L373 552L373 545L382 539L384 541L390 537L398 537L415 524L445 515L446 511L452 507L457 510L455 513L465 516L466 523L477 546L485 556L484 562L474 563L471 565L467 562L460 567L443 564L429 569L420 576L417 573L401 601Z"
+       },
+       {
+        "nom": "Saint-Geniès-Bellevue",
+        "role": "autour",
+        "x": 401,
+        "y": 31,
+        "trace": "M444 24L427 23L422 25L417 32L405 32L403 45L393 66L380 79L384 66L384 55L389 47L351 20L356 0L361 -4L390 -4L400 0L402 -3L406 -1L427 -14L442 -14L448 -7L451 -6L445 1L441 -1L438 7L428 15Z"
+       },
+       {
+        "nom": "Montrabé",
+        "role": "autour",
+        "x": 531,
+        "y": 160,
+        "trace": "M504 121L519 132L531 123L543 146L543 151L572 156L582 161L590 160L603 166L599 169L588 166L579 168L566 186L557 188L554 194L522 181L512 182L507 198L493 198L482 192L476 184L474 178L459 166L461 159L469 156L465 150L475 141L505 145L514 130Z"
+       },
+       {
+        "nom": "Rouffiac-Tolosan",
+        "role": "autour",
+        "x": 510,
+        "y": 90,
+        "trace": "M535 129L531 123L519 132L485 106L490 99L461 70L472 59L476 51L489 60L490 56L494 57L499 48L508 57L515 53L518 55L519 54L541 73L543 80L541 85L548 89L545 96L558 106L555 109L560 115L553 126L547 124Z"
+       },
+       {
+        "nom": "Vigoulet-Auzil",
+        "role": "autour",
+        "x": 316,
+        "y": 628,
+        "trace": "M278 614L283 598L313 610L324 612L338 610L356 614Z"
+       },
+       {
+        "nom": "Mervilla",
+        "role": "autour",
+        "x": 379,
+        "y": 633,
+        "trace": "M360 614L367 607L377 608L378 603L385 606L390 602L395 603L399 610L407 610L408 613Z"
+       },
+       {
+        "nom": "Saint-Alban",
+        "role": "autour",
+        "x": 228,
+        "y": -19,
+        "trace": "M272 26L279 32L271 36L258 35L252 39L251 35L246 39L238 26L229 33L217 15L210 19L199 -14L252 -14L259 -8L259 10Z"
+       },
+       {
+        "nom": "Villeneuve-Tolosane",
+        "role": "autour",
+        "x": 55,
+        "y": 562,
+        "trace": "M-14 530L21 542L24 539L35 546L39 540L76 561L86 558L92 559L100 555L105 558L109 551L117 547L120 540L126 538L132 541L132 545L124 555L128 558L123 564L137 572L136 574L141 574L139 578L132 582L118 572L106 585L102 583L100 588L91 585L74 597L63 597L57 593L58 595L47 600L37 586L21 573L16 579L8 574L12 569L4 564L8 560L0 555L4 547L-14 536Z"
+       },
+       {
+        "nom": "Castelginest",
+        "role": "autour",
+        "x": 283,
+        "y": -28,
+        "trace": "M339 -14L350 -4L344 21L333 20L324 14L304 25L295 17L290 16L273 23L272 26L259 10L259 -8L252 -14Z"
+       },
+       {
+        "nom": "Pinsaguel",
+        "role": "autour",
+        "x": 174,
+        "y": 646,
+        "trace": "M228 609L224 614L164 614L179 610L183 612L194 611L206 603L212 594L219 597L226 591L231 599Z"
+       },
+       {
+        "nom": "Flourens",
+        "role": "autour",
+        "x": 576,
+        "y": 319,
+        "trace": "M512 330L509 327L513 317L497 310L489 301L499 296L512 295L512 287L516 282L519 286L526 283L534 286L539 277L552 285L569 264L588 282L605 287L614 296L614 365L612 361L609 363L605 357L593 351L534 341L530 335L523 333L524 328Z"
+       },
+       {
+        "nom": "Pin-Balma",
+        "role": "autour",
+        "x": 541,
+        "y": 234,
+        "trace": "M514 284L496 273L495 270L499 264L501 265L505 255L499 252L503 245L493 237L498 235L500 227L516 218L493 198L507 198L512 182L522 181L578 202L589 218L585 231L588 232L572 234L569 237L575 245L560 247L553 254L568 264L561 276L558 275L552 285L539 277L534 286L526 283L519 286L517 283Z"
+       },
+       {
+        "nom": "Roques",
+        "role": "autour",
+        "x": 88,
+        "y": 632,
+        "trace": "M34 614L45 598L47 600L58 595L57 593L63 597L74 597L91 585L100 588L102 583L106 585L118 572L122 573L141 589L145 602L161 614Z"
+       },
+       {
+        "nom": "Saint-Loup-Cammas",
+        "role": "autour",
+        "x": 393,
+        "y": -24,
+        "trace": "M344 21L347 16L345 8L347 0L356 -14L437 -14L427 -14L406 -1L402 -3L400 0L390 -4L361 -4L356 0L351 19Z"
+       },
+       {
+        "nom": "Lauzerville",
+        "role": "autour",
+        "x": 612,
+        "y": 456,
+        "trace": "M614 489L598 473L593 471L591 477L581 472L582 468L569 461L577 447L588 450L590 446L588 442L596 432L598 423L606 427L614 425Z"
+       },
+       {
+        "nom": "Cornebarrieu",
+        "role": "autour",
+        "x": -8,
+        "y": 141,
+        "trace": "M-14 78L-12 80L-4 72L7 70L8 66L13 67L16 64L25 67L26 64L40 80L57 91L61 100L78 97L81 92L91 93L87 111L76 124L78 142L74 161L62 195L54 193L50 199L39 205L15 212L3 218L-9 212L-14 203Z"
+       },
+       {
+        "nom": "Lacroix-Falgarde",
+        "role": "autour",
+        "x": 259,
+        "y": 649,
+        "trace": "M224 614L228 609L228 614L233 614Z"
+       },
+       {
+        "nom": "Seilh",
+        "role": "autour",
+        "x": 87,
+        "y": -7,
+        "trace": "M114 -14L113 8L116 20L133 49L126 58L115 58L112 65L100 60L87 46L65 32L56 13L57 3L63 3L67 -3L61 -14Z"
+       },
+       {
+        "nom": "Castanet-Tolosan",
+        "role": "autour",
+        "x": 464,
+        "y": 627,
+        "trace": "M407 614L407 610L399 610L396 604L401 601L417 573L420 576L429 569L443 564L460 567L467 562L471 565L474 563L483 562L495 568L495 571L505 578L513 600L519 607L531 607L528 614Z"
+       },
+       {
+        "nom": "Beaupuy",
+        "role": "autour",
+        "x": 588,
+        "y": 132,
+        "trace": "M593 83L614 89L614 170L590 160L582 161L572 156L542 151L543 147L535 129L547 124L553 126L571 98L584 107L586 92L593 86Z"
+       },
+       {
+        "nom": "Pechbonnieu",
+        "role": "autour",
+        "x": 336,
+        "y": -73,
+        "trace": "M350 -4L339 -14L372 -14L356 -14Z"
+       },
+       {
+        "nom": "Castelmaurou",
+        "role": "autour",
+        "x": 520,
+        "y": 12,
+        "trace": "M444 24L450 24L452 19L459 17L474 26L486 21L507 28L518 18L516 8L524 -6L517 -14L614 -14L614 10L601 24L608 27L604 35L609 34L614 50L610 47L588 80L593 83L593 86L586 92L584 107L571 98L560 115L555 109L558 106L545 96L548 89L541 85L543 80L541 73L519 54L518 55L515 53L508 57L499 48L494 57L490 56L489 60L476 51L472 59L461 70L444 53L422 40L416 32L422 25Z"
+       },
+       {
+        "nom": "Auzielle",
+        "role": "autour",
+        "x": 621,
+        "y": 514,
+        "trace": "M591 477L593 471L597 473L614 489L614 545L600 551L576 524L576 516L585 506L585 494Z"
+       },
+       {
+        "nom": "Mondouzil",
+        "role": "autour",
+        "x": 598,
+        "y": 205,
+        "trace": "M614 240L598 238L591 234L591 231L585 231L589 218L578 202L554 194L557 188L566 186L580 168L588 166L599 169L603 166L614 170Z"
+       },
+       {
+        "nom": "Frouzins",
+        "role": "autour",
+        "x": -26,
+        "y": 581,
+        "trace": "M-14 614L-14 536L4 547L0 555L8 560L4 564L12 569L8 574L16 579L21 573L37 586L45 598L34 614Z"
+       },
+       {
+        "nom": "Escalquens",
+        "role": "autour",
+        "x": 580,
+        "y": 587,
+        "trace": "M564 539L600 551L614 545L614 611L611 614L541 614L537 611L535 614L528 614L531 607L519 607L513 600L506 581L521 572L524 573L530 567L537 568L556 554Z"
+       },
+       {
+        "nom": "Mons",
+        "role": "autour",
+        "x": 622,
+        "y": 279,
+        "trace": "M588 232L591 231L591 234L598 238L614 240L614 296L605 287L588 282L553 254L560 247L575 245L569 237L572 234Z"
+       },
+       {
+        "nom": "Lapeyrouse-Fossat",
+        "role": "autour",
+        "x": 473,
+        "y": -46,
+        "trace": "M517 -14L524 -6L516 8L518 18L507 28L486 21L474 26L459 17L452 19L450 24L444 24L428 15L438 7L441 -1L445 1L451 -6L448 -7L442 -14Z"
+       },
+       {
+        "nom": "Aussonne",
+        "role": "autour",
+        "x": 13,
+        "y": 20,
+        "trace": "M93 86L91 93L81 92L78 97L61 100L57 91L40 80L26 64L25 67L16 64L13 67L8 66L7 70L-4 72L-12 80L-14 78L-14 -14L62 -13L67 -3L63 3L57 3L56 14L65 32L71 37L71 44Z"
+       },
+       {
+        "nom": "Plaisance-du-Touch",
+        "role": "autour",
+        "x": -99,
+        "y": 440,
+        "trace": "M-14 418L-10 417L-4 408L3 409L3 427L15 452L-14 466Z"
+       },
+       {
+        "nom": "Pompertuzat",
+        "role": "autour",
+        "x": 497,
+        "y": 671,
+        "trace": "M535 614L537 611L541 614Z"
+       },
+       {
+        "nom": "Belberaud",
+        "role": "autour",
+        "x": 625,
+        "y": 641,
+        "trace": "M608 614L614 611L614 614Z"
+       },
+       {
+        "nom": "Gragnague",
+        "role": "autour",
+        "x": 655,
+        "y": 16,
+        "trace": "M614 -14L614 89L588 80L610 47L614 50L609 34L604 35L608 27L601 24L614 10Z"
+       }
+      ]
+     }
+    },
+    {
+     "id": "faq",
+     "etiquette": "Questions fréquentes",
+     "type": "faq",
+     "titre": "Avant de commencer les travaux",
+     "elements": [
+      {
+       "question": "Est-ce que je dois vider les pièces ?",
+       "reponse": "Rangez les bibelots, les cadres et les objets fragiles. Les gros meubles peuvent souvent être regroupés au centre et bâchés. Une pièce vide reste plus simple à peindre, surtout pour le plafond."
+      },
+      {
+       "question": "Mat, velours ou satiné : je prends quoi ?",
+       "reponse": "Le mat atténue les défauts et va bien au plafond. Le velours convient aux chambres et au salon. Le satiné se lave mieux : je le conseille pour la cuisine, la salle de bains et les passages."
+      },
+      {
+       "question": "Peut-on rester sur place pendant le chantier ?",
+       "reponse": "Oui, dans la plupart des cas, en travaillant pièce par pièce. Aérez bien et tenez les enfants et les animaux loin des peintures fraîches et de la poussière de ponçage."
+      },
+      {
+       "question": "Qui choisit et achète la peinture ?",
+       "reponse": "On en parle à la visite. La teinte vous revient, et je vous indique le type de peinture adapté à chaque support. Le devis précise qui la fournit."
+      },
+      {
+       "question": "Mon logement est ancien, puis-je poncer avant votre venue ?",
+       "reponse": "Attendez. Dans un logement construit avant 1949, les vieilles peintures peuvent contenir du plomb, et les poncer libère des poussières toxiques. Un diagnostic permet de le savoir."
+      }
+     ]
+    },
+    {
+     "id": "contact",
+     "etiquette": "Contact et devis",
+     "type": "contact",
+     "titre": "Parlez-moi de vos murs",
+     "texte": "Appelez ou écrivez avec les pièces concernées, la surface approximative et la date souhaitée.",
+     "formulaire": true,
+     "exemple": "Salon et deux chambres, plafonds compris, avant notre emménagement."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "version": 1,
+ "entreprise": {
+  "nom": "L'Atelier Mèche",
+  "metier": "Coiffeuse",
+  "ville": "Vannes",
+  "telephone": "02 61 91 64 18"
+ },
+ "theme": {
+  "modele": "soin",
+  "couleur": "#1b1a1c",
+  "accent": "#d8a253",
+  "ambiance": "sombre",
+  "logo": {
+   "symbole": "ciseaux",
+   "forme": "carre"
+  },
+  "charte": {
+   "version": 1,
+   "tenue": "veilleuse",
+   "signature": "peigne",
+   "geste": "rdv",
+   "ecran": "affiche"
+  }
+ },
+ "seo": {
+  "titre": "Coiffeuse à Vannes, coupe et couleur | L'Atelier Mèche",
+  "description": "Coupe femme, homme et enfant, couleur, balayage, chignon : coiffeuse à Vannes. Diagnostic avant les ciseaux, rendez-vous à demander en ligne."
+ },
+ "pages": [
+  {
+   "id": "accueil",
+   "titre": "Accueil",
+   "slug": "",
+   "sections": [
+    {
+     "id": "hero",
+     "motCle": "coupe, couleur et balayage",
+     "type": "hero",
+     "titre": "Coiffeuse à Vannes, coupe, couleur et balayage",
+     "sousTitre": "Envie de raccourcir, de couvrir vos racines ou d'éclaircir vos longueurs ? Je regarde vos cheveux, on en parle, puis je coupe ou je colore.",
+     "bouton": {
+      "texte": "Prendre rendez-vous",
+      "action": "contact"
+     },
+     "boutonSecondaire": {
+      "texte": "Appeler",
+      "action": "appeler"
+     },
+     "reassurance": [
+      {
+       "icone": "ciseaux",
+       "texte": "Diagnostic",
+       "detail": "avant les ciseaux"
+      },
+      {
+       "icone": "regle",
+       "texte": "Longueur",
+       "detail": "montrée sur vous"
+      },
+      {
+       "icone": "horloge",
+       "texte": "Durée",
+       "detail": "annoncé au départ"
+      }
+     ],
+     "carte": {
+      "icone": "calendrier",
+      "titre": "Peur de couper trop court ?",
+      "texte": "Montrez-moi avec la main où vous arrêter, puis prenez rendez-vous."
+     },
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/780686bc-7d28-4dbc-940c-936dd82926ab/maison-coiffeuse-91e372bf-1d4e-4a29-9abd-c6c1cff98084.webp",
+      "alt": "Coiffeuse avec une cliente dans son salon",
+      "source": "ia",
+      "foyer": [
+       28,
+       45
+      ]
+     }
+    },
+    {
+     "id": "outil",
+     "etiquette": "Votre coupe",
+     "type": "outil",
+     "genre": "composition",
+     "titre": "Qu'est-ce qu'on fait à vos cheveux ?",
+     "intro": "Choisissez la prestation, votre longueur et le moment qui vous arrange : votre message de rendez-vous se prépare ici.",
+     "groupes": [
+      {
+       "question": "Quelle prestation ?",
+       "choix": [
+        {
+         "texte": "Une coupe",
+         "icone": "ciseaux"
+        },
+        {
+         "texte": "Une couleur",
+         "icone": "pinceau"
+        },
+        {
+         "texte": "Un balayage",
+         "icone": "etincelles"
+        },
+        {
+         "texte": "Un brushing",
+         "icone": "ventilateur"
+        },
+        {
+         "texte": "Un chignon de fête",
+         "icone": "fete"
+        }
+       ]
+      },
+      {
+       "question": "Vos cheveux aujourd'hui ?",
+       "choix": [
+        {
+         "texte": "Courts",
+         "icone": "check"
+        },
+        {
+         "texte": "Au carré",
+         "icone": "check"
+        },
+        {
+         "texte": "Aux épaules",
+         "icone": "check"
+        },
+        {
+         "texte": "Longs",
+         "icone": "check"
+        }
+       ]
+      },
+      {
+       "question": "Quel moment vous arrange ?",
+       "choix": [
+        {
+         "texte": "Un matin",
+         "icone": "soleil"
+        },
+        {
+         "texte": "Un après-midi",
+         "icone": "horloge"
+        },
+        {
+         "texte": "Une fin de journée",
+         "icone": "lune"
+        }
+       ]
+      }
+     ],
+     "phrase": "Bonjour, je voudrais {1}. Longueur actuelle de mes cheveux : {2}. Le mieux pour moi serait {3}.",
+     "bouton": {
+      "texte": "Prendre rendez-vous",
+      "action": "contact"
+     }
+    },
+    {
+     "id": "services",
+     "etiquette": "Au fauteuil",
+     "type": "services",
+     "titre": "Mes prestations de coiffure",
+     "intro": "Vous hésitez entre deux prestations ? Dites-moi combien de temps vous voulez passer à vous coiffer le matin.",
+     "elements": [
+      {
+       "icone": "ciseaux",
+       "etiquette": "Coupe",
+       "titre": "Coupe femme",
+       "description": "Je commence par un diagnostic : nature du cheveu, épis, habitudes. Après le shampooing, je coupe aux ciseaux et je coiffe pour vous montrer le geste à refaire.",
+       "points": [
+        "Dix centimètres ou juste les pointes",
+        "Dégradé qui allège les longueurs",
+        "Frange à créer ou à raccourcir",
+        "Effilage des cheveux épais",
+        "Coiffage selon votre cheveu"
+       ]
+      },
+      {
+       "icone": "rasoir",
+       "etiquette": "Coupe courte",
+       "titre": "Coupe homme et enfant",
+       "description": "Ciseaux ou tondeuse selon la longueur voulue. Je finis par les contours et la nuque.",
+       "points": [
+        "Coupe nette avant la photo de classe",
+        "Contours et nuque au net",
+        "Dégradé à la tondeuse"
+       ]
+      },
+      {
+       "icone": "pinceau",
+       "etiquette": "Couleur",
+       "titre": "Couleur et patine",
+       "description": "J'applique la couleur aux racines ou sur toute la chevelure, je rince, puis je pose un soin.",
+       "points": [
+        "Repousse aux racines",
+        "Couleur complète",
+        "Patine pour changer le reflet"
+       ]
+      },
+      {
+       "icone": "etincelles",
+       "etiquette": "Éclaircissement",
+       "titre": "Mèches et balayage",
+       "description": "J'éclaircis aux papillotes, des feuilles qui isolent chaque mèche, ou à main levée. La patine règle ensuite le reflet.",
+       "points": [
+        "Balayage à main levée",
+        "Mèches aux papillotes"
+       ]
+      },
+      {
+       "icone": "vent",
+       "etiquette": "Coiffage",
+       "titre": "Brushing et boucles",
+       "description": "Je sèche à la brosse pour lisser ou donner du volume. Le fer sert à former les boucles.",
+       "points": [
+        "Brushing lisse",
+        "Brushing en volume",
+        "Boucles au fer"
+       ]
+      },
+      {
+       "icone": "fleur",
+       "etiquette": "Cérémonie",
+       "titre": "Chignon et coiffure de fête",
+       "description": "On fait un essai avant le jour : vous voyez l'attache de face et de dos, et on la corrige.",
+       "points": [
+        "Coiffure de mariée",
+        "Attache pour une cérémonie",
+        "Essai avant la date"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "etapes",
+     "etiquette": "Au fauteuil",
+     "type": "etapes",
+     "titre": "Comment se passe le rendez-vous",
+     "elements": [
+      {
+       "titre": "On fixe votre heure",
+       "description": "Vous me dites ce que vous voulez et pour quand. Je réserve le temps au fauteuil selon la longueur et la technique."
+      },
+      {
+       "titre": "On regarde vos cheveux ensemble",
+       "description": "Avant de mouiller, je touche la matière et je repère les épis. Vous me racontez vos matins et vos anciennes couleurs."
+      },
+      {
+       "titre": "Vous validez la longueur",
+       "description": "Je vous montre avec les doigts ce qui va tomber. Si dix centimètres vous semblent trop, on ajuste avant de couper."
+      },
+      {
+       "titre": "Je vous montre le geste",
+       "description": "Au coiffage, je vous explique où placer la brosse et quelle noisette de produit suffit pour refaire la coupe chez vous."
+      }
+     ]
+    },
+    {
+     "id": "galerie",
+     "etiquette": "En images",
+     "type": "galerie",
+     "titre": "Photos de coupes et de couleurs",
+     "elements": [],
+     "aPrendre": [
+      "Un balayage avant et après, de dos, à la même lumière",
+      "Vos mains aux ciseaux pendant une coupe",
+      "Le fauteuil et le miroir, salon rangé, en plein jour",
+      "Un chignon de cérémonie vu de trois quarts arrière"
+     ]
+    },
+    {
+     "id": "faq",
+     "etiquette": "Questions fréquentes",
+     "type": "faq",
+     "titre": "Avant de venir au salon",
+     "elements": [
+      {
+       "question": "Je dois arriver les cheveux propres ?",
+       "reponse": "Venez avec vos cheveux comme d'habitude, je fais le shampooing sur place. Avant une couleur, évitez de frotter ou de gratter le cuir chevelu : une peau irritée réagit plus au produit."
+      },
+      {
+       "question": "J'ai fait une couleur à la maison, c'est gênant ?",
+       "reponse": "Dites-le moi, même si elle date. Les pigments restent dans les longueurs et un éclaircissement peut alors virer à l'orangé ou fragiliser la fibre. Je peux tester une mèche avant."
+      },
+      {
+       "question": "Il faut un test avant une couleur ?",
+       "reponse": "Oui, un essai sur la peau 48 heures avant est recommandé pour les colorations d'oxydation. Signalez-moi toute réaction passée, même à un tatouage au henné noir."
+      },
+      {
+       "question": "Mon fils bouge beaucoup, comment ça se passe ?",
+       "reponse": "Prévenez-moi à la prise de rendez-vous. À la maison, expliquez-lui que la tondeuse vibre et chatouille. Le jour venu, apportez un livre ou un petit jouet pour l'occuper pendant la coupe."
+      },
+      {
+       "question": "Tous les combien recouper mes pointes ?",
+       "reponse": "Comptez deux à trois mois si vous gardez vos longueurs. Un carré court ou une frange perdent leur ligne plus vite, souvent en quatre à six semaines."
+      }
+     ]
+    },
+    {
+     "id": "contact",
+     "etiquette": "Rendez-vous",
+     "type": "contact",
+     "titre": "Demander un rendez-vous",
+     "texte": "Dans votre message, notez la prestation, la longueur de vos cheveux et le jour qui vous arrange. Une reprise de poste, une photo de classe ?",
+     "formulaire": true,
+     "exemple": "Coupe aux épaules, couleur ancienne, plutôt un soir de semaine."
+    }
+   ]
+  }
+ ]
+}

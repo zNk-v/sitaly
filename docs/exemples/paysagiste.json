@@ -1,0 +1,585 @@
+{
+ "version": 1,
+ "entreprise": {
+  "nom": "Jardins de Lescar",
+  "metier": "Paysagiste",
+  "ville": "Pau",
+  "telephone": "05 36 49 13 45"
+ },
+ "theme": {
+  "modele": "artisan",
+  "couleur": "#1e5a30",
+  "accent": "#f2661c",
+  "ambiance": "clair",
+  "logo": {
+   "symbole": "feuille",
+   "forme": "carre"
+  },
+  "charte": {
+   "version": 1,
+   "tenue": "verger",
+   "signature": "tige",
+   "geste": "devis",
+   "ecran": "miroir"
+  }
+ },
+ "seo": {
+  "titre": "Paysagiste à Pau, entretien de jardin | Jardins de Lescar",
+  "description": "Pelouse haute, haie à tailler, ronces ? Jardins de Lescar, paysagiste à Pau : tonte, taille, désherbage et entretien à l'année. Demandez un devis."
+ },
+ "pages": [
+  {
+   "id": "accueil",
+   "titre": "Accueil",
+   "slug": "",
+   "sections": [
+    {
+     "id": "hero",
+     "motCle": "de la tonte aux ronces",
+     "type": "hero",
+     "titre": "Paysagiste à Pau, de la tonte aux ronces",
+     "sousTitre": "Haie qui déborde, pelouse aux genoux, massifs envahis ? Je tonds, je taille, je désherbe, en un passage ou au fil des saisons.",
+     "bouton": {
+      "texte": "Appeler maintenant",
+      "action": "appeler"
+     },
+     "boutonSecondaire": {
+      "texte": "Demander un devis",
+      "action": "devis"
+     },
+     "reassurance": [
+      {
+       "icone": "devis",
+       "texte": "Devis écrit",
+       "detail": "avant de commencer"
+      },
+      {
+       "icone": "feuille",
+       "texte": "Déchets verts",
+       "detail": "ramassage prévu"
+      },
+      {
+       "icone": "calendrier",
+       "texte": "Passages",
+       "detail": "selon la pousse"
+      }
+     ],
+     "carte": {
+      "icone": "pousse",
+      "titre": "Avant la tonte",
+      "texte": "Ramassez les jouets, tuyaux et pierres que l'herbe peut cacher."
+     },
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/49338c10-6cc1-403b-becd-9a00ec64d0a8/maison-paysagiste-e8c0cce0-d7b1-49ea-9562-12302d5a2295.webp",
+      "alt": "Paysagiste qui taille une haie",
+      "source": "ia",
+      "foyer": [
+       52,
+       45
+      ]
+     }
+    },
+    {
+     "id": "outil",
+     "etiquette": "Votre jardin",
+     "type": "outil",
+     "genre": "composition",
+     "titre": "Que faut-il faire au jardin ?",
+     "intro": "Choisissez le travail, l'état du jardin et le rythme des passages. Votre demande de devis se rédige avec vos réponses.",
+     "groupes": [
+      {
+       "question": "Quel travail ?",
+       "choix": [
+        {
+         "texte": "Tondre et border la pelouse",
+         "icone": "feuille"
+        },
+        {
+         "texte": "Désherber massifs et allées",
+         "icone": "pousse"
+        },
+        {
+         "texte": "Tailler haies et arbustes",
+         "icone": "ciseaux"
+        },
+        {
+         "texte": "Soigner une pelouse abîmée",
+         "icone": "outil"
+        },
+        {
+         "texte": "Remettre le jardin au propre",
+         "icone": "pelle"
+        }
+       ]
+      },
+      {
+       "question": "Dans quel état ?",
+       "choix": [
+        {
+         "texte": "Suivi, à garder en ordre",
+         "icone": "check"
+        },
+        {
+         "texte": "Quelques semaines de retard",
+         "icone": "calendrier"
+        },
+        {
+         "texte": "Envahi d'herbes hautes",
+         "icone": "alerte"
+        },
+        {
+         "texte": "Pris par les ronces",
+         "icone": "arbre"
+        }
+       ]
+      },
+      {
+       "question": "À quel rythme ?",
+       "choix": [
+        {
+         "texte": "Une seule fois",
+         "icone": "horloge"
+        },
+        {
+         "texte": "Quelques passages en saison",
+         "icone": "soleil"
+        },
+        {
+         "texte": "Toute l'année",
+         "icone": "accord"
+        }
+       ]
+      }
+     ],
+     "phrase": "Bonjour, je voudrais {1}. État actuel du jardin : {2}. Rythme souhaité : {3}.",
+     "bouton": {
+      "texte": "Demander un devis",
+      "action": "devis"
+     }
+    },
+    {
+     "id": "services",
+     "etiquette": "Au jardin",
+     "type": "services",
+     "titre": "Tonte, taille, désherbage et remise en état",
+     "intro": "Jardin envahi ? Je commence par couper et évacuer ce qui déborde. L'entretien régulier peut prendre la suite.",
+     "elements": [
+      {
+       "icone": "ciseaux",
+       "etiquette": "Tonte",
+       "titre": "Tonte et bordures",
+       "description": "Je tonds, je reprends les bords au coupe-bordure et je souffle les allées. L'herbe est ramassée ou laissée broyée sur place.",
+       "points": [
+        "Tonte avec ramassage",
+        "Mulching, l'herbe broyée au sol",
+        "Bordures au coupe-bordure",
+        "Allées soufflées",
+        "Herbe haute après une absence"
+       ]
+      },
+      {
+       "icone": "arbre",
+       "etiquette": "Taille",
+       "titre": "Haies et arbustes",
+       "description": "Taille-haie pour les côtés et le dessus, sécateur pour les arbustes. La date dépend de leur floraison.",
+       "points": [
+        "Côtés et dessus de haie",
+        "Arbustes à fleurs au sécateur",
+        "Branches qui gênent le passage"
+       ]
+      },
+      {
+       "icone": "calendrier",
+       "etiquette": "À l'année",
+       "titre": "Contrat d'entretien",
+       "description": "On fixe un calendrier selon les saisons. En hiver, la pelouse pousse peu et les passages peuvent s'espacer.",
+       "points": [
+        "Tonte et taille planifiées",
+        "Désherbage au fil des mois",
+        "Feuilles ramassées à l'automne"
+       ]
+      },
+      {
+       "icone": "hache",
+       "etiquette": "Gros travaux",
+       "titre": "Remise en état de jardin",
+       "description": "Je passe la débroussailleuse, je coupe les ronces et j'évacue les déchets verts. Le terrain redevient praticable.",
+       "points": [
+        "Ronces et herbes hautes",
+        "Retour de longue absence",
+        "Évacuation des déchets verts"
+       ]
+      },
+      {
+       "icone": "pousse",
+       "etiquette": "Massifs",
+       "titre": "Désherbage et paillage",
+       "description": "Je désherbe à la main, à la binette ou à la chaleur. Un paillis posé sur la terre freine ensuite les repousses.",
+       "points": [
+        "Massifs binés",
+        "Allées au désherbeur thermique",
+        "Paillage au pied des plantes"
+       ]
+      },
+      {
+       "icone": "feuille",
+       "etiquette": "Pelouse",
+       "titre": "Soin de la pelouse",
+       "description": "Mousse ou trous ? Je gratte le feutre, j'aère le sol et je ressème. Au printemps ou en début d'automne, l'herbe reprend mieux.",
+       "points": [
+        "Scarification contre la mousse",
+        "Aération et regarnissage",
+        "Engrais à la bonne saison"
+       ]
+      }
+     ],
+     "vedette": 0
+    },
+    {
+     "id": "galerie",
+     "etiquette": "En images",
+     "type": "galerie",
+     "titre": "Pelouses, haies et massifs",
+     "elements": [],
+     "aPrendre": [
+      "Une haie avant et après la taille, prise du même endroit",
+      "Une pelouse tondue avec ses bordures nettes",
+      "Un jardin en friche, puis après remise en état",
+      "Vos mains au sécateur sur un arbuste"
+     ]
+    },
+    {
+     "id": "etapes",
+     "etiquette": "Comment ça se passe",
+     "type": "etapes",
+     "titre": "De votre appel au jardin fini",
+     "elements": [
+      {
+       "titre": "Vous me décrivez le jardin",
+       "description": "La surface à peu près, la hauteur de l'herbe, les haies. Dites-moi aussi si vous attendez du monde à une date précise."
+      },
+      {
+       "titre": "Je passe voir sur place",
+       "description": "Je regarde l'accès pour les machines, les pentes, l'état des haies. Je vous dis ce qui presse et ce qui peut attendre."
+      },
+      {
+       "titre": "Vous recevez le devis",
+       "description": "Les travaux y sont écrits un par un, avec le sort des déchets verts. Vous choisissez ce que je fais et quand."
+      },
+      {
+       "titre": "Je fais le travail",
+       "description": "Je taille et je tonds, puis je ramasse et je souffle les allées. Si vous êtes là, on fait le tour ensemble."
+      }
+     ]
+    },
+    {
+     "id": "zone",
+     "etiquette": "Secteur",
+     "type": "zone",
+     "titre": "Pau et les communes voisines",
+     "texte": "Je me déplace à Pau et dans les communes autour. Un doute sur la vôtre ? Appelez-moi avec l'adresse et je vous dis si je peux venir.",
+     "communes": [
+      "Pau",
+      "Aressy",
+      "Billère",
+      "Bizanos",
+      "Buros",
+      "Idron",
+      "Lée",
+      "Lons",
+      "Mazères-Lezons",
+      "Montardon",
+      "Morlaàs",
+      "Serres-Morlaàs"
+     ],
+     "exemple": true,
+     "carte": {
+      "vue": [
+       600,
+       600
+      ],
+      "lieux": [
+       {
+        "nom": "Pau",
+        "role": "base",
+        "x": 262,
+        "y": 285,
+        "trace": "M449 286L413 338L405 338L396 332L375 360L356 349L352 348L353 350L350 353L339 345L341 341L335 339L327 344L334 346L326 353L321 353L320 363L324 364L327 357L344 363L340 373L337 378L326 379L310 376L304 395L308 396L296 409L296 418L284 435L279 431L269 420L258 420L250 424L243 422L227 432L210 428L201 433L197 440L197 443L207 455L148 425L141 442L143 447L140 457L141 460L139 461L133 454L129 457L114 450L118 444L116 441L115 418L118 412L98 409L90 404L90 397L97 395L106 402L107 401L116 389L120 385L119 380L131 377L137 378L133 329L145 330L136 270L135 154L154 153L172 162L189 164L197 164L203 155L154 132L164 109L196 126L200 116L220 131L224 126L228 128L256 111L270 99L276 102L289 120L297 119L302 125L262 149L284 162L282 166L297 175L284 205L306 224L308 222L313 226L320 225L345 234L354 242L368 246L380 260L404 264L432 281Z"
+       },
+       {
+        "nom": "Bizanos",
+        "role": "zone",
+        "x": 267,
+        "y": 452,
+        "trace": "M375 360L364 393L349 395L336 407L339 422L334 427L333 433L336 434L332 434L330 444L324 449L324 453L320 456L316 463L313 463L306 467L305 475L301 473L297 488L287 489L207 455L197 443L201 433L210 428L227 432L243 422L250 424L260 420L271 420L277 430L284 435L296 418L296 409L308 396L304 395L310 376L326 379L337 378L344 363L327 357L324 364L320 363L321 353L326 353L334 346L327 344L335 339L341 341L339 345L350 353L353 350L352 348L356 349Z"
+       },
+       {
+        "nom": "Idron",
+        "role": "zone",
+        "x": 425,
+        "y": 373,
+        "trace": "M375 360L396 332L405 338L413 338L449 286L458 293L472 299L452 351L458 350L467 353L472 358L483 359L482 363L470 396L454 394L447 415L445 413L440 413L440 417L437 418L431 432L429 435L444 439L441 446L433 448L442 454L440 459L446 460L444 464L441 463L442 474L438 474L431 482L425 481L424 485L402 474L394 475L372 472L370 479L350 471L343 465L342 467L337 464L318 460L324 453L324 449L330 444L332 434L336 434L333 433L334 427L339 422L336 407L349 395L364 393Z"
+       },
+       {
+        "nom": "Billère",
+        "role": "zone",
+        "x": 88,
+        "y": 368,
+        "trace": "M140 292L145 330L133 329L137 378L131 377L119 380L120 385L106 402L97 395L89 398L90 404L98 409L118 412L115 418L107 419L99 424L87 428L64 416L34 426L20 419L13 410L21 402L20 400L24 397L28 397L29 394L26 393L26 389L22 389L25 388L27 385L35 385L33 384L35 378L34 377L38 368L47 358L48 359L53 354L54 356L63 346L67 350L72 346L68 339L70 332L85 333L88 331L87 328L84 324L101 314L101 313L111 313L120 289L123 286Z"
+       },
+       {
+        "nom": "Montardon",
+        "role": "zone",
+        "x": 237,
+        "y": 77,
+        "trace": "M135 154L135 113L143 109L194 58L202 49L209 33L214 35L222 24L225 25L231 20L237 13L235 12L240 -2L249 -2L256 3L262 4L261 2L265 2L266 -2L277 0L280 -2L273 -11L275 -14L324 -14L329 -7L326 -1L326 2L341 19L334 43L329 48L325 49L324 51L320 50L312 55L304 55L307 57L309 66L304 68L301 74L303 76L298 83L296 81L294 88L292 86L287 94L278 90L271 99L256 111L228 128L224 126L220 131L200 116L196 126L164 109L154 132L203 155L197 164L173 162L154 153Z"
+       },
+       {
+        "nom": "Aressy",
+        "role": "zone",
+        "x": 329,
+        "y": 502,
+        "trace": "M306 536L287 507L286 499L287 489L297 488L301 473L305 475L306 467L313 463L316 463L318 460L337 464L342 467L343 465L350 471L371 480L364 497L362 496L359 499L356 498L354 499L353 503L358 509L356 513L359 516L353 524L354 526L351 529L340 533L340 536L311 543Z",
+        "muet": true
+       },
+       {
+        "nom": "Mazères-Lezons",
+        "role": "zone",
+        "x": 236,
+        "y": 540,
+        "trace": "M287 489L287 507L281 511L277 508L273 509L266 517L258 522L256 524L258 526L253 531L252 529L241 540L239 538L237 562L243 568L240 576L229 586L231 590L198 606L196 612L194 609L191 614L187 614L185 601L190 591L189 566L204 561L198 553L201 545L194 536L189 523L192 521L189 502L198 488L206 470L207 455Z",
+        "muet": true
+       },
+       {
+        "nom": "Buros",
+        "role": "zone",
+        "x": 387,
+        "y": 163,
+        "trace": "M396 83L399 87L400 97L404 103L408 105L410 112L417 116L422 123L433 122L447 124L458 133L467 137L468 141L483 150L487 161L496 174L507 181L514 174L511 167L515 161L518 179L513 185L504 189L500 195L465 191L458 192L455 204L451 208L449 221L446 225L435 235L429 232L391 262L380 260L368 246L354 242L345 234L320 225L313 226L308 222L306 224L297 218L297 215L290 212L284 205L297 175L282 166L284 162L262 149L302 125L297 119L289 120L278 104L271 99L278 90L287 94L292 86L294 88L296 81L298 83L303 76L301 74L304 68L309 66L307 57L304 55L312 55L328 48L346 51L348 54L353 53L358 61L361 59L367 63L372 63L375 67L374 70L377 70L377 74L382 73L383 77Z"
+       },
+       {
+        "nom": "Lons",
+        "role": "zone",
+        "x": 57,
+        "y": 297,
+        "trace": "M119 113L122 116L135 113L136 270L140 292L123 286L120 289L111 313L101 313L101 314L84 324L87 328L88 331L85 333L70 332L68 339L72 346L67 350L63 346L54 356L53 354L40 366L34 377L35 378L33 384L35 385L27 385L25 388L22 389L26 389L26 393L29 394L28 397L24 397L21 399L21 402L13 410L13 404L4 396L-14 393L-14 292L-6 283L-2 287L4 280L5 281L12 275L15 278L19 273L28 273L38 261L46 257L62 244L59 242L66 231L77 204L84 178L87 173L89 173L100 145Z"
+       },
+       {
+        "nom": "Lée",
+        "role": "zone",
+        "x": 475,
+        "y": 429,
+        "trace": "M480 480L476 481L472 477L466 479L458 476L453 478L442 474L441 463L444 464L446 460L440 459L442 454L433 448L441 446L444 439L429 435L437 418L440 417L440 413L445 413L447 415L454 394L470 396L483 359L484 362L487 362L489 365L493 364L496 366L498 364L499 366L491 397L528 412L528 415L511 421L508 440L507 443L504 442L499 464L503 468L499 475L507 477L504 482L491 483L482 479Z"
+       },
+       {
+        "nom": "Morlaàs",
+        "role": "zone",
+        "x": 512,
+        "y": 216,
+        "trace": "M449 286L432 281L404 264L391 262L429 232L435 235L446 225L449 221L451 208L455 204L458 192L465 191L500 195L504 189L513 185L516 182L518 179L516 165L524 160L519 154L525 145L531 140L533 142L542 135L534 130L541 121L543 116L536 99L541 89L541 80L548 83L550 88L555 85L568 90L571 96L581 98L583 101L580 104L582 107L590 104L593 108L593 112L601 116L601 126L607 127L613 131L612 134L614 138L614 329L606 331L586 344L574 341L567 332L614 282L614 223L576 224L556 231L549 240L529 250L522 285L514 283L514 281L502 280L493 305L497 306L494 325L465 317L472 299L458 293Z"
+       },
+       {
+        "nom": "Serres-\nMorlaàs",
+        "role": "zone",
+        "x": 561,
+        "y": 271,
+        "trace": "M567 332L534 309L523 285L520 314L493 305L502 280L514 281L514 283L522 285L529 250L549 240L556 231L576 224L614 223L614 282Z"
+       },
+       {
+        "nom": "Serres-Castet",
+        "role": "autour",
+        "x": 191,
+        "y": -4,
+        "trace": "M135 113L122 116L120 113L109 115L106 111L94 110L72 92L117 11L120 -14L275 -14L273 -11L280 -2L277 0L266 -2L265 2L261 2L262 4L249 -2L240 -2L237 13L231 20L222 24L214 35L209 33L202 49L194 58L143 109Z"
+       },
+       {
+        "nom": "Jurançon",
+        "role": "autour",
+        "x": 18,
+        "y": 532,
+        "trace": "M139 461L141 463L134 473L136 474L130 488L136 491L136 511L129 533L128 547L138 585L135 604L137 610L134 614L-14 614L-14 446L-1 436L13 410L23 421L34 426L63 416L87 428L115 418L116 441L118 444L114 450L129 457L133 454Z"
+       },
+       {
+        "nom": "Sendets",
+        "role": "autour",
+        "x": 548,
+        "y": 371,
+        "trace": "M614 452L591 457L529 424L528 412L491 397L498 364L489 365L483 359L472 358L467 353L458 350L452 351L465 317L494 325L497 306L520 314L523 285L534 309L568 333L574 341L614 356Z"
+       },
+       {
+        "nom": "Saint-Castin",
+        "role": "autour",
+        "x": 393,
+        "y": 16,
+        "trace": "M436 -14L461 25L476 60L457 70L451 81L426 82L416 79L410 82L400 80L396 83L383 77L382 73L377 74L372 63L367 63L361 59L358 61L353 53L348 54L346 51L330 49L329 46L334 44L341 19L326 2L329 -7L324 -14Z"
+       },
+       {
+        "nom": "Uzos",
+        "role": "autour",
+        "x": 246,
+        "y": 591,
+        "trace": "M287 507L306 536L295 546L271 589L254 604L251 614L191 614L193 609L196 612L198 606L231 590L229 586L240 576L243 568L237 562L239 537L241 540L252 529L253 531L258 526L256 524L258 522L273 509L281 511Z"
+       },
+       {
+        "nom": "Gelos",
+        "role": "autour",
+        "x": 183,
+        "y": 595,
+        "trace": "M134 614L137 610L135 604L138 585L128 547L129 533L136 511L136 491L130 488L136 474L134 473L141 463L139 461L141 460L143 447L141 442L148 425L207 455L206 470L189 502L192 521L189 523L194 536L201 545L198 553L204 561L189 566L190 591L185 601L187 614Z"
+       },
+       {
+        "nom": "Meillon",
+        "role": "autour",
+        "x": 397,
+        "y": 547,
+        "trace": "M347 595L314 542L340 536L340 533L354 526L353 524L359 516L356 513L358 509L353 503L356 498L364 497L371 480L372 472L402 474L424 485L425 481L431 482L438 474L480 480L476 515L461 540L445 557L445 568L436 576L441 583L431 591L430 589L421 594L408 606L400 609L399 607L389 614L376 614L352 595Z"
+       },
+       {
+        "nom": "Maucor",
+        "role": "autour",
+        "x": 469,
+        "y": 115,
+        "trace": "M516 165L514 162L511 167L514 174L507 181L500 177L487 161L483 150L468 141L467 137L447 124L433 122L422 123L417 116L411 113L400 97L396 83L400 80L410 82L416 79L426 82L451 81L457 70L493 51L511 54L521 49L532 49L528 54L536 62L533 66L536 70L536 73L531 75L536 80L541 80L542 84L536 99L543 115L541 121L534 130L542 135L525 145L519 154L524 160Z"
+       },
+       {
+        "nom": "Laroin",
+        "role": "autour",
+        "x": -77,
+        "y": 423,
+        "trace": "M-14 393L4 396L13 404L13 410L-1 436L-14 446Z"
+       },
+       {
+        "nom": "Lescar",
+        "role": "autour",
+        "x": -50,
+        "y": 183,
+        "trace": "M-14 44L-13 48L4 59L2 62L9 59L23 65L33 66L56 81L65 91L67 88L73 90L74 94L79 96L79 100L82 101L84 100L94 110L106 111L109 115L119 113L100 145L89 173L84 178L77 204L59 242L62 244L46 257L38 261L28 273L19 273L15 278L12 275L-2 287L-6 283L-14 292Z"
+       },
+       {
+        "nom": "Sauvagnon",
+        "role": "autour",
+        "x": 108,
+        "y": -70,
+        "trace": "M120 -14L117 11L72 89L67 88L65 91L56 81L33 66L23 65L9 59L2 62L4 59L-9 49L11 16L15 -14Z"
+       },
+       {
+        "nom": "Rontignon",
+        "role": "autour",
+        "x": 282,
+        "y": 640,
+        "trace": "M314 542L347 595L341 598L337 606L328 614L251 614L254 604L271 589L295 546L306 536L311 543Z"
+       },
+       {
+        "nom": "Ousse",
+        "role": "autour",
+        "x": 548,
+        "y": 508,
+        "trace": "M595 579L574 601L562 600L547 587L554 573L553 556L556 552L518 535L526 491L519 488L505 485L503 483L507 477L499 475L503 468L499 464L500 454L504 442L507 443L508 440L511 421L528 415L529 424L591 457L588 468L594 473L589 483L596 486L598 493L593 504L581 501L575 504L576 512L570 530L564 539L567 542L568 551L563 555Z"
+       },
+       {
+        "nom": "Bernadets",
+        "role": "autour",
+        "x": 490,
+        "y": 5,
+        "trace": "M546 15L542 15L539 23L541 29L532 41L534 45L537 43L537 49L521 49L511 54L494 50L476 60L461 25L436 -14L535 -14L536 -7L543 -3L541 12Z"
+       },
+       {
+        "nom": "Assat",
+        "role": "autour",
+        "x": 474,
+        "y": 602,
+        "trace": "M480 480L503 483L508 487L519 488L526 491L518 535L556 552L553 556L554 573L547 587L562 600L558 611L555 613L530 600L519 602L512 608L501 609L491 614L389 614L399 607L400 609L408 606L421 594L430 589L431 591L441 583L436 576L445 568L445 557L461 540L476 515Z"
+       },
+       {
+        "nom": "Saint-Jammes",
+        "role": "autour",
+        "x": 601,
+        "y": 79,
+        "trace": "M614 138L613 131L601 126L601 116L593 112L590 104L582 107L580 104L582 100L571 96L568 90L555 85L550 88L548 83L537 80L531 76L536 73L533 65L536 62L528 54L532 52L532 49L538 48L537 43L534 45L532 41L541 29L539 23L542 15L549 14L561 28L565 27L566 33L575 44L574 49L582 66L593 63L614 67Z"
+       },
+       {
+        "nom": "Narcastet",
+        "role": "autour",
+        "x": 354,
+        "y": 682,
+        "trace": "M328 614L337 606L341 598L352 595L376 614Z"
+       },
+       {
+        "nom": "Andoins",
+        "role": "autour",
+        "x": 701,
+        "y": 386,
+        "trace": "M614 356L586 344L606 331L614 329Z"
+       },
+       {
+        "nom": "Artigueloutan",
+        "role": "autour",
+        "x": 629,
+        "y": 541,
+        "trace": "M591 457L614 452L614 605L605 598L594 577L563 555L568 551L567 542L564 539L570 530L576 512L575 504L581 501L593 504L598 493L596 486L589 483L594 473L588 468Z"
+       },
+       {
+        "nom": "Uzein",
+        "role": "autour",
+        "x": -67,
+        "y": -92,
+        "trace": "M-14 -14L15 -14L11 16L-9 49L-14 44Z"
+       },
+       {
+        "nom": "Higuères-Souye",
+        "role": "autour",
+        "x": 612,
+        "y": -7,
+        "trace": "M614 -14L614 67L593 63L582 66L574 49L575 44L566 33L565 27L561 28L549 14L541 12L543 -3L536 -7L535 -14Z"
+       },
+       {
+        "nom": "Bordes",
+        "role": "autour",
+        "x": 530,
+        "y": 673,
+        "trace": "M491 614L501 609L512 608L519 602L530 600L556 613L562 600L574 601L595 579L605 598L614 605L614 614Z"
+       }
+      ]
+     }
+    },
+    {
+     "id": "faq",
+     "etiquette": "Questions fréquentes",
+     "type": "faq",
+     "titre": "Ce qu'on me demande au téléphone",
+     "elements": [
+      {
+       "question": "Je dois être là quand vous passez ?",
+       "reponse": "Pas forcément, si je peux accéder au jardin. On convient avant du portail, de la clé et de l'endroit où brancher ou prendre l'eau. Signalez aussi un chien ou un arrosage enterré."
+      },
+      {
+       "question": "Je peux tailler ma haie au printemps ?",
+       "reponse": "Mieux vaut attendre : de la mi-mars à la fin de l'été, les oiseaux nichent dans les haies. Les agriculteurs ont interdiction de tailler du 16 mars au 15 août. Pour un particulier, éviter cette période est une recommandation."
+      },
+      {
+       "question": "Puis-je brûler mes déchets verts au fond du jardin ?",
+       "reponse": "Non, le brûlage à l'air libre des déchets verts est interdit aux particuliers. On peut les broyer pour pailler, les composter ou les porter en déchèterie."
+      },
+      {
+       "question": "L'entretien du jardin donne-t-il droit au crédit d'impôt ?",
+       "reponse": "Les petits travaux de jardinage chez un particulier peuvent y ouvrir droit, sous conditions, avec un prestataire déclaré pour les services à la personne. Posez-moi la question avant le devis."
+      },
+      {
+       "question": "Ma pelouse est très haute, on peut la tondre court d'un coup ?",
+       "reponse": "Il vaut mieux descendre en deux ou trois tontes. Couper plus d'un tiers de la hauteur fait jaunir l'herbe et la fatigue, surtout par temps sec."
+      }
+     ]
+    },
+    {
+     "id": "contact",
+     "etiquette": "Contact et devis",
+     "type": "contact",
+     "titre": "Parlez-moi de votre jardin",
+     "texte": "Appelez, ou écrivez quand vous avez un moment. Indiquez la commune, ce qu'il y a à faire et la date qui vous arrangerait.",
+     "formulaire": true,
+     "exemple": "Pelouse haute, une haie à tailler, ma commune, avant quelle date."
+    }
+   ]
+  }
+ ]
+}

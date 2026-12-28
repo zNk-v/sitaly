@@ -1,0 +1,623 @@
+{
+ "version": 1,
+ "entreprise": {
+  "nom": "Menuiserie Delorme",
+  "metier": "Menuisier",
+  "ville": "Annecy",
+  "telephone": "04 65 71 28 06"
+ },
+ "theme": {
+  "modele": "artisan",
+  "couleur": "#2f4034",
+  "accent": "#99591c",
+  "ambiance": "clair",
+  "logo": {
+   "symbole": "fenetre",
+   "forme": "carre"
+  },
+  "charte": {
+   "version": 1,
+   "tenue": "atelier",
+   "signature": "assemblage",
+   "geste": "devis",
+   "ecran": "encart"
+  }
+ },
+ "seo": {
+  "titre": "Menuisier à Annecy, pose de fenêtres et placards",
+  "description": "Fenêtres qui laissent passer le froid, placard sous pente ? Menuiserie Delorme, menuisier à Annecy : prise de cotes, devis et pose."
+ },
+ "pages": [
+  {
+   "id": "accueil",
+   "titre": "Accueil",
+   "slug": "",
+   "sections": [
+    {
+     "id": "hero",
+     "motCle": "fenêtres et placards posés",
+     "type": "hero",
+     "titre": "Menuisier à Annecy, fenêtres et placards posés",
+     "sousTitre": "Courant d'air dans le salon, recoin perdu sous le toit ? Je prends les cotes dans la pièce, puis je pose vos fenêtres et placards.",
+     "bouton": {
+      "texte": "Appeler maintenant",
+      "action": "appeler"
+     },
+     "boutonSecondaire": {
+      "texte": "Demander un devis",
+      "action": "devis"
+     },
+     "reassurance": [
+      {
+       "icone": "regle",
+       "texte": "Cotes relevées",
+       "detail": "dans chaque pièce"
+      },
+      {
+       "icone": "devis",
+       "texte": "Devis détaillé",
+       "detail": "avant de commander"
+      },
+      {
+       "icone": "fenetre",
+       "texte": "Dépose annoncée",
+       "detail": "et reprises aussi"
+      }
+     ],
+     "carte": {
+      "icone": "fenetre",
+      "titre": "Une fenêtre qui fuit l'air ?",
+      "texte": "Passez la main autour, notez où l'air entre, puis appelez."
+     },
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/28f2305d-aa5f-4e4a-9c93-a827ddf53a08/maison-menuisier-696ff836-3051-4257-9106-ff7c3476909c.webp",
+      "alt": "Menuisier qui rabote une planche dans son atelier",
+      "source": "ia",
+      "foyer": [
+       35,
+       50
+      ]
+     }
+    },
+    {
+     "id": "services",
+     "etiquette": "Prestations",
+     "type": "services",
+     "titre": "Pose de fenêtres, baies et placards",
+     "intro": "Pour une fenêtre, je regarde d'abord le dormant, le cadre fixé au mur. Son état dit s'il peut rester ou s'il faut le retirer.",
+     "elements": [
+      {
+       "icone": "fenetre",
+       "etiquette": "Rénovation",
+       "titre": "Fenêtres sur dormant existant",
+       "description": "Si l'ancien cadre est sain, je le garde et je pose le neuf dessus. Les murs restent en place et vous perdez un peu de vitrage.",
+       "points": [
+        "Prise de cotes de chaque ouverture",
+        "Pose du double vitrage",
+        "Étanchéité entre ancien et neuf",
+        "Habillages sur l'ancien cadre",
+        "Réglage des ouvrants"
+       ]
+      },
+      {
+       "icone": "outil",
+       "etiquette": "Dépose totale",
+       "titre": "Fenêtres avec retrait du cadre",
+       "description": "Je retire tout l'ancien cadre, puis je pose en tableau, dans l'épaisseur du mur, ou en applique, contre sa face intérieure.",
+       "points": [
+        "Dormant abîmé ou déformé",
+        "Joints et calfeutrement",
+        "Finitions à reprendre annoncées"
+       ]
+      },
+      {
+       "icone": "porte",
+       "etiquette": "Grandes baies",
+       "titre": "Portes-fenêtres et coulissants",
+       "description": "Côté jardin ou balcon, je mets le seuil de niveau et je cale le cadre. La baie doit glisser et fermer sans forcer.",
+       "points": [
+        "Remplacement de porte-fenêtre",
+        "Réglage des rails et de la fermeture"
+       ]
+      },
+      {
+       "icone": "porte",
+       "etiquette": "Rangement",
+       "titre": "Placards ajustés à vos murs",
+       "description": "Je pars de vos cotes pour l'intérieur et les portes. Coulissantes si le passage est étroit, battantes pour voir tout le contenu d'un coup.",
+       "points": [
+        "Penderie et tiroirs",
+        "Étagères sur crémaillère ou tasseaux",
+        "Mélaminé à chants plaqués"
+       ]
+      },
+      {
+       "icone": "maison",
+       "etiquette": "Sous pente",
+       "titre": "Dressing et recoins sous le toit",
+       "description": "Je relève les angles de la pente, puis je taille caissons et portes pour les combles. Vous voyez le plan de l'intérieur avant.",
+       "points": [
+        "Niches et recoins",
+        "Portes coupées selon la pente"
+       ]
+      }
+     ],
+     "vedette": 0
+    },
+    {
+     "id": "outil",
+     "etiquette": "Chez vous",
+     "type": "outil",
+     "genre": "liste",
+     "titre": "Que regarder avant ma visite ?",
+     "intro": "Touchez ce qui ressemble à votre pièce : vous saurez quoi regarder avant que je prenne les cotes.",
+     "groupes": [
+      {
+       "question": "Chez moi, il y a :",
+       "choix": [
+        {
+         "texte": "Un filet d'air près d'une fenêtre",
+         "reponse": "Passez la main entre l'ouvrant, la partie mobile, et le cadre fixe, puis entre ce cadre et le mur."
+        },
+        {
+         "texte": "Un cadre en bois mou ou noirci",
+         "reponse": "Appuyez avec l'ongle en bas du cadre : un bois qui s'enfonce peut imposer une dépose totale, cadre compris."
+        },
+        {
+         "texte": "Des fenêtres qui vont changer d'aspect dehors",
+         "reponse": "Si l'aspect extérieur change : déclaration préalable en mairie et, en copropriété, accord de l'assemblée."
+        },
+        {
+         "texte": "Un recoin sous pente pour un placard",
+         "reponse": "Notez où la pente est la plus basse : cela décide de la place des tiroirs, des étagères et de la penderie."
+        },
+        {
+         "texte": "Des prises ou des plinthes dans le recoin",
+         "reponse": "Notez leur place : les côtés et le fond du placard devront les contourner ou les laisser accessibles."
+        },
+        {
+         "texte": "Peu de recul devant le futur placard",
+         "reponse": "Mesurez le recul : une porte battante a besoin de place pour s'ouvrir, une porte coulissante reste en ligne."
+        }
+       ]
+      }
+     ],
+     "bouton": {
+      "texte": "Demander un devis",
+      "action": "devis"
+     }
+    },
+    {
+     "id": "etapes",
+     "etiquette": "Comment ça se passe",
+     "type": "etapes",
+     "titre": "De la visite au dernier réglage",
+     "elements": [
+      {
+       "titre": "Vous me décrivez la pièce",
+       "description": "Au téléphone ou par le formulaire, dites-moi où se trouve la fenêtre ou le recoin, et ce qui vous gêne."
+      },
+      {
+       "titre": "Je viens prendre les cotes",
+       "description": "Je mesure largeur, hauteur et faux aplombs. Nous regardons sur place l'état des murs, des dormants et des plinthes."
+      },
+      {
+       "titre": "Vous lisez le devis",
+       "description": "Il détaille les matières, ce qui sera démonté et repris. Pour un placard, vous validez le plan de l'intérieur avant fabrication."
+      },
+      {
+       "titre": "Je pose, puis je règle",
+       "description": "Je protège la zone, je pose et je règle les ouvrants ou les portes. Nous les essayons ensemble."
+      }
+     ],
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/28f2305d-aa5f-4e4a-9c93-a827ddf53a08/maison-artisan-980abad7-b9c7-4311-9420-71fae2f4cce1.webp",
+      "alt": "Un artisan accueilli par une cliente devant sa porte",
+      "source": "ia",
+      "foyer": [
+       51,
+       45
+      ]
+     }
+    },
+    {
+     "id": "galerie",
+     "etiquette": "En images",
+     "type": "galerie",
+     "titre": "Photos de fenêtres et de placards",
+     "elements": [],
+     "aPrendre": [
+      "Une fenêtre avant et après la pose, depuis le même endroit",
+      "Un placard sous pente, portes ouvertes puis fermées",
+      "Vos mains calant un dormant, niveau posé",
+      "Le détail d'un habillage ou d'un chant bien ajusté"
+     ]
+    },
+    {
+     "id": "zone",
+     "etiquette": "Secteur",
+     "type": "zone",
+     "titre": "Annecy et les communes voisines",
+     "texte": "En maison comme en appartement, je viens prendre les cotes chez vous. Pour savoir si je me déplace dans votre commune, appelez-moi.",
+     "communes": [
+      "Annecy",
+      "Argonay",
+      "Chapeiry",
+      "Chavanod",
+      "Cuvat",
+      "Epagny Metz-Tessy",
+      "Montagny-les-Lanches",
+      "Nâves-Parmelan",
+      "Poisy",
+      "Quintal",
+      "Sevrier",
+      "Veyrier-du-Lac"
+     ],
+     "exemple": true,
+     "carte": {
+      "vue": [
+       600,
+       600
+      ],
+      "lieux": [
+       {
+        "nom": "Annecy",
+        "role": "base",
+        "x": 345,
+        "y": 264,
+        "trace": "M432 180L435 201L443 208L445 218L451 222L458 220L466 221L474 234L482 236L487 242L492 242L493 275L494 279L499 278L504 284L492 294L487 304L451 285L434 291L415 304L367 318L384 369L346 367L346 372L342 372L339 379L312 397L303 414L306 429L302 438L302 452L298 457L288 459L288 464L283 466L282 476L275 483L263 487L264 492L262 497L265 507L261 515L257 518L256 528L252 529L243 513L233 508L237 493L230 489L230 485L219 482L219 474L216 469L209 466L183 481L177 490L179 494L175 502L177 504L173 515L175 517L175 521L180 524L177 530L179 535L175 541L177 542L175 544L177 555L166 557L158 563L154 561L148 561L136 554L123 553L120 550L118 551L132 542L134 537L140 533L142 528L141 522L138 522L135 517L126 507L128 503L126 500L130 490L134 493L135 492L137 493L143 489L141 485L153 476L156 470L155 465L156 458L150 456L147 453L151 447L151 442L153 442L148 426L145 424L146 419L153 419L157 414L168 411L173 412L174 409L170 404L167 403L168 388L161 380L157 369L163 363L162 358L169 359L175 356L180 353L188 344L191 344L198 340L197 331L204 326L203 321L207 312L207 305L204 302L213 298L215 295L213 284L208 286L206 284L209 280L212 279L211 278L214 275L211 270L211 265L208 264L210 259L206 257L208 255L204 253L209 248L206 241L208 240L208 237L212 237L211 234L212 232L216 231L216 227L221 220L218 218L220 214L235 202L235 199L250 212L251 211L281 232L285 222L291 216L299 195L303 191L302 186L305 184L295 168L287 165L276 156L273 156L275 146L271 142L267 143L262 133L257 131L255 124L248 122L245 118L246 111L237 99L219 99L213 95L193 92L191 85L193 79L183 80L190 62L196 58L197 48L216 37L231 50L245 48L256 57L254 66L259 76L259 80L263 78L270 83L272 80L278 81L304 96L310 91L317 96L321 102L344 106L340 111L340 120L327 129L326 136L319 145L316 153L315 158L319 163L316 165L322 170L323 173L321 175L322 179L328 182L329 185L336 182L353 186L359 177L368 177L373 165L385 171L403 162L408 175L425 173L426 178Z"
+       },
+       {
+        "nom": "Cuvat",
+        "role": "zone",
+        "x": 277,
+        "y": 39,
+        "trace": "M301 11L299 26L305 24L313 25L317 28L318 37L323 43L315 58L316 71L311 81L303 72L294 72L290 65L290 57L280 56L271 58L263 70L257 72L254 66L256 57L253 53L245 48L231 50L216 37L222 33L208 24L204 23L223 2L242 -3L247 -3L251 6L256 6L259 20L277 18L288 21Z"
+       },
+       {
+        "nom": "Argonay",
+        "role": "zone",
+        "x": 357,
+        "y": 149,
+        "trace": "M339 122L344 123L358 118L364 109L367 110L394 93L399 98L414 102L406 119L412 132L402 135L402 144L398 149L398 156L384 170L372 166L368 177L359 177L352 186L336 182L329 185L328 182L322 179L321 175L323 173L322 170L316 165L319 163L315 158L316 152L319 145L326 136L327 129Z"
+       },
+       {
+        "nom": "Chavanod",
+        "role": "zone",
+        "x": 103,
+        "y": 355,
+        "trace": "M140 311L149 305L150 291L161 280L164 282L169 296L173 300L181 301L188 295L195 303L204 302L207 305L207 314L203 321L205 325L197 331L198 340L191 344L188 344L180 353L175 356L169 359L162 358L163 363L157 369L161 380L168 388L167 403L173 407L173 412L170 411L158 414L152 420L144 417L122 437L113 432L114 429L110 425L107 426L104 423L103 425L103 423L99 421L97 424L89 418L87 423L72 421L68 425L63 422L63 416L56 411L54 407L58 402L58 381L55 377L53 380L48 376L49 374L45 365L44 353L50 340L46 329L51 323L52 325L70 321L73 326L71 332L74 334L81 333L84 338L92 335L94 330L99 331L102 326L124 328L132 325L141 315Z"
+       },
+       {
+        "nom": "Chapeiry",
+        "role": "zone",
+        "x": 96,
+        "y": 524,
+        "trace": "M61 486L69 487L75 482L79 475L105 471L110 475L109 481L118 483L126 493L128 503L126 507L142 525L140 533L134 537L132 542L122 549L114 551L113 556L108 555L109 560L105 561L101 568L95 569L96 571L92 574L83 575L81 578L72 578L53 564L50 564L57 558L59 559L62 552L64 551L69 545L72 535L70 526L67 523L62 512L61 503L55 491Z",
+        "muet": true
+       },
+       {
+        "nom": "Nâves-\nParmelan",
+        "role": "zone",
+        "x": 484,
+        "y": 198,
+        "trace": "M432 180L443 176L450 180L465 174L469 170L476 152L484 146L483 151L487 153L487 155L491 155L491 158L507 160L507 162L524 168L531 164L533 166L531 190L522 230L509 225L507 226L506 224L497 224L489 228L488 231L477 236L474 234L466 221L449 221L444 216L443 208L435 201Z"
+       },
+       {
+        "nom": "Quintal",
+        "role": "zone",
+        "x": 224,
+        "y": 549,
+        "trace": "M243 614L239 603L241 596L239 592L199 581L194 574L187 570L185 566L186 557L178 554L176 552L175 544L177 542L175 541L179 535L177 530L180 524L175 521L175 517L173 515L177 504L175 502L179 494L177 490L183 481L209 466L216 469L219 474L219 482L230 485L230 489L237 493L233 508L243 513L259 541L274 553L269 565L273 575L269 614Z",
+        "muet": true
+       },
+       {
+        "nom": "Montagny-\nles-Lanches",
+        "role": "zone",
+        "x": 107,
+        "y": 452,
+        "trace": "M127 497L118 484L109 481L110 475L105 471L79 475L83 470L68 457L68 450L66 448L67 441L64 438L68 425L72 421L88 423L89 418L97 424L99 421L103 423L103 425L104 423L107 426L110 425L114 429L113 432L122 437L143 417L146 418L145 424L148 426L153 442L151 442L151 447L147 453L150 456L156 458L155 465L156 470L153 476L141 485L143 489L137 493L135 492L134 493L130 490Z"
+       },
+       {
+        "nom": "Sevrier",
+        "role": "zone",
+        "x": 353,
+        "y": 470,
+        "trace": "M424 483L392 499L377 517L360 529L359 533L349 533L327 548L307 548L274 553L259 541L252 529L256 528L257 518L261 515L265 507L262 497L264 492L263 487L275 483L282 476L283 466L288 464L288 459L298 457L302 452L302 438L306 429L303 414L307 403L312 397L339 379L342 372L346 372L346 367L384 369Z"
+       },
+       {
+        "nom": "Epagny\nMetz-Tessy",
+        "role": "zone",
+        "x": 232,
+        "y": 172,
+        "trace": "M154 170L201 149L204 144L198 138L162 126L162 112L166 102L165 100L181 81L191 79L193 79L191 85L193 92L213 95L219 99L237 99L246 111L245 118L248 122L255 124L257 131L262 133L267 143L271 142L275 146L273 156L276 156L287 165L295 168L305 184L302 186L303 191L299 195L291 216L285 222L281 232L251 211L250 212L235 199L235 202L220 214L218 218L221 221L216 227L216 231L211 234L192 222L187 213L187 207L185 203L193 198L195 193L193 188Z"
+       },
+       {
+        "nom": "Veyrier-\ndu-Lac",
+        "role": "zone",
+        "x": 433,
+        "y": 335,
+        "trace": "M487 304L498 308L483 371L482 387L486 401L483 410L476 419L459 433L407 435L367 318L415 304L434 291L451 285Z"
+       },
+       {
+        "nom": "Poisy",
+        "role": "zone",
+        "x": 152,
+        "y": 239,
+        "trace": "M204 302L195 303L188 295L181 301L173 300L162 280L158 281L151 289L149 293L150 304L140 311L136 302L132 303L130 300L123 298L118 294L111 285L113 280L106 265L108 266L104 261L100 243L89 246L105 198L109 193L118 189L133 178L154 170L193 188L195 193L193 198L185 203L187 207L187 213L192 222L211 234L212 236L208 237L208 240L206 241L209 248L204 253L208 255L206 257L210 259L208 264L211 265L211 270L214 275L211 278L212 279L209 280L206 284L208 286L213 284L215 293L213 298Z"
+       },
+       {
+        "nom": "Viuz-la-Chiésaz",
+        "role": "autour",
+        "x": 189,
+        "y": 618,
+        "trace": "M119 614L125 604L125 594L121 591L113 594L110 591L109 576L106 569L102 567L109 560L108 555L113 556L114 551L119 550L123 553L136 554L158 563L167 557L179 554L184 556L186 557L187 570L199 581L239 592L239 603L243 614Z"
+       },
+       {
+        "nom": "La Balme-de-Sillingy",
+        "role": "autour",
+        "x": 103,
+        "y": 79,
+        "trace": "M204 23L222 33L197 48L196 58L190 62L184 74L185 79L165 100L162 112L162 150L159 157L152 149L151 140L146 131L140 136L135 133L125 120L114 114L111 105L102 106L25 89L3 76L-14 52L-14 48L0 50L8 44L10 49L12 48L25 32L34 30L68 7L76 5L79 1L89 14L105 2L117 9L120 15L126 18L139 14L150 20L162 18L178 24Z"
+       },
+       {
+        "nom": "Villaz",
+        "role": "autour",
+        "x": 493,
+        "y": 118,
+        "trace": "M432 180L426 178L425 173L408 175L403 162L384 170L398 156L402 135L411 133L406 119L415 97L420 98L429 91L437 91L444 83L449 81L470 83L483 89L505 80L513 71L520 69L526 61L547 56L584 85L584 91L594 89L602 97L603 107L600 116L586 132L582 143L571 141L551 145L537 160L524 168L507 160L491 158L491 155L487 155L483 151L484 146L476 152L465 174L450 180L443 176Z"
+       },
+       {
+        "nom": "Allonzier-la-Caille",
+        "role": "autour",
+        "x": 248,
+        "y": -45,
+        "trace": "M309 -14L313 -3L316 13L304 9L287 21L277 18L259 20L256 6L251 6L247 -3L236 -6L239 -10L238 -14Z"
+       },
+       {
+        "nom": "Mûres",
+        "role": "autour",
+        "x": 95,
+        "y": 636,
+        "trace": "M55 614L82 614L86 606L83 601L107 579L110 581L110 591L113 594L121 591L125 594L125 604L119 614Z"
+       },
+       {
+        "nom": "Alby-sur-Chéran",
+        "role": "autour",
+        "x": 46,
+        "y": 611,
+        "trace": "M-14 594L-3 589L1 590L18 570L28 570L32 567L36 571L43 565L50 564L72 578L92 574L95 569L103 567L106 569L109 576L109 579L107 579L97 586L83 601L86 606L82 614L-10 614L-13 611L-10 608Z"
+       },
+       {
+        "nom": "Charvonnex",
+        "role": "autour",
+        "x": 388,
+        "y": 16,
+        "trace": "M351 -11L356 -14L415 -14L424 -9L417 1L418 11L413 12L415 18L410 24L412 38L407 48L414 57L412 62L379 62L368 67L366 66L362 71L363 65L360 64L371 19L364 16L359 6L352 1Z"
+       },
+       {
+        "nom": "Saint-Sylvestre",
+        "role": "autour",
+        "x": 24,
+        "y": 514,
+        "trace": "M61 486L55 491L72 534L69 545L62 552L59 559L36 571L34 554L24 561L14 552L8 554L9 545L4 540L-14 543L-14 531L-8 522L-9 516L-5 508L2 503L11 487L21 484L28 477L36 466L37 457L40 458L47 473Z"
+       },
+       {
+        "nom": "Lovagny",
+        "role": "autour",
+        "x": 87,
+        "y": 291,
+        "trace": "M89 246L100 243L104 261L108 266L106 265L113 280L111 285L123 298L130 300L132 303L136 302L141 315L132 325L124 328L102 326L99 331L94 330L92 335L84 338L81 333L71 332L73 326L71 321L52 325L49 317L38 308L38 298L33 295L40 288L42 270L44 269L45 273L55 273L63 268L65 263L72 263L78 253L82 252L83 255Z"
+       },
+       {
+        "nom": "Menthon-Saint-Bernard",
+        "role": "autour",
+        "x": 473,
+        "y": 425,
+        "trace": "M520 461L509 463L508 465L495 465L488 473L479 472L471 475L463 473L424 483L407 435L459 433L476 419L486 404L482 387L484 368L500 374L523 371L532 376L531 384L539 387L524 403L519 423L514 427L512 437L510 448Z"
+       },
+       {
+        "nom": "Sillingy",
+        "role": "autour",
+        "x": 84,
+        "y": 125,
+        "trace": "M-14 128L-12 123L-14 122L-14 52L3 76L25 89L102 106L111 105L114 114L125 120L135 133L140 136L146 131L157 157L161 156L162 150L164 132L162 126L198 138L204 143L201 149L133 178L105 197L96 196L97 193L93 192L92 189L79 189L72 192L68 201L59 195L51 205L42 200L43 193L34 172L34 167L30 161L18 160L16 155L7 154L6 140L-3 138L0 133Z"
+       },
+       {
+        "nom": "Choisy",
+        "role": "autour",
+        "x": 124,
+        "y": -40,
+        "trace": "M238 -14L236 -5L242 -3L223 2L201 24L178 24L167 18L150 20L139 14L126 18L120 15L117 9L105 2L89 14L70 -14Z"
+       },
+       {
+        "nom": "Saint-Jorioz",
+        "role": "autour",
+        "x": 369,
+        "y": 575,
+        "trace": "M269 614L273 575L269 565L274 553L307 548L327 548L349 533L359 533L377 517L392 499L424 483L473 536L463 570L441 598L448 604L446 614Z"
+       },
+       {
+        "nom": "Alex",
+        "role": "autour",
+        "x": 576,
+        "y": 394,
+        "trace": "M484 368L498 308L487 303L497 289L504 284L519 296L526 308L596 325L598 323L614 325L614 471L609 462L600 461L596 439L591 428L579 423L562 403L552 401L545 397L539 388L531 384L532 376L521 370L500 374Z"
+       },
+       {
+        "nom": "Villy-le-Pelloux",
+        "role": "autour",
+        "x": 338,
+        "y": -47,
+        "trace": "M356 -14L351 -11L351 -14Z"
+       },
+       {
+        "nom": "Bluffy",
+        "role": "autour",
+        "x": 553,
+        "y": 425,
+        "trace": "M596 447L555 454L543 461L529 462L518 461L510 446L524 403L539 387L545 397L552 401L562 403L579 423L591 428L596 439Z"
+       },
+       {
+        "nom": "Dingy-Saint-Clair",
+        "role": "autour",
+        "x": 627,
+        "y": 214,
+        "trace": "M602 109L614 108L614 292L606 300L596 325L526 308L519 296L507 288L500 278L494 278L492 243L487 242L482 236L477 236L497 224L509 225L522 230L531 190L531 164L551 145L571 141L582 143L586 132L600 116Z"
+       },
+       {
+        "nom": "Nonglard",
+        "role": "autour",
+        "x": 67,
+        "y": 231,
+        "trace": "M41 271L28 241L30 220L37 213L37 210L45 204L52 205L59 195L68 201L72 192L79 189L92 189L93 192L97 193L96 196L105 197L89 246L84 254L78 253L72 263L65 263L63 268L55 273L45 273L44 269Z"
+       },
+       {
+        "nom": "Marcellaz-Albanais",
+        "role": "autour",
+        "x": 2,
+        "y": 404,
+        "trace": "M79 475L69 487L62 487L47 473L39 457L36 467L28 477L21 484L10 489L8 486L0 491L-5 478L-7 480L-14 475L-14 354L1 357L12 383L33 371L53 380L55 377L59 386L58 402L54 407L63 416L63 422L69 425L64 438L67 441L68 457L83 470Z"
+       },
+       {
+        "nom": "Étercy",
+        "role": "autour",
+        "x": 13,
+        "y": 336,
+        "trace": "M48 376L33 371L12 383L1 357L-14 354L-14 311L4 302L7 290L14 289L21 296L28 293L37 297L38 308L49 317L51 323L46 329L50 340L44 353Z"
+       },
+       {
+        "nom": "Marigny-Saint-Marcel",
+        "role": "autour",
+        "x": -32,
+        "y": 551,
+        "trace": "M34 567L18 570L1 590L-3 589L-14 594L-14 543L4 540L9 545L8 554L14 552L24 561L34 554Z"
+       },
+       {
+        "nom": "Boussy",
+        "role": "autour",
+        "x": -43,
+        "y": 481,
+        "trace": "M10 489L2 503L-5 508L-9 516L-8 522L-14 531L-14 475L-7 480L-5 478L0 491L8 486Z"
+       },
+       {
+        "nom": "Mésigny",
+        "role": "autour",
+        "x": 17,
+        "y": 1,
+        "trace": "M-14 -14L71 -14L74 -6L79 0L76 5L68 7L34 30L25 32L12 48L10 49L8 44L0 50L-14 48Z"
+       },
+       {
+        "nom": "Saint-Félix",
+        "role": "autour",
+        "x": -58,
+        "y": 635,
+        "trace": "M-14 614L-14 599L-10 608L-13 611L-10 614Z"
+       },
+       {
+        "nom": "La Balme-de-Thuy",
+        "role": "autour",
+        "x": 715,
+        "y": 296,
+        "trace": "M598 323L606 300L614 292L614 325Z"
+       },
+       {
+        "nom": "Vaulx",
+        "role": "autour",
+        "x": -7,
+        "y": 217,
+        "trace": "M45 204L30 220L28 241L43 277L40 288L33 295L28 293L21 296L14 289L7 290L4 302L-7 306L-12 296L-12 289L-5 285L-6 282L-14 281L-14 129L-8 129L0 132L-3 138L6 140L7 154L16 155L18 160L30 161L33 166Z"
+       },
+       {
+        "nom": "Groisy",
+        "role": "autour",
+        "x": 425,
+        "y": -109,
+        "trace": "M424 -9L415 -14L425 -14Z"
+       },
+       {
+        "nom": "Hauteville-sur-Fier",
+        "role": "autour",
+        "x": -56,
+        "y": 281,
+        "trace": "M-14 281L-6 281L-5 285L-12 289L-12 296L-7 306L-14 311Z"
+       },
+       {
+        "nom": "Duingt",
+        "role": "autour",
+        "x": 486,
+        "y": 595,
+        "trace": "M446 614L448 604L441 598L463 570L473 536L516 534L531 588L504 594L498 593L494 614Z"
+       },
+       {
+        "nom": "Fillière",
+        "role": "autour",
+        "x": 562,
+        "y": -66,
+        "trace": "M602 109L602 97L594 89L584 91L584 85L547 56L526 61L520 69L513 71L505 80L483 89L470 83L449 81L442 84L437 91L429 91L420 98L415 97L414 102L399 98L394 93L367 110L364 109L358 118L343 123L339 122L343 106L321 102L310 91L304 96L278 81L270 83L263 78L259 80L257 72L263 70L271 58L285 57L290 57L290 65L294 72L303 72L311 81L313 78L316 71L315 58L323 43L313 25L299 26L301 12L304 9L316 13L313 -3L309 -14L351 -14L352 1L359 6L364 16L371 19L360 64L363 65L362 71L366 66L368 67L379 62L412 62L414 57L407 48L412 38L410 24L415 18L413 12L418 11L417 1L425 -14L614 -14L614 108Z"
+       },
+       {
+        "nom": "Thusy",
+        "role": "autour",
+        "x": -91,
+        "y": 143,
+        "trace": "M-14 113L-12 123L-14 128Z"
+       },
+       {
+        "nom": "Talloires-Montmin",
+        "role": "autour",
+        "x": 573,
+        "y": 602,
+        "trace": "M614 614L538 614L516 534L473 536L424 483L463 473L471 475L479 472L488 473L495 465L508 465L509 463L521 461L543 461L555 454L596 447L600 461L609 462L614 471Z"
+       },
+       {
+        "nom": "Doussard",
+        "role": "autour",
+        "x": 546,
+        "y": 791,
+        "trace": "M494 614L498 593L504 594L531 588L538 614Z"
+       }
+      ]
+     }
+    },
+    {
+     "id": "faq",
+     "etiquette": "Questions fréquentes",
+     "type": "faq",
+     "titre": "Vos questions sur les fenêtres et placards",
+     "elements": [
+      {
+       "question": "Faut-il refaire les peintures après la pose des fenêtres ?",
+       "reponse": "Cela dépend de la pose. Si je garde l'ancien dormant, les murs sont peu touchés. En dépose totale, le tour de la fenêtre peut demander des reprises. Je vous l'annonce à la visite."
+      },
+      {
+       "question": "Garder l'ancien cadre ou tout enlever ?",
+       "reponse": "Un dormant sain et d'équerre peut rester, avec un peu moins de vitrage au final. S'il est pourri, humide ou déformé, je conseille la dépose totale."
+      },
+      {
+       "question": "Bois, PVC ou aluminium : que choisir ?",
+       "reponse": "Le bois isole bien et demande un entretien de sa finition. Le PVC isole bien et se lave. L'aluminium permet des profils fins ; choisissez-le avec rupture de pont thermique, une coupure isolante."
+      },
+      {
+       "question": "De la buée entre les deux vitres, est-ce grave ?",
+       "reponse": "C'est le signe que le double vitrage a perdu son étanchéité. Essuyer n'y change rien. Le vitrage peut souvent se remplacer seul si l'ouvrant et le dormant sont en bon état."
+      },
+      {
+       "question": "Mon mur n'est pas droit, le placard ira-t-il quand même ?",
+       "reponse": "Oui, à condition de le mesurer en plusieurs points. L'écart se rattrape avec une joue ou un bandeau ajusté au mur, pour que les portes restent d'aplomb."
+      }
+     ]
+    },
+    {
+     "id": "contact",
+     "etiquette": "Contact et devis",
+     "type": "contact",
+     "titre": "Parlez-moi de votre pièce",
+     "texte": "Appelez pour en discuter de vive voix, ou écrivez. Indiquez la commune, la pièce et le nombre de fenêtres ou la largeur du placard.",
+     "formulaire": true,
+     "exemple": "Chambre sous pente, placard d'environ 2 m de large, un mur de travers."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "version": 1,
+ "entreprise": {
+  "nom": "Kerdal Électricité",
+  "metier": "Électricien",
+  "ville": "Lorient",
+  "telephone": "02 61 91 12 86"
+ },
+ "theme": {
+  "modele": "artisan",
+  "couleur": "#18181a",
+  "accent": "#fbc20c",
+  "ambiance": "sombre",
+  "logo": {
+   "symbole": "eclair",
+   "forme": "carre"
+  },
+  "charte": {
+   "version": 1,
+   "tenue": "bitume",
+   "signature": "cable",
+   "geste": "devis"
+  }
+ },
+ "seo": {
+  "titre": "Électricien à Lorient, dépannage et tableau | Kerdal",
+  "description": "Panne de courant, disjoncteur qui saute, tableau à fusibles à Lorient ? Kerdal Électricité cherche la cause, répare et remplace les tableaux."
+ },
+ "pages": [
+  {
+   "id": "accueil",
+   "titre": "Accueil",
+   "slug": "",
+   "sections": [
+    {
+     "id": "hero",
+     "motCle": "la panne cherchée et réparée",
+     "type": "hero",
+     "titre": "Électricien à Lorient, la panne cherchée et réparée",
+     "sousTitre": "Plus de courant, disjoncteur qui saute, vieux tableau à fusibles ? Je teste les circuits, je vous montre le défaut, je répare ou je remplace le tableau.",
+     "bouton": {
+      "texte": "Appeler maintenant",
+      "action": "appeler"
+     },
+     "boutonSecondaire": {
+      "texte": "Demander un devis",
+      "action": "devis"
+     },
+     "reassurance": [
+      {
+       "icone": "devis",
+       "texte": "Devis détaillé",
+       "detail": "l'urgent à part"
+      },
+      {
+       "icone": "eclair",
+       "texte": "Circuit testé",
+       "detail": "un par un"
+      },
+      {
+       "icone": "bouclier",
+       "texte": "Différentiel",
+       "detail": "30 mA, anti-choc"
+      }
+     ],
+     "carte": {
+      "icone": "alerte",
+      "titre": "Le courant saute encore ?",
+      "texte": "N'insistez pas sur la manette. Débranchez le dernier appareil et appelez."
+     },
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/6629bfd8-fdf5-40a4-95ec-7751c16e6715/maison-electricien-98dd8b3b-b7a0-4718-bf08-b40c6a8bf25e.webp",
+      "alt": "Électricien au travail dans un tableau électrique",
+      "source": "ia",
+      "foyer": [
+       52,
+       45
+      ]
+     }
+    },
+    {
+     "id": "bandeau",
+     "type": "bandeau",
+     "texte": "Plus de courant ou odeur de brûlé ?",
+     "detail": "Coupez au disjoncteur général. Danger ou départ de feu : faites le 18 ou le 112.",
+     "bouton": {
+      "texte": "Appeler",
+      "action": "appeler"
+     }
+    },
+    {
+     "id": "services",
+     "etiquette": "Prestations",
+     "type": "services",
+     "titre": "Dépannage, tableau électrique et prises",
+     "intro": "Un circuit coupé, des fusibles à remplacer, une ligne à tirer pour la plaque : voici les travaux que je prends et ce que chacun comprend.",
+     "elements": [
+      {
+       "icone": "eclair",
+       "etiquette": "Panne",
+       "titre": "Dépannage électrique",
+       "description": "Je remonte du point en panne jusqu'au tableau et je mesure la ligne. Vous savez quelle pièce ou quel fil est en cause.",
+       "points": [
+        "Plus de courant dans la maison",
+        "Une pièce entière dans le noir",
+        "Prise ou interrupteur hors service",
+        "Court-circuit",
+        "Prise qui chauffe ou noircit"
+       ]
+      },
+      {
+       "icone": "compteur",
+       "etiquette": "Tableau",
+       "titre": "Remplacement de tableau",
+       "description": "Je dépose les fusibles, pose différentiels et disjoncteurs, puis j'étiquette chaque circuit.",
+       "points": [
+        "Tableau à fusibles",
+        "Maison ancienne avant emménagement",
+        "Circuits sans repère"
+       ]
+      },
+      {
+       "icone": "alerte",
+       "etiquette": "Déclenchement",
+       "titre": "Disjoncteur qui saute",
+       "description": "Je réenclenche circuit par circuit pour trouver le fautif, puis je mesure l'isolement : un câble abîmé peut laisser fuir le courant vers la terre.",
+       "points": [
+        "Différentiel qui coupe tout",
+        "Coupure quand un appareil démarre",
+        "Déclenchement par temps humide"
+       ]
+      },
+      {
+       "icone": "bouclier",
+       "etiquette": "Sécurité",
+       "titre": "Mise en sécurité",
+       "description": "Je reprends ce qui expose à un choc ou à un échauffement. Le reste de l'installation peut souvent rester en place.",
+       "points": [
+        "Prise de terre absente",
+        "Fils dénudés",
+        "Matériel vétuste"
+       ]
+      },
+      {
+       "icone": "prise",
+       "etiquette": "Ajouts",
+       "titre": "Prises et circuits",
+       "description": "Un four ou une plaque demande sa ligne dédiée : un câble et une protection pour lui seul.",
+       "points": [
+        "Prises en plus",
+        "Ligne pour four ou lave-linge",
+        "Points d'éclairage"
+       ]
+      }
+     ],
+     "vedette": 0
+    },
+    {
+     "id": "outil",
+     "etiquette": "Votre panne",
+     "type": "outil",
+     "genre": "diagnostic",
+     "titre": "Que se passe-t-il chez vous ?",
+     "intro": "Touchez la situation la plus proche : vous saurez quoi faire d'abord et si l'appel presse.",
+     "groupes": [
+      {
+       "question": "Chez vous, en ce moment :",
+       "choix": [
+        {
+         "texte": "Le disjoncteur saute",
+         "titre": "Débranchez les appareils, puis réarmez une fois.",
+         "reponse": "Si ça tient, rebranchez-les un par un pour trouver le fautif. Si ça saute encore, laissez-le baissé. Forcer la manette ne règle rien et peut faire chauffer un fil.",
+         "icone": "eclair",
+         "suite": "Je teste circuit par circuit et je mesure l'isolement pour trouver la ligne ou la pièce en défaut.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "Presse si le circuit reste coupé"
+         }
+        },
+        {
+         "texte": "Plus de courant du tout",
+         "titre": "Regardez chez les voisins, puis votre tableau.",
+         "reponse": "Si la rue est éteinte, appelez le dépannage Enedis. Sinon, débranchez les gros appareils et réarmez une fois le disjoncteur général. Gardez le congélateur fermé.",
+         "icone": "ampoule",
+         "suite": "Je contrôle l'arrivée au tableau, puis je remets les circuits un à un pour isoler celui qui coupe tout.",
+         "delai": {
+          "niveau": "vite",
+          "texte": "Appelez vite si rien ne revient"
+         }
+        },
+        {
+         "texte": "Une prise chauffe",
+         "titre": "N'y touchez plus et coupez son circuit au tableau.",
+         "reponse": "Une prise brunie, tiède ou qui grésille signale souvent un mauvais contact. Si vous ne savez pas quel disjoncteur la commande, coupez le général.",
+         "icone": "prise",
+         "suite": "Je démonte la prise, je vérifie les fils et les bornes, puis je remplace ce qui a chauffé.",
+         "delai": {
+          "niveau": "vite",
+          "texte": "Appelez vite, risque de feu"
+         }
+        },
+        {
+         "texte": "Ça sent le brûlé",
+         "titre": "Coupez le disjoncteur général, ne touchez à rien.",
+         "reponse": "En cas de fumée ou de flammes, sortez et appelez le 18 ou le 112. Ne jetez jamais d'eau sur une installation électrique.",
+         "icone": "flamme",
+         "suite": "Je cherche le point qui a chauffé, au tableau ou sur la ligne, et je le mets hors service avant de réparer.",
+         "delai": {
+          "niveau": "vite",
+          "texte": "Appelez tout de suite"
+         }
+        },
+        {
+         "texte": "Tableau à fusibles",
+         "titre": "Notez ce que chaque fusible coupe.",
+         "reponse": "Ne remplacez jamais un fusible par un calibre plus fort, ni par un fil de fortune. Pour le repérage, notez les pièces et les prises qui s'éteignent quand vous retirez un fusible, général coupé avant chaque",
+         "icone": "maison",
+         "suite": "Je regarde la terre et les fils, puis le devis sépare la mise en sécurité urgente du reste.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "Se prévoit, sauf si ça chauffe"
+         }
+        }
+       ]
+      }
+     ],
+     "libelles": [
+      "À faire tout de suite",
+      "Sur place"
+     ],
+     "bouton": {
+      "texte": "Décrire ma panne",
+      "action": "devis"
+     }
+    },
+    {
+     "id": "etapes",
+     "etiquette": "Comment ça se passe",
+     "type": "etapes",
+     "titre": "De votre appel au courant rétabli",
+     "elements": [
+      {
+       "titre": "Vous me racontez la panne",
+       "description": "Ce qui s'est coupé, depuis quand, quel appareil tournait. Je vous dis si ça presse et quoi laisser éteint."
+      },
+      {
+       "titre": "Je teste sur place",
+       "description": "J'ouvre le tableau et je mesure circuit par circuit. Vous voyez d'où vient le défaut avant qu'on parle réparation."
+      },
+      {
+       "titre": "Vous décidez, prix écrit",
+       "description": "Le devis sépare ce qui touche à la sécurité de ce qui peut attendre. Je commence après votre accord."
+      },
+      {
+       "titre": "Je répare et je vérifie",
+       "description": "Je remets le courant, j'essaie les circuits concernés et je vous montre quel disjoncteur commande quoi."
+      }
+     ]
+    },
+    {
+     "id": "galerie",
+     "etiquette": "En images",
+     "type": "galerie",
+     "titre": "Tableaux et câblage en photos",
+     "elements": [],
+     "aPrendre": [
+      "Un tableau avant et après remplacement, pris du même endroit",
+      "Vos mains au testeur sur un disjoncteur",
+      "Une prise ou un fil brûlé trouvé en dépannage",
+      "Votre véhicule et vos outils devant un chantier à Lorient"
+     ]
+    },
+    {
+     "id": "zone",
+     "etiquette": "Secteur",
+     "type": "zone",
+     "titre": "Lorient et les communes voisines",
+     "texte": "Je me déplace à Lorient et autour. Vous habitez un peu plus loin ? Appelez-moi avec votre adresse, je vous dirai si je peux venir.",
+     "communes": [
+      "Lorient",
+      "Caudan",
+      "Gâvres",
+      "Gestel",
+      "Guidel",
+      "Lanester",
+      "Larmor-Plage",
+      "Locmiquélic",
+      "Ploemeur",
+      "Port-Louis",
+      "Quéven",
+      "Riantec"
+     ],
+     "exemple": true,
+     "carte": {
+      "vue": [
+       600,
+       600
+      ],
+      "lieux": [
+       {
+        "nom": "Lorient",
+        "role": "base",
+        "x": 357,
+        "y": 371,
+        "trace": "M403 413L409 403L413 402L411 403L412 407L409 415L406 416ZM381 413L359 393L340 391L332 388L311 390L295 382L299 375L297 370L299 367L301 344L303 337L298 318L314 299L312 292L299 300L298 296L293 294L288 270L284 268L282 263L278 262L269 264L268 260L262 260L267 256L266 253L268 249L263 243L266 238L266 227L271 222L272 217L279 210L302 208L311 211L319 218L328 219L332 225L340 226L340 230L353 229L354 231L350 237L350 240L354 238L357 232L359 232L359 230L362 228L361 225L378 226L389 240L391 262L389 265L393 267L396 274L410 274L418 280L419 288L424 295L424 307L427 307L427 313L420 312L428 316L427 322L421 317L426 323L421 323L426 325L431 334L427 337L413 334L405 332L402 328L401 330L411 336L426 340L430 343L426 344L425 346L433 349L424 347L422 352L423 354L420 358L418 357L417 358L418 361L414 385L407 387L403 393L405 395L391 405L398 399L396 396L387 398L382 385L381 387L380 385L381 387L379 386L383 398L387 403Z"
+       },
+       {
+        "nom": "Larmor-\nPlage",
+        "role": "zone",
+        "x": 314,
+        "y": 449,
+        "trace": "M306 387L314 390L332 388L340 391L350 391L359 393L370 402L381 413L377 419L373 421L375 433L379 439L378 441L383 445L382 451L362 463L359 468L362 474L361 480L352 481L343 486L343 491L346 494L343 496L346 495L341 497L333 506L328 507L326 510L317 509L314 513L302 507L273 504L267 506L266 509L258 508L256 503L253 503L249 481L250 474L247 471L247 466L251 462L255 449L261 446L261 441L266 435L261 412L279 424L286 417L296 416L298 402Z"
+       },
+       {
+        "nom": "Quéven",
+        "role": "zone",
+        "x": 244,
+        "y": 168,
+        "trace": "M305 69L304 73L311 87L326 82L332 85L328 98L323 105L322 110L326 116L340 119L343 122L353 149L356 171L374 189L378 198L378 226L361 225L362 228L359 230L359 232L357 232L354 238L350 240L350 237L354 231L351 228L340 230L340 226L332 225L328 219L319 218L312 212L304 209L282 208L278 210L272 217L271 222L266 228L266 238L262 243L257 243L251 246L244 244L240 238L231 241L222 239L215 242L215 245L211 247L205 258L192 263L177 262L174 264L169 264L168 262L150 265L145 259L139 259L134 240L120 236L121 222L117 218L110 218L111 212L117 204L119 198L123 196L121 180L128 165L125 160L116 159L107 150L107 141L116 126L120 124L122 117L126 115L132 116L137 124L141 126L152 123L156 129L156 138L160 137L163 139L188 121L193 121L198 115L205 118L213 103L222 95L229 94L230 87L220 74L221 70L231 65L233 61L239 59L242 50L246 47L259 63L265 64L270 68L282 67L293 61L300 66L300 70Z"
+       },
+       {
+        "nom": "Locmiquélic",
+        "role": "zone",
+        "x": 481,
+        "y": 381,
+        "trace": "M570 339L564 348L534 377L520 385L505 410L484 421L475 430L469 442L459 452L451 451L454 444L448 432L444 430L441 425L434 421L431 419L428 421L427 415L430 418L436 413L439 415L441 409L445 408L448 404L446 397L443 393L438 393L434 398L434 388L437 382L439 380L437 374L438 373L452 371L453 374L463 371L495 368L507 372L510 370L520 361L527 347L531 344L531 340L527 337L529 331L543 332L558 337L564 336L564 332Z"
+       },
+       {
+        "nom": "Port-Louis",
+        "role": "zone",
+        "x": 426,
+        "y": 479,
+        "trace": "M459 452L465 462L457 469L462 470L456 480L444 484L445 488L442 490L442 491L440 490L439 492L441 496L444 494L442 496L434 495L431 497L431 501L424 505L417 502L416 505L414 496L410 494L406 487L402 484L400 485L395 481L395 477L393 476L393 479L388 473L391 470L394 471L396 474L394 475L396 476L396 478L399 479L397 475L408 475L413 467L414 468L412 472L421 481L423 481L430 475L430 469L425 465L418 467L425 465L425 456L428 452L432 457L441 460L447 457L451 451Z",
+        "muet": true
+       },
+       {
+        "nom": "Lanester",
+        "role": "zone",
+        "x": 484,
+        "y": 233,
+        "trace": "M571 120L577 123L580 122L582 127L587 130L596 128L599 130L592 137L581 164L585 172L583 179L596 174L598 181L607 191L608 198L606 204L610 208L609 214L604 220L595 220L587 206L580 205L576 207L571 207L569 219L571 228L563 247L554 247L546 252L540 258L537 266L525 281L515 284L511 283L502 270L498 271L506 288L509 307L507 316L501 318L503 320L502 322L496 321L489 325L479 334L478 338L453 346L451 345L451 343L451 345L447 344L444 339L441 343L444 338L439 329L437 331L434 303L432 295L429 295L428 281L420 266L409 257L393 260L391 262L390 261L389 242L387 237L391 232L393 233L394 224L399 227L404 225L400 220L402 214L400 203L410 199L410 196L420 187L456 173L459 167L490 198L531 172L519 167L509 150L511 145L520 141L524 146L533 147L532 158L537 166L546 154L555 132L561 126Z"
+       },
+       {
+        "nom": "Ploemeur",
+        "role": "zone",
+        "x": 156,
+        "y": 373,
+        "trace": "M258 508L252 510L248 515L242 516L241 514L233 513L224 499L216 497L206 502L205 506L202 509L204 514L211 518L206 514L202 517L199 511L196 511L188 517L189 523L184 519L178 525L176 520L172 521L169 518L166 518L163 522L166 528L164 527L161 528L163 534L155 534L150 537L144 537L139 534L141 531L138 531L140 526L135 525L134 527L133 525L133 528L130 526L132 524L129 522L129 519L126 519L120 523L115 516L117 511L116 508L117 511L124 512L126 507L126 503L115 495L115 491L108 492L102 486L98 490L97 489L95 486L94 480L91 477L91 472L86 472L85 476L77 474L77 467L82 464L80 456L74 454L70 458L63 455L59 450L54 451L53 446L56 442L46 425L37 416L28 414L25 399L22 397L19 399L13 390L9 388L14 379L7 368L5 359L9 358L17 347L37 341L52 342L52 330L59 324L65 322L64 326L75 322L74 320L78 318L79 320L89 319L89 314L116 288L136 286L143 279L146 269L142 270L139 259L145 259L150 265L168 262L169 264L174 264L177 262L192 263L205 258L211 247L215 245L215 242L222 239L231 241L240 238L244 244L251 246L263 243L268 249L266 253L267 256L262 260L268 260L269 264L278 262L282 263L284 268L288 270L293 296L298 296L299 300L312 292L314 299L298 318L303 337L301 344L299 367L297 370L299 375L295 382L306 387L298 402L297 414L286 417L279 424L268 418L261 412L260 413L264 423L266 435L261 441L261 446L255 449L251 462L247 466L247 471L250 474L249 481L253 503L256 503ZM-5 370L-2 371L-3 373Z"
+       },
+       {
+        "nom": "Riantec",
+        "role": "zone",
+        "x": 529,
+        "y": 453,
+        "trace": "M539 508L541 507L541 509L543 507L540 502L544 503L549 507L549 512L545 511L544 508L541 510ZM522 495L535 496L536 506L530 508L527 506ZM614 498L614 489L605 490L599 482L602 492L601 494L595 491L590 492L599 497L599 502L589 505L581 504L574 507L560 507L551 501L552 498L548 494L548 496L546 497L542 492L536 493L541 492L540 485L546 481L543 476L533 485L517 491L509 497L498 484L499 481L495 480L489 485L474 487L456 480L463 470L457 469L465 462L459 452L469 442L475 430L484 421L505 410L520 385L534 377L567 344L568 346L565 354L583 352L601 358L610 358L604 369L603 380L607 389L614 387Z"
+       },
+       {
+        "nom": "Gâvres",
+        "role": "zone",
+        "x": 499,
+        "y": 530,
+        "trace": "M568 556L562 557L529 546L511 542L454 535L449 536L449 538L448 537L436 539L422 547L420 553L422 556L428 556L422 556L422 562L414 568L414 572L410 575L402 575L405 568L398 555L399 553L401 557L404 557L407 554L409 542L417 541L419 531L418 522L415 522L421 519L423 513L422 511L426 516L426 512L428 518L431 519L432 515L431 521L436 524L440 531L437 529L435 531L445 534L452 532L458 528L462 523L462 519L462 523L469 525L472 523L483 523L492 516L497 508L502 509L506 519L513 522L527 523L527 525L522 529L532 536L550 544L534 542L532 543L559 549Z"
+       },
+       {
+        "nom": "Gestel",
+        "role": "zone",
+        "x": 184,
+        "y": 89,
+        "trace": "M178 -8L184 -7L195 -10L197 -9L198 -1L206 5L201 11L204 13L208 24L207 30L217 28L232 37L240 51L242 50L242 51L239 59L233 61L231 65L220 71L220 74L224 81L230 87L229 94L222 95L213 103L205 118L198 115L193 121L188 121L164 138L156 138L156 129L152 123L147 124L144 121L133 102L138 99L143 93L137 93L140 81L145 82L153 73L150 66L154 55L153 47L156 40L169 28L169 22L163 13L173 1L175 -6Z"
+       },
+       {
+        "nom": "Caudan",
+        "role": "zone",
+        "x": 441,
+        "y": 52,
+        "trace": "M588 -14L588 -5L592 -1L598 -4L604 -1L612 -5L614 -3L604 4L592 6L571 0L574 5L575 11L578 18L578 35L588 51L572 38L568 42L566 50L562 53L562 72L555 68L545 70L541 85L548 100L548 103L546 102L552 105L557 117L563 117L568 121L571 120L561 126L555 132L547 153L542 161L537 166L535 161L534 162L533 147L524 146L520 141L511 145L509 150L519 167L531 172L490 198L468 174L458 168L456 173L420 187L410 196L410 199L400 203L400 208L402 214L400 220L404 225L399 227L394 224L393 233L391 232L387 237L378 225L378 196L374 189L356 171L353 149L343 122L340 119L326 116L322 110L323 105L328 98L332 85L326 82L311 87L304 73L306 69L310 67L319 66L327 50L329 35L322 23L315 18L317 9L322 10L327 3L332 0L348 2L357 1L374 -9L375 -14Z"
+       },
+       {
+        "nom": "Guidel",
+        "role": "zone",
+        "x": 81,
+        "y": 34,
+        "trace": "M-14 -14L12 -14L20 -11L21 -14L23 -14L33 2L40 -1L44 5L53 1L54 -8L59 -14L154 -14L157 -11L171 -11L178 -8L175 -6L173 1L163 13L169 22L169 28L156 40L153 47L154 55L150 66L153 73L145 82L140 81L137 93L143 93L138 99L133 102L147 124L140 126L132 116L126 115L122 117L120 124L116 126L107 141L107 150L116 159L125 160L128 165L121 180L123 196L119 198L117 204L111 212L110 218L117 218L121 222L120 236L134 240L142 270L146 269L143 279L136 286L117 287L111 292L89 314L89 319L79 320L78 318L74 320L75 322L64 326L65 322L56 326L52 332L52 342L37 341L17 347L9 358L5 359L-3 334L-14 315Z"
+       },
+       {
+        "nom": "Pont-Scorff",
+        "role": "autour",
+        "x": 229,
+        "y": -57,
+        "trace": "M322 -14L315 17L322 23L329 35L327 50L319 66L302 70L293 61L282 67L270 68L253 58L246 47L240 51L232 37L217 28L207 30L208 24L204 13L201 11L206 5L198 -1L197 -9L182 -7L171 -11L157 -11L154 -14Z"
+       },
+       {
+        "nom": "Kervignac",
+        "role": "autour",
+        "x": 691,
+        "y": 218,
+        "trace": "M614 343L613 345L599 338L588 339L575 335L574 340L571 340L564 332L564 336L558 337L529 329L532 324L554 318L559 303L560 288L566 276L564 257L573 240L577 238L582 221L589 232L595 231L608 234L614 229L614 219Z"
+       },
+       {
+        "nom": "Merlevenez",
+        "role": "autour",
+        "x": 731,
+        "y": 392,
+        "trace": "M614 387L607 389L603 380L604 369L610 358L583 352L565 354L567 344L570 339L574 340L575 335L588 339L599 338L613 345L614 343Z"
+       },
+       {
+        "nom": "Hennebont",
+        "role": "autour",
+        "x": 657,
+        "y": 81,
+        "trace": "M614 186L605 179L602 171L591 167L590 161L598 137L601 135L614 135L614 129L596 127L585 129L580 122L557 117L552 105L546 102L548 100L542 90L541 85L545 70L555 68L562 72L562 53L572 38L588 51L578 35L578 18L571 -1L592 6L604 4L614 -3Z"
+       },
+       {
+        "nom": "Plouhinec",
+        "role": "autour",
+        "x": 740,
+        "y": 555,
+        "trace": "M614 581L563 558L568 556L614 575L614 533L606 514L604 504L607 495L614 500Z"
+       },
+       {
+        "nom": "Cléguer",
+        "role": "autour",
+        "x": 403,
+        "y": -156,
+        "trace": "M375 -14L374 -9L357 1L348 2L332 0L322 10L317 9L322 -14Z"
+       },
+       {
+        "nom": "Inzinzac-Lochrist",
+        "role": "autour",
+        "x": 692,
+        "y": -145,
+        "trace": "M614 -14L614 -4L604 -1L598 -4L593 0L588 -5L588 -14Z"
+       }
+      ]
+     }
+    },
+    {
+     "id": "faq",
+     "etiquette": "Questions fréquentes",
+     "type": "faq",
+     "titre": "Les questions qu'on me pose au téléphone",
+     "elements": [
+      {
+       "question": "Mon tableau a des fusibles, faut-il refaire toute la maison ?",
+       "reponse": "Pas forcément. Un tableau peut se remplacer en gardant les lignes en bon état. Je contrôle la terre, les fils et l'isolement, puis je vous dis ce qui doit être repris."
+      },
+      {
+       "question": "Mon congélateur est plein et le courant est coupé, que faire ?",
+       "reponse": "Gardez la porte fermée : plein, l'appareil conserve le froid environ une journée, moins s'il est à moitié vide. Appelez-moi sans attendre et dites-le. Au retour du courant, ne recongelez pas ce qui a dégelé."
+      },
+      {
+       "question": "Faut-il un Consuel pour changer un tableau ?",
+       "reponse": "En général non pour un simple remplacement. L'attestation du Consuel concerne surtout le neuf et les rénovations totales avec coupure du compteur par le distributeur."
+      },
+      {
+       "question": "Je suis locataire, qui paie la réparation ?",
+       "reponse": "Le petit entretien, comme un interrupteur ou une prise, revient souvent au locataire. La vétusté et le tableau à remplacer regardent en principe le propriétaire. Prévenez-le."
+      },
+      {
+       "question": "Je dois être là pendant les travaux ?",
+       "reponse": "Au début et à la fin, c'est préférable : vous me montrez la panne, puis je vous explique ce qui a changé. Le courant reste coupé pendant le travail au tableau."
+      }
+     ]
+    },
+    {
+     "id": "contact",
+     "etiquette": "Contact et devis",
+     "type": "contact",
+     "titre": "Appelez-moi ou écrivez-moi",
+     "texte": "Plus de courant : appelez. Pour un tableau ou des prises à ajouter, écrivez avec votre commune et l'âge de la maison si vous le connaissez.",
+     "formulaire": true,
+     "exemple": "Ce qui se coupe, depuis quand, fusibles ou disjoncteurs, votre commune."
+    }
+   ]
+  }
+ ]
+}

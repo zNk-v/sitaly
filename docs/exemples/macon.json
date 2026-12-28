@@ -1,0 +1,546 @@
+{
+ "version": 1,
+ "entreprise": {
+  "nom": "Maçonnerie Bréhier",
+  "metier": "Maçon pierre",
+  "ville": "Fougères",
+  "telephone": "02 61 91 37 52"
+ },
+ "theme": {
+  "modele": "artisan",
+  "couleur": "#1e3a68",
+  "accent": "#c91d1a",
+  "ambiance": "clair",
+  "logo": {
+   "symbole": "brique",
+   "forme": "carre"
+  },
+  "charte": {
+   "version": 1,
+   "tenue": "platre",
+   "signature": "brique",
+   "geste": "devis"
+  }
+ },
+ "seo": {
+  "titre": "Maçon pierre à Fougères, joints et murs à la chaux",
+  "description": "Joints en sable, mur éboulé, fissure ? Maçonnerie Bréhier, maçon à Fougères : rejointoiement, remontage et enduit à la chaux. Demandez un devis."
+ },
+ "pages": [
+  {
+   "id": "accueil",
+   "titre": "Accueil",
+   "slug": "",
+   "sections": [
+    {
+     "id": "hero",
+     "motCle": "rénovation de murs en pierre",
+     "type": "hero",
+     "titre": "Maçon pierre à Fougères, rénovation de murs en pierre",
+     "sousTitre": "Joints qui partent en sable, mur qui prend du ventre, enduit qui sonne creux ? Je regarde la pierre, je sonde, puis je reprends à la chaux.",
+     "bouton": {
+      "texte": "Appeler maintenant",
+      "action": "appeler"
+     },
+     "boutonSecondaire": {
+      "texte": "Demander un devis",
+      "action": "devis"
+     },
+     "reassurance": [
+      {
+       "icone": "devis",
+       "texte": "Devis écrit",
+       "detail": "après la visite"
+      },
+      {
+       "icone": "pot",
+       "texte": "Mortier de chaux",
+       "detail": "pour la pierre"
+      },
+      {
+       "icone": "brique",
+       "texte": "Vos pierres",
+       "detail": "triées et reposées"
+      }
+     ],
+     "carte": {
+      "icone": "alerte",
+      "titre": "Un mur qui penche ?",
+      "texte": "Éloignez-vous, barrez l'accès, laissez les pierres en place et appelez."
+     },
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/22bc70a5-28c0-4c51-aa47-dfc97a573e7f/maison-macon-e488163e-6ed7-46e9-af80-b6ec0b6baa06.webp",
+      "alt": "Maçon qui règle un mur de pierre au niveau",
+      "source": "ia",
+      "foyer": [
+       38,
+       50
+      ]
+     }
+    },
+    {
+     "id": "bandeau",
+     "type": "bandeau",
+     "texte": "Un mur éboulé ou qui menace la rue ?",
+     "detail": "Au téléphone, dites s'il borde un passage. Si quelqu'un est blessé, appelez le 112.",
+     "bouton": {
+      "texte": "Appeler",
+      "action": "appeler"
+     }
+    },
+    {
+     "id": "services",
+     "etiquette": "Sur vos murs",
+     "type": "services",
+     "titre": "Joints, pierres, enduits et ouvertures",
+     "intro": "Des joints usés se refont sans démonter le mur. Devant un ventre ou une fissure, je cherche d'abord la cause.",
+     "elements": [
+      {
+       "icone": "brique",
+       "etiquette": "Joints",
+       "titre": "Rejointoiement à la chaux",
+       "description": "Je dégarnis les vieux joints, je brosse, puis je garnis au mortier de chaux. La finition à la brosse ou à l'éponge laisse voir la pierre.",
+       "points": [
+        "Joints qui partent en sable",
+        "Pierres qui se déchaussent",
+        "Anciens joints au ciment",
+        "Façade en granit ou en moellons",
+        "Muret de jardin ou de rue"
+       ]
+      },
+      {
+       "icone": "outil",
+       "etiquette": "Remontage",
+       "titre": "Remontage de mur en pierre",
+       "description": "Je démonte la partie ventrue ou éboulée et je trie les pierres. Je remonte avec des boutisses, posées en travers du mur, et un drainage.",
+       "points": [
+        "Mur éboulé après la pluie",
+        "Ventre dans la maçonnerie",
+        "Couronnement à reprendre"
+       ]
+      },
+      {
+       "icone": "rouleau",
+       "etiquette": "Enduit",
+       "titre": "Enduit à la chaux",
+       "description": "Je pique le ciment, puis je pose le gobetis, couche d'accroche, le corps d'enduit et la finition. La chaux laisse le mur sécher.",
+       "points": [
+        "Enduit ciment qui sonne creux",
+        "Mur humide à l'intérieur",
+        "Façade à enduire de nouveau"
+       ]
+      },
+      {
+       "icone": "porte",
+       "etiquette": "Ouverture",
+       "titre": "Ouverture dans un mur en pierre",
+       "description": "J'étaie avant de toucher au mur. Viennent le linteau, les jambages qui le portent, puis le tableau et l'appui.",
+       "points": [
+        "Nouvelle fenêtre",
+        "Porte à créer ou à élargir",
+        "Linteau abîmé"
+       ]
+      },
+      {
+       "icone": "regle",
+       "etiquette": "Fissures",
+       "titre": "Reprise de fissures",
+       "description": "Je cherche d'où vient la fissure. Je remaille les pierres, puis un coulis de chaux remplit les vides dans l'épaisseur du mur.",
+       "points": [
+        "Fissure en escalier",
+        "Angle qui s'écarte",
+        "Vides derrière les joints"
+       ]
+      }
+     ],
+     "vedette": 0
+    },
+    {
+     "id": "galerie",
+     "etiquette": "En images",
+     "type": "galerie",
+     "titre": "Murs en pierre et joints à la chaux",
+     "elements": [],
+     "aPrendre": [
+      "Un mur avant et après rejointoiement, pris du même endroit",
+      "Vos mains qui garnissent un joint à la chaux",
+      "Les pierres triées au sol avant le remontage d'un mur",
+      "Un linteau posé sur une ouverture, une fois les étais retirés"
+     ]
+    },
+    {
+     "id": "outil",
+     "etiquette": "Votre mur",
+     "type": "outil",
+     "genre": "diagnostic",
+     "titre": "Que voyez-vous sur votre mur ?",
+     "intro": "Choisissez ce que vous voyez : le premier geste, ce que je ferai sur place et si cela peut attendre.",
+     "groupes": [
+      {
+       "question": "Sur votre mur, il y a :",
+       "choix": [
+        {
+         "texte": "Des joints en sable",
+         "titre": "Laissez les joints en place et notez où ça tombe.",
+         "reponse": "Grattez un seul joint avec une clé pour voir s'il s'effrite en profondeur. Ne rebouchez pas au ciment : il retient l'eau dans le mur et peut abîmer les pierres.",
+         "icone": "brique",
+         "suite": "Je sonde le mur, je dégarnis les joints usés et je les regarnis au mortier de chaux, en laissant les pierres visibles.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "Peut attendre, à voir avant de peindre"
+         }
+        },
+        {
+         "texte": "Un mur humide en bas",
+         "titre": "Aérez la pièce et regardez d'où vient l'eau dehors.",
+         "reponse": "Vérifiez la gouttière, la descente et la terre appuyée contre le mur. Attendez avant de doubler ou de peindre : un revêtement fermé enferme l'humidité.",
+         "icone": "goutte",
+         "suite": "Je cherche la cause, sol, joints ou enduit ciment, pour que le mur puisse sécher avant les finitions.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "À voir avant d'isoler"
+         }
+        },
+        {
+         "texte": "Un enduit qui sonne creux",
+         "titre": "Tapez avec le manche d'un outil et repérez le creux.",
+         "reponse": "Entourez la zone à la craie. Ne passez pas sous une plaque qui se décolle, et ne l'arrachez pas depuis une échelle : elle peut tomber d'un bloc.",
+         "icone": "marteau",
+         "suite": "Je pique le ciment, je regarde les pierres, puis je refais un enduit à la chaux en trois couches, à la finition choisie avec vous.",
+         "delai": {
+          "niveau": "attendre",
+          "texte": "Vite si la plaque domine un passage"
+         }
+        },
+        {
+         "texte": "Une fissure",
+         "titre": "Tracez un trait à chaque bout et notez la date.",
+         "reponse": "Photographiez-la avec une règle à côté. Si elle s'ouvre vite, si des portes coincent ou si des pierres bougent, sortez de la zone et appelez le 18 ou le 112.",
+         "icone": "alerte",
+         "suite": "Je cherche pourquoi le mur travaille, puis je remaille les pierres et je coule un coulis de chaux dans les vides.",
+         "delai": {
+          "niveau": "vite",
+          "texte": "Appelez vite si elle s'élargit"
+         }
+        },
+        {
+         "texte": "Un ventre dans le mur",
+         "titre": "Éloignez-vous et barrez l'accès des deux côtés.",
+         "reponse": "Ne poussez pas le mur et ne retirez aucune pierre. S'il menace la rue ou une maison, appelez le 18 ou le 112 et prévenez la mairie.",
+         "icone": "alerte",
+         "suite": "Je démonte la partie ventrue, je trie les pierres et je remonte le mur avec des boutisses, pierres qui traversent, et un drainage.",
+         "delai": {
+          "niveau": "vite",
+          "texte": "Appelez vite, il peut tomber"
+         }
+        },
+        {
+         "texte": "Des pierres éboulées",
+         "titre": "Barrez l'accès et ne grimpez pas sur le tas.",
+         "reponse": "Laissez sur le mur les pierres encore en place et gardez celles qui sont tombées : elles pourront resservir. Si quelqu'un est blessé ou coincé, appelez le 18 ou le 112.",
+         "icone": "brique",
+         "suite": "Je sécurise, je trie vos pierres et je remonte le mur avec elles, jusqu'au couronnement qui le protège de la pluie.",
+         "delai": {
+          "niveau": "vite",
+          "texte": "Urgent : sécuriser le pied du mur"
+         }
+        }
+       ]
+      }
+     ],
+     "libelles": [
+      "En attendant",
+      "Sur place"
+     ],
+     "bouton": {
+      "texte": "Décrire mon mur",
+      "action": "devis"
+     }
+    },
+    {
+     "id": "etapes",
+     "etiquette": "Comment ça se passe",
+     "type": "etapes",
+     "titre": "De votre appel au mur terminé",
+     "elements": [
+      {
+       "titre": "Vous me décrivez le mur",
+       "description": "Sa hauteur, ce qui a bougé, depuis quand. S'il penche au bord d'un passage, barrez l'accès avant tout."
+      },
+      {
+       "titre": "Je viens sonder sur place",
+       "description": "Je gratte les joints, je tape l'enduit, je regarde d'où vient l'eau. Je vous montre ce qui presse et ce qui attend."
+      },
+      {
+       "titre": "Vous recevez un devis écrit",
+       "description": "Il détaille chaque partie du mur. Vous pouvez commencer par l'urgent et garder le reste pour plus tard."
+      },
+      {
+       "titre": "Je fais le chantier à la chaux",
+       "description": "Les pierres saines resservent. À la fin, nous regardons ensemble les joints, leur teinte et le pied du mur."
+      }
+     ],
+     "image": {
+      "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/apercus/22bc70a5-28c0-4c51-aa47-dfc97a573e7f/maison-artisan-b3f98923-1e95-4257-ad7c-3a59a9a112a5.webp",
+      "alt": "Un artisan accueilli par une cliente devant sa porte",
+      "source": "ia",
+      "foyer": [
+       51,
+       45
+      ]
+     }
+    },
+    {
+     "id": "preuves",
+     "etiquette": "En règle",
+     "type": "preuves",
+     "titre": "Les documents à me demander",
+     "elements": [
+      {
+       "nom": "Assurance décennale",
+       "aide": "Indiquez votre assureur, le numéro de contrat et les travaux couverts."
+      },
+      {
+       "nom": "Immatriculation",
+       "aide": "Indiquez votre numéro SIRET et votre inscription au Répertoire des métiers."
+      },
+      {
+       "nom": "Chantiers en pierre",
+       "aide": "Ajoutez des photos avant et après de vos murs, avec la commune et les travaux faits."
+      }
+     ]
+    },
+    {
+     "id": "zone",
+     "etiquette": "Secteur",
+     "type": "zone",
+     "titre": "Fougères et les communes voisines",
+     "texte": "Je me déplace à Fougères et autour. Votre commune manque à la liste ? Appelez-moi avec son nom.",
+     "communes": [
+      "Fougères",
+      "Beaucé",
+      "Billé",
+      "Javené",
+      "La Chapelle-Fleurigné",
+      "La Selle-en-Luitré",
+      "Laignelet",
+      "Landéan",
+      "Lécousse",
+      "Parigné",
+      "Romagné",
+      "Saint-Germain-en-Coglès"
+     ],
+     "exemple": true,
+     "carte": {
+      "vue": [
+       600,
+       600
+      ],
+      "lieux": [
+       {
+        "nom": "Fougères",
+        "role": "base",
+        "x": 252,
+        "y": 325,
+        "trace": "M313 377L309 376L308 372L304 373L299 377L299 382L297 383L296 381L294 382L293 379L291 382L289 380L287 381L285 374L281 373L280 375L278 374L272 379L270 384L260 385L260 381L255 379L249 371L245 369L242 370L240 375L234 380L219 382L218 386L223 393L221 396L221 403L222 404L221 406L218 408L215 414L209 412L207 415L208 417L201 421L195 418L191 420L187 416L189 415L187 412L194 407L201 397L201 390L195 389L197 388L195 383L198 382L198 373L201 372L200 371L204 367L204 361L206 362L207 360L208 349L215 341L196 326L199 322L197 321L199 303L198 292L204 291L201 286L208 274L211 263L214 263L215 256L237 253L245 254L249 258L250 256L245 249L245 244L266 239L274 240L279 232L287 238L289 228L293 229L293 244L294 242L299 246L306 248L308 256L304 264L304 271L301 273L306 309L308 308L316 334L309 335L309 359L314 371L311 374Z",
+        "muet": true
+       },
+       {
+        "nom": "Lécousse",
+        "role": "zone",
+        "x": 191,
+        "y": 241,
+        "trace": "M177 405L175 392L160 389L158 385L159 383L145 376L140 374L135 375L123 363L126 341L125 333L132 328L131 324L126 316L128 312L126 307L132 297L136 268L136 253L134 251L138 241L136 234L170 214L180 213L190 205L198 209L205 217L199 181L203 182L205 180L213 189L215 183L221 184L221 180L228 181L231 178L238 182L240 186L242 192L240 202L244 207L252 208L247 226L237 231L245 237L245 249L250 257L237 253L219 254L215 256L214 263L211 263L208 274L201 287L204 291L198 292L199 303L197 321L199 322L196 326L215 341L208 349L207 360L206 362L204 361L204 367L200 371L201 372L198 373L198 382L195 383L197 388L195 389L201 390L201 397L199 401L194 408L187 412L186 408Z"
+       },
+       {
+        "nom": "Javené",
+        "role": "zone",
+        "x": 214,
+        "y": 470,
+        "trace": "M299 382L302 383L303 390L311 394L313 399L311 407L313 415L311 422L313 444L312 454L315 465L313 474L310 474L305 492L315 499L300 521L295 518L290 526L286 524L276 537L267 539L255 550L245 548L242 551L230 549L227 546L218 545L215 539L212 538L206 541L202 538L195 538L188 545L178 548L168 545L158 536L156 530L158 526L155 519L147 517L136 522L126 515L123 503L111 492L115 479L107 469L102 469L98 465L100 461L98 455L104 453L105 445L116 435L123 443L127 443L127 446L131 449L138 446L138 443L141 442L140 439L135 433L136 421L142 421L146 426L150 427L151 431L155 432L158 436L160 433L162 434L164 431L168 431L167 427L169 428L168 426L170 423L166 416L176 405L186 408L189 415L187 416L190 419L195 418L201 421L206 419L209 417L207 413L210 411L215 414L218 408L221 406L222 404L221 403L221 396L223 393L218 386L219 382L234 380L240 375L241 371L245 369L255 379L260 381L260 385L270 384L272 379L278 374L280 375L281 373L285 374L287 381L289 380L291 382L293 379L294 382Z"
+       },
+       {
+        "nom": "Beaucé",
+        "role": "zone",
+        "x": 361,
+        "y": 319,
+        "trace": "M313 377L311 374L314 371L309 359L309 335L316 334L308 308L306 309L302 280L310 276L322 273L327 270L335 285L334 289L345 290L346 300L355 295L365 299L373 291L377 284L377 277L382 263L395 263L399 265L397 278L400 278L403 286L400 289L406 292L403 302L406 307L410 303L413 318L405 337L401 342L398 354L389 374L409 381L411 385L420 388L424 393L416 410L406 412L401 416L396 416L392 420L386 420L379 429L374 430L364 421L362 408L358 401L343 397L343 389L341 383L325 382L323 379L320 382Z"
+       },
+       {
+        "nom": "Laignelet",
+        "role": "zone",
+        "x": 359,
+        "y": 218,
+        "trace": "M246 244L245 237L237 231L247 226L252 210L248 204L248 202L254 198L256 190L256 186L262 186L265 184L261 179L265 175L264 171L270 166L276 157L280 160L289 160L301 149L311 152L320 167L337 180L344 192L355 196L361 188L371 186L380 179L393 178L402 154L406 151L412 151L421 144L427 143L433 135L438 135L449 141L456 141L466 154L469 148L466 146L467 141L472 136L475 135L484 140L491 137L494 143L507 150L509 155L509 165L506 174L497 178L497 182L491 188L494 194L465 204L455 212L443 218L436 226L424 230L421 235L395 244L388 243L389 250L382 258L382 264L377 277L378 282L373 291L365 299L355 295L346 300L345 290L334 289L335 285L327 270L322 273L310 276L302 280L301 273L304 271L304 264L308 256L306 248L299 246L294 242L293 244L293 229L289 228L287 238L279 232L274 240L266 239Z"
+       },
+       {
+        "nom": "La Selle-\nen-Luitré",
+        "role": "zone",
+        "x": 394,
+        "y": 451,
+        "trace": "M476 476L475 479L472 479L469 483L461 480L453 496L455 498L449 506L444 503L435 509L431 506L419 504L414 506L410 503L399 503L397 504L389 502L388 495L380 489L372 471L367 473L372 484L370 489L361 490L355 482L350 482L341 492L333 496L328 493L320 497L318 502L305 492L310 474L313 474L315 465L312 454L313 444L311 422L313 415L311 407L313 399L311 394L303 390L302 383L299 382L299 377L304 373L308 372L309 376L317 378L320 382L323 379L325 382L341 383L343 389L343 397L358 401L362 408L364 421L374 430L379 429L386 420L392 420L396 416L401 416L406 412L415 409L416 421L414 423L442 443L439 448L454 460L450 462L450 465L447 467L448 473L469 472Z"
+       },
+       {
+        "nom": "Romagné",
+        "role": "zone",
+        "x": 82,
+        "y": 396,
+        "trace": "M136 234L138 241L134 251L136 253L136 268L132 297L126 307L128 312L126 316L131 324L132 328L125 333L126 341L123 363L135 375L140 374L145 376L159 383L158 385L160 389L175 392L175 401L177 403L166 416L170 423L168 426L169 428L167 427L168 431L164 431L163 434L160 433L157 436L155 432L151 431L150 427L146 426L142 421L136 421L135 433L140 439L141 442L138 443L137 447L131 449L127 446L127 443L123 443L116 435L105 445L104 453L98 455L100 461L98 465L93 464L86 467L81 473L82 475L76 477L72 475L67 478L61 475L63 470L58 472L57 468L47 473L45 477L47 481L48 489L44 491L49 496L47 498L48 499L45 500L44 505L41 507L30 502L28 504L27 499L21 505L22 512L18 512L14 515L13 511L5 514L1 509L8 504L11 489L8 485L3 484L-3 476L-5 465L-8 461L-4 449L-9 445L-8 434L-12 431L-9 421L-14 417L-14 335L-1 324L1 317L-8 311L-4 306L-6 305L-5 300L-11 295L-12 281L-7 280L-7 273L-10 273L-10 271L21 265L20 260L28 250L30 234L35 231L43 222L52 219L64 208L73 203L79 193L86 190L93 193L96 197L114 201L120 208L120 226Z"
+       },
+       {
+        "nom": "Billé",
+        "role": "zone",
+        "x": 93,
+        "y": 563,
+        "trace": "M34 614L37 612L35 598L13 597L-2 586L-7 580L-8 576L-1 574L9 558L15 555L16 547L12 543L0 541L2 533L0 523L-11 517L-14 507L-6 509L-3 512L0 510L5 514L13 511L14 515L18 512L22 512L21 505L27 499L28 504L30 502L32 505L43 506L45 504L45 500L48 499L47 498L49 496L44 491L48 489L47 481L45 477L47 473L57 468L58 472L63 470L61 475L67 478L72 475L76 477L82 475L81 473L86 467L93 464L107 469L115 479L111 492L123 503L126 515L136 522L147 517L155 519L158 526L156 530L158 536L167 545L178 548L188 545L197 562L204 571L203 579L199 583L196 593L189 603L189 614Z",
+        "muet": true
+       },
+       {
+        "nom": "Saint-Germain-\nen-Coglès",
+        "role": "zone",
+        "x": 113,
+        "y": 145,
+        "trace": "M136 234L120 226L120 208L114 201L96 197L93 193L86 190L79 193L73 203L64 208L52 219L43 222L35 231L30 234L28 250L21 259L20 266L16 265L11 268L-1 270L-14 268L-14 -10L-12 -14L27 -14L27 -13L41 -14L38 -7L39 4L42 6L38 12L41 14L42 12L47 15L52 22L53 28L74 25L74 44L76 46L75 52L77 56L90 69L101 78L99 95L108 95L109 91L113 91L112 87L119 84L125 92L133 97L137 103L142 106L153 108L151 110L157 112L185 114L185 118L192 119L192 114L206 116L209 110L220 116L226 122L228 138L221 151L228 160L231 178L228 181L221 180L221 184L215 183L213 189L205 180L203 182L199 181L205 217L198 209L190 205L180 213L170 214Z"
+       },
+       {
+        "nom": "Parigné",
+        "role": "zone",
+        "x": 252,
+        "y": 31,
+        "trace": "M231 178L228 160L221 151L228 138L226 122L220 116L208 110L195 87L190 71L192 66L187 63L185 56L180 51L182 48L180 45L182 42L168 39L160 14L153 14L153 8L148 8L149 -1L152 -2L148 -5L148 -12L150 -14L308 -14L314 -1L319 3L324 11L330 28L329 37L322 47L313 54L304 68L304 71L295 80L291 80L289 86L285 85L277 90L270 115L263 122L268 131L268 139L257 151L257 155L250 160L251 167L241 171L243 181L249 183L247 189L241 191L239 183Z"
+       },
+       {
+        "nom": "La Chapelle-\nFleurigné",
+        "role": "zone",
+        "x": 500,
+        "y": 256,
+        "trace": "M416 410L424 393L420 388L411 385L409 381L389 374L398 354L401 342L405 337L413 318L410 303L406 307L403 302L406 292L400 289L403 286L400 278L397 278L399 265L395 263L382 263L382 258L389 250L388 243L395 244L421 235L424 230L436 226L443 218L455 212L465 204L492 194L516 199L533 197L543 199L549 202L556 209L561 206L595 211L598 211L602 207L614 211L614 493L578 500L546 499L529 489L512 485L498 486L490 480L469 472L448 473L447 467L450 465L450 462L454 460L439 448L442 443L414 423Z"
+       },
+       {
+        "nom": "Landéan",
+        "role": "zone",
+        "x": 394,
+        "y": 98,
+        "trace": "M251 207L244 207L240 202L242 190L247 189L249 183L243 181L241 171L251 167L250 160L257 155L257 151L268 139L268 131L263 122L270 115L277 90L285 85L289 86L291 80L295 80L304 71L304 68L313 54L322 47L329 37L330 28L324 11L319 3L314 -1L308 -14L409 -14L411 3L418 5L413 22L423 29L426 36L430 39L430 44L460 58L466 56L474 58L487 55L494 49L506 31L536 24L545 18L559 21L559 31L563 38L563 44L575 46L570 52L564 52L563 50L554 51L551 56L541 62L538 68L531 72L525 80L518 85L516 89L505 99L494 123L491 137L484 140L475 135L472 136L467 141L466 146L469 148L466 154L456 141L449 141L438 135L433 135L427 143L421 144L412 151L406 151L402 154L393 178L380 179L371 186L361 188L355 196L344 192L337 180L320 167L312 153L301 149L289 160L280 160L276 157L270 166L265 169L265 175L261 179L265 184L262 186L256 186L256 190L254 198L248 204Z"
+       },
+       {
+        "nom": "Parcé",
+        "role": "autour",
+        "x": 254,
+        "y": 651,
+        "trace": "M242 551L250 559L256 572L279 585L289 614L189 614L189 603L204 574L188 545L195 538L206 541L214 538L218 545L225 545L230 549Z"
+       },
+       {
+        "nom": "Le Châtellier",
+        "role": "autour",
+        "x": 117,
+        "y": 18,
+        "trace": "M150 -14L148 -5L152 -2L149 -1L148 8L153 8L153 14L160 14L168 39L182 42L180 51L192 66L190 71L193 82L209 110L206 116L192 114L192 119L185 118L185 114L157 112L151 110L153 108L142 106L137 103L119 84L112 87L113 91L109 91L108 95L99 95L101 78L77 56L74 25L53 28L47 15L38 12L42 6L39 4L38 -7L41 -14L27 -13Z"
+       },
+       {
+        "nom": "Luitré-Dompierre",
+        "role": "autour",
+        "x": 433,
+        "y": 611,
+        "trace": "M614 497L567 544L561 561L561 568L554 573L550 582L548 580L543 582L542 599L536 614L289 614L279 585L256 572L250 559L242 551L244 548L255 550L267 539L276 537L286 524L290 526L295 518L300 521L315 499L318 502L320 497L328 493L333 496L342 491L350 482L355 482L361 490L370 489L372 484L367 473L372 471L380 489L388 495L389 502L414 506L419 504L435 509L444 503L449 506L455 498L453 496L461 480L469 483L476 476L490 480L498 486L512 485L529 489L546 499L578 500L612 493Z"
+       },
+       {
+        "nom": "La Chapelle-Saint-Aubert",
+        "role": "autour",
+        "x": -73,
+        "y": 500,
+        "trace": "M-14 423L-10 426L-12 429L-8 434L-9 445L-4 449L-8 461L-5 465L-3 476L11 489L8 505L-3 512L-14 507Z"
+       },
+       {
+        "nom": "Saint-Sauveur-des-Landes",
+        "role": "autour",
+        "x": -84,
+        "y": 339,
+        "trace": "M-14 268L-5 270L-10 271L-7 273L-7 280L-12 281L-11 295L-5 300L-4 306L-8 311L1 317L-1 324L-14 335L-14 417L-9 421L-10 426L-14 423Z"
+       },
+       {
+        "nom": "Le Loroux",
+        "role": "autour",
+        "x": 569,
+        "y": 130,
+        "trace": "M614 211L602 207L595 211L561 206L556 209L543 199L516 199L494 194L491 188L497 182L497 178L505 175L509 165L507 150L491 140L493 126L500 109L508 94L516 89L516 86L525 80L541 62L551 56L554 51L571 52L572 65L577 66L582 73L588 86L600 92L599 95L606 104L607 115L614 121Z"
+       },
+       {
+        "nom": "La Bazouge-du-Désert",
+        "role": "autour",
+        "x": 497,
+        "y": -57,
+        "trace": "M575 46L563 44L559 21L545 18L536 24L506 31L487 55L474 58L454 57L430 44L430 39L423 29L413 22L418 5L411 3L409 -14L567 -14L564 -3L571 2L577 17L576 27L579 35Z"
+       },
+       {
+        "nom": "Rives-du-Couesnon",
+        "role": "autour",
+        "x": -157,
+        "y": 589,
+        "trace": "M-14 614L-14 510L-9 519L0 523L2 533L0 541L12 543L16 547L15 555L9 558L-1 574L-8 576L-7 580L13 597L35 598L37 612L34 614Z"
+       },
+       {
+        "nom": "Saint-Ellier-du-Maine",
+        "role": "autour",
+        "x": 681,
+        "y": 107,
+        "trace": "M614 122L607 115L606 104L599 95L600 92L587 86L582 73L571 64L572 49L576 46L577 38L579 35L577 31L582 30L582 26L594 25L594 28L614 25Z"
+       },
+       {
+        "nom": "Pontmain",
+        "role": "autour",
+        "x": 620,
+        "y": -31,
+        "trace": "M614 -14L614 25L594 28L594 25L582 26L582 30L577 30L577 17L571 2L564 -3L567 -14Z"
+       },
+       {
+        "nom": "Saint-Pierre-des-Landes",
+        "role": "autour",
+        "x": 713,
+        "y": 582,
+        "trace": "M536 614L542 599L543 582L548 580L550 582L554 573L561 568L561 561L567 544L614 497L614 614Z"
+       }
+      ]
+     }
+    },
+    {
+     "id": "faq",
+     "etiquette": "Questions fréquentes",
+     "type": "faq",
+     "titre": "Les questions qu'on me pose au téléphone",
+     "elements": [
+      {
+       "question": "Pourquoi de la chaux et pas du ciment ?",
+       "reponse": "La chaux laisse sortir l'humidité du mur. Le ciment l'enferme : l'eau reste dans la maçonnerie et peut abîmer les pierres et les joints."
+      },
+      {
+       "question": "Faut-il refaire les joints avant d'isoler ?",
+       "reponse": "Oui, regardez d'abord le mur. Une isolation peut cacher une infiltration et garder l'humidité. Le choix de l'isolant compte aussi : il doit convenir à un mur ancien."
+      },
+      {
+       "question": "Peut-on travailler la chaux en hiver ?",
+       "reponse": "La chaux fraîche craint le gel. En dessous de 5 °C, on attend ou on reporte. Par forte chaleur, il faut aussi la protéger pour qu'elle ne sèche pas trop vite."
+      },
+      {
+       "question": "Faut-il une déclaration en mairie ?",
+       "reponse": "Cela dépend. Changer l'aspect d'une façade ou créer une ouverture demande en général une déclaration préalable. Près d'un monument protégé, renseignez-vous en mairie avant tous travaux."
+      },
+      {
+       "question": "Vous reprenez mes pierres ou il en faut d'autres ?",
+       "reponse": "Je trie les vôtres et je remonte avec celles qui sont saines. S'il en manque ou si certaines se délitent, nous choisissons des pierres proches en teinte et en taille."
+      }
+     ]
+    },
+    {
+     "id": "contact",
+     "etiquette": "Contact et devis",
+     "type": "contact",
+     "titre": "Parlez-moi de votre mur",
+     "texte": "Appelez pour un mur qui menace. Sinon, écrivez : la commune, le type de mur et ce que vous voyez suffisent.",
+     "formulaire": true,
+     "exemple": "Muret sur rue, une partie tombée après la pluie, environ 3 m de long."
+    }
+   ]
+  }
+ ]
+}

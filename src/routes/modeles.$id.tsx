@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
 import { Apparition } from "@/components/Apparition";
 import { SiteChrome } from "@/components/SiteChrome";
 import { ArticlesALire } from "@/components/ArticlesALire";
@@ -16,6 +16,7 @@ import { MiniSite, photo } from "@/components/produit/Vitrine";
 import { CartePilier } from "@/components/pilier/Pilier";
 import { PILIER_SITE } from "@/data/piliers";
 import { captureApp, deMetier, getModele, MODELES } from "@/data/modeles";
+import { captureExemple, getExemple, lienExemple } from "@/data/exemples";
 import { getProduit } from "@/data/produits";
 import { METIERS_MODELES, phraseSansVille } from "@/lib/modeles-metiers";
 import { BASE_URL, euros } from "@/lib/config";
@@ -189,7 +190,12 @@ export const Route = createFileRoute("/modeles/$id")({
         { property: "og:description", content: description },
         { property: "og:url", content: url },
         // Photos métier en 1536 × 864.
-        ...imagePartage(`${BASE_URL}${photo(metier.id)}`, 1536, 864, `Modèle de site ${nomAffiche}`),
+        ...imagePartage(
+          `${BASE_URL}${photo(metier.id)}`,
+          1536,
+          864,
+          `Modèle de site ${nomAffiche}`,
+        ),
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -255,6 +261,7 @@ function PageModele() {
   // Sans phrase d'exemple (artisan, auto-entrepreneur), le visiteur écrit la sienne dans l'application.
   const lien = metier.phrase ? lienCreation(phraseSansVille(metier.phrase)) : lienCreation();
   const renfort = modele.renfort;
+  const exemple = getExemple(modele.id);
   const bouton = renfort?.bouton ?? (metier.phrase ? "Utiliser ce modèle" : "Créer mon site");
 
   return (
@@ -313,25 +320,44 @@ function PageModele() {
                 )}
               </div>
 
-              <div className="relative">
-                {/* Image du premier écran : chargée en priorité, en 768 px sur
-                    téléphone (audit du 14 novembre 2026 : 1 536 px affichés à
-                    380 px faisaient monter le LCP mobile à 3,1 s). */}
-                <img
-                  src={photo(metier.id)}
-                  srcSet={`${photo(metier.id, 768)} 768w, ${photo(metier.id, 1024)} 1024w, ${photo(metier.id)} 1536w`}
-                  sizes="(min-width: 1024px) 560px, calc(100vw - 32px)"
-                  alt={`Photo d'illustration pour un site ${deMetier(modele.nom)}`}
-                  width={1536}
-                  height={864}
-                  fetchPriority="high"
-                  className="aspect-[4/3] w-full rounded-[28px] object-cover"
-                />
-                <MiniSite
-                  m={metier}
-                  className="absolute -bottom-6 left-4 w-[62%] sm:left-auto sm:right-6 sm:w-[52%]"
-                />
-              </div>
+              {exemple ? (
+                <a href={lienExemple(exemple.id)} className="group block">
+                  <img
+                    src={captureExemple(exemple.id)}
+                    srcSet={`${captureExemple(exemple.id, 384)} 384w, ${captureExemple(exemple.id, 768)} 768w, ${captureExemple(exemple.id)} 1280w`}
+                    sizes="(min-width: 1024px) 590px, calc(100vw - 32px)"
+                    alt={`Site d'exemple ${deMetier(modele.nom)} : ${exemple.entreprise}, à ${exemple.ville}`}
+                    width={1280}
+                    height={960}
+                    fetchPriority="high"
+                    className="aspect-[4/3] w-full rounded-[28px] object-cover object-top ring-1 ring-black/10"
+                  />
+                  <span className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold underline underline-offset-4">
+                    Ouvrir ce site d'exemple
+                    <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              ) : (
+                <div className="relative">
+                  {/* Image du premier écran : chargée en priorité, en 768 px sur
+                      téléphone (audit du 14 novembre 2026 : 1 536 px affichés à
+                      380 px faisaient monter le LCP mobile à 3,1 s). */}
+                  <img
+                    src={photo(metier.id)}
+                    srcSet={`${photo(metier.id, 768)} 768w, ${photo(metier.id, 1024)} 1024w, ${photo(metier.id)} 1536w`}
+                    sizes="(min-width: 1024px) 560px, calc(100vw - 32px)"
+                    alt={`Photo d'illustration pour un site ${deMetier(modele.nom)}`}
+                    width={1536}
+                    height={864}
+                    fetchPriority="high"
+                    className="aspect-[4/3] w-full rounded-[28px] object-cover"
+                  />
+                  <MiniSite
+                    m={metier}
+                    className="absolute -bottom-6 left-4 w-[62%] sm:left-auto sm:right-6 sm:w-[52%]"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </section>
