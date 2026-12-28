@@ -35,7 +35,7 @@ export function FormulaireSite() {
           onChange={(e) => setActivite(e.target.value)}
           maxLength={600}
           autoComplete="off"
-          placeholder="Ex. : plombier à Angers"
+          placeholder="Paysagiste à Vannes"
           className="min-h-12 min-w-0 flex-1 bg-transparent px-4 text-[17px] text-ink outline-none placeholder:text-black/50"
         />
         <button

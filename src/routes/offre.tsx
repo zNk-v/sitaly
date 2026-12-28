@@ -33,9 +33,9 @@ export const Route = createFileRoute("/offre")({
       {
         rel: "preload",
         as: "image",
-        href: image("site-plombier", 640),
-        imageSrcSet: `${image("site-plombier", 640)} 640w, ${image("site-plombier", 1280)} 1280w`,
-        imageSizes: "(min-width: 1280px) 660px, 50vw",
+        href: image("site-paysagiste", 640),
+        imageSrcSet: `${image("site-paysagiste", 640)} 640w, ${image("site-paysagiste", 1280)} 1280w`,
+        imageSizes: "(min-width: 1280px) 620px, 50vw",
         media: "(min-width: 1024px)",
       },
     ],

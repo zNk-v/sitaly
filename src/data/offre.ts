@@ -1,5 +1,5 @@
-import { APP_URL } from "@/lib/config";
-import { CREATEUR_IA as IA, ESSAI } from "@/data/offres";
+import { APP_URL, euros } from "@/lib/config";
+import { CREATEUR_IA as IA, ESSAI, MENTION_TVA } from "@/data/offres";
 
 /**
  * La page /offre/ (28 décembre 2026) : celle des annonces ChatGPT, pour un
@@ -29,58 +29,45 @@ export const insecable = (t: string) =>
 const IMG = "/vitrine/offre";
 export const image = (nom: string, largeur: number) => `${IMG}/${nom}-${largeur}.webp`;
 
-/** Six sites rendus par le moteur de l'app, avec six allures. Entreprises inventées. */
-export const EXEMPLES = [
-  { id: "plombier", nom: "Plombier" },
-  { id: "paysagiste", nom: "Paysagiste" },
-  { id: "coiffeuse", nom: "Coiffeuse" },
-  { id: "fleuriste", nom: "Fleuriste" },
-  { id: "coach", nom: "Coach" },
-  { id: "photographe", nom: "Photographe" },
-] as const;
-
-/** Quatre bénéfices, compris dans Essentiel comme dans Pro. */
+/** Trois bénéfices, compris dans Essentiel comme dans Pro. L'app lit et publie les
+ * avis Google, elle ne modifie pas la fiche : ne pas écrire « gestion de la fiche ». */
 export const BENEFICES = [
   {
-    titre: "Des réponses déjà rédigées",
-    texte: "L'IA prépare la réponse à chaque demande reçue du site. Vous relisez, vous envoyez.",
+    titre: "Site professionnel",
+    texte: "Votre nom de domaine est offert. Vous modifiez tout, quand vous voulez.",
   },
   {
-    titre: "Devis et factures illimités",
-    texte: "Acceptés en ligne, payés par carte. Les impayés sont relancés automatiquement.",
+    titre: "Devis et factures",
+    texte: "En nombre illimité. Vos clients acceptent en ligne et paient par carte.",
   },
   {
-    titre: "Rendez-vous en ligne",
-    texte: "Vos clients réservent depuis votre site.",
-  },
-  {
-    titre: "Nom de domaine offert",
-    texte: "En .fr ou en .com, réservé après votre premier paiement.",
+    titre: "Avis Google",
+    texte: "L'IA prépare la réponse à chaque avis. Vous la publiez d'un clic.",
   },
 ] as const;
 
 const nb = (n: number) => n.toLocaleString("fr-FR");
 
-/** Cinq questions : celles que la page ne règle pas déjà plus haut. */
+/** Ce que le prix ne dit pas en une ligne, replié sous lui. */
+export const FACTURATION = [
+  `Voir votre site ne demande ni compte ni carte. La carte s'enregistre quand vous le mettez en ligne : c'est là que commencent les ${ESSAI.jours} jours gratuits.`,
+  `À la fin de l'essai, votre carte est débitée automatiquement chaque mois, sauf si vous avez résilié avant. L'essai vaut pour le premier abonnement d'un compte.`,
+  `${IA.essentiel.nom}, ${euros(IA.essentiel.mensuel)} par mois ou ${euros(IA.essentiel.annuel)} par an : tous les outils, 4 pages et ${nb(IA.essentiel.credits)} crédits IA par mois.`,
+  `${IA.pro.nom}, ${euros(IA.pro.mensuel)} par mois ou ${euros(IA.pro.annuel)} par an : 8 pages, ${nb(IA.pro.credits)} crédits IA par mois, le modèle d'IA le plus avancé et une mise en place avec un expert. Le même essai s'applique.`,
+  `${MENTION_TVA}.`,
+];
+
 export const FAQ_OFFRE = [
   {
-    q: "Puis-je modifier mon site après sa création ?",
+    q: "Puis-je modifier mon site ?",
     a: "Oui, autant de fois que vous le voulez, à la main ou en demandant à l'IA. Les retouches à la main ne coûtent aucun crédit.",
   },
   {
-    q: "Mon nom de domaine est-il inclus ?",
-    a: "Oui, un nom en .fr ou en .com, avec Essentiel comme avec Pro. Il se réserve après votre premier paiement, à la fin de l'essai. Pendant l'essai, votre site est en ligne à l'adresse votre-nom.sitaly.fr. Si vous avez déjà un nom de domaine, vous pouvez le brancher dès l'essai.",
+    q: "Le nom de domaine est-il compris ?",
+    a: "Oui, un nom en .fr ou en .com. Il se réserve après votre premier paiement. Pendant l'essai, votre site est en ligne à l'adresse votre-nom.sitaly.fr. Si vous avez déjà un nom de domaine, vous pouvez le brancher dès l'essai.",
   },
   {
-    q: "Quelle est la différence entre Essentiel et Pro ?",
-    a: `${IA.essentiel.nom} contient tous les outils : site, devis, factures, clients, rendez-vous, avis et agents IA. ${IA.pro.nom} ajoute jusqu'à 8 pages au lieu de 4, ${nb(IA.pro.credits)} crédits IA par mois au lieu de ${nb(IA.essentiel.credits)}, le modèle d'IA le plus avancé, le suivi des devis à relancer et une mise en place avec un expert.`,
-  },
-  {
-    q: `Puis-je résilier pendant les ${ESSAI.jours} jours ?`,
-    a: "Oui, depuis votre espace, rubrique Abonnement. Rien n'est alors prélevé. Ensuite, l'abonnement mensuel se résilie quand vous voulez et s'arrête à la fin du mois payé.",
-  },
-  {
-    q: "Mon site sera-t-il visible sur Google ?",
-    a: "Il part avec les bases : pages rapides, adaptées au téléphone, titres, descriptions et plan du site. Personne ne peut garantir une place dans les résultats. Votre score de visibilité vous dit quoi améliorer.",
+    q: "Comment résilier ?",
+    a: `Depuis votre espace, rubrique Abonnement. Pendant les ${ESSAI.jours} jours, rien n'est prélevé. Ensuite, l'abonnement mensuel s'arrête à la fin du mois payé.`,
   },
 ];

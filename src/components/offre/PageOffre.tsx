@@ -1,21 +1,27 @@
-import { DecisionOffre, EssaiOffre, PiedOffre } from "@/components/offre/ConfianceOffre";
+import {
+  BeneficesOffre,
+  FinOffre,
+  PiedOffre,
+  PrixOffre,
+  QuestionsOffre,
+} from "@/components/offre/ConfianceOffre";
 import { EnteteOffre } from "@/components/offre/EnteteOffre";
 import { HeroOffre } from "@/components/offre/HeroOffre";
 
 /**
- * La page /offre/ en cinq blocs, demandés par Teddy le 28 décembre 2026 :
- * promesse, formulaire, démonstration (HeroOffre), réassurance (EssaiOffre),
- * décision (DecisionOffre). Sans menu, avec un seul objectif : voir son site.
- * La formule se choisit dans l'app, au moment de publier.
+ * La page /offre/, version sobre demandée par Teddy le 28 décembre 2026 : pas de
+ * halo, pas de menu, un seul visuel. Le violet est réservé à ce qui se clique.
  */
 export function PageOffre() {
   return (
     <div className="min-h-screen bg-white text-ink">
       <EnteteOffre />
-      <main className="pt-[var(--entete-hauteur)]">
+      <main>
         <HeroOffre />
-        <EssaiOffre />
-        <DecisionOffre />
+        <BeneficesOffre />
+        <PrixOffre />
+        <QuestionsOffre />
+        <FinOffre />
       </main>
       <PiedOffre />
     </div>
