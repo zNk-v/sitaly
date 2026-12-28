@@ -72,13 +72,8 @@ const MOT_FORT: Record<string, string> = {
   "Les huit outils côte à côte": "côte à côte",
   // La page /offre/ (28 décembre 2026).
   "Votre site professionnel créé en une minute": "une minute",
-  "Bien plus qu'un modèle de site internet": "Bien plus",
   "Votre site travaille. Sitaly vous aide à gérer la suite.": "la suite",
-  "Vous travaillez. L'IA vous aide à avancer.": "avancer",
-  "Votre métier, notre point de départ": "Votre métier",
   "Choisissez selon vos besoins": "vos besoins",
-  "Essayez avant de vous engager": "Essayez",
-  "À qui vous confiez votre site": "À qui",
   "Vos questions, nos réponses": "nos réponses",
 };
 
@@ -753,9 +748,9 @@ export function GrilleTarifs({
       )}
       <p className={`mt-6 max-w-2xl text-sm ${TEXTE_GRIS}`}>
         {MENTION_TVA}. Sans engagement au mois ; l'annuel se paie pour un an. L'essai gratuit de{" "}
-        {ESSAI.jours} jours vaut pour le premier abonnement d'un compte, au mois comme à l'année. « Bientôt » : fonctions en préparation, ajoutées à
-        votre formule dès leur ouverture. Une retouche coûte 1 ou 2 crédits, une photo créée par
-        l'IA 5.
+        {ESSAI.jours} jours vaut pour le premier abonnement d'un compte, au mois comme à l'année. «
+        Bientôt » : fonctions en préparation, ajoutées à votre formule dès leur ouverture. Une
+        retouche coûte 1 ou 2 crédits, une photo créée par l'IA 5.
         {avecPresence &&
           " Présence : au mois, sans engagement, sans essai gratuit ; la mise en service se paie à la signature et n'est plus remboursable une fois le travail lancé."}
       </p>
@@ -795,7 +790,10 @@ function CartePrix({
       <p className={`mt-2 min-h-14 ${TEXTE_GRIS}`}>{pour}</p>
       <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         {annuel && (
-          <s className={`text-lg ${TEXTE_GRIS}`} aria-label={`au lieu de ${euros(mensuel)} par mois`}>
+          <s
+            className={`text-lg ${TEXTE_GRIS}`}
+            aria-label={`au lieu de ${euros(mensuel)} par mois`}
+          >
             {euros(mensuel)}
           </s>
         )}
@@ -808,7 +806,9 @@ function CartePrix({
         {annuel ? (
           <>
             Facturé {euros(formule.annuel)} par an ·{" "}
-            <span className="font-semibold text-violet">{euros(economieAnnuelle(formule))} économisés</span>
+            <span className="font-semibold text-violet">
+              {euros(economieAnnuelle(formule))} économisés
+            </span>
           </>
         ) : (
           `après ${ESSAI.jours} jours d'essai gratuit`
@@ -882,7 +882,11 @@ function ReassuranceTarifs() {
 
 /** Le titre au-dessus d'un bloc de cartes, sur /tarifs/ quand Présence s'y ajoute. */
 function SurtitreColonne({ children }: { children: string }) {
-  return <div className="mb-4 text-center text-sm font-medium text-brand-ink lg:text-left">{children}</div>;
+  return (
+    <div className="mb-4 text-center text-sm font-medium text-brand-ink lg:text-left">
+      {children}
+    </div>
+  );
 }
 
 /**
@@ -898,14 +902,18 @@ function CartePresence() {
       <h3 className="text-lg font-semibold">{o.nom}</h3>
       <p className={`mt-2 min-h-14 ${TEXTE_GRIS}`}>{o.pour}</p>
       <div className="mt-6 flex items-baseline gap-1">
-        <span className="text-5xl font-semibold tracking-tight tabular-nums">{euros(o.mensuel ?? 0)}</span>
+        <span className="text-5xl font-semibold tracking-tight tabular-nums">
+          {euros(o.mensuel ?? 0)}
+        </span>
         <span className={TEXTE_GRIS}>/mois</span>
       </div>
       <p className={`mt-1 min-h-5 text-sm ${TEXTE_GRIS}`}>{ligneDepart(o)}</p>
       <a href={o.page} className={`${BOUTON_CLAIR} mt-5`}>
         Être rappelé
       </a>
-      <p className={`mt-3 text-sm ${TEXTE_GRIS}`}>Un appel de 30 minutes, puis on s'occupe de tout.</p>
+      <p className={`mt-3 text-sm ${TEXTE_GRIS}`}>
+        Un appel de 30 minutes, puis on s'occupe de tout.
+      </p>
       <ul className="mt-8 space-y-4 border-t border-black/[0.06] pt-8">
         {lignesIncluses(o).map((ligne) => (
           <li key={ligne} className="flex gap-3 text-[15px] leading-6">
@@ -915,11 +923,17 @@ function CartePresence() {
         ))}
       </ul>
       <div className="mt-8 space-y-2 border-t border-black/[0.06] pt-6 text-sm">
-        <a href="/realisations/" className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black">
+        <a
+          href="/realisations/"
+          className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black"
+        >
           Les sites que nous avons faits
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
-        <a href="/offres/presence-pro/" className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black">
+        <a
+          href="/offres/presence-pro/"
+          className="flex items-center gap-1.5 font-semibold text-black/80 hover:text-black"
+        >
           Plus de pages et de suivi : Présence Pro
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>

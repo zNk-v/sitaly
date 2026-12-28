@@ -5,7 +5,7 @@ import { NoteGoogle, TitreSection } from "@/components/produit/Produit";
 import { SitalyLogo } from "@/components/SitalyLogo";
 import { TraitsFond } from "@/components/TraitsFond";
 import { CREATEUR_IA as IA, ESSAI } from "@/data/offres";
-import { FAQ_OFFRE, insecable } from "@/data/offre";
+import { FAQ_OFFRE, insecable, type Periode } from "@/data/offre";
 import { euros, SITALY_EMAIL } from "@/lib/config";
 import { FormulaireSite } from "@/components/offre/FormulaireSite";
 
@@ -20,119 +20,87 @@ function useDatePaiement() {
   return date;
 }
 
-/** Le calendrier de l'essai, avec le montant de chaque étape. */
-export function EssaiOffre() {
+/** Ce que paie le visiteur, et quand, juste sous les cartes : le prix ne se lit jamais sans son calendrier. */
+export function EssaiOffre({ periode }: { periode: Periode }) {
   const date = useDatePaiement();
+  const an = periode === "an";
+  const [e, p] = an ? [IA.essentiel.annuel, IA.pro.annuel] : [IA.essentiel.mensuel, IA.pro.mensuel];
   const etapes = [
     {
       quand: "Aujourd'hui",
       montant: euros(0),
-      titre: "Vous voyez votre site",
-      texte: "L'aperçu complet est gratuit, sans compte ni carte bancaire.",
-    },
-    {
-      quand: "Quand il vous plaît",
-      montant: euros(0),
-      titre: "Vous activez l'essai",
-      texte:
-        "Vous choisissez Essentiel ou Pro, vous créez votre compte et vous enregistrez une carte.",
+      texte: "Vous voyez votre site, sans compte ni carte.",
     },
     {
       quand: `Pendant ${ESSAI.jours} jours`,
       montant: euros(0),
-      titre: "Vous utilisez Sitaly",
-      texte: "Votre site est en ligne et tous les outils de votre formule sont ouverts.",
+      texte: "Vous enregistrez une carte, votre site est en ligne et tous les outils sont ouverts.",
     },
     {
-      quand: "Après l'essai",
-      montant: `${euros(IA.essentiel.mensuel)} ou ${euros(IA.pro.mensuel)}`,
-      titre: "L'abonnement démarre",
-      texte: `Votre carte est débitée automatiquement du prix de votre formule, puis chaque mois, sauf si vous avez résilié avant.${date ? ` Pour un essai activé aujourd'hui, ce serait le ${date}.` : ""}`,
+      quand: "Ensuite",
+      montant: `${euros(e)} ou ${euros(p)}`,
+      texte: `Votre carte est débitée automatiquement, puis chaque ${an ? "année" : "mois"}, sauf si vous avez résilié avant.${date ? ` Pour un essai activé aujourd'hui, premier prélèvement le ${date}.` : ""}`,
     },
   ];
   return (
-    <section className="px-5 py-16 sm:px-6 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <TitreSection
-          surtitre="Essai gratuit"
-          titre="Essayez avant de vous engager"
-          sousTitre="Ce que vous payez, et quand."
-        />
-        <ol className="mt-10 grid gap-y-8 sm:mt-14 lg:grid-cols-4">
-          {etapes.map((e, k) => (
-            <li
-              key={e.quand}
-              className={`border-l-2 pl-5 lg:border-t-2 lg:border-l-0 lg:pt-5 lg:pr-7 lg:pl-0 ${k === 3 ? "border-violet" : "border-black/20"}`}
-            >
-              <p className="text-[15px] font-medium text-black/70">{e.quand}</p>
-              <p className="mt-1 text-3xl font-bold tracking-tight text-ink tabular-nums">
-                {e.montant}
-              </p>
-              <h3 className="mt-3 text-lg font-semibold text-ink">{e.titre}</h3>
-              <p className="mt-1 leading-7 text-black/70">{e.texte}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-10 max-w-3xl text-lg leading-8 text-black/80">
-          Aucun prélèvement pendant l'essai et aucun frais de création. Vous résiliez depuis votre
-          espace client, et l'abonnement mensuel reste sans engagement.
-        </p>
-      </div>
-    </section>
+    <div className="mt-12 sm:mt-16">
+      <h3 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        Ce que vous payez, et quand
+      </h3>
+      <ol className="mt-6 grid gap-y-6 lg:grid-cols-3">
+        {etapes.map((x, k) => (
+          <li
+            key={x.quand}
+            className={`border-l-2 pl-5 lg:border-t-2 lg:border-l-0 lg:pt-5 lg:pr-7 lg:pl-0 ${k === 2 ? "border-violet" : "border-black/20"}`}
+          >
+            <p className="flex flex-wrap items-baseline gap-x-3">
+              <span className="text-2xl font-bold tracking-tight text-ink tabular-nums">
+                {x.montant}
+              </span>
+              <span className="text-[15px] font-medium text-black/70">{x.quand}</span>
+            </p>
+            <p className="mt-1 text-base leading-7 text-black/70">{x.texte}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-6 max-w-3xl text-base leading-7 text-black/80">
+        Aucun frais de création. Vous résiliez depuis votre espace client, et l'abonnement mensuel
+        reste sans engagement.
+      </p>
+    </div>
   );
 }
 
-/** Des preuves vérifiables, chacune avec son lien quand elle en a un. */
+/** Des preuves vérifiables, au moment du prix. */
 export function PreuvesOffre() {
   return (
-    <section className="px-5 py-16 sm:px-6 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <TitreSection surtitre="Confiance" titre="À qui vous confiez votre site" />
-        <div className="mt-10 grid gap-x-12 sm:mt-14 md:grid-cols-2">
-          <div className="flex items-start gap-5 border-t border-black/15 py-6">
-            <LienFranceNum className="shrink-0">
-              <LogoFranceNum className="h-20 w-auto rounded-lg" />
-            </LienFranceNum>
-            <div>
-              <h3 className="text-lg font-semibold text-ink">Activateur France Num</h3>
-              <p className="mt-1 leading-7 text-black/70">
-                Sitaly figure dans l'annuaire de l'initiative de l'État pour le numérique des
-                petites entreprises. Touchez le logo pour voir la fiche.
-              </p>
-            </div>
-          </div>
-          <div className="border-t border-black/15 py-6">
-            <h3 className="text-lg font-semibold text-ink">
-              <NoteGoogle />
-            </h3>
-            <p className="mt-1 leading-7 text-black/70">
-              Des avis de clients dont Sitaly a créé le site, à lire sur la fiche Google.
-            </p>
-          </div>
-          <div className="border-t border-black/15 py-6">
-            <h3 className="text-lg font-semibold text-ink">Paiement par Stripe</h3>
-            <p className="mt-1 leading-7 text-black/70">
-              Votre carte est enregistrée chez Stripe. Sitaly ne voit jamais son numéro.
-            </p>
-          </div>
-          <div className="border-t border-black/15 py-6">
-            <h3 className="text-lg font-semibold text-ink">Une entreprise française</h3>
-            <p className="mt-1 leading-7 text-black/70">
-              Sitaly a été fondé par Teddy Vidal. L'assistance répond par e-mail, en français.{" "}
-              <Link to="/a-propos/" className="underline underline-offset-4 hover:text-black">
-                En savoir plus
-              </Link>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <ul className="mt-10 grid gap-x-12 border-t border-black/15 md:grid-cols-3">
+      <li className="flex items-center gap-4 border-b border-black/15 py-4 md:border-0">
+        <LienFranceNum className="shrink-0">
+          <LogoFranceNum className="h-14 w-auto rounded-lg" />
+        </LienFranceNum>
+        <p className="text-base leading-6 text-black/70">
+          <strong className="block font-semibold text-ink">Activateur France Num</strong>
+          Dans l'annuaire de l'initiative de l'État.
+        </p>
+      </li>
+      <li className="border-b border-black/15 py-4 text-base leading-6 text-black/70 md:border-0">
+        <span className="-my-2.5 inline-flex min-h-11 items-center font-semibold text-ink">
+          <NoteGoogle />
+        </span>
+        <span className="mt-1 block">Avis de clients dont Sitaly a créé le site.</span>
+      </li>
+      <li className="py-4 text-base leading-6 text-black/70">
+        <strong className="block font-semibold text-ink">Paiement par Stripe</strong>
+        Entreprise française, fondée par Teddy Vidal.
+      </li>
+    </ul>
   );
 }
 
 export function FaqOffre() {
   return (
-    <section id="questions" className="scroll-mt-20 px-5 py-16 sm:px-6 sm:py-28">
+    <section id="questions" className="scroll-mt-20 px-5 py-12 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-3xl">
         <TitreSection surtitre="Questions" titre="Vos questions, nos réponses" />
         <div className="mt-10 border-b border-black/15 sm:mt-12">
@@ -163,7 +131,7 @@ export function FaqOffre() {
 
 export function FinOffre() {
   return (
-    <section className="relative isolate overflow-x-clip px-5 pt-16 pb-24 sm:px-6 sm:pt-20 sm:pb-32">
+    <section className="relative isolate overflow-x-clip px-5 pt-10 pb-16 sm:px-6 sm:pt-20 sm:pb-32">
       <TraitsFond />
       <div className="mx-auto max-w-3xl">
         <h2 className="titre-produit text-[2.15rem] sm:text-6xl">
@@ -173,7 +141,7 @@ export function FinOffre() {
           Créez votre site, développez votre visibilité et gérez votre activité avec Sitaly.
         </p>
         <div className="mt-8">
-          <FormulaireSite bouton="Créer mon site gratuitement" />
+          <FormulaireSite bouton="Voir mon site gratuitement" />
         </div>
         <p className="mt-4 max-w-xl text-[15px] leading-6 text-black/70">
           Aperçu gratuit sans compte ni carte. Puis {ESSAI.jours} jours d'essai gratuit sur

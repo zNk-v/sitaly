@@ -9,7 +9,7 @@ import { lienOffre } from "@/data/offre";
  */
 const ANCRES = [
   { nom: "Exemples", vers: "#exemples" },
-  { nom: "Fonctionnalités", vers: "#fonctionnalites" },
+  { nom: "Outils", vers: "#outils" },
   { nom: "Formules", vers: "#formules" },
   { nom: "Questions", vers: "#questions" },
 ];
@@ -33,7 +33,7 @@ export function EnteteOffre() {
           href={lienOffre()}
           className="bouton inline-flex h-10 items-center px-5 text-sm whitespace-nowrap"
         >
-          Créer mon site
+          Voir mon site
         </a>
       </div>
     </header>

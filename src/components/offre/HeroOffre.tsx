@@ -1,17 +1,12 @@
-import { Check } from "lucide-react";
+import { Star } from "lucide-react";
+import { LogoFranceNum } from "@/components/FranceNum";
 import { TraitsFond } from "@/components/TraitsFond";
 import { CREATEUR_IA, ESSAI } from "@/data/offres";
+import { NOTE_GOOGLE } from "@/data/avis-google";
 import { image } from "@/data/offre";
 import { euros } from "@/lib/config";
 import { Capture, Telephone } from "@/components/offre/Cadre";
 import { FormulaireSite } from "@/components/offre/FormulaireSite";
-
-const REPERES = [
-  "Aperçu gratuit, sans compte ni carte",
-  `${ESSAI.jours} jours d'essai gratuit`,
-  `Deux formules, dès ${euros(CREATEUR_IA.essentiel.mensuel)} par mois`,
-  "Sans engagement au mois",
-];
 
 const ALT_TELEPHONE =
   "Le site d'un plombier créé avec Sitaly, sur téléphone : son titre, un bouton pour appeler et un bouton pour demander un devis.";
@@ -23,45 +18,37 @@ const ALT_TELEPHONE =
  */
 export function HeroOffre() {
   return (
-    <section className="relative isolate overflow-x-clip px-5 pt-10 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:pt-14">
+    <section className="relative isolate overflow-x-clip px-5 pt-6 pb-12 sm:px-6 sm:pt-16 sm:pb-24 lg:pt-14">
       <TraitsFond />
       <div className="mx-auto grid max-w-[80rem] items-center gap-12 lg:grid-cols-[minmax(0,33rem)_minmax(0,1fr)] lg:gap-14">
         <div>
           <h1 className="titre-produit text-[min(2.3rem,8.6vw)] leading-[1.08] sm:text-6xl sm:leading-[1.04] lg:text-[3.2rem]">
-            <span className="block">Votre site internet.</span>
-            <span className="block">Vos clients.</span>
-            <span className="block">Votre activité.</span>
+            <span className="block whitespace-nowrap">Votre site, vos clients,</span>
+            <span className="block">vos devis.</span>
             <span className="block whitespace-nowrap text-violet">Tout au même endroit.</span>
           </h1>
-          <p className="mt-5 max-w-lg text-lg leading-7 text-black/70">
-            Sitaly crée votre site professionnel avec l'IA et vous donne les outils pour développer
-            votre activité, gérer vos clients et gagner du temps au quotidien.
+          <p className="mt-4 max-w-lg text-[17px] leading-[1.55] text-black/70 sm:mt-5 sm:text-lg">
+            Artisans, commerces, prestataires&nbsp;: l'IA crée votre site en une minute. Vos devis,
+            factures et rendez-vous suivent dans la même app.
           </p>
-          <div className="mt-7">
-            <FormulaireSite bouton="Créer mon site gratuitement" />
+          <div className="mt-5 sm:mt-7">
+            <FormulaireSite bouton="Voir mon site gratuitement" />
           </div>
-          <ul className="mt-5 grid gap-x-5 gap-y-2 text-[15px] text-black/70 sm:grid-cols-2">
-            {REPERES.map((r) => (
-              <li key={r} className="flex items-start gap-2">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-violet" aria-hidden="true" />
-                {r}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 flex flex-wrap gap-x-6">
-            {[
-              { nom: "Découvrir les fonctionnalités", vers: "#fonctionnalites" },
-              { nom: "Voir les formules", vers: "#formules" },
-            ].map((l) => (
-              <a
-                key={l.vers}
-                href={l.vers}
-                className="inline-flex min-h-11 items-center text-[15px] font-semibold text-ink underline decoration-black/30 underline-offset-4 hover:decoration-current"
-              >
-                {l.nom}
-              </a>
-            ))}
+          <p className="mt-3 text-[15px] leading-6 text-black/70">
+            <strong className="font-semibold text-ink">Sans compte ni carte.</strong> Puis{" "}
+            {ESSAI.jours} jours gratuits, dès {euros(CREATEUR_IA.essentiel.mensuel)} par mois.
           </p>
+          {/* Les preuves en texte seul : leurs liens attendent plus bas, près du prix. */}
+          <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium sm:text-[15px] text-ink">
+            <li className="flex items-center gap-2">
+              <LogoFranceNum className="h-8 w-auto rounded" decoratif />
+              Activateur France Num
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Star className="h-4 w-4 fill-current text-etoile" aria-hidden="true" />
+              {NOTE_GOOGLE.note}/5 sur Google
+            </li>
+          </ul>
         </div>
 
         {/* Ordinateur : le tableau de bord déborde du cadre, le téléphone passe devant. */}

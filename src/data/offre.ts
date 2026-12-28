@@ -51,59 +51,21 @@ export const EXEMPLES = [
   { id: "photographe", nom: "Photographe" },
 ] as const;
 
-export const ETAPES_CREATION = [
-  {
-    titre: "Décrivez votre activité",
-    texte: "Votre métier, votre ville et le nom de votre entreprise. Trois réponses suffisent.",
-  },
-  {
-    titre: "L'IA rédige et met en page",
-    texte: "Textes, couleurs, sections et photo d'accueil, choisis pour votre métier.",
-  },
-  {
-    titre: "Personnalisez le résultat",
-    texte: "Écrivez ce que vous voulez changer, ou corrigez à la main dans l'éditeur.",
-  },
-  {
-    titre: "Publiez",
-    texte:
-      "Votre site part en ligne sur votre-nom.sitaly.fr, puis sur votre nom de domaine offert dès le premier paiement.",
-  },
-];
-
 export const ATOUTS_SITE = [
-  "Des textes écrits pour votre métier et votre ville",
   "19 thèmes, changés en un clic",
   "Vos couleurs, votre logo, vos photos",
-  "Des pages pour vos prestations",
-  "Une version téléphone prête dès le départ",
+  "Retouches à la main, ou demandées à l'IA en une phrase",
 ];
 
+/** Les trois outils, celui qui rapporte des clients d'abord. Empilés sur téléphone : rien de caché. */
 export const PILIERS = [
   {
-    titre: "Votre visibilité",
-    texte: "Être trouvé sur Google, et cité par les assistants IA.",
-    points: [
-      "Bases du référencement posées sur chaque page",
-      "Score de visibilité Google et IA, fichier llms.txt",
-      "Articles de blog écrits par l'IA",
-      "Avis Google relevés et affichés sur le site",
-      "Nom de domaine offert",
-    ],
-    capture: {
-      nom: "visibilite",
-      hauteur: 599,
-      alt: "Le score de visibilité, 45 sur 100, et les actions qui le font monter : annuaires et recherches à couvrir.",
-    },
-  },
-  {
     titre: "Vos clients",
-    texte: "Chaque demande arrive au même endroit, avec sa réponse déjà rédigée.",
+    texte: "L'IA rédige la réponse à chaque demande. Rien ne part sans votre envoi.",
     points: [
-      "Formulaire de contact et demandes entrantes",
-      "Réponses préparées par l'IA, envoyées par vous",
-      "Carnet de clients illimité",
+      "Demandes du site au même endroit",
       "Rendez-vous réservés en ligne",
+      "Carnet de clients illimité",
     ],
     capture: {
       nom: "demandes",
@@ -116,8 +78,6 @@ export const PILIERS = [
     texte: "Du devis accepté en ligne à la facture payée par carte.",
     points: [
       "Devis et factures illimités",
-      "Devis acceptés en ligne par vos clients",
-      "Factures payables par carte, avec Stripe",
       "Impayés relancés automatiquement",
       "Devis sans réponse à relancer, avec Pro",
     ],
@@ -128,117 +88,20 @@ export const PILIERS = [
     },
   },
   {
-    titre: "Votre intelligence artificielle",
-    texte: "Elle prépare, vous décidez. Aucun outil de plus à apprendre.",
+    titre: "Votre visibilité",
+    texte: "Être trouvé sur Google, et cité par les assistants IA.",
     points: [
-      "Création du site entier",
-      "Retouches demandées en une phrase",
-      "Photos, logo et articles de blog",
-      "Aide aux réponses clients et aux avis",
+      "Bases du référencement sur chaque page",
+      "Réponses aux avis Google, publiées d'un clic",
+      "Articles de blog écrits par l'IA",
     ],
     capture: {
-      nom: "editeur",
-      hauteur: 624,
-      alt: "L'éditeur de site : l'IA répond qu'elle a ajouté une section Tarifs et propose d'annuler.",
+      nom: "visibilite",
+      hauteur: 599,
+      alt: "Le score de visibilité, 45 sur 100, et les actions qui le font monter : annuaires et recherches à couvrir.",
     },
   },
 ] as const;
-
-/** Ce que vous demandez, ce que l'IA prépare, ce qui reste entre vos mains. Coûts : src/site/credits.ts de l'app. */
-export const USAGES_IA = [
-  {
-    demande: "« Ajoute une section avec mes tarifs »",
-    fait: "Elle écrit la section et la place dans votre page.",
-    main: "Vous relisez, ou vous annulez d'un clic.",
-    credits: "2 crédits",
-  },
-  {
-    demande: "Un client écrit depuis votre site",
-    fait: "Elle rédige la réponse dans votre ton et signale les urgences.",
-    main: "Rien ne part sans votre envoi.",
-    credits: "1 crédit",
-  },
-  {
-    demande: "Un avis arrive sur votre fiche Google",
-    fait: "Elle prépare une réponse adaptée à l'avis.",
-    main: "Vous la publiez d'un clic.",
-    credits: "1 crédit",
-  },
-  {
-    demande: "« Un article sur l'entretien d'une chaudière »",
-    fait: "Elle écrit l'article pour votre blog.",
-    main: "Vous relisez avant de publier.",
-    credits: "6 crédits",
-  },
-  {
-    demande: "Il vous manque une photo",
-    fait: "Elle en crée une pour illustrer votre métier.",
-    main: "Elle n'est jamais présentée comme une de vos réalisations.",
-    credits: "5 crédits",
-  },
-];
-
-/** Les métiers et leurs pages, déjà en ligne sur sitaly.fr. */
-export const METIERS_OFFRE: { titre: string; liens: { nom: string; to: string }[] }[] = [
-  {
-    titre: "Artisans et bâtiment",
-    liens: [
-      { nom: "Maçon", to: "/site-internet-macon/" },
-      { nom: "Peintre", to: "/site-internet-peintre/" },
-      { nom: "Menuisier", to: "/site-internet-menuisier/" },
-      { nom: "Couvreur", to: "/site-internet-couvreur/" },
-      { nom: "Carreleur", to: "/site-internet-carreleur/" },
-      { nom: "Paysagiste", to: "/site-internet-paysagiste/" },
-    ],
-  },
-  {
-    titre: "Dépannage",
-    liens: [
-      { nom: "Plombier", to: "/site-internet-plombier/" },
-      { nom: "Électricien", to: "/site-internet-electricien/" },
-      { nom: "Chauffagiste", to: "/site-internet-chauffagiste/" },
-      { nom: "Serrurier", to: "/site-internet-serrurier/" },
-    ],
-  },
-  {
-    titre: "Beauté et coiffure",
-    liens: [
-      { nom: "Coiffeuse", to: "/modeles/coiffeuse/" },
-      { nom: "Esthéticienne", to: "/modeles/estheticienne/" },
-    ],
-  },
-  {
-    titre: "Santé et bien-être",
-    liens: [
-      { nom: "Ostéopathe", to: "/modeles/osteopathe/" },
-      { nom: "Coach", to: "/modeles/coach/" },
-    ],
-  },
-  { titre: "Commerces", liens: [{ nom: "Fleuriste", to: "/modeles/fleuriste/" }] },
-  {
-    titre: "Restaurants et métiers de bouche",
-    liens: [
-      { nom: "Restaurant", to: "/modeles/restaurant/" },
-      { nom: "Boulanger", to: "/modeles/boulanger/" },
-      { nom: "Traiteur", to: "/modeles/traiteur/" },
-    ],
-  },
-  {
-    titre: "Créatifs et consultants",
-    liens: [
-      { nom: "Photographe", to: "/modeles/photographe/" },
-      { nom: "Consultant", to: "/modeles/consultant/" },
-      { nom: "Formateur", to: "/modeles/formateur/" },
-    ],
-  },
-  {
-    titre: "Prestataires de services",
-    liens: [
-      { nom: "Nettoyage", to: "/modeles/nettoyage/" },
-      { nom: "VTC", to: "/modeles/vtc/" },
-    ],
-  },
-];
 
 const nb = (n: number) => n.toLocaleString("fr-FR");
 
@@ -260,18 +123,14 @@ export const CARTES: Record<
     mensuel: IA.essentiel.mensuel,
     annuel: IA.essentiel.annuel,
     pour: "Pour créer votre présence professionnelle et gérer votre activité.",
-    bouton: "Essayer Essentiel gratuitement",
+    bouton: "Commencer avec Essentiel",
     points: [
       "Site créé par l'IA, jusqu'à 4 pages",
       "Nom de domaine offert",
-      `${nb(IA.essentiel.credits)} crédits IA par mois`,
-      "Référencement Google et IA",
       "Devis et factures illimités",
-      "Carnet de clients illimité",
-      "Prise de rendez-vous en ligne",
-      "Agents IA : demandes du site et avis Google",
-      "Avis Google affichés sur votre site",
-      "Assistance par e-mail, en français",
+      "Clients et rendez-vous en ligne",
+      "Réponses aux demandes et aux avis préparées par l'IA",
+      `${nb(IA.essentiel.credits)} crédits IA par mois`,
     ],
   },
   pro: {
@@ -279,7 +138,7 @@ export const CARTES: Record<
     mensuel: IA.pro.mensuel,
     annuel: IA.pro.annuel,
     pour: "Plus de possibilités, plus d'IA et un accompagnement pour développer votre activité.",
-    bouton: "Essayer Pro gratuitement",
+    bouton: "Commencer avec Pro",
     intro: `Tout ${IA.essentiel.nom}, plus :`,
     mention: "Pour aller plus loin",
     points: [
@@ -296,19 +155,8 @@ export const CARTES: Record<
 const E = `${euros(IA.essentiel.mensuel)} par mois`;
 const P = `${euros(IA.pro.mensuel)} par mois`;
 
+/** Sept questions : celles que la page ne règle pas déjà plus haut. */
 export const FAQ_OFFRE = [
-  {
-    q: "Comment créer mon site avec Sitaly ?",
-    a: "Indiquez votre métier, votre ville et le nom de votre entreprise. L'IA écrit le site et vous le montre en entier, en une minute environ, sans compte ni carte. S'il vous plaît, vous créez votre compte, vous le retouchez, puis vous le publiez.",
-  },
-  {
-    q: "Dois-je savoir coder ?",
-    a: "Non. Vous écrivez ce que vous voulez changer, comme à une personne, ou vous corrigez directement le texte sur la page.",
-  },
-  {
-    q: "L'IA crée-t-elle vraiment mon site ?",
-    a: "Oui : les textes, la mise en page, les couleurs et la photo d'accueil. Une IA peut se tromper, relisez avant de publier. Ses consignes lui interdisent d'inventer des avis, des chiffres ou des certifications.",
-  },
   {
     q: "Puis-je modifier mon site après sa création ?",
     a: "Oui, autant de fois que vous le voulez, à la main ou en demandant à l'IA. Les retouches à la main ne coûtent aucun crédit.",
@@ -322,16 +170,8 @@ export const FAQ_OFFRE = [
     a: `${IA.essentiel.nom} contient tous les outils : site, devis, factures, clients, rendez-vous, avis et agents IA. ${IA.pro.nom} ajoute jusqu'à 8 pages au lieu de 4, ${nb(IA.pro.credits)} crédits IA par mois au lieu de ${nb(IA.essentiel.credits)}, le modèle d'IA le plus avancé, le suivi des devis à relancer et une mise en place avec un expert.`,
   },
   {
-    q: "Combien de pages puis-je créer ?",
-    a: "Jusqu'à 4 pages avec Essentiel, jusqu'à 8 avec Pro.",
-  },
-  {
     q: "À quoi servent les crédits IA ?",
     a: "À payer les demandes faites à l'IA : 1 crédit pour retoucher une section, 2 pour une demande sur tout le site, 5 pour une photo, 6 pour un article de blog. Créer le site n'en coûte aucun. Les crédits se renouvellent chaque mois et ne se reportent pas.",
-  },
-  {
-    q: "Comment fonctionne l'essai gratuit ?",
-    a: `Vous choisissez Essentiel ou Pro et vous enregistrez une carte. Pendant ${ESSAI.jours} jours, vous utilisez Sitaly et votre site est en ligne, sans rien payer. L'essai vaut pour le premier abonnement d'un compte.`,
   },
   {
     q: "Quand serai-je prélevé ?",
@@ -342,23 +182,7 @@ export const FAQ_OFFRE = [
     a: "Oui, depuis votre espace, rubrique Abonnement. Rien n'est alors prélevé. Ensuite, l'abonnement mensuel se résilie quand vous voulez et s'arrête à la fin du mois payé.",
   },
   {
-    q: "Puis-je récupérer mon nom de domaine ?",
-    a: "Oui, il est enregistré à votre nom. Si vous arrêtez Sitaly, nous ne le renouvelons plus, et il reste à vous jusqu'à sa date d'expiration.",
-  },
-  {
     q: "Mon site sera-t-il visible sur Google ?",
     a: "Il part avec les bases : pages rapides, adaptées au téléphone, titres, descriptions et plan du site. Personne ne peut garantir une place dans les résultats. Votre score de visibilité vous dit quoi améliorer.",
-  },
-  {
-    q: "Puis-je gérer mes devis et mes factures ?",
-    a: "Oui, sans limite de nombre, dans les deux formules. Vos clients acceptent les devis en ligne, un devis accepté devient une facture, et les impayés sont relancés automatiquement.",
-  },
-  {
-    q: "Puis-je accepter des paiements par carte ?",
-    a: "Oui, en reliant votre compte Stripe. L'argent arrive directement chez vous. Sitaly ne prend aucune commission, seuls les frais de Stripe s'appliquent.",
-  },
-  {
-    q: "Est-ce adapté à mon métier ?",
-    a: "Le plus simple est de le vérifier : écrivez votre métier et votre ville, et regardez le site obtenu. C'est gratuit, sans compte ni carte.",
   },
 ];

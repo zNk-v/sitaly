@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { TableauFormules, TitreSection } from "@/components/produit/Produit";
-import { CREATEUR_IA, ESSAI, MENTION_TVA } from "@/data/offres";
+import { ESSAI, MENTION_TVA } from "@/data/offres";
 import { CARTES, lienOffre, type Formule, type Periode } from "@/data/offre";
+import { EssaiOffre, PreuvesOffre } from "@/components/offre/ConfianceOffre";
 import { euros } from "@/lib/config";
 import { suivreEtapeOffre } from "@/lib/mesure";
 
@@ -54,7 +55,7 @@ function Carte({ id, periode }: { id: Formule; periode: Periode }) {
         {c.bouton}
       </a>
       <p className="mt-3 text-center text-sm text-black/60">
-        Vous voyez votre site avant d'enregistrer une carte.
+        D'abord votre site, ensuite la carte.
       </p>
       {c.intro && <p className="mt-6 font-semibold text-ink">{c.intro}</p>}
       <ul className={`space-y-3 text-base leading-6 text-black/80 ${c.intro ? "mt-4" : "mt-6"}`}>
@@ -93,12 +94,12 @@ export function FormulesOffre() {
   }, []);
 
   return (
-    <section id="formules" className="scroll-mt-20 px-5 py-16 sm:px-6 sm:py-28">
+    <section id="formules" className="scroll-mt-20 px-5 py-12 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <TitreSection
           surtitre="Formules"
           titre="Choisissez selon vos besoins"
-          sousTitre="Les deux formules contiennent le site, les devis, les factures, les clients et les rendez-vous. Pro donne plus de pages, plus d'IA et un expert pour démarrer."
+          sousTitre="Les deux contiennent le site, les devis, les factures, les clients et les rendez-vous."
         />
         <div
           role="radiogroup"
@@ -127,29 +128,25 @@ export function FormulesOffre() {
           <Carte id="essentiel" periode={periode} />
           <Carte id="pro" periode={periode} />
         </div>
-        <p className="mt-5 max-w-3xl text-sm leading-6 text-black/60">
+        <EssaiOffre periode={periode} />
+        <PreuvesOffre />
+        <p className="mt-6 max-w-3xl text-sm leading-6 text-black/60">
           Prix affichés tels que vous les payez : {MENTION_TVA}. L'essai vaut pour le premier
           abonnement d'un compte. Le nom de domaine offert se réserve après le premier paiement.
         </p>
 
-        <h3
-          id="comparer"
-          className="mt-16 scroll-mt-24 text-3xl font-semibold tracking-tight text-ink sm:mt-20"
+        {/* Replié partout : le tableau fait quatre écrans. Il reste dans la page
+            pour Google et les assistants. */}
+        <button
+          type="button"
+          aria-expanded={detail}
+          aria-controls="comparer"
+          onClick={() => setDetail((v) => !v)}
+          className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-paper-deep px-6 text-base font-semibold text-ink ring-1 ring-black/15 hover:ring-black/40 sm:w-auto"
         >
-          {CREATEUR_IA.essentiel.nom} et {CREATEUR_IA.pro.nom}, ligne par ligne
-        </h3>
-        {/* Sur téléphone, le tableau fait quatre écrans : il s'ouvre au toucher.
-            Il reste dans la page pour Google et les assistants. */}
-        {!detail && (
-          <button
-            type="button"
-            onClick={() => setDetail(true)}
-            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-paper-deep px-5 text-base font-semibold text-ink ring-1 ring-black/15 md:hidden"
-          >
-            Comparer toutes les fonctions
-          </button>
-        )}
-        <div className={`mt-8 ${detail ? "" : "max-md:hidden"}`}>
+          {detail ? "Refermer le comparatif" : "Comparer les deux formules"}
+        </button>
+        <div id="comparer" className={detail ? "mt-10" : "hidden"}>
           <TableauFormules
             vedette={1}
             lien={(formule) => lienOffre({ formule, periode })}

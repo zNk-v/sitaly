@@ -115,6 +115,10 @@ export function CookieConsent() {
   const { visible, handle } = useCookieConsent();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const surCarte = pathname.startsWith("/carte");
+  // /offre/ reçoit des clics payés : sur un petit téléphone, le bandeau sur deux
+  // lignes y cachait le champ et le bouton. Il tient ici sur une rangée, avec les
+  // deux réponses de même taille.
+  const compact = pathname.startsWith("/offre/") || pathname === "/offre";
   const montre = visible && !surCarte;
   const bandeau = useRef<HTMLDivElement | null>(null);
 
@@ -159,13 +163,17 @@ export function CookieConsent() {
       role="region"
       aria-live="polite"
       aria-label="Consentement aux cookies"
-      className="fixed inset-x-0 bottom-0 z-[100] border-t border-border bg-background/95 px-3 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/85"
+      className={`fixed inset-x-0 bottom-0 z-[100] border-t border-border bg-background/95 px-3 backdrop-blur supports-[backdrop-filter]:bg-background/85 ${compact ? "py-1.5 sm:py-2" : "py-2"}`}
     >
       {/* Sur téléphone, la rangée passe à la ligne : le texte garde sa phrase
           entière au-dessus des deux boutons, au lieu d'être coupé par
           `truncate` dans une rangée de 36 px (SITA-28). */}
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-2 text-sm text-muted-foreground sm:h-9 sm:flex-nowrap sm:text-xs">
-        <p className="min-w-0 basis-full sm:flex-1 sm:basis-auto sm:truncate">
+      <div
+        className={`mx-auto flex max-w-3xl items-center gap-2 text-muted-foreground sm:h-9 sm:flex-nowrap sm:text-xs ${compact ? "text-[13px] leading-tight" : "flex-wrap text-sm"}`}
+      >
+        <p
+          className={`min-w-0 sm:flex-1 sm:basis-auto sm:truncate ${compact ? "flex-1" : "basis-full"}`}
+        >
           Cookies d'audience et de pub.{" "}
           <Link to="/politique-confidentialite/" className="underline hover:text-primary">
             Détails
