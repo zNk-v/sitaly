@@ -29,9 +29,9 @@ export function HeroOffre() {
       <a
         href="/"
         aria-label="Sitaly, accueil"
-        className="absolute top-3 left-5 inline-flex min-h-11 items-center lg:top-7 lg:left-[max(2rem,calc((100vw-72rem)/2))]"
+        className="absolute top-3 right-5 inline-flex min-h-11 items-center sm:right-8 lg:top-7 lg:right-[max(2rem,calc((100vw-72rem)/2))]"
       >
-        <LogoUni />
+        <LogoUni className="drop-shadow-[0_1px_5px_rgb(0_0_0/0.55)]" />
       </a>
       <div className="relative -mt-6 rounded-t-3xl bg-white px-5 pt-7 pb-4 sm:px-8 lg:mt-0 lg:mr-[max(0rem,calc((100vw-76rem)/2))] lg:ml-auto lg:w-[35rem] lg:rounded-3xl lg:p-11">
         <div className="mx-auto max-w-xl lg:max-w-none">
