@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { PageOffre } from "@/components/offre/PageOffre";
-import { CREATEUR_IA as IA, ESSAI, offresStructurees } from "@/data/offres";
-import { FAQ_OFFRE, image } from "@/data/offre";
-import { BASE_URL, euros } from "@/lib/config";
+import { ESSAI, offresStructurees } from "@/data/offres";
+import { FAQ_OFFRE, PHOTO_OFFRE } from "@/data/offre";
+import { BASE_URL } from "@/lib/config";
 import { suivreEtapeOffre } from "@/lib/mesure";
 
 /**
@@ -16,7 +16,7 @@ import { suivreEtapeOffre } from "@/lib/mesure";
  */
 const URL = `${BASE_URL}/offre/`;
 const TITRE = "Site internet, devis et factures pour indépendants | Sitaly";
-const DESCRIPTION = `Sitaly crée votre site professionnel avec l'IA et réunit clients, devis, factures et rendez-vous. Aperçu gratuit, ${ESSAI.jours} jours d'essai, dès ${euros(IA.essentiel.mensuel)} par mois.`;
+const DESCRIPTION = `Sitaly crée votre site professionnel avec l'IA et réunit clients, devis, factures et rendez-vous. Aperçu gratuit, ${ESSAI.jours} jours d'essai.`;
 
 export const Route = createFileRoute("/offre")({
   head: () => ({
@@ -33,10 +33,9 @@ export const Route = createFileRoute("/offre")({
       {
         rel: "preload",
         as: "image",
-        href: image("site-paysagiste", 640),
-        imageSrcSet: `${image("site-paysagiste", 640)} 640w, ${image("site-paysagiste", 1280)} 1280w`,
-        imageSizes: "(min-width: 1280px) 620px, 50vw",
-        media: "(min-width: 1024px)",
+        href: PHOTO_OFFRE.src,
+        imageSrcSet: PHOTO_OFFRE.srcSet,
+        imageSizes: PHOTO_OFFRE.sizes,
       },
     ],
     scripts: [

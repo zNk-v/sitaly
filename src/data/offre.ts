@@ -29,6 +29,13 @@ export const insecable = (t: string) =>
 const IMG = "/vitrine/offre";
 export const image = (nom: string, largeur: number) => `${IMG}/${nom}-${largeur}.webp`;
 
+/** La photo du premier écran, déjà utilisée sur la page du métier. */
+export const PHOTO_OFFRE = {
+  src: "/vitrine/metiers/menuisier-1024.webp",
+  srcSet: [768, 1024, 1536].map((l) => `/vitrine/metiers/menuisier-${l}.webp ${l}w`).join(", "),
+  sizes: "(min-width: 1024px) 100vw, 130vw",
+};
+
 /** Trois bénéfices, compris dans Essentiel comme dans Pro. L'app lit et publie les
  * avis Google, elle ne modifie pas la fiche : ne pas écrire « gestion de la fiche ». */
 export const BENEFICES = [

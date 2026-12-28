@@ -15,7 +15,8 @@ export const COULEUR_BARRE: Record<Theme, string> = { jour: "#ffffff", nuit: "#0
 const CLE = "sitaly-theme";
 const CHANGEMENT = "sitaly:theme";
 
-export const SCRIPT_THEME = `try{var t=localStorage.getItem("${CLE}");if(t==="jour"||t==="nuit"){document.documentElement.classList.toggle("nuit",t==="nuit");document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="nuit"?"${COULEUR_BARRE.nuit}":"${COULEUR_BARRE.jour}")}}catch(e){}`;
+/** /offre/ est toujours en clair (28 décembre 2026, choix de Teddy), quel que soit le réglage. */
+export const SCRIPT_THEME = `try{var t=/^\\/offre\\/?$/.test(location.pathname)?"jour":localStorage.getItem("${CLE}");if(t==="jour"||t==="nuit"){document.documentElement.classList.toggle("nuit",t==="nuit");document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="nuit"?"${COULEUR_BARRE.nuit}":"${COULEUR_BARRE.jour}")}}catch(e){}`;
 
 const lire = (): Theme => (document.documentElement.classList.contains("nuit") ? "nuit" : "jour");
 
