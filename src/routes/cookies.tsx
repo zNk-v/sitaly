@@ -13,7 +13,7 @@ const TRACEURS_AUDIENCE = [
   ["_ga", "Google Analytics 4", "Distinguer les visiteurs", "13 mois"],
   ["_ga_<ID>", "Google Analytics 4", "Maintenir l'état de la session", "13 mois"],
   [
-    "sitaly_cookie_consent_2",
+    "sitaly_cookie_consent_3",
     "Sitaly",
     "Mémoriser votre choix. Enregistré dans le stockage local du navigateur (localStorage), pas sous forme de cookie. Traceur nécessaire.",
     "Jusqu'à effacement par vos soins",
@@ -27,6 +27,16 @@ const TRACEURS_TIKTOK = [
     "Relier une visite à une publicité TikTok et mesurer ses résultats",
     "13 mois maximum",
   ],
+] as const;
+
+const TRACEURS_OPENAI = [
+  [
+    "__oppref",
+    "OpenAI",
+    "Relier une visite, puis une création de compte, à une publicité vue dans ChatGPT",
+    "30 jours",
+  ],
+  ["__obref", "OpenAI", "Reconnaître le navigateur d'une page à l'autre", "12 mois"],
 ] as const;
 
 export const Route = createFileRoute("/cookies")({
@@ -54,7 +64,7 @@ export const Route = createFileRoute("/cookies")({
 
 function Cookies() {
   return (
-    <LegalLayout title="Politique de gestion des cookies" updated="16 novembre 2026">
+    <LegalLayout title="Politique de gestion des cookies" updated="29 décembre 2026">
       <p>
         Cette page décrit l'utilisation des cookies et autres traceurs sur le site Sitaly,
         conformément à la directive ePrivacy, au RGPD et aux recommandations de la CNIL.
@@ -115,6 +125,14 @@ function Cookies() {
         pas encore répondu, aucune donnée ne part vers TikTok.
       </p>
       <TableauEmpile entetes={COLONNES_TRACEURS} lignes={TRACEURS_TIKTOK} classe="mt-4" />
+      <p>
+        Le site utilise aussi le <strong>pixel d'OpenAI</strong> pour mesurer l'efficacité de nos
+        publicités dans ChatGPT : pages vues et création d'un compte. Ce traceur peut transmettre à
+        OpenAI une empreinte chiffrée (SHA-256) de l'e-mail ou du téléphone que vous saisissez sur
+        sitaly.fr. Il n'est chargé qu'après votre consentement. Si vous refusez, ou si vous n'avez
+        pas encore répondu, aucune donnée ne part vers OpenAI.
+      </p>
+      <TableauEmpile entetes={COLONNES_TRACEURS} lignes={TRACEURS_OPENAI} classe="mt-4" />
 
       <h2>3. Durée de conservation</h2>
       <p>

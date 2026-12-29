@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { activerPixelOpenai, couperPixelOpenai } from "@/lib/pixel-openai";
 import { activerPixelTiktok, couperPixelTiktok } from "@/lib/pixel-tiktok";
 
-// « _2 » depuis le pixel TikTok (8 novembre 2026) : un accord donné avant ne couvrait pas la publicité.
-const STORAGE_KEY = "sitaly_cookie_consent_2";
+// « _3 » depuis le pixel d'OpenAI (29 décembre 2026) : un accord donné avant ne le couvrait pas.
+// public/suivi/compte-cree/index.html lit la même clé : la changer aux deux endroits.
+const STORAGE_KEY = "sitaly_cookie_consent_3";
 
 type Consent = "granted" | "denied";
 
@@ -41,7 +43,10 @@ export function useCookieConsent() {
       const stored = localStorage.getItem(STORAGE_KEY) as Consent | null;
       if (stored === "granted" || stored === "denied") {
         updateGtagConsent(stored);
-        if (stored === "granted") activerPixelTiktok();
+        if (stored === "granted") {
+          activerPixelTiktok();
+          activerPixelOpenai();
+        }
       } else {
         setVisible(true);
       }
@@ -57,8 +62,13 @@ export function useCookieConsent() {
       // ignore
     }
     updateGtagConsent(value);
-    if (value === "granted") activerPixelTiktok();
-    else couperPixelTiktok();
+    if (value === "granted") {
+      activerPixelTiktok();
+      activerPixelOpenai();
+    } else {
+      couperPixelTiktok();
+      couperPixelOpenai();
+    }
     setVisible(false);
   };
 
@@ -81,7 +91,7 @@ export function CookieConsentBandeau() {
     >
       <div className="mx-auto flex max-w-md items-center gap-3 text-sm text-muted-foreground sm:text-xs">
         <p className="flex-1 leading-snug">
-          Audience (Google Analytics) et publicité (TikTok).{" "}
+          Audience (Google Analytics) et publicité (TikTok, ChatGPT).{" "}
           <Link to="/politique-confidentialite/" className="underline">
             En savoir plus
           </Link>

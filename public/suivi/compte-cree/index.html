@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Suivi</title>
+    <!--
+      Ouverte par l'app, invisible, quand un compte vient d'être créé (29 décembre 2026).
+      Elle ne reçoit ni nom, ni e-mail, ni identifiant. L'événement ne part vers OpenAI
+      que si la personne vient d'une publicité ChatGPT et a accepté les cookies ici.
+      Voir src/lib/pixel-openai.ts.
+    -->
+    <script>
+      (function () {
+        try {
+          if (document.referrer.indexOf("https://app.sitaly.fr/") !== 0) return;
+          if (localStorage.getItem("sitaly_cookie_consent_3") !== "granted") return;
+          if (!/(^|;\s*)__oppref=[^;]/.test(document.cookie)) return;
+          if (localStorage.getItem("sitaly_compte_signale")) return;
+          var q = function () {
+            q.q.push(arguments);
+          };
+          q.q = [];
+          window.oaiq = q;
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
+          s.onload = function () {
+            localStorage.setItem("sitaly_compte_signale", "1");
+          };
+          document.head.appendChild(s);
+          q("consent", true);
+          q("init", { pixelId: "Fj7MMMwV2u8ueKmQAC5Mvz" });
+          q("measure", "registration_completed", { type: "customer_action" });
+        } catch (e) {
+          // La mesure ne doit jamais gêner personne.
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
