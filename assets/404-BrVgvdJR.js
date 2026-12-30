@@ -1,0 +1,1 @@
+import{Tn as e}from"./index-NB37LyoL.js";var t=e;export{t as component};
