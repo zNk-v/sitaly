@@ -1,10 +1,12 @@
+import { WandSparkles } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { LogoGoogle } from "@/components/accueil/communs";
 import { APP_URL } from "@/lib/config";
 import { envoyerDemande } from "@/lib/formulaire";
 import { avecCampagne, campagneDeVisite, suivreEtapeOffre } from "@/lib/mesure";
 import { departVersAppTiktok } from "@/lib/pixel-tiktok";
-import { lienOffre } from "@/data/offre";
+import { useEcritureAuto } from "@/lib/ecriture-auto";
+import { EXEMPLES_ACTIVITE, lienOffre } from "@/data/offre";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CHAMP =
@@ -29,6 +31,8 @@ export function FormulaireSite() {
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
   const boutonGoogle = useRef<HTMLButtonElement>(null);
+  const champActivite = useRef<HTMLTextAreaElement>(null);
+  useEcritureAuto(champActivite, EXEMPLES_ACTIVITE);
 
   useEffect(() => {
     // Pas le champ e-mail : le clavier du téléphone cacherait le bouton Google.
@@ -94,7 +98,9 @@ export function FormulaireSite() {
       onSubmit={(e) => void envoyer(e)}
       className="w-full"
     >
-      <div className="flex min-h-6 items-center justify-between text-sm text-black/65">
+      <div
+        className={`min-h-6 items-center justify-between text-sm text-black/65 ${etape === 1 ? "hidden" : "flex"}`}
+      >
         <p aria-live="polite">Étape {etape} sur 2</p>
         {etape === 2 && (
           <button
@@ -115,12 +121,13 @@ export function FormulaireSite() {
         </label>
         <textarea
           id={`${id}-a`}
+          ref={champActivite}
           name="activite"
-          rows={3}
+          rows={2}
           value={activite}
           onChange={(e) => setActivite(e.target.value)}
           maxLength={600}
-          placeholder="Menuisier à Tours, je fabrique des escaliers et des meubles sur mesure."
+          placeholder={EXEMPLES_ACTIVITE[0]}
           aria-invalid={etape === 1 && Boolean(erreur)}
           aria-describedby={`${id}-e`}
           className={`${CHAMP} mt-2 block resize-none py-3 leading-6`}
@@ -174,7 +181,16 @@ export function FormulaireSite() {
         {erreur}
       </p>
       <button type="submit" disabled={envoi} className={`${BOUTON} mt-2`}>
-        {etape === 1 ? "Continuer" : envoi ? "Votre site arrive…" : "Voir mon site gratuitement"}
+        {etape === 1 ? (
+          <span className="inline-flex items-center gap-2.5">
+            <WandSparkles aria-hidden="true" className="h-[22px] w-[22px]" />
+            Essayer gratuitement
+          </span>
+        ) : envoi ? (
+          "Votre site arrive…"
+        ) : (
+          "Voir mon site gratuitement"
+        )}
       </button>
       {etape === 2 && (
         <p className="mt-3 text-[13px] leading-5 text-black/65">

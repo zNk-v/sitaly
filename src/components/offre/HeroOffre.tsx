@@ -1,29 +1,19 @@
 import { TraitsFond } from "@/components/TraitsFond";
 import { LogoOffre } from "@/components/offre/LogoOffre";
-import { image, PHOTO_OFFRE } from "@/data/offre";
+import { image } from "@/data/offre";
+import { MurDeSites } from "@/components/offre/MurDeSites";
 import { FormulaireSite } from "@/components/offre/FormulaireSite";
 
 /**
- * Le premier écran, choisi par Teddy parmi trois le 28 décembre 2026 : un artisan
- * au travail, et le formulaire posé dessus. Sur téléphone, la photo se réduit avec
- * la hauteur de l'écran, pour que le bouton reste visible au-dessus des cookies.
+ * Le premier écran, revu avec Teddy le 30 décembre 2026 : ses sites en diagonale,
+ * et le formulaire posé dessus. Sur téléphone, le mur se réduit avec la hauteur
+ * de l'écran, pour que le bouton reste visible au-dessus des cookies.
  */
 export function HeroOffre() {
   return (
     <section className="relative lg:flex lg:min-h-[min(100svh,56rem)] lg:items-center lg:px-8 lg:py-24">
-      <div className="relative h-[clamp(5.5rem,calc(100svh-33rem),18rem)] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
-        <img
-          {...PHOTO_OFFRE}
-          width={1536}
-          height={864}
-          fetchPriority="high"
-          alt="Un menuisier au travail dans son atelier."
-          className="h-full w-full object-cover object-[0%_20%] lg:object-[25%_20%]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute top-0 left-0 h-28 w-52 bg-[radial-gradient(ellipse_at_top_left,rgb(255_255_255/0.92),rgb(255_255_255/0.6)_45%,transparent_72%)] lg:h-64 lg:w-[34rem]"
-        />
+      <div className="relative h-[clamp(5.5rem,calc(100svh-26.75rem),20rem)] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+        <MurDeSites />
       </div>
       <a
         href="/"
@@ -32,11 +22,11 @@ export function HeroOffre() {
       >
         <LogoOffre className="drop-shadow-[0_1px_6px_rgb(255_255_255/0.9)]" />
       </a>
-      <div className="relative -mt-6 rounded-t-3xl bg-white px-5 pt-7 pb-4 sm:px-8 lg:mt-0 lg:mr-[max(0rem,calc((100vw-76rem)/2))] lg:ml-auto lg:w-[35rem] lg:rounded-3xl lg:p-11">
+      <div className="relative -mt-6 rounded-t-3xl bg-white px-5 pt-5 pb-4 sm:px-8 lg:mt-0 lg:mr-[max(0rem,calc((100vw-76rem)/2))] lg:ml-auto lg:w-[35rem] lg:rounded-3xl lg:p-11">
         <div className="mx-auto max-w-xl lg:max-w-none">
-          <h1 className="titre-produit text-[min(2.15rem,8.9vw)] leading-[1.1] lg:text-[2.6rem]">
-            Créez votre site professionnel avec l'IA{" "}
-            <span className="whitespace-nowrap text-violet">en une minute</span>
+          <h1 className="titre-produit text-[min(2rem,8.2vw)] leading-[1.1] lg:text-[2.6rem]">
+            Votre site professionnel{" "}
+            <span className="whitespace-nowrap text-violet">en moins d’une minute</span>
           </h1>
           <p className="mt-3 text-[17px] leading-[1.55] text-black/70 lg:mt-4 lg:text-lg">
             Sitaly écrit les textes et met le site en page.
@@ -45,7 +35,7 @@ export function HeroOffre() {
             <FormulaireSite />
           </div>
           <p className="mt-4 text-[15px] leading-6 text-black/70">
-            Sans carte bancaire pour voir votre site.
+            Compte gratuit, sans carte bancaire.
           </p>
         </div>
       </div>

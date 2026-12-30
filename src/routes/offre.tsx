@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { PageOffre } from "@/components/offre/PageOffre";
 import { offresStructurees } from "@/data/offres";
-import { FAQ_OFFRE, PHOTO_OFFRE } from "@/data/offre";
+import { FAQ_OFFRE } from "@/data/offre";
 import { BASE_URL } from "@/lib/config";
 import { suivreEtapeOffre } from "@/lib/mesure";
 
@@ -28,16 +28,7 @@ export const Route = createFileRoute("/offre")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: URL },
     ],
-    links: [
-      { rel: "canonical", href: URL },
-      {
-        rel: "preload",
-        as: "image",
-        href: PHOTO_OFFRE.src,
-        imageSrcSet: PHOTO_OFFRE.srcSet,
-        imageSizes: PHOTO_OFFRE.sizes,
-      },
-    ],
+    links: [{ rel: "canonical", href: URL }],
     scripts: [
       {
         type: "application/ld+json",

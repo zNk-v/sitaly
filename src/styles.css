@@ -6186,3 +6186,19 @@ section > .halo {
     }
   }
 }
+
+/* Le mur de sites de /offre/ : chaque rangée porte deux fois ses captures et
+   glisse d'une moitié. Sans animation, elle reste centrée. */
+@media (prefers-reduced-motion: no-preference) {
+  .mur-rangee {
+    animation: mur-glisse 70s linear infinite;
+  }
+  .mur-rangee-inverse {
+    animation-direction: reverse;
+  }
+}
+@keyframes mur-glisse {
+  to {
+    transform: translateX(-50%);
+  }
+}
