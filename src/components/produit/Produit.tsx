@@ -527,9 +527,8 @@ export const FORMULES: Formule[] = [
       },
       { titre: "Assistance par e-mail", texte: "Une vraie personne vous répond, en français." },
       {
-        titre: "Mention Sitaly discrète et retirable",
-        texte:
-          "Votre site affiche « Site réalisé avec Sitaly » en petit, et vous la retirez d'un clic si vous préférez.",
+        titre: "Mention Sitaly discrète",
+        texte: "« Site réalisé avec Sitaly », en petit, au pied de votre site.",
       },
       {
         titre: "Prise de rendez-vous en ligne",
@@ -558,6 +557,11 @@ export const FORMULES: Formule[] = [
         cle: true,
         titre: "Les devis à relancer",
         texte: "Chaque jour, les devis restés sans réponse, avec le SMS de relance écrit par l'IA.",
+      },
+      {
+        cle: true,
+        titre: "Sans mention Sitaly",
+        texte: "Vous retirez d'un clic « Site réalisé avec Sitaly » du pied de votre site.",
       },
       {
         cle: true,
@@ -1048,8 +1052,8 @@ const OUVERT_PAR_ESSENTIEL: { titre: string; texte: string }[] = [
   },
   { ...DOMAINE_OFFERT },
   {
-    titre: "Une mention Sitaly discrète, que vous retirez",
-    texte: "« Site réalisé avec Sitaly » en petit au pied du site, et un clic la retire.",
+    titre: "Une mention Sitaly discrète",
+    texte: "« Site réalisé avec Sitaly », en petit, au pied du site. Pro permet de la retirer.",
   },
   {
     titre: "Devis et factures illimités, impayés relancés",
@@ -1205,8 +1209,8 @@ const GROUPES_COMPARES: { titre: string; lignes: LigneComparee[] }[] = [
       },
       {
         libelle: "Mention Sitaly retirable",
-        aide: "Une mention discrète « Site réalisé avec Sitaly », que vous retirez d'un clic.",
-        valeurs: [true, true],
+        aide: "« Site réalisé avec Sitaly » s'affiche en petit au pied du site. Avec Pro, un clic la retire.",
+        valeurs: [false, true],
       },
       { libelle: "Score de visibilité SEO et GEO, fichier llms.txt", valeurs: [true, true] },
       { libelle: "Site en deux langues", valeurs: [false, { bientot: "Bientôt" }] },

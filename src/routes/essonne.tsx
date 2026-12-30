@@ -115,7 +115,7 @@ const FORMULES_ESSONNE = [
   },
   {
     titre: `${IA.essentiel.nom} à ${euros(IA.essentiel.mensuel)} par mois, après ${ESSAI.jours} jours d'essai gratuit`,
-    texte: `Votre site en ligne, avec votre nom de domaine en .fr ou en .com, enregistré à votre nom et offert. La mention Sitaly devient discrète, et vous la retirez d'un clic. Factures illimitées, impayés relancés à J+1, J+8 et J+15. Prise de rendez-vous en ligne et avis Google. ${IA.essentiel.credits.toLocaleString("fr-FR")} crédits par mois.`,
+    texte: `Votre site en ligne, avec votre nom de domaine en .fr ou en .com, enregistré à votre nom et offert. La mention Sitaly devient discrète. Factures illimitées, impayés relancés à J+1, J+8 et J+15. Prise de rendez-vous en ligne et avis Google. ${IA.essentiel.credits.toLocaleString("fr-FR")} crédits par mois.`,
   },
   {
     titre: `${IA.pro.nom} à ${euros(IA.pro.mensuel)} par mois`,
