@@ -50,9 +50,13 @@ const TOUTES = [
   { sites: decaler(RANGEES[1], 4), grandEcran: true },
 ];
 
-export function MurDeSites() {
+/** `surPage` : fond de la page au lieu du fond clair, pour /carte. */
+export function MurDeSites({ surPage = false }: { surPage?: boolean }) {
   return (
-    <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[#e9e8ec]">
+    <div
+      aria-hidden="true"
+      className={`absolute inset-0 overflow-hidden ${surPage ? "bg-background" : "bg-[#e9e8ec]"}`}
+    >
       {/* Plus large que l'écran, et ancré à gauche : la rangée le couvre à tout moment. */}
       <div className="absolute inset-x-[-15%] inset-y-0 flex -rotate-9 flex-col justify-center">
         {TOUTES.map(({ sites, grandEcran }, r) => (
@@ -78,8 +82,12 @@ export function MurDeSites() {
           </div>
         ))}
       </div>
-      {/* Le fond clair du logo. */}
-      <div className="absolute top-0 left-0 h-28 w-64 bg-[radial-gradient(ellipse_at_top_left,rgb(255_255_255/0.98)_48%,transparent_72%)] lg:h-64 lg:w-[34rem]" />
+      {surPage ? (
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-b from-transparent to-background" />
+      ) : (
+        /* Le fond clair du logo. */
+        <div className="absolute top-0 left-0 h-28 w-64 bg-[radial-gradient(ellipse_at_top_left,rgb(255_255_255/0.98)_48%,transparent_72%)] lg:h-64 lg:w-[34rem]" />
+      )}
     </div>
   );
 }

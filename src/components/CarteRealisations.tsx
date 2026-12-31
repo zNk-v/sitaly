@@ -81,7 +81,7 @@ export function CarteRealisations() {
         id="carte-realisations"
         className="mt-2 font-display text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.035em]"
       >
-        Ils m'ont confié <span className="accent-word">leur site</span>
+        Ils m'ont confié <span className="mot-fort">leur site</span>
       </h2>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">

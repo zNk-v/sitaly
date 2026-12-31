@@ -384,8 +384,9 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <CookieConsent />
-      {/* Pas de bulle sur /offre/ : une page d'annonce, un seul bouton (28 décembre 2026). */}
-      {bulle && !/^\/offre\/?$/.test(chemin) && (
+      {/* Pas de bulle sur /offre/ : une page d'annonce, un seul bouton (28 décembre 2026).
+          Ni sur /carte, qui donne déjà le numéro de Teddy. */}
+      {bulle && !/^\/(offre|carte)\/?$/.test(chemin) && (
         <Suspense fallback={null}>
           <BulleChat />
         </Suspense>
