@@ -1,0 +1,1 @@
+import{Tn as e}from"./index-ZuA3rssP.js";var t=e;export{t as component};

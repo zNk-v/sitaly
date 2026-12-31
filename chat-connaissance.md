@@ -75,13 +75,14 @@ L'essai gratuit de 14 jours vaut pour le premier abonnement d'un compte, au mois
 - Devis et factures illimités, payables par carte ou virement, impayés relancés à J+1, J+8 et J+15
 - Carnet de clients sans plafond
 - Assistance par e-mail, en français
-- Mention « Site réalisé avec Sitaly », en petit, qui se retire d'un clic
+- Mention « Site réalisé avec Sitaly », en petit, au pied du site
 - Prise de rendez-vous en ligne
 - Avis Google : réponse prête à chaque nouvel avis, publiée d'un clic ; demande d'avis à vos clients
 
 ## Pro : 79 € par mois ou 806 € par an
 Tout Essentiel, plus :
 - Jusqu'à 8 pages
+- La mention « Site réalisé avec Sitaly » se retire d'un clic
 - Le modèle d'IA le plus avancé pour écrire le site
 - 2 500 crédits IA par mois
 - Un rendez-vous avec l'équipe Sitaly pour régler le site
@@ -148,8 +149,8 @@ Tutoriels vidéo : https://sitaly.fr/guides/
 ## Formules (https://sitaly.fr/tarifs/)
 
 - **L'aperçu, gratuit, sans compte ni carte** : l'IA écrit le site entier et le client le voit avant de créer un compte ; il crée ensuite son compte gratuitement et retouche le site dans l'éditeur. Il n'existe pas de formule gratuite pour publier.
-- **Essentiel, 39 € par mois après 14 jours d'essai gratuit (premier abonnement) ; ou 398 € par an** : site mis en ligne avec HTTPS, jusqu'à 4 pages, 500 crédits IA par mois, factures illimitées et relances d'impayés à J+1, J+8 et J+15, carnet de clients sans plafond, assistance par e-mail, nom de domaine en .fr ou en .com offert, enregistré au nom du client et renouvelé tant que l'abonnement court, mention réduite à « Site réalisé avec Sitaly » en petit et retirable d'un clic, prise de rendez-vous en ligne, avis Google.
-- **Pro, 79 € par mois ou 806 € par an** : jusqu'à 8 pages, les devis à relancer chaque jour avec le SMS écrit par l'IA, le modèle d'IA le plus avancé, 2 500 crédits IA par mois, un rendez-vous de mise en place avec l'équipe Sitaly.
+- **Essentiel, 39 € par mois après 14 jours d'essai gratuit (premier abonnement) ; ou 398 € par an** : site mis en ligne avec HTTPS, jusqu'à 4 pages, 500 crédits IA par mois, factures illimitées et relances d'impayés à J+1, J+8 et J+15, carnet de clients sans plafond, assistance par e-mail, nom de domaine en .fr ou en .com offert, enregistré au nom du client et renouvelé tant que l'abonnement court, mention réduite à « Site réalisé avec Sitaly » en petit, prise de rendez-vous en ligne, avis Google.
+- **Pro, 79 € par mois ou 806 € par an** : jusqu'à 8 pages, la mention Sitaly retirable d'un clic, les devis à relancer chaque jour avec le SMS écrit par l'IA, le modèle d'IA le plus avancé, 2 500 crédits IA par mois, un rendez-vous de mise en place avec l'équipe Sitaly.
 
 TVA non applicable, art. 293 B du CGI. Sans engagement au mois ; l'annuel se paie pour un an.
 

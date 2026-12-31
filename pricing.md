@@ -19,13 +19,14 @@ L'essai gratuit de 14 jours vaut pour le premier abonnement d'un compte, au mois
 - Devis et factures illimités, payables par carte ou virement, impayés relancés à J+1, J+8 et J+15
 - Carnet de clients sans plafond
 - Assistance par e-mail, en français
-- Mention « Site réalisé avec Sitaly », en petit, qui se retire d'un clic
+- Mention « Site réalisé avec Sitaly », en petit, au pied du site
 - Prise de rendez-vous en ligne
 - Avis Google : réponse prête à chaque nouvel avis, publiée d'un clic ; demande d'avis à vos clients
 
 ## Pro : 79 € par mois ou 806 € par an
 Tout Essentiel, plus :
 - Jusqu'à 8 pages
+- La mention « Site réalisé avec Sitaly » se retire d'un clic
 - Le modèle d'IA le plus avancé pour écrire le site
 - 2 500 crédits IA par mois
 - Un rendez-vous avec l'équipe Sitaly pour régler le site
