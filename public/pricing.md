@@ -38,12 +38,9 @@ Tout Essentiel, plus :
 - Les crédits d'Essentiel et de Pro valent pour le mois en cours et repartent à zéro le mois suivant
 - Packs de crédits en plus, sans date de fin
 
-## Sur mesure, à part l'application
-- Création et suivi d'un site par l'équipe Sitaly : sur devis
-- Agent IA : 499 € par mois + 1 200 € de mise en place
-- Agent IA Pro, avec agent vocal : 790 € par mois + 2 400 € de mise en place
-- Outil sur mesure : à partir de 4 900 € de mise en place
-- ChatGPT Ads : gestion à partir de 890 € par mois + 10 % du budget publicitaire, budget payé séparément
+## Services réalisés par Sitaly, à part l'application
+- Présence, création et suivi d'un site : 149 € par mois + 290 € de mise en service
+- Campagnes Google Ads : 299 € par mois de gestion, budget publicitaire payé à Google en plus
 
 ## Contact
 - E-mail : contact@sitaly.fr

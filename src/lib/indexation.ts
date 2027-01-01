@@ -56,22 +56,6 @@ export const PAGES_OUTILS_HORS_INDEX = ["/outils/budget-google-ads-artisan"];
 export const ARTICLES_HORS_INDEX = [
   "site-internet-kinesitherapeute-patients",
   "google-ads-artisan-pourquoi-investir",
-  // Second audit du 14 novembre 2026 : les trois articles ChatGPT Ads mènent
-  // vers l'offre d'agence (gestion dès 890 €/mois), hors de l'application.
-  "publicite-chatgpt-ads-guide",
-  "cout-chatgpt-ads",
-  "chatgpt-ads-secteurs-pme",
-];
-
-/**
- * Landings statiques servies depuis `public/`, gardées pour leur trafic
- * payant mais hors index : leur sujet est déjà porté par une page du routeur.
- * Leur `noindex` est écrit en dur dans leur HTML.
- */
-export const LANDINGS_STATIQUES_HORS_INDEX = [
-  "/agents-ia/chatgpt",
-  // Offre d'agence ChatGPT Ads, sortie de l'index le 14 novembre 2026.
-  "/chatgpt-ads",
 ];
 
 /**
@@ -80,7 +64,11 @@ export const LANDINGS_STATIQUES_HORS_INDEX = [
  * sur « agence web Essonne » et « agence SEO 91 », où elles se classaient vers
  * la 80e place. /essonne/ faisait 62 % des affichages pour aucun clic. Elles
  * restent en ligne pour les prestations sur devis, hors de l'index.
- * /agents-ia/ n'y figure pas : ces pages reçoivent des clics.
+ *
+ * 1er janvier 2027 : les prestations que Teddy ne vend plus (agents IA sur
+ * mesure, logiciels, boutique Shopify, ChatGPT Ads, référencement, réseaux
+ * sociaux) ont quitté le site. Leurs adresses redirigent, voir
+ * src/data/redirections.json. Il reste les campagnes Google Ads.
  *
  * /essonne en est sortie le 20 novembre 2026 (décision de Ted, SITA-76) : la
  * page ne vend plus l'agence, elle mène à l'application gratuite. Elle revient
@@ -97,24 +85,7 @@ export const LANDINGS_STATIQUES_HORS_INDEX = [
  * un site internet gratuitement » (19,7). Sortir le chemin d'ici lui retire
  * son prérendu : la ligne qui le lui rend est dans `vite.config.ts`.
  */
-export const PAGES_AGENCE_HORS_INDEX = [
-  "/acquisition",
-  "/integration-api",
-  "/crm-sur-mesure",
-  "/logiciel-metier",
-  "/application-web-mobile",
-  "/automatisation-taches",
-  "/referencement-local",
-  "/referencement-naturel",
-  "/site-vitrine",
-  "/refonte-site-internet",
-  // Oubliées le 8 novembre, sorties au second audit du 14 novembre 2026.
-  "/site-e-commerce",
-  "/landing-page",
-  "/site-evenementiel",
-  "/referencement-ia",
-  "/publicite-reseaux-sociaux",
-];
+export const PAGES_AGENCE_HORS_INDEX = ["/acquisition"];
 
 /**
  * Les pages des anciennes offres d'agence (décision du 8 novembre 2026) : leurs
@@ -142,7 +113,6 @@ const HORS_INDEX = new Set<string>([
   ...PAGES_AGENCE_HORS_INDEX,
   ...PAGES_OFFRES_HORS_INDEX,
   ...ARTICLES_HORS_INDEX.map((slug) => `/blog/${slug}`),
-  ...LANDINGS_STATIQUES_HORS_INDEX,
 ]);
 
 /** Vrai si la page doit être indexée. Accepte un chemin avec ou sans slash final. */

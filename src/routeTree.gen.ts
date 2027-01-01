@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TarifsRouteImport } from './routes/tarifs'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SiteVitrineRouteImport } from './routes/site-vitrine'
 import { Route as SitePremiumRouteImport } from './routes/site-premium'
 import { Route as SiteInternetSerrurierRouteImport } from './routes/site-internet-serrurier'
 import { Route as SiteInternetPlombierRouteImport } from './routes/site-internet-plombier'
@@ -23,35 +22,20 @@ import { Route as SiteInternetElectricienRouteImport } from './routes/site-inter
 import { Route as SiteInternetCouvreurRouteImport } from './routes/site-internet-couvreur'
 import { Route as SiteInternetChauffagisteRouteImport } from './routes/site-internet-chauffagiste'
 import { Route as SiteInternetCarreleurRouteImport } from './routes/site-internet-carreleur'
-import { Route as SiteEvenementielRouteImport } from './routes/site-evenementiel'
-import { Route as SiteECommerceRouteImport } from './routes/site-e-commerce'
-import { Route as RefonteSiteInternetRouteImport } from './routes/refonte-site-internet'
-import { Route as ReferencementNaturelRouteImport } from './routes/referencement-naturel'
-import { Route as ReferencementLocalRouteImport } from './routes/referencement-local'
-import { Route as ReferencementIaRouteImport } from './routes/referencement-ia'
-import { Route as PubliciteReseauxSociauxRouteImport } from './routes/publicite-reseaux-sociaux'
 import { Route as PolitiqueConfidentialiteRouteImport } from './routes/politique-confidentialite'
 import { Route as PartenairesRouteImport } from './routes/partenaires'
 import { Route as ParrainageRouteImport } from './routes/parrainage'
 import { Route as OffreRouteImport } from './routes/offre'
 import { Route as MonProjetRouteImport } from './routes/mon-projet'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
-import { Route as LogicielMetierRouteImport } from './routes/logiciel-metier'
 import { Route as LogicielDevisFacturesArtisanRouteImport } from './routes/logiciel-devis-factures-artisan'
-import { Route as LandingPageRouteImport } from './routes/landing-page'
-import { Route as IntegrationApiRouteImport } from './routes/integration-api'
 import { Route as EssonneRouteImport } from './routes/essonne'
-import { Route as CrmSurMesureRouteImport } from './routes/crm-sur-mesure'
-import { Route as CreerSonSiteIaRouteImport } from './routes/creer-son-site-ia'
 import { Route as CreerSiteInternetArtisanRouteImport } from './routes/creer-site-internet-artisan'
 import { Route as CreationSiteInternetRouteImport } from './routes/creation-site-internet'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as CgvRouteImport } from './routes/cgv'
 import { Route as CarteRouteImport } from './routes/carte'
 import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AutomatisationTachesRouteImport } from './routes/automatisation-taches'
-import { Route as ApplicationWebMobileRouteImport } from './routes/application-web-mobile'
-import { Route as AgentsIaRouteImport } from './routes/agents-ia'
 import { Route as AcquisitionRouteImport } from './routes/acquisition'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as R404RouteImport } from './routes/404'
@@ -75,15 +59,6 @@ import { Route as ModelesIdRouteImport } from './routes/modeles.$id'
 import { Route as GuidesIdRouteImport } from './routes/guides.$id'
 import { Route as ComparerIdRouteImport } from './routes/comparer.$id'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
-import { Route as AgentsIaSanteRouteImport } from './routes/agents-ia_.sante'
-import { Route as AgentsIaRestaurationRouteImport } from './routes/agents-ia_.restauration'
-import { Route as AgentsIaProfessionsLiberalesRouteImport } from './routes/agents-ia_.professions-liberales'
-import { Route as AgentsIaCourtiersRouteImport } from './routes/agents-ia_.courtiers'
-import { Route as AgentsIaBtpRouteImport } from './routes/agents-ia_.btp'
-import { Route as AgentsIaBeauteRouteImport } from './routes/agents-ia_.beaute'
-import { Route as AgentsIaAutomobileRouteImport } from './routes/agents-ia_.automobile'
-import { Route as AgentsIaAgentVocalRouteImport } from './routes/agents-ia_.agent-vocal'
-import { Route as AgentsIaAgencesImmobilieresRouteImport } from './routes/agents-ia_.agences-immobilieres'
 
 const TarifsRoute = TarifsRouteImport.update({
   id: '/tarifs',
@@ -93,11 +68,6 @@ const TarifsRoute = TarifsRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SiteVitrineRoute = SiteVitrineRouteImport.update({
-  id: '/site-vitrine',
-  path: '/site-vitrine',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitePremiumRoute = SitePremiumRouteImport.update({
@@ -156,41 +126,6 @@ const SiteInternetCarreleurRoute = SiteInternetCarreleurRouteImport.update({
   path: '/site-internet-carreleur',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SiteEvenementielRoute = SiteEvenementielRouteImport.update({
-  id: '/site-evenementiel',
-  path: '/site-evenementiel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SiteECommerceRoute = SiteECommerceRouteImport.update({
-  id: '/site-e-commerce',
-  path: '/site-e-commerce',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RefonteSiteInternetRoute = RefonteSiteInternetRouteImport.update({
-  id: '/refonte-site-internet',
-  path: '/refonte-site-internet',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReferencementNaturelRoute = ReferencementNaturelRouteImport.update({
-  id: '/referencement-naturel',
-  path: '/referencement-naturel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReferencementLocalRoute = ReferencementLocalRouteImport.update({
-  id: '/referencement-local',
-  path: '/referencement-local',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReferencementIaRoute = ReferencementIaRouteImport.update({
-  id: '/referencement-ia',
-  path: '/referencement-ia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PubliciteReseauxSociauxRoute = PubliciteReseauxSociauxRouteImport.update({
-  id: '/publicite-reseaux-sociaux',
-  path: '/publicite-reseaux-sociaux',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PolitiqueConfidentialiteRoute =
   PolitiqueConfidentialiteRouteImport.update({
     id: '/politique-confidentialite',
@@ -222,40 +157,15 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LogicielMetierRoute = LogicielMetierRouteImport.update({
-  id: '/logiciel-metier',
-  path: '/logiciel-metier',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LogicielDevisFacturesArtisanRoute =
   LogicielDevisFacturesArtisanRouteImport.update({
     id: '/logiciel-devis-factures-artisan',
     path: '/logiciel-devis-factures-artisan',
     getParentRoute: () => rootRouteImport,
   } as any)
-const LandingPageRoute = LandingPageRouteImport.update({
-  id: '/landing-page',
-  path: '/landing-page',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IntegrationApiRoute = IntegrationApiRouteImport.update({
-  id: '/integration-api',
-  path: '/integration-api',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const EssonneRoute = EssonneRouteImport.update({
   id: '/essonne',
   path: '/essonne',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CrmSurMesureRoute = CrmSurMesureRouteImport.update({
-  id: '/crm-sur-mesure',
-  path: '/crm-sur-mesure',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CreerSonSiteIaRoute = CreerSonSiteIaRouteImport.update({
-  id: '/creer-son-site-ia',
-  path: '/creer-son-site-ia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreerSiteInternetArtisanRoute =
@@ -287,21 +197,6 @@ const CarteRoute = CarteRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AutomatisationTachesRoute = AutomatisationTachesRouteImport.update({
-  id: '/automatisation-taches',
-  path: '/automatisation-taches',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApplicationWebMobileRoute = ApplicationWebMobileRouteImport.update({
-  id: '/application-web-mobile',
-  path: '/application-web-mobile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsIaRoute = AgentsIaRouteImport.update({
-  id: '/agents-ia',
-  path: '/agents-ia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AcquisitionRoute = AcquisitionRouteImport.update({
@@ -424,88 +319,26 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
-const AgentsIaSanteRoute = AgentsIaSanteRouteImport.update({
-  id: '/agents-ia_/sante',
-  path: '/agents-ia/sante',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsIaRestaurationRoute = AgentsIaRestaurationRouteImport.update({
-  id: '/agents-ia_/restauration',
-  path: '/agents-ia/restauration',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsIaProfessionsLiberalesRoute =
-  AgentsIaProfessionsLiberalesRouteImport.update({
-    id: '/agents-ia_/professions-liberales',
-    path: '/agents-ia/professions-liberales',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AgentsIaCourtiersRoute = AgentsIaCourtiersRouteImport.update({
-  id: '/agents-ia_/courtiers',
-  path: '/agents-ia/courtiers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsIaBtpRoute = AgentsIaBtpRouteImport.update({
-  id: '/agents-ia_/btp',
-  path: '/agents-ia/btp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsIaBeauteRoute = AgentsIaBeauteRouteImport.update({
-  id: '/agents-ia_/beaute',
-  path: '/agents-ia/beaute',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsIaAutomobileRoute = AgentsIaAutomobileRouteImport.update({
-  id: '/agents-ia_/automobile',
-  path: '/agents-ia/automobile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsIaAgentVocalRoute = AgentsIaAgentVocalRouteImport.update({
-  id: '/agents-ia_/agent-vocal',
-  path: '/agents-ia/agent-vocal',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsIaAgencesImmobilieresRoute =
-  AgentsIaAgencesImmobilieresRouteImport.update({
-    id: '/agents-ia_/agences-immobilieres',
-    path: '/agents-ia/agences-immobilieres',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/a-propos': typeof AProposRoute
   '/acquisition': typeof AcquisitionRoute
-  '/agents-ia': typeof AgentsIaRoute
-  '/application-web-mobile': typeof ApplicationWebMobileRoute
-  '/automatisation-taches': typeof AutomatisationTachesRoute
   '/blog': typeof BlogRouteWithChildren
   '/carte': typeof CarteRoute
   '/cgv': typeof CgvRoute
   '/cookies': typeof CookiesRoute
   '/creation-site-internet': typeof CreationSiteInternetRoute
   '/creer-site-internet-artisan': typeof CreerSiteInternetArtisanRoute
-  '/creer-son-site-ia': typeof CreerSonSiteIaRoute
-  '/crm-sur-mesure': typeof CrmSurMesureRoute
   '/essonne': typeof EssonneRoute
-  '/integration-api': typeof IntegrationApiRoute
-  '/landing-page': typeof LandingPageRoute
   '/logiciel-devis-factures-artisan': typeof LogicielDevisFacturesArtisanRoute
-  '/logiciel-metier': typeof LogicielMetierRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mon-projet': typeof MonProjetRoute
   '/offre': typeof OffreRoute
   '/parrainage': typeof ParrainageRoute
   '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
-  '/publicite-reseaux-sociaux': typeof PubliciteReseauxSociauxRoute
-  '/referencement-ia': typeof ReferencementIaRoute
-  '/referencement-local': typeof ReferencementLocalRoute
-  '/referencement-naturel': typeof ReferencementNaturelRoute
-  '/refonte-site-internet': typeof RefonteSiteInternetRoute
-  '/site-e-commerce': typeof SiteECommerceRoute
-  '/site-evenementiel': typeof SiteEvenementielRoute
   '/site-internet-carreleur': typeof SiteInternetCarreleurRoute
   '/site-internet-chauffagiste': typeof SiteInternetChauffagisteRoute
   '/site-internet-couvreur': typeof SiteInternetCouvreurRoute
@@ -517,18 +350,8 @@ export interface FileRoutesByFullPath {
   '/site-internet-plombier': typeof SiteInternetPlombierRoute
   '/site-internet-serrurier': typeof SiteInternetSerrurierRoute
   '/site-premium': typeof SitePremiumRoute
-  '/site-vitrine': typeof SiteVitrineRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tarifs': typeof TarifsRoute
-  '/agents-ia/agences-immobilieres': typeof AgentsIaAgencesImmobilieresRoute
-  '/agents-ia/agent-vocal': typeof AgentsIaAgentVocalRoute
-  '/agents-ia/automobile': typeof AgentsIaAutomobileRoute
-  '/agents-ia/beaute': typeof AgentsIaBeauteRoute
-  '/agents-ia/btp': typeof AgentsIaBtpRoute
-  '/agents-ia/courtiers': typeof AgentsIaCourtiersRoute
-  '/agents-ia/professions-liberales': typeof AgentsIaProfessionsLiberalesRoute
-  '/agents-ia/restauration': typeof AgentsIaRestaurationRoute
-  '/agents-ia/sante': typeof AgentsIaSanteRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/comparer/$id': typeof ComparerIdRoute
   '/guides/$id': typeof GuidesIdRoute
@@ -554,34 +377,19 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/a-propos': typeof AProposRoute
   '/acquisition': typeof AcquisitionRoute
-  '/agents-ia': typeof AgentsIaRoute
-  '/application-web-mobile': typeof ApplicationWebMobileRoute
-  '/automatisation-taches': typeof AutomatisationTachesRoute
   '/carte': typeof CarteRoute
   '/cgv': typeof CgvRoute
   '/cookies': typeof CookiesRoute
   '/creation-site-internet': typeof CreationSiteInternetRoute
   '/creer-site-internet-artisan': typeof CreerSiteInternetArtisanRoute
-  '/creer-son-site-ia': typeof CreerSonSiteIaRoute
-  '/crm-sur-mesure': typeof CrmSurMesureRoute
   '/essonne': typeof EssonneRoute
-  '/integration-api': typeof IntegrationApiRoute
-  '/landing-page': typeof LandingPageRoute
   '/logiciel-devis-factures-artisan': typeof LogicielDevisFacturesArtisanRoute
-  '/logiciel-metier': typeof LogicielMetierRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mon-projet': typeof MonProjetRoute
   '/offre': typeof OffreRoute
   '/parrainage': typeof ParrainageRoute
   '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
-  '/publicite-reseaux-sociaux': typeof PubliciteReseauxSociauxRoute
-  '/referencement-ia': typeof ReferencementIaRoute
-  '/referencement-local': typeof ReferencementLocalRoute
-  '/referencement-naturel': typeof ReferencementNaturelRoute
-  '/refonte-site-internet': typeof RefonteSiteInternetRoute
-  '/site-e-commerce': typeof SiteECommerceRoute
-  '/site-evenementiel': typeof SiteEvenementielRoute
   '/site-internet-carreleur': typeof SiteInternetCarreleurRoute
   '/site-internet-chauffagiste': typeof SiteInternetChauffagisteRoute
   '/site-internet-couvreur': typeof SiteInternetCouvreurRoute
@@ -593,18 +401,8 @@ export interface FileRoutesByTo {
   '/site-internet-plombier': typeof SiteInternetPlombierRoute
   '/site-internet-serrurier': typeof SiteInternetSerrurierRoute
   '/site-premium': typeof SitePremiumRoute
-  '/site-vitrine': typeof SiteVitrineRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tarifs': typeof TarifsRoute
-  '/agents-ia/agences-immobilieres': typeof AgentsIaAgencesImmobilieresRoute
-  '/agents-ia/agent-vocal': typeof AgentsIaAgentVocalRoute
-  '/agents-ia/automobile': typeof AgentsIaAutomobileRoute
-  '/agents-ia/beaute': typeof AgentsIaBeauteRoute
-  '/agents-ia/btp': typeof AgentsIaBtpRoute
-  '/agents-ia/courtiers': typeof AgentsIaCourtiersRoute
-  '/agents-ia/professions-liberales': typeof AgentsIaProfessionsLiberalesRoute
-  '/agents-ia/restauration': typeof AgentsIaRestaurationRoute
-  '/agents-ia/sante': typeof AgentsIaSanteRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/comparer/$id': typeof ComparerIdRoute
   '/guides/$id': typeof GuidesIdRoute
@@ -631,35 +429,20 @@ export interface FileRoutesById {
   '/404': typeof R404Route
   '/a-propos': typeof AProposRoute
   '/acquisition': typeof AcquisitionRoute
-  '/agents-ia': typeof AgentsIaRoute
-  '/application-web-mobile': typeof ApplicationWebMobileRoute
-  '/automatisation-taches': typeof AutomatisationTachesRoute
   '/blog': typeof BlogRouteWithChildren
   '/carte': typeof CarteRoute
   '/cgv': typeof CgvRoute
   '/cookies': typeof CookiesRoute
   '/creation-site-internet': typeof CreationSiteInternetRoute
   '/creer-site-internet-artisan': typeof CreerSiteInternetArtisanRoute
-  '/creer-son-site-ia': typeof CreerSonSiteIaRoute
-  '/crm-sur-mesure': typeof CrmSurMesureRoute
   '/essonne': typeof EssonneRoute
-  '/integration-api': typeof IntegrationApiRoute
-  '/landing-page': typeof LandingPageRoute
   '/logiciel-devis-factures-artisan': typeof LogicielDevisFacturesArtisanRoute
-  '/logiciel-metier': typeof LogicielMetierRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mon-projet': typeof MonProjetRoute
   '/offre': typeof OffreRoute
   '/parrainage': typeof ParrainageRoute
   '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
-  '/publicite-reseaux-sociaux': typeof PubliciteReseauxSociauxRoute
-  '/referencement-ia': typeof ReferencementIaRoute
-  '/referencement-local': typeof ReferencementLocalRoute
-  '/referencement-naturel': typeof ReferencementNaturelRoute
-  '/refonte-site-internet': typeof RefonteSiteInternetRoute
-  '/site-e-commerce': typeof SiteECommerceRoute
-  '/site-evenementiel': typeof SiteEvenementielRoute
   '/site-internet-carreleur': typeof SiteInternetCarreleurRoute
   '/site-internet-chauffagiste': typeof SiteInternetChauffagisteRoute
   '/site-internet-couvreur': typeof SiteInternetCouvreurRoute
@@ -671,18 +454,8 @@ export interface FileRoutesById {
   '/site-internet-plombier': typeof SiteInternetPlombierRoute
   '/site-internet-serrurier': typeof SiteInternetSerrurierRoute
   '/site-premium': typeof SitePremiumRoute
-  '/site-vitrine': typeof SiteVitrineRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tarifs': typeof TarifsRoute
-  '/agents-ia_/agences-immobilieres': typeof AgentsIaAgencesImmobilieresRoute
-  '/agents-ia_/agent-vocal': typeof AgentsIaAgentVocalRoute
-  '/agents-ia_/automobile': typeof AgentsIaAutomobileRoute
-  '/agents-ia_/beaute': typeof AgentsIaBeauteRoute
-  '/agents-ia_/btp': typeof AgentsIaBtpRoute
-  '/agents-ia_/courtiers': typeof AgentsIaCourtiersRoute
-  '/agents-ia_/professions-liberales': typeof AgentsIaProfessionsLiberalesRoute
-  '/agents-ia_/restauration': typeof AgentsIaRestaurationRoute
-  '/agents-ia_/sante': typeof AgentsIaSanteRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/comparer/$id': typeof ComparerIdRoute
   '/guides/$id': typeof GuidesIdRoute
@@ -710,35 +483,20 @@ export interface FileRouteTypes {
     | '/404'
     | '/a-propos'
     | '/acquisition'
-    | '/agents-ia'
-    | '/application-web-mobile'
-    | '/automatisation-taches'
     | '/blog'
     | '/carte'
     | '/cgv'
     | '/cookies'
     | '/creation-site-internet'
     | '/creer-site-internet-artisan'
-    | '/creer-son-site-ia'
-    | '/crm-sur-mesure'
     | '/essonne'
-    | '/integration-api'
-    | '/landing-page'
     | '/logiciel-devis-factures-artisan'
-    | '/logiciel-metier'
     | '/mentions-legales'
     | '/mon-projet'
     | '/offre'
     | '/parrainage'
     | '/partenaires'
     | '/politique-confidentialite'
-    | '/publicite-reseaux-sociaux'
-    | '/referencement-ia'
-    | '/referencement-local'
-    | '/referencement-naturel'
-    | '/refonte-site-internet'
-    | '/site-e-commerce'
-    | '/site-evenementiel'
     | '/site-internet-carreleur'
     | '/site-internet-chauffagiste'
     | '/site-internet-couvreur'
@@ -750,18 +508,8 @@ export interface FileRouteTypes {
     | '/site-internet-plombier'
     | '/site-internet-serrurier'
     | '/site-premium'
-    | '/site-vitrine'
     | '/sitemap.xml'
     | '/tarifs'
-    | '/agents-ia/agences-immobilieres'
-    | '/agents-ia/agent-vocal'
-    | '/agents-ia/automobile'
-    | '/agents-ia/beaute'
-    | '/agents-ia/btp'
-    | '/agents-ia/courtiers'
-    | '/agents-ia/professions-liberales'
-    | '/agents-ia/restauration'
-    | '/agents-ia/sante'
     | '/blog/$slug'
     | '/comparer/$id'
     | '/guides/$id'
@@ -787,34 +535,19 @@ export interface FileRouteTypes {
     | '/404'
     | '/a-propos'
     | '/acquisition'
-    | '/agents-ia'
-    | '/application-web-mobile'
-    | '/automatisation-taches'
     | '/carte'
     | '/cgv'
     | '/cookies'
     | '/creation-site-internet'
     | '/creer-site-internet-artisan'
-    | '/creer-son-site-ia'
-    | '/crm-sur-mesure'
     | '/essonne'
-    | '/integration-api'
-    | '/landing-page'
     | '/logiciel-devis-factures-artisan'
-    | '/logiciel-metier'
     | '/mentions-legales'
     | '/mon-projet'
     | '/offre'
     | '/parrainage'
     | '/partenaires'
     | '/politique-confidentialite'
-    | '/publicite-reseaux-sociaux'
-    | '/referencement-ia'
-    | '/referencement-local'
-    | '/referencement-naturel'
-    | '/refonte-site-internet'
-    | '/site-e-commerce'
-    | '/site-evenementiel'
     | '/site-internet-carreleur'
     | '/site-internet-chauffagiste'
     | '/site-internet-couvreur'
@@ -826,18 +559,8 @@ export interface FileRouteTypes {
     | '/site-internet-plombier'
     | '/site-internet-serrurier'
     | '/site-premium'
-    | '/site-vitrine'
     | '/sitemap.xml'
     | '/tarifs'
-    | '/agents-ia/agences-immobilieres'
-    | '/agents-ia/agent-vocal'
-    | '/agents-ia/automobile'
-    | '/agents-ia/beaute'
-    | '/agents-ia/btp'
-    | '/agents-ia/courtiers'
-    | '/agents-ia/professions-liberales'
-    | '/agents-ia/restauration'
-    | '/agents-ia/sante'
     | '/blog/$slug'
     | '/comparer/$id'
     | '/guides/$id'
@@ -863,35 +586,20 @@ export interface FileRouteTypes {
     | '/404'
     | '/a-propos'
     | '/acquisition'
-    | '/agents-ia'
-    | '/application-web-mobile'
-    | '/automatisation-taches'
     | '/blog'
     | '/carte'
     | '/cgv'
     | '/cookies'
     | '/creation-site-internet'
     | '/creer-site-internet-artisan'
-    | '/creer-son-site-ia'
-    | '/crm-sur-mesure'
     | '/essonne'
-    | '/integration-api'
-    | '/landing-page'
     | '/logiciel-devis-factures-artisan'
-    | '/logiciel-metier'
     | '/mentions-legales'
     | '/mon-projet'
     | '/offre'
     | '/parrainage'
     | '/partenaires'
     | '/politique-confidentialite'
-    | '/publicite-reseaux-sociaux'
-    | '/referencement-ia'
-    | '/referencement-local'
-    | '/referencement-naturel'
-    | '/refonte-site-internet'
-    | '/site-e-commerce'
-    | '/site-evenementiel'
     | '/site-internet-carreleur'
     | '/site-internet-chauffagiste'
     | '/site-internet-couvreur'
@@ -903,18 +611,8 @@ export interface FileRouteTypes {
     | '/site-internet-plombier'
     | '/site-internet-serrurier'
     | '/site-premium'
-    | '/site-vitrine'
     | '/sitemap.xml'
     | '/tarifs'
-    | '/agents-ia_/agences-immobilieres'
-    | '/agents-ia_/agent-vocal'
-    | '/agents-ia_/automobile'
-    | '/agents-ia_/beaute'
-    | '/agents-ia_/btp'
-    | '/agents-ia_/courtiers'
-    | '/agents-ia_/professions-liberales'
-    | '/agents-ia_/restauration'
-    | '/agents-ia_/sante'
     | '/blog/$slug'
     | '/comparer/$id'
     | '/guides/$id'
@@ -941,35 +639,20 @@ export interface RootRouteChildren {
   R404Route: typeof R404Route
   AProposRoute: typeof AProposRoute
   AcquisitionRoute: typeof AcquisitionRoute
-  AgentsIaRoute: typeof AgentsIaRoute
-  ApplicationWebMobileRoute: typeof ApplicationWebMobileRoute
-  AutomatisationTachesRoute: typeof AutomatisationTachesRoute
   BlogRoute: typeof BlogRouteWithChildren
   CarteRoute: typeof CarteRoute
   CgvRoute: typeof CgvRoute
   CookiesRoute: typeof CookiesRoute
   CreationSiteInternetRoute: typeof CreationSiteInternetRoute
   CreerSiteInternetArtisanRoute: typeof CreerSiteInternetArtisanRoute
-  CreerSonSiteIaRoute: typeof CreerSonSiteIaRoute
-  CrmSurMesureRoute: typeof CrmSurMesureRoute
   EssonneRoute: typeof EssonneRoute
-  IntegrationApiRoute: typeof IntegrationApiRoute
-  LandingPageRoute: typeof LandingPageRoute
   LogicielDevisFacturesArtisanRoute: typeof LogicielDevisFacturesArtisanRoute
-  LogicielMetierRoute: typeof LogicielMetierRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   MonProjetRoute: typeof MonProjetRoute
   OffreRoute: typeof OffreRoute
   ParrainageRoute: typeof ParrainageRoute
   PartenairesRoute: typeof PartenairesRoute
   PolitiqueConfidentialiteRoute: typeof PolitiqueConfidentialiteRoute
-  PubliciteReseauxSociauxRoute: typeof PubliciteReseauxSociauxRoute
-  ReferencementIaRoute: typeof ReferencementIaRoute
-  ReferencementLocalRoute: typeof ReferencementLocalRoute
-  ReferencementNaturelRoute: typeof ReferencementNaturelRoute
-  RefonteSiteInternetRoute: typeof RefonteSiteInternetRoute
-  SiteECommerceRoute: typeof SiteECommerceRoute
-  SiteEvenementielRoute: typeof SiteEvenementielRoute
   SiteInternetCarreleurRoute: typeof SiteInternetCarreleurRoute
   SiteInternetChauffagisteRoute: typeof SiteInternetChauffagisteRoute
   SiteInternetCouvreurRoute: typeof SiteInternetCouvreurRoute
@@ -981,18 +664,8 @@ export interface RootRouteChildren {
   SiteInternetPlombierRoute: typeof SiteInternetPlombierRoute
   SiteInternetSerrurierRoute: typeof SiteInternetSerrurierRoute
   SitePremiumRoute: typeof SitePremiumRoute
-  SiteVitrineRoute: typeof SiteVitrineRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TarifsRoute: typeof TarifsRoute
-  AgentsIaAgencesImmobilieresRoute: typeof AgentsIaAgencesImmobilieresRoute
-  AgentsIaAgentVocalRoute: typeof AgentsIaAgentVocalRoute
-  AgentsIaAutomobileRoute: typeof AgentsIaAutomobileRoute
-  AgentsIaBeauteRoute: typeof AgentsIaBeauteRoute
-  AgentsIaBtpRoute: typeof AgentsIaBtpRoute
-  AgentsIaCourtiersRoute: typeof AgentsIaCourtiersRoute
-  AgentsIaProfessionsLiberalesRoute: typeof AgentsIaProfessionsLiberalesRoute
-  AgentsIaRestaurationRoute: typeof AgentsIaRestaurationRoute
-  AgentsIaSanteRoute: typeof AgentsIaSanteRoute
   ComparerIdRoute: typeof ComparerIdRoute
   GuidesIdRoute: typeof GuidesIdRoute
   ModelesIdRoute: typeof ModelesIdRoute
@@ -1026,13 +699,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/site-vitrine': {
-      id: '/site-vitrine'
-      path: '/site-vitrine'
-      fullPath: '/site-vitrine'
-      preLoaderRoute: typeof SiteVitrineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/site-premium': {
@@ -1112,55 +778,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteInternetCarreleurRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/site-evenementiel': {
-      id: '/site-evenementiel'
-      path: '/site-evenementiel'
-      fullPath: '/site-evenementiel'
-      preLoaderRoute: typeof SiteEvenementielRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/site-e-commerce': {
-      id: '/site-e-commerce'
-      path: '/site-e-commerce'
-      fullPath: '/site-e-commerce'
-      preLoaderRoute: typeof SiteECommerceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/refonte-site-internet': {
-      id: '/refonte-site-internet'
-      path: '/refonte-site-internet'
-      fullPath: '/refonte-site-internet'
-      preLoaderRoute: typeof RefonteSiteInternetRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/referencement-naturel': {
-      id: '/referencement-naturel'
-      path: '/referencement-naturel'
-      fullPath: '/referencement-naturel'
-      preLoaderRoute: typeof ReferencementNaturelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/referencement-local': {
-      id: '/referencement-local'
-      path: '/referencement-local'
-      fullPath: '/referencement-local'
-      preLoaderRoute: typeof ReferencementLocalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/referencement-ia': {
-      id: '/referencement-ia'
-      path: '/referencement-ia'
-      fullPath: '/referencement-ia'
-      preLoaderRoute: typeof ReferencementIaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/publicite-reseaux-sociaux': {
-      id: '/publicite-reseaux-sociaux'
-      path: '/publicite-reseaux-sociaux'
-      fullPath: '/publicite-reseaux-sociaux'
-      preLoaderRoute: typeof PubliciteReseauxSociauxRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/politique-confidentialite': {
       id: '/politique-confidentialite'
       path: '/politique-confidentialite'
@@ -1203,13 +820,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/logiciel-metier': {
-      id: '/logiciel-metier'
-      path: '/logiciel-metier'
-      fullPath: '/logiciel-metier'
-      preLoaderRoute: typeof LogicielMetierRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/logiciel-devis-factures-artisan': {
       id: '/logiciel-devis-factures-artisan'
       path: '/logiciel-devis-factures-artisan'
@@ -1217,39 +827,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LogicielDevisFacturesArtisanRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/landing-page': {
-      id: '/landing-page'
-      path: '/landing-page'
-      fullPath: '/landing-page'
-      preLoaderRoute: typeof LandingPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/integration-api': {
-      id: '/integration-api'
-      path: '/integration-api'
-      fullPath: '/integration-api'
-      preLoaderRoute: typeof IntegrationApiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/essonne': {
       id: '/essonne'
       path: '/essonne'
       fullPath: '/essonne'
       preLoaderRoute: typeof EssonneRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/crm-sur-mesure': {
-      id: '/crm-sur-mesure'
-      path: '/crm-sur-mesure'
-      fullPath: '/crm-sur-mesure'
-      preLoaderRoute: typeof CrmSurMesureRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/creer-son-site-ia': {
-      id: '/creer-son-site-ia'
-      path: '/creer-son-site-ia'
-      fullPath: '/creer-son-site-ia'
-      preLoaderRoute: typeof CreerSonSiteIaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/creer-site-internet-artisan': {
@@ -1292,27 +874,6 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/automatisation-taches': {
-      id: '/automatisation-taches'
-      path: '/automatisation-taches'
-      fullPath: '/automatisation-taches'
-      preLoaderRoute: typeof AutomatisationTachesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/application-web-mobile': {
-      id: '/application-web-mobile'
-      path: '/application-web-mobile'
-      fullPath: '/application-web-mobile'
-      preLoaderRoute: typeof ApplicationWebMobileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia': {
-      id: '/agents-ia'
-      path: '/agents-ia'
-      fullPath: '/agents-ia'
-      preLoaderRoute: typeof AgentsIaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/acquisition': {
@@ -1476,69 +1037,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
-    '/agents-ia_/sante': {
-      id: '/agents-ia_/sante'
-      path: '/agents-ia/sante'
-      fullPath: '/agents-ia/sante'
-      preLoaderRoute: typeof AgentsIaSanteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia_/restauration': {
-      id: '/agents-ia_/restauration'
-      path: '/agents-ia/restauration'
-      fullPath: '/agents-ia/restauration'
-      preLoaderRoute: typeof AgentsIaRestaurationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia_/professions-liberales': {
-      id: '/agents-ia_/professions-liberales'
-      path: '/agents-ia/professions-liberales'
-      fullPath: '/agents-ia/professions-liberales'
-      preLoaderRoute: typeof AgentsIaProfessionsLiberalesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia_/courtiers': {
-      id: '/agents-ia_/courtiers'
-      path: '/agents-ia/courtiers'
-      fullPath: '/agents-ia/courtiers'
-      preLoaderRoute: typeof AgentsIaCourtiersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia_/btp': {
-      id: '/agents-ia_/btp'
-      path: '/agents-ia/btp'
-      fullPath: '/agents-ia/btp'
-      preLoaderRoute: typeof AgentsIaBtpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia_/beaute': {
-      id: '/agents-ia_/beaute'
-      path: '/agents-ia/beaute'
-      fullPath: '/agents-ia/beaute'
-      preLoaderRoute: typeof AgentsIaBeauteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia_/automobile': {
-      id: '/agents-ia_/automobile'
-      path: '/agents-ia/automobile'
-      fullPath: '/agents-ia/automobile'
-      preLoaderRoute: typeof AgentsIaAutomobileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia_/agent-vocal': {
-      id: '/agents-ia_/agent-vocal'
-      path: '/agents-ia/agent-vocal'
-      fullPath: '/agents-ia/agent-vocal'
-      preLoaderRoute: typeof AgentsIaAgentVocalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents-ia_/agences-immobilieres': {
-      id: '/agents-ia_/agences-immobilieres'
-      path: '/agents-ia/agences-immobilieres'
-      fullPath: '/agents-ia/agences-immobilieres'
-      preLoaderRoute: typeof AgentsIaAgencesImmobilieresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -1559,35 +1057,20 @@ const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   AProposRoute: AProposRoute,
   AcquisitionRoute: AcquisitionRoute,
-  AgentsIaRoute: AgentsIaRoute,
-  ApplicationWebMobileRoute: ApplicationWebMobileRoute,
-  AutomatisationTachesRoute: AutomatisationTachesRoute,
   BlogRoute: BlogRouteWithChildren,
   CarteRoute: CarteRoute,
   CgvRoute: CgvRoute,
   CookiesRoute: CookiesRoute,
   CreationSiteInternetRoute: CreationSiteInternetRoute,
   CreerSiteInternetArtisanRoute: CreerSiteInternetArtisanRoute,
-  CreerSonSiteIaRoute: CreerSonSiteIaRoute,
-  CrmSurMesureRoute: CrmSurMesureRoute,
   EssonneRoute: EssonneRoute,
-  IntegrationApiRoute: IntegrationApiRoute,
-  LandingPageRoute: LandingPageRoute,
   LogicielDevisFacturesArtisanRoute: LogicielDevisFacturesArtisanRoute,
-  LogicielMetierRoute: LogicielMetierRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   MonProjetRoute: MonProjetRoute,
   OffreRoute: OffreRoute,
   ParrainageRoute: ParrainageRoute,
   PartenairesRoute: PartenairesRoute,
   PolitiqueConfidentialiteRoute: PolitiqueConfidentialiteRoute,
-  PubliciteReseauxSociauxRoute: PubliciteReseauxSociauxRoute,
-  ReferencementIaRoute: ReferencementIaRoute,
-  ReferencementLocalRoute: ReferencementLocalRoute,
-  ReferencementNaturelRoute: ReferencementNaturelRoute,
-  RefonteSiteInternetRoute: RefonteSiteInternetRoute,
-  SiteECommerceRoute: SiteECommerceRoute,
-  SiteEvenementielRoute: SiteEvenementielRoute,
   SiteInternetCarreleurRoute: SiteInternetCarreleurRoute,
   SiteInternetChauffagisteRoute: SiteInternetChauffagisteRoute,
   SiteInternetCouvreurRoute: SiteInternetCouvreurRoute,
@@ -1599,18 +1082,8 @@ const rootRouteChildren: RootRouteChildren = {
   SiteInternetPlombierRoute: SiteInternetPlombierRoute,
   SiteInternetSerrurierRoute: SiteInternetSerrurierRoute,
   SitePremiumRoute: SitePremiumRoute,
-  SiteVitrineRoute: SiteVitrineRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TarifsRoute: TarifsRoute,
-  AgentsIaAgencesImmobilieresRoute: AgentsIaAgencesImmobilieresRoute,
-  AgentsIaAgentVocalRoute: AgentsIaAgentVocalRoute,
-  AgentsIaAutomobileRoute: AgentsIaAutomobileRoute,
-  AgentsIaBeauteRoute: AgentsIaBeauteRoute,
-  AgentsIaBtpRoute: AgentsIaBtpRoute,
-  AgentsIaCourtiersRoute: AgentsIaCourtiersRoute,
-  AgentsIaProfessionsLiberalesRoute: AgentsIaProfessionsLiberalesRoute,
-  AgentsIaRestaurationRoute: AgentsIaRestaurationRoute,
-  AgentsIaSanteRoute: AgentsIaSanteRoute,
   ComparerIdRoute: ComparerIdRoute,
   GuidesIdRoute: GuidesIdRoute,
   ModelesIdRoute: ModelesIdRoute,

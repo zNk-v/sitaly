@@ -123,7 +123,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Les règles sont détaillées dans la fiche de la DGCCRF sur [le démarchage téléphonique](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-regles-du-demarchage-telephonique-simposant-aux-entreprises) et dans notre article sur [le démarchage téléphonique et les agents IA](/blog/demarchage-telephonique-agent-ia-2026/). Gardez vos SMS et e-mails centrés sur le devis demandé : une offre commerciale sans rapport relève des règles de prospection que rappelle la [CNIL](https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique).",
+    text: "Les règles sont détaillées dans la fiche de la DGCCRF sur [le démarchage téléphonique](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-regles-du-demarchage-telephonique-simposant-aux-entreprises). Gardez vos SMS et e-mails centrés sur le devis demandé : une offre commerciale sans rapport relève des règles de prospection que rappelle la [CNIL](https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique).",
   },
   { type: "h2", text: "Ce que la relance change au quotidien" },
   {
@@ -138,7 +138,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Vos clients appellent plus qu'ils n'écrivent, et vous ne pouvez pas décrocher sur le chantier ? Un [agent IA téléphonique sur mesure](/agents-ia/) peut répondre, prendre la demande et rappeler les devis en attente.",
+    text: "Vos clients appellent plus qu'ils n'écrivent, et vous ne pouvez pas décrocher sur le chantier ? Mettez le formulaire de votre site en avant : la demande arrive par écrit, l'[agent IA de l'application](/produits/agents-ia/) prépare votre réponse, et vous la validez avant l'envoi.",
   },
   {
     type: "faq",

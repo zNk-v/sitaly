@@ -193,12 +193,17 @@ function APropos() {
           </div>
           <p className={`mt-8 max-w-2xl ${TEXTE_GRIS}`}>
             Vous préférez déléguer ? Sitaly peut aussi créer et suivre votre site à votre place, sur
-            devis, ou installer des{" "}
+            abonnement : c'est l'offre{" "}
             <Link
-              to="/agents-ia/"
+              to="/offres/$id/"
+              params={{ id: "presence" }}
               className="font-semibold text-ink underline underline-offset-2"
             >
-              agents IA sur mesure
+              Présence
+            </Link>
+            . Il gère aussi vos{" "}
+            <Link to="/acquisition/" className="font-semibold text-ink underline underline-offset-2">
+              campagnes Google Ads
             </Link>
             .
           </p>

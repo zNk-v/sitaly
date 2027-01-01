@@ -4,7 +4,6 @@ import { PREMIUM_PUBLIE } from "@/data/premium";
 import { euros } from "@/lib/config";
 import {
   A_LA_CARTE,
-  BOUTIQUE_SANS_ABONNEMENT,
   CREATEUR_IA as IA,
   MENTION_TVA,
   ESSAI,
@@ -23,7 +22,7 @@ export const Route = createFileRoute("/cgv")({
       {
         name: "description",
         content:
-          "Conditions générales de vente et d'utilisation de Sitaly : l'application (formules, crédits IA, abonnement) et les prestations de l'agence.",
+          "Conditions générales de vente et d'utilisation de Sitaly : l'application (formules, crédits IA, abonnement), les sites Présence et les campagnes Google Ads.",
       },
       { name: "robots", content: "index, follow, max-snippet:-1, max-image-preview:large" },
       { property: "og:title", content: "Conditions Générales de Vente et d'Utilisation — Sitaly" },
@@ -40,8 +39,8 @@ export const Route = createFileRoute("/cgv")({
 });
 
 /** Première lettre en minuscule, pour insérer un libellé dans une phrase. Les
-    sigles (CRM) et les noms de marque (Shopify) gardent leur majuscule. */
-const NOMS_PROPRES = /^(Shopify|Google|ChatGPT|WhatsApp)\b/;
+    sigles (CRM) et les noms de marque (Google) gardent leur majuscule. */
+const NOMS_PROPRES = /^(Google|ChatGPT)\b/;
 const minuscule = (t: string) =>
   /^[A-Z]{2}/.test(t) || NOMS_PROPRES.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
 
@@ -87,14 +86,12 @@ function CGV() {
           le modifie à la demande de l'Utilisateur ;
         </li>
         <li>
-          <strong>Sites internet de l'agence</strong> : création, hébergement et maintenance de
-          sites vitrines, création de boutiques en ligne sur Shopify, maintenance de sites existants
-          et gestion de la fiche Google, à destination des artisans, indépendants, commerçants et
-          TPE ;
+          <strong>Sites gérés par Sitaly</strong> : création, hébergement et maintenance de sites
+          vitrines, maintenance de sites existants et gestion de la fiche Google, à destination des
+          artisans, indépendants, commerçants et TPE ;
         </li>
         <li>
-          <strong>Agents IA et services sur devis</strong> : agents d'intelligence artificielle,
-          outils sur mesure et campagnes publicitaires (Google Ads, ChatGPT Ads), chiffrés sur
+          <strong>Campagnes Google Ads</strong> : gestion de campagnes publicitaires, chiffrée sur
           devis.
         </li>
       </ul>
@@ -108,7 +105,7 @@ function CGV() {
         <a href="/tarifs/">Tarifs</a> le jour de la souscription.
       </p>
       <p>
-        Les offres de l'agence sont souscrites au prix indiqué à l'article 4 à la date de la
+        Les offres de services sont souscrites au prix indiqué à l'article 4 à la date de la
         commande, confirmée par écrit (bon de commande, devis ou e-mail) ; cette confirmation vaut
         acceptation des présentes. Les services sur devis font l'objet d'un devis personnalisé,
         valable 30 jours, dont la signature vaut acceptation des présentes.
@@ -254,9 +251,9 @@ function CGV() {
         future serait annoncée au moins trente jours avant son application.
       </p>
 
-      <h2>4. Offres de l'agence</h2>
+      <h2>4. Offres de services</h2>
       <p>
-        Les offres de l'agence sont présentées au téléphone ou sur devis. À la date des présentes :
+        Les offres de services sont présentées au téléphone ou sur devis. À la date des présentes :
       </p>
       <ul>
         {OFFRES.filter((o) => PREMIUM_PUBLIE || o.groupe !== "premium").map((o) => (
@@ -268,13 +265,11 @@ function CGV() {
       </ul>
       <p>
         Options à la carte, payées une fois :{" "}
-        {A_LA_CARTE.map((x) => `${minuscule(x.libelle)} (${euros(x.prix)})`).join(", ")}. La
-        boutique en ligne peut aussi être livrée sans abonnement Sitaly, pour un prix unique de{" "}
-        {euros(BOUTIQUE_SANS_ABONNEMENT)}.
+        {A_LA_CARTE.map((x) => `${minuscule(x.libelle)} (${euros(x.prix)})`).join(", ")}.
       </p>
       <p>
-        Les offres dont le prix est indiqué « à partir de », les campagnes Google Ads et ChatGPT Ads
-        sont chiffrées sur devis : le devis précise la mise en place, l'abonnement mensuel, le cas
+        Les offres dont le prix est indiqué « à partir de », les campagnes Google Ads sont
+        chiffrées sur devis : le devis précise la mise en place, l'abonnement mensuel, le cas
         échéant la part variable assise sur le budget publicitaire (qui reste payé directement aux
         régies), ainsi que les prestations incluses et exclues.
       </p>
@@ -285,9 +280,9 @@ function CGV() {
         pour la mise en service.
       </p>
 
-      <h2>5. Paiement des abonnements de l'agence</h2>
+      <h2>5. Paiement des abonnements de services</h2>
       <p>
-        Les abonnements de l'agence sont réglés par carte bancaire via notre prestataire de paiement{" "}
+        Les abonnements de services sont réglés par carte bancaire via notre prestataire de paiement{" "}
         <strong>Stripe</strong>. L'abonnement mensuel est prélevé d'avance, sans engagement de
         durée, et se renouvelle automatiquement chaque mois jusqu'à résiliation. L'Utilisateur peut
         résilier à tout moment depuis son espace ou par e-mail à{" "}
@@ -296,7 +291,7 @@ function CGV() {
         l'accès aux fonctionnalités payantes peut être suspendu.
       </p>
 
-      <h2>6. Prestations de site internet de l'agence</h2>
+      <h2>6. Prestations de site internet</h2>
 
       <h3>6.1 Mise en service</h3>
       <p>
@@ -305,8 +300,7 @@ function CGV() {
         conception, mise en ligne et mise en ordre de la fiche Google. Une fois le travail lancé,
         ils ne sont pas remboursables, y compris en cas de résiliation ultérieure de l'abonnement.
         Un site vitrine est livré dans un délai de 48 heures à 7 jours ouvrés à compter de la
-        réception des éléments nécessaires ; le délai d'une boutique en ligne dépend de son
-        catalogue et est annoncé à la commande.
+        réception des éléments nécessaires.
       </p>
 
       <h3>6.2 Contenu de l'abonnement</h3>
@@ -314,9 +308,8 @@ function CGV() {
         L'abonnement comprend les prestations décrites pour chaque offre à l'article 4. Les
         modifications incluses s'entendent de retouches du contenu existant (texte, photo, prix,
         horaires, coordonnées), dans la limite prévue par l'offre : une modification par mois pour
-        les offres {offre("presence").nom} et {offre("presence-pro").nom}, quatre modifications par
-        mois pour l'offre {offre("presence-expert").nom}, et une heure par mois pour l'offre{" "}
-        {offre("boutique").nom}. Au-delà, ou pour toute création nouvelle (page, visuel, fonction),
+        les offres {offre("presence").nom} et {offre("presence-pro").nom}, et quatre modifications
+        par mois pour l'offre {offre("presence-expert").nom}. Au-delà, ou pour toute création nouvelle (page, visuel, fonction),
         le Prestataire applique les options à la carte ou établit un devis préalable. Pour la
         maintenance d'un site existant, la remise en état d'un site défectueux ou obsolète fait
         l'objet d'un devis séparé ; le Prestataire ne répond pas des défauts antérieurs à sa
@@ -353,23 +346,12 @@ function CGV() {
         gestionnaire, et retire son accès à la fin de l'abonnement.
       </p>
 
-      <h3>6.6 Boutique en ligne Shopify</h3>
-      <p>
-        La boutique en ligne est créée sur la plateforme Shopify, dans un compte ouvert au nom du
-        Client, qui en est propriétaire dès sa création. L'abonnement Shopify (de l'ordre de 36 €
-        par mois à la date des présentes) et les frais de paiement prélevés sur les ventes sont
-        facturés directement au Client par Shopify, selon les conditions de Shopify, et ne sont pas
-        compris dans les prix du Prestataire. Le Client reste seul responsable de son activité de
-        vente : conditions de vente, droit de rétractation de ses acheteurs, expéditions et
-        obligations fiscales.
-      </p>
-
       {/* Clause proposée le 24 octobre 2026 avec la page /site-premium/ : à
           relire par Teddy, et par un juriste, avant publication. Elle suit le
           verrou de la page : absente des CGV tant que PREMIUM_PUBLIE vaut false. */}
       {PREMIUM_PUBLIE && (
         <>
-          <h3>6.7 Site sur mesure (Sitaly Premium)</h3>
+          <h3>6.6 Site sur mesure (Sitaly Premium)</h3>
           <p>
             Le site sur mesure est payé une fois, sans abonnement, en trois acomptes :{" "}
             {montantsAcomptes(PREMIUM)
@@ -442,7 +424,7 @@ function CGV() {
         Prestataire ; l'Utilisateur bénéficie d'un droit d'usage personnel et non exclusif pendant
         la durée de son abonnement. Les données et contenus saisis par l'Utilisateur restent sa
         propriété ; il peut en demander l'export ou la suppression. Pour les sites internet, les
-        dispositions spécifiques des articles 3.4, 3.5 et 6.4 à 6.6 s'appliquent.
+        dispositions spécifiques des articles 3.4, 3.5, 6.4 et 6.5 s'appliquent.
       </p>
 
       <h2>12. Droit de rétractation</h2>

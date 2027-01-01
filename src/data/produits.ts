@@ -144,7 +144,7 @@ export const PRODUITS: Produit[] = [
   },
   {
     id: "prise-de-rendez-vous",
-    articles: ["prise-rendez-vous-en-ligne-guide", "automatiser-suivi-client-tpe", "agent-ia-prise-de-rendez-vous"],
+    articles: ["prise-rendez-vous-en-ligne-guide", "automatiser-suivi-client-tpe"],
     cta: "Ouvrir mes réservations",
     nom: "Prise de rendez-vous",
     menuDesc: "Vos clients réservent depuis votre site.",
@@ -209,7 +209,7 @@ export const PRODUITS: Produit[] = [
   },
   {
     id: "agents-ia",
-    articles: ["agent-ia-entreprise-guide", "chatbot-entreprise-tpe-guide", "recolter-avis-google-artisan"],
+    articles: ["recolter-avis-google-artisan", "automatiser-suivi-client-tpe"],
     cta: "Activer mes agents IA",
     nom: "Agents IA",
     menuDesc: "Ils répondent à vos clients pendant que vous travaillez.",
@@ -281,10 +281,6 @@ export const PRODUITS: Produit[] = [
       {
         q: "Mes avis peuvent-ils apparaître sur mon site ?",
         a: "Oui. Une case suffit : votre note et vos meilleurs avis récents s'affichent sur votre site Sitaly et se mettent à jour chaque matin.",
-      },
-      {
-        q: "Est-ce la même chose que les agents IA sur mesure ?",
-        a: "Non. Les agents de l'app sont prêts à l'emploi et compris dans votre abonnement. Pour un agent conçu pour votre entreprise, voyez l'offre Agents IA sur mesure.",
       },
     ],
   },

@@ -1,9 +1,9 @@
 import { Linkedin } from "lucide-react";
 
-export const LINKEDIN_URL = "https://www.linkedin.com/in/vidalozzi";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/sitaly-fr";
 
 /**
- * Logo LinkedIn cliquable (profil Teddy Vidal).
+ * Logo LinkedIn cliquable (page de Sitaly).
  * variant "clair" pour les fonds sombres (footer en bg-primary).
  */
 export function LinkedinLink({

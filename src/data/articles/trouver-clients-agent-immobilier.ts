@@ -63,7 +63,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "C'est le terrain d'un [agent IA pour agence immobilière](/agents-ia/agences-immobilieres/) : il décroche pendant vos visites, qualifie les demandes des portails, cale les visites et les estimations, et relance les contacts qui l'ont demandé. Il ne donne jamais d'avis de valeur : l'estimation reste votre travail.",
+    text: "Dans l'application Sitaly, l'[agent IA](/produits/agents-ia/) prépare la réponse aux demandes reçues par votre site, et vous la validez avant l'envoi. La [prise de rendez-vous](/produits/prise-de-rendez-vous/) laisse le vendeur réserver son estimation en ligne. L'avis de valeur reste votre travail.",
   },
   { type: "h2", text: "Questions fréquentes" },
   {
@@ -83,13 +83,13 @@ export const contenu: BlogSection[] = [
       },
       {
         q: "Puis-je tout déléguer ?",
-        a: "En grande partie. Sitaly installe l'agent IA qui répond, qualifie et relance, pilote les campagnes Google Ads et crée le site si vous n'en avez pas. Vous gardez les rendez-vous, les estimations et les ventes.",
+        a: "En partie. L'application écrit votre site, prépare les réponses aux demandes et prend les réservations en ligne. Vous validez les messages, et vous gardez les rendez-vous, les estimations et les ventes.",
       },
     ],
   },
-  { type: "h2", text: "Générez plus de mandats avec Sitaly" },
+  { type: "h2", text: "Recevez les demandes des vendeurs avec Sitaly" },
   {
     type: "p",
-    text: "Un agent IA qui répond pendant vos visites, des campagnes Google Ads sur les recherches vendeurs, un site à votre nom : Sitaly aide les agences immobilières à ne laisser aucune demande sans suite. Réservez un diagnostic offert de 30 minutes pour repérer où vos contacts se perdent.",
+    text: "Décrivez votre agence en une phrase : Sitaly écrit votre site, avec un formulaire de contact et la réservation en ligne. L'aperçu est gratuit, sans compte ni carte.",
   },
 ];

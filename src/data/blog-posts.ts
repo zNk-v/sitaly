@@ -1,6 +1,5 @@
 import { articleIndexable } from "@/lib/indexation";
 import { DATE_DU_BUILD } from "@/lib/date-du-build";
-import { ARTICLES_AGENTS_IA } from "@/data/blog-posts-agents-ia";
 import { ARTICLES_VITRINE } from "@/data/vitrine";
 
 export type BlogSection =
@@ -19,9 +18,6 @@ export { LIEN_DANS_LE_TEXTE, texteBrut } from "@/lib/liens-texte";
  * page de vente de son sujet, pas vers le catalogue entier.
  */
 export type CtaArticle =
-  | "agents-ia"
-  | "chatgpt-ads"
-  | "automatisation"
   | "site"
   | "app"
   | "devis"
@@ -194,54 +190,6 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "apparaître sur Google",
     cta: "app",
-  },
-  {
-    slug: "publicite-chatgpt-ads-guide",
-    title: "Publicité ChatGPT Ads : faut-il y investir votre budget ?",
-    metaTitle: "Publicité ChatGPT Ads : faut-il y investir votre budget ?",
-    metaDescription:
-      "Comment fonctionne la publicité dans ChatGPT, ce qu'elle change par rapport à Google Ads, et cinq critères pour décider si ce canal mérite votre budget.",
-    excerpt:
-      "La publicité arrive dans ChatGPT. Voici ce qu'on sait de son fonctionnement, ce que ça change vraiment par rapport à Google Ads, et cinq critères pour décider si ce canal mérite une ligne dans votre budget — ou pas encore.",
-    category: "Publicité IA",
-    readingTime: "9 min",
-    publishedAt: "2026-08-23",
-    updatedAt: "2026-09-28",
-    author: "Teddy Vidal",
-    keyword: "publicité ChatGPT Ads",
-    cta: "chatgpt-ads",
-  },
-  {
-    slug: "cout-chatgpt-ads",
-    title: "Combien coûte ChatGPT Ads ? Ce qu'on peut dire honnêtement",
-    metaTitle: "Coût de ChatGPT Ads : budget de test et prix par lead",
-    metaDescription:
-      "Ce qui compose le coût de ChatGPT Ads en France, le budget de test à prévoir et le calcul du prix par lead que votre marge supporte, avec un exemple chiffré.",
-    excerpt:
-      "Aucun tarif de référence n'existe encore sur ce canal en France. Plutôt qu'inventer un chiffre, voici comment se décompose le coût et comment calculer le seuil qui a du sens pour votre entreprise.",
-    category: "Publicité IA",
-    readingTime: "8 min",
-    publishedAt: "2026-08-23",
-    updatedAt: "2026-09-28",
-    author: "Teddy Vidal",
-    keyword: "coût ChatGPT Ads",
-    cta: "chatgpt-ads",
-  },
-  {
-    slug: "chatgpt-ads-secteurs-pme",
-    title: "ChatGPT Ads : quels secteurs en tirent réellement quelque chose",
-    metaTitle: "ChatGPT Ads : quels secteurs et quelles PME en tirent parti",
-    metaDescription:
-      "SaaS, B2B, immobilier, assurance, formation : les secteurs où la publicité dans ChatGPT a du sens, ceux où elle n'apporte rien, et comment le vérifier.",
-    excerpt:
-      "Le secteur compte moins que la façon dont vos prospects formulent leur besoin. Voici les activités structurellement avantagées, celles à manier avec prudence, et un test simple pour trancher votre cas.",
-    category: "Publicité IA",
-    readingTime: "9 min",
-    publishedAt: "2026-08-23",
-    updatedAt: "2026-09-28",
-    author: "Teddy Vidal",
-    keyword: "ChatGPT Ads secteurs",
-    cta: "chatgpt-ads",
   },
   {
     slug: "logiciel-gestion-artisan-choisir",
@@ -608,7 +556,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     updatedAt: "2026-09-28",
     author: "Teddy Vidal",
     keyword: "trouver des clients agent immobilier",
-    cta: "agents-ia",
+    cta: "app",
   },
   {
     slug: "trouver-des-chantiers-artisan",
@@ -673,22 +621,6 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     updatedAt: "2026-11-14",
   },
 
-  {
-    slug: "chatbot-entreprise-tpe-guide",
-    title: "Chatbot pour une entreprise : utile, gadget, ou piège à clients ?",
-    metaTitle: "Chatbot entreprise : quand ça sert, quand ça fait fuir",
-    metaDescription:
-      "Ce qu'un chatbot apporte réellement à une TPE, la différence avec un agent IA, les cas où il fait fuir les clients, et combien ça coûte à mettre en place.",
-    excerpt:
-      "Un chatbot mal réglé fait plus de dégâts que pas de chatbot du tout. Voici les trois situations où il rapporte vraiment, celles où il vous coûte des clients, et ce qui a changé avec l'IA.",
-    category: "Outils & logiciels",
-    readingTime: "12 min",
-    publishedAt: "2026-08-25",
-    updatedAt: "2026-09-28",
-    author: "Teddy Vidal",
-    keyword: "chatbot entreprise",
-    cta: "agents-ia",
-  },
 
   // Audit SEO du 14 novembre 2026 : la réforme de la facture électronique et
   // les mentions du devis, deux sujets du module Devis et factures.
@@ -759,22 +691,6 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     updatedAt: "2026-11-16",
   },
   {
-    slug: "agent-ia-entreprise-guide",
-    title: "Agent IA en entreprise : ce que ça fait, ce que ça coûte, et quand s'en passer",
-    metaTitle: "Agent IA en entreprise : ce que ça fait et ce que ça coûte",
-    metaDescription:
-      "Ce qu'un agent IA fait dans une PME, les tâches où il est rentable, ce qu'il coûte et les cas où une automatisation simple suffit.",
-    excerpt:
-      "Tout le monde vend des agents IA aux entreprises. Peu de gens disent dans quels cas ils ne servent à rien. Voici les quatre tâches où un agent tient ses promesses dans une petite structure, comment calculer son retour avant de signer, et les trois situations où une automatisation simple fait le même travail.",
-    category: "Automatisation",
-    readingTime: "10 min",
-    publishedAt: "2026-09-04",
-    updatedAt: "2026-11-08",
-    author: "Teddy Vidal",
-    keyword: "agent IA entreprise",
-    cta: "agents-ia",
-  },
-  {
     slug: "comparatif-solutions-site-internet-artisan",
     title: "Site internet d'artisan : application IA, éditeur, agence ou freelance ? Le comparatif",
     metaTitle: "Site internet artisan : quelle solution choisir en 2026 ?",
@@ -823,7 +739,6 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     updatedAt: "2026-11-14",
   },
   // Ligne Agents IA / PME (26 septembre 2026) : src/data/blog-posts-agents-ia.ts
-  ...ARTICLES_AGENTS_IA,
   {
     slug: "sitaly-activateur-france-num",
     title: "Sitaly devient Activateur France Num : ce que ça veut dire pour vous",

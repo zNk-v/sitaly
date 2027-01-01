@@ -1,14 +1,4 @@
-import {
-  CalendarCheck,
-  Headset,
-  MessageCircle,
-  Monitor,
-  PenTool,
-  Puzzle,
-  ShoppingBag,
-  Sparkles,
-  TrendingUp,
-} from "lucide-react";
+import { Headset, Monitor, PenTool, Sparkles } from "lucide-react";
 import type { IconeRubrique } from "@/data/offres";
 import { PLATEFORMES } from "@/data/plateformes";
 
@@ -21,11 +11,6 @@ const LUCIDE: Record<
   site: Monitor,
   ia: Sparkles,
   support: Headset,
-  boutique: ShoppingBag,
-  vendre: TrendingUp,
-  repondre: MessageCircle,
-  organiser: CalendarCheck,
-  "sur-mesure": Puzzle,
   "direction-artistique": PenTool,
 };
 

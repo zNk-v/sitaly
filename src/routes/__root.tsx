@@ -211,7 +211,6 @@ const GRAPHE_ENTITE = {
       },
       worksFor: { "@id": "https://sitaly.fr/#business" },
       url: "https://sitaly.fr/a-propos/",
-      sameAs: ["https://www.linkedin.com/in/vidalozzi"],
     },
     {
       "@type": "WebSite",

@@ -1,14 +1,12 @@
 import { VITRINE } from "@/data/vitrine";
-import { PRIX_AGENTS_IA, euros } from "@/lib/config";
+import { euros } from "@/lib/config";
 
 /**
  * Grille tarifaire de Sitaly : source unique des montants affichés.
  *
  * Décision du 18 octobre 2026 : les prix des sites sont publiés (révision de
- * DESIGN.md §8). Révision du 23 octobre 2026 : trois offres de site, trois
- * boutiques Shopify, et les agents IA entrent dans la grille. Révision du 25
- * octobre 2026 : une seule boutique, et Présence Expert à 4 modifications par
- * mois. La page /tarifs/,
+ * DESIGN.md §8). Depuis le 1er janvier 2027, il ne reste que ce que Teddy fait
+ * lui-même : les sites Présence, la maintenance et Premium. La page /tarifs/,
  * le menu, l'accueil, les CGV et la FAQ lisent ce fichier ; aucun montant ne
  * doit être recopié ailleurs dans le code.
  *
@@ -19,26 +17,18 @@ import { PRIX_AGENTS_IA, euros } from "@/lib/config";
  * passent dans l'encart « Inclus dans toutes les offres ». Les fichiers texte de public/ (pricing.md,
  * llms.txt, llms-full.txt) se corrigent à la main à chaque changement ici.
  *
- * L'offre Agent IA reprend les planchers de PRIX_AGENTS_IA (src/lib/config.ts),
- * que les pages secteur affichent aussi.
- *
- * Hors grille, sans prix affiché : Google Ads, ChatGPT Ads (la grille
- * Visibilité est à revoir avec le client).
+ * Hors grille : les campagnes Google Ads, sur leur page (/acquisition/).
  */
 
 export type OffreId =
   | "presence"
   | "presence-pro"
   | "presence-expert"
-  | "boutique"
   | "maintenance"
-  | "agent-ia"
-  | "agent-ia-pro"
-  | "outil-sur-mesure"
   | "site-premium";
 
 /** Les sections de la page /tarifs/, dans l'ordre. */
-export type GroupeId = "site" | "boutique" | "maintenance" | "agents-ia" | "premium";
+export type GroupeId = "site" | "maintenance" | "premium";
 
 export interface Offre {
   id: OffreId;
@@ -58,15 +48,10 @@ export interface Offre {
   aPartirDe?: boolean;
   /** Précisions affichées sous la liste. */
   notes?: string[];
-  /** Encadré obligatoire (Shopify). */
-  mention?: string;
   recommandee?: boolean;
   /** La page qui détaille l'offre, quand elle existe. Sinon le menu mène à sa carte. */
   page?: string;
 }
-
-const MENTION_SHOPIFY =
-  "Abonnement Shopify à votre nom, environ 36 €/mois, payé directement à Shopify, plus les frais de paiement sur les ventes.";
 
 export const OFFRES: Offre[] = [
   {
@@ -104,19 +89,6 @@ export const OFFRES: Offre[] = [
     page: "/offres/presence-expert/",
   },
   {
-    id: "boutique",
-    groupe: "boutique",
-    nom: "Boutique en ligne",
-    pour: "Vendre vos produits en ligne avec Shopify : fleurs, bougies, créations, épicerie.",
-    menuDesc: "Shopify configuré, paiement et livraison compris.",
-    mensuel: 149,
-    depart: 990,
-    departLibelle: "de mise en service",
-    notes: ["La boutique vous appartient.", "Sans abonnement Sitaly : 1 490 € en une fois."],
-    mention: MENTION_SHOPIFY,
-    page: "/site-e-commerce/",
-  },
-  {
     id: "maintenance",
     groupe: "maintenance",
     nom: "Maintenance de site existant",
@@ -127,40 +99,6 @@ export const OFFRES: Offre[] = [
     departLibelle: "d'audit",
     page: "/offres/maintenance/",
     notes: ["Si le site demande une remise en état : devis séparé, annoncé avant tout travail."],
-  },
-  {
-    id: "agent-ia",
-    groupe: "agents-ia",
-    nom: "Agent IA",
-    pour: "Ne plus laisser une demande sans réponse, même le soir et le week-end.",
-    menuDesc: "Répondre, qualifier, prendre les rendez-vous.",
-    mensuel: PRIX_AGENTS_IA.mensuelMin,
-    depart: PRIX_AGENTS_IA.miseEnPlaceMin,
-    departLibelle: "de mise en place",
-    page: "/agents-ia/",
-  },
-  {
-    id: "agent-ia-pro",
-    groupe: "agents-ia",
-    nom: "Agent IA Pro",
-    pour: "Un standard et un agenda tenus sans vous, appels compris.",
-    menuDesc: "Le téléphone et les messages tenus, relances comprises.",
-    mensuel: 790,
-    depart: 2400,
-    departLibelle: "de mise en place",
-    recommandee: true,
-    page: "/agents-ia/agent-vocal/",
-  },
-  {
-    id: "outil-sur-mesure",
-    groupe: "agents-ia",
-    nom: "Outil sur mesure",
-    pour: "Un CRM, un logiciel ou une application pensés pour votre activité.",
-    menuDesc: "CRM, logiciel ou application pour votre activité.",
-    depart: 4900,
-    departLibelle: "de mise en place",
-    aPartirDe: true,
-    page: "/logiciel-metier/",
   },
   /* Le site sur mesure, payé une fois (23 octobre 2026) : hors du modèle
      mensuel, sur sa propre page. Plancher, acomptes et contenu restent des
@@ -192,11 +130,6 @@ export type IconeRubrique =
   | "google"
   | "ia"
   | "support"
-  | "boutique"
-  | "vendre"
-  | "repondre"
-  | "organiser"
-  | "sur-mesure"
   | "direction-artistique";
 
 /** `true` : compris. Un texte : compris, avec sa quantité. Absent : non compris. */
@@ -218,8 +151,6 @@ const partout = (ids: OffreId[], v: Valeur = true) =>
   Object.fromEntries(ids.map((id) => [id, v])) as Partial<Record<OffreId, Valeur>>;
 
 const SITES: OffreId[] = ["presence", "presence-pro", "presence-expert"];
-const BOUTIQUES: OffreId[] = ["boutique"];
-const AGENTS: OffreId[] = ["agent-ia", "agent-ia-pro", "outil-sur-mesure"];
 
 export const GRILLES: Record<GroupeId, Rubrique[]> = {
   site: [
@@ -291,38 +222,6 @@ export const GRILLES: Record<GroupeId, Rubrique[]> = {
       ],
     },
   ],
-  /* Une seule boutique depuis le 25 octobre 2026. Grand catalogue, plusieurs
-     langues ou liaison avec vos outils : sur devis (voir /site-e-commerce/). */
-  boutique: [
-    {
-      titre: "Votre boutique",
-      icone: "boutique",
-      lignes: [
-        {
-          libelle: "Boutique Shopify configurée : thème, paiement, livraison",
-          valeurs: partout(BOUTIQUES),
-        },
-        { libelle: "Produits mis en ligne", valeurs: { boutique: "jusqu'à 20" } },
-        { libelle: "Pages légales et prise en main", valeurs: partout(BOUTIQUES) },
-      ],
-    },
-    {
-      titre: "Sur Google",
-      icone: "google",
-      lignes: [{ libelle: "Fiche Google gérée, réponses aux avis", valeurs: partout(BOUTIQUES) }],
-    },
-    {
-      titre: "Suivi et support",
-      icone: "support",
-      lignes: [
-        {
-          libelle: "Modifications chaque mois (produits, bannières de saison)",
-          valeurs: { boutique: "1\u00a0h" },
-        },
-        { libelle: "Mises à jour et support", valeurs: partout(BOUTIQUES) },
-      ],
-    },
-  ],
   maintenance: [
     {
       titre: "Votre site existant",
@@ -332,90 +231,6 @@ export const GRILLES: Record<GroupeId, Rubrique[]> = {
         { libelle: "Sauvegardes", valeurs: { maintenance: true } },
         { libelle: "Mises à jour", valeurs: { maintenance: true } },
         { libelle: "Corrections mineures", valeurs: { maintenance: true } },
-      ],
-    },
-  ],
-  "agents-ia": [
-    {
-      titre: "Répondre",
-      icone: "repondre",
-      lignes: [
-        {
-          libelle: "Canaux couverts",
-          valeurs: {
-            "agent-ia": "1 au choix : site, WhatsApp ou e-mail",
-            "agent-ia-pro": "site, WhatsApp et e-mail",
-            "outil-sur-mesure": "selon le projet",
-          },
-        },
-        {
-          libelle: "Réponse aux questions et qualification de chaque demande",
-          valeurs: {
-            "agent-ia": true,
-            "agent-ia-pro": true,
-            "outil-sur-mesure": "selon le projet",
-          },
-        },
-        {
-          libelle: "Agent vocal qui décroche et prend les messages",
-          valeurs: { "agent-ia-pro": true, "outil-sur-mesure": "selon le projet" },
-        },
-      ],
-    },
-    {
-      titre: "Organiser",
-      icone: "organiser",
-      lignes: [
-        {
-          libelle: "Prise de rendez-vous dans votre agenda",
-          valeurs: {
-            "agent-ia": true,
-            "agent-ia-pro": true,
-            "outil-sur-mesure": "selon le projet",
-          },
-        },
-        {
-          libelle: "Relances automatiques des devis et des rendez-vous",
-          valeurs: { "agent-ia-pro": true, "outil-sur-mesure": "selon le projet" },
-        },
-        {
-          libelle: "Branché à votre agenda et à votre CRM",
-          valeurs: { "agent-ia-pro": true, "outil-sur-mesure": true },
-        },
-      ],
-    },
-    {
-      titre: "Sur mesure",
-      icone: "sur-mesure",
-      lignes: [
-        { libelle: "Diagnostic offert de vos tâches et de vos outils", valeurs: partout(AGENTS) },
-        {
-          libelle: "CRM, logiciel métier ou application conçus pour vous",
-          valeurs: { "outil-sur-mesure": true },
-        },
-        {
-          libelle: "Connexion à tous vos logiciels existants",
-          valeurs: { "outil-sur-mesure": true },
-        },
-      ],
-    },
-    {
-      titre: "Suivi et support",
-      icone: "support",
-      lignes: [
-        {
-          libelle: "Pilotage mensuel : réglages et suivi des conversations",
-          valeurs: {
-            "agent-ia": true,
-            "agent-ia-pro": true,
-            "outil-sur-mesure": "chiffré dans le devis",
-          },
-        },
-        {
-          libelle: "Minutes de voix et SMS compris",
-          valeurs: { "agent-ia-pro": true, "outil-sur-mesure": "selon le projet" },
-        },
-        { libelle: "Un interlocuteur unique, réponse sous 24\u00a0h", valeurs: partout(AGENTS) },
       ],
     },
   ],
@@ -498,9 +313,7 @@ export function lignesIncluses(o: Offre): string[] {
 
 export const GROUPES: Record<GroupeId, { titre: string; ancre: string }> = {
   site: { titre: "Créer votre site", ancre: "site" },
-  boutique: { titre: "Vendre en ligne", ancre: "boutique" },
   maintenance: { titre: "Faire évoluer votre site", ancre: "maintenance" },
-  "agents-ia": { titre: "Agents IA et automatisation", ancre: "agents-ia" },
   premium: { titre: "Sur mesure", ancre: "premium" },
 };
 
@@ -559,7 +372,6 @@ export function lienOffre(o: Offre): string {
 /** Chaque option s'affiche sous l'onglet de son groupe, sur /tarifs/. */
 export const A_LA_CARTE: { libelle: string; prix: number; detail?: string; groupe: GroupeId }[] = [
   { libelle: "Page supplémentaire", prix: 90, groupe: "site" },
-  { libelle: "10 produits Shopify supplémentaires", prix: 90, groupe: "boutique" },
   {
     libelle: "Optimisation de fiche Google seule, sans site",
     prix: 190,
@@ -575,9 +387,6 @@ export const RACHAT_SITE = [
   { periode: "Pendant la 2e année", prix: 890 },
   { periode: "Ensuite", prix: 490 },
 ];
-
-/** Boutique livrée sans abonnement Sitaly, en une fois. */
-export const BOUTIQUE_SANS_ABONNEMENT = 1490;
 
 export const MENTION_TVA = "TVA non applicable, art. 293 B du CGI";
 
@@ -679,9 +488,7 @@ export function offresStructurees() {
 
 /** Prix le plus bas d'un site, pour les accroches (« à partir de »). */
 export const PRIX_SITE_MIN = Math.min(
-  ...OFFRES.filter((o) => o.groupe === "site" || o.groupe === "boutique").map(
-    (o) => o.mensuel ?? Infinity,
-  ),
+  ...OFFRES.filter((o) => o.groupe === "site").map((o) => o.mensuel ?? Infinity),
 );
 
 export function offre(id: OffreId): Offre {

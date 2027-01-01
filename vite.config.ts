@@ -124,7 +124,7 @@ export default defineConfig(({ mode }) => {
           // toutes les pages statiques liées depuis la navigation, sans quoi le
           // build casse dès qu'un lien vers l'une d'elles apparaît quelque part.
           filter: (page: { path: string }) =>
-            !["/chatgpt-ads", "/agents-ia/chatgpt", "/exemples"].some((p) => page.path.startsWith(p)),
+            !page.path.startsWith("/exemples"),
         },
       }),
       viteReact(),

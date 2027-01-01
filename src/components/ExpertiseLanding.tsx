@@ -1,18 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Calendar, Check, Phone } from "lucide-react";
-import { directiveRobots, estIndexable } from "@/lib/indexation";
+import { directiveRobots } from "@/lib/indexation";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeader } from "@/components/SectionHeader";
-import {
-  COULEURS_FAMILLE,
-  FAMILLES,
-  cheminExpertise,
-  voisines,
-  type Expertise,
-} from "@/data/expertises";
-import { CarteEtapeSuivante } from "@/components/EtapeSuivante";
-import { OffresEnBref } from "@/components/OffresEnBref";
+import { COULEURS_FAMILLE, FAMILLES, cheminExpertise, type Expertise } from "@/data/expertises";
 import { ArticlesALire } from "@/components/ArticlesALire";
 import { lienCreation } from "@/components/produit/Produit";
 import { BASE_URL, CALENDLY_URL, SITALY_PHONE, SITALY_PHONE_DISPLAY } from "@/lib/config";
@@ -30,18 +22,6 @@ import { BASE_URL, CALENDLY_URL, SITALY_PHONE, SITALY_PHONE_DISPLAY } from "@/li
  */
 export function ExpertiseLanding({ e }: { e: Expertise }) {
   const famille = FAMILLES.find((f) => f.id === e.famille)!;
-  /* Une page indexée ne lie que des pages indexées : cinq des six pages de la
-     famille site sont hors index, et `scripts/verifier-seo.mjs` avertit à
-     chaque lien d'une page indexée vers une page qui ne l'est pas. Le coût
-     réel est ailleurs : /creation-site-internet/, réindexée le 20 novembre
-     2026, vend le site gratuit en libre-service et finirait par cinq cartes
-     vers des prestations d'agence à 149 € et plus. Les quinze autres pages
-     d'expertise, toutes hors index, gardent leur bloc tel quel. La section
-     disparaît si le filtre ne laisse rien, par la condition `autres.length`. */
-  const autres = estIndexable(cheminExpertise(e))
-    ? voisines(e).filter((x) => estIndexable(cheminExpertise(x)))
-    : voisines(e);
-
   return (
     <div className={`ambiance-${e.famille} min-h-screen bg-background text-foreground`}>
       <SiteHeader premierEcran="sombre" />
@@ -187,44 +167,6 @@ export function ExpertiseLanding({ e }: { e: Expertise }) {
           </div>
         </section>
 
-        {/* L'offre et son prix, quand la page correspond à une offre de la
-          grille : le menu y mène depuis l'offre, la page doit la détailler. */}
-        {e.offres && (
-          <section id="offre" className="scroll-mt-28 py-20 sm:py-28">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6">
-              <SectionHeader
-                eyebrow="Tarifs"
-                title={
-                  <>
-                    {e.offres.length > 1 ? "Nos offres, " : "L'offre, "}
-                    <span className="accent-word">prix compris</span>
-                  </>
-                }
-              />
-              <div className="mt-12">
-                <OffresEnBref
-                  ids={e.offres}
-                  apres={
-                    e.surDevis && (
-                      <div className="sur-devis">
-                        <p>{e.surDevis}</p>
-                        <Link
-                          to="/"
-                          hash="contact"
-                          className="bouton-secondaire shrink-0 px-5 py-3 text-sm"
-                        >
-                          Nous contacter
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      </div>
-                    )
-                  }
-                />
-              </div>
-            </div>
-          </section>
-        )}
-
         {/* 03. Quatre questions, ouvertes sans script : `details` suffit et
           reste lisible sans JavaScript, ce qui vaut aussi pour l'exploration. */}
         <section className="py-20 sm:py-28">
@@ -273,48 +215,6 @@ export function ExpertiseLanding({ e }: { e: Expertise }) {
           </div>
         </section>
 
-        {/* Maillage interne : les autres pages de la même famille, plus l'étape
-          suivante dans une autre famille. C'est ce qui fait circuler le
-          visiteur et l'exploration entre des pages qui, sans lui, ne seraient
-          reliées que par le menu. */}
-        {autres.length > 0 && (
-          <section className="bg-paper-sunk py-20 sm:py-28">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6">
-              <SectionHeader
-                eyebrow={famille.titre}
-                title={
-                  <>
-                    Les autres pages de <span className="accent-word">cette famille</span>
-                  </>
-                }
-              />
-              <div className="stagger mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {autres.map((a, i) => (
-                  <Link
-                    key={a.slug}
-                    to={cheminExpertise(a)}
-                    data-reveal
-                    style={{ "--i": i } as React.CSSProperties}
-                    className="group rounded-2xl border border-border bg-card p-6 shadow-soft transition hover:shadow-elevated"
-                  >
-                    <h3 className="font-display text-lg font-bold leading-snug transition group-hover:text-brand-ink">
-                      {a.label}
-                    </h3>
-                    <p className="mt-2 text-base leading-relaxed text-muted-foreground sm:text-sm">
-                      {a.menuDesc}
-                    </p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink">
-                      Voir la page
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
-                ))}
-                <CarteEtapeSuivante depuis={e.famille} />
-              </div>
-            </div>
-          </section>
-        )}
-
         {/* Appel final : le questionnaire, sauf pour les agents IA, dont la
             vente passe par un diagnostic de trente minutes, et sauf les pages
             qui portent un champ `appel` — l'inscription libre-service dans
@@ -329,16 +229,6 @@ export function ExpertiseLanding({ e }: { e: Expertise }) {
                   <span className="accent-word">{e.appel.titre[1]}</span>
                 </h2>
                 <p className="mt-5 text-lg text-muted-foreground">{e.appel.phrase}</p>
-              </>
-            ) : e.famille === "automatisation" ? (
-              <>
-                <h2 className="display-section">
-                  On en parle <span className="accent-word">trente minutes</span>&nbsp;?
-                </h2>
-                <p className="mt-5 text-lg text-muted-foreground">
-                  Un diagnostic offert : vous décrivez votre activité, on dit ce qui est faisable et
-                  ce qui ne l'est pas. Le chiffrage arrive par écrit après l'appel, sans engagement.
-                </p>
               </>
             ) : (
               <>
@@ -391,19 +281,6 @@ function BoutonPrincipal({ e }: { e: Expertise }) {
       <a href={lienCreation()} className="bouton px-7 py-3.5">
         {e.appel.principal}
         <ArrowRight className="bouton-fleche h-4 w-4" />
-      </a>
-    );
-  }
-  if (e.famille === "automatisation") {
-    return (
-      <a
-        href={CALENDLY_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="bouton px-7 py-3.5"
-      >
-        <Calendar className="h-4 w-4" />
-        Réserver un diagnostic de 30 min
       </a>
     );
   }

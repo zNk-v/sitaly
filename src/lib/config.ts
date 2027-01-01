@@ -67,48 +67,8 @@ export const SITALY_VILLE_PUBLIQUE = "Paris";
  */
 export const FICHE_GOOGLE_URL = "https://maps.google.com/?cid=13829169604349736835";
 
-/**
- * Prix plancher des agents IA.
- *
- * DESIGN.md §8 a retiré les prix des pages commerciales le 2 septembre 2026.
- * Décision du 28 septembre 2026 (plan SEO d'octobre) : les prix plancher des
- * agents IA sont affichés. C'est ce que les assistants IA reprennent quand on
- * leur demande combien coûte un agent IA. Cet interrupteur l'applique partout
- * d'un coup (FAQ, pages sectorielles, accueil, données structurées), sans
- * qu'aucun montant ne reste ailleurs dans le code. `afficher: false` retire
- * tous les montants, et l'article sur le prix d'un agent IA repasse en
- * brouillon.
- *
- * Exception : les fichiers texte de public/ (llms.txt, llms-full.txt,
- * pricing.md) portent les montants en clair. Ils se corrigent à la main à
- * chaque changement ici, comme ceux de PRIX_CHATGPT_ADS.
- */
-export const PRIX_AGENTS_IA = {
-  afficher: true,
-  miseEnPlaceMin: 1200,
-  mensuelMin: 499,
-} as const;
-
 /** Un montant en euros, espaces insécables comprises. */
 export const euros = (n: number) => `${n.toLocaleString("fr-FR").replace(/\u202f/g, " ")} €`;
-
-/**
- * Prix de la gestion ChatGPT Ads : un forfait mensuel plus une part du budget
- * publicitaire, ce budget restant payé à part (décision du 28 septembre 2026,
- * DESIGN.md §8).
- *
- * La page /chatgpt-ads/ est un fichier statique de public/ : elle n'importe
- * pas ce module. Ses montants sont recopiés à la main, et doivent suivre
- * toute modification faite ici (public/chatgpt-ads/index.html, en-tête),
- * comme ceux de public/llms.txt, public/llms-full.txt et public/pricing.md.
- * `afficher: false` retire aussi la grille Sitaly de l'article
- * /blog/cout-chatgpt-ads/ ; les données de marché y restent.
- */
-export const PRIX_CHATGPT_ADS = {
-  afficher: true,
-  mensuelMin: 890,
-  partBudget: 10,
-} as const;
 
 /**
  * Relais de formulaires (Worker Cloudflare `sitaly-forms`, dépôt ~/sitaly-forms).

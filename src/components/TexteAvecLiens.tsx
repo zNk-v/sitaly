@@ -5,7 +5,7 @@ import { LIEN_DANS_LE_TEXTE } from "@/lib/liens-texte";
  * Pages servies depuis public/, hors du routeur : un `Link` les chercherait
  * dans le routeur et tomberait sur la page introuvable.
  */
-const PAGES_STATIQUES = ["/chatgpt-ads", "/agents-ia/chatgpt"];
+const PAGES_STATIQUES = ["/exemples"];
 
 const CLASSE_PAR_DEFAUT =
   "font-medium text-accent underline decoration-accent/40 underline-offset-4 transition hover:decoration-accent";

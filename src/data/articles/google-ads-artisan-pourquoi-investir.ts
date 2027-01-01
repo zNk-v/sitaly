@@ -104,7 +104,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Sitaly gère aussi des campagnes Google Ads, sur devis, en dehors de l'abonnement à l'application. Quelle que soit votre décision, gardez la main sur deux choses : la propriété de votre compte Google Ads et l'accès à vos chiffres.",
+    text: "Sitaly gère aussi des campagnes Google Ads, à 299 € par mois hors budget publicitaire, en dehors de l'abonnement à l'application. Quelle que soit votre décision, gardez la main sur deux choses : la propriété de votre compte Google Ads et l'accès à vos chiffres.",
   },
   { type: "h2", text: "Questions fréquentes" },
   {

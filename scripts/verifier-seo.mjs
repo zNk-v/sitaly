@@ -308,18 +308,8 @@ for (const p of pages) {
   // Formulations que le site ne porte plus.
   const aVerifier = normaliser(`${titre} ${description ?? ""} ${visible}`);
   const interdites = ["jusqu'à 30 %", "plateforme saas", "rencontrons-nous"];
-  if (chemin.startsWith("/agents-ia/")) interdites.push("sans frais d'installation");
   for (const f of interdites) {
     if (aVerifier.includes(f)) erreur(chemin, `formulation interdite : « ${f} »`);
-  }
-
-  if (chemin === "/chatgpt-ads/") {
-    if (
-      /<form\b[^>]*action=["']mailto:/i.test(html) ||
-      /location\.href\s*=\s*["']mailto:/i.test(html)
-    ) {
-      erreur(chemin, "le formulaire part encore par mailto: comme envoi principal");
-    }
   }
 
   if (aVerifier.includes("et si on créait votre site")) {

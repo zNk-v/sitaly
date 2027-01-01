@@ -381,54 +381,6 @@ function RenderSection({ section }: { section: BlogSection }) {
 type Appel = { titre: string; texte: string; label: string; href: string };
 
 const APPELS: Record<CtaArticle, { milieu: Appel; fin: Appel }> = {
-  "agents-ia": {
-    milieu: {
-      titre: "Un agent IA pour ne plus laisser filer de demande",
-      texte:
-        "Il décroche, qualifie, propose un rendez-vous et relance, en se présentant comme une IA. Sitaly l'installe et le pilote pour les PME.",
-      label: "Voir les agents IA",
-      href: "/agents-ia/",
-    },
-    fin: {
-      titre: "30 minutes pour repérer où vos demandes se perdent",
-      texte:
-        "Un diagnostic offert, au téléphone : vos demandes entrantes, vos outils, ce qu'un agent IA peut reprendre. Le chiffrage arrive par écrit, sans engagement.",
-      label: "Réserver un diagnostic",
-      href: CALENDLY_URL,
-    },
-  },
-  "chatgpt-ads": {
-    milieu: {
-      titre: "Tester ChatGPT Ads avec une méthode",
-      texte:
-        "Le suivi des conversions avant la première dépense, un seuil d'arrêt écrit, une décision sur les chiffres.",
-      label: "Voir la gestion ChatGPT Ads",
-      href: "/chatgpt-ads/",
-    },
-    fin: {
-      titre: "ChatGPT Ads a-t-il du sens pour votre entreprise ?",
-      texte:
-        "Décrivez votre activité : vous recevez une lecture honnête du potentiel, du budget de test qu'il suppose, ou de la raison pour laquelle ce n'est pas le moment.",
-      label: "Demander une analyse",
-      href: "/chatgpt-ads/#analyse",
-    },
-  },
-  automatisation: {
-    milieu: {
-      titre: "Chiffrer avant d'automatiser",
-      texte:
-        "Chaque tâche se mesure en minutes par semaine. On n'automatise que celles que le calcul justifie, avec un repli manuel prévu.",
-      label: "Voir l'automatisation des tâches",
-      href: "/automatisation-taches/",
-    },
-    fin: {
-      titre: "Ce que vous pouvez arrêter de faire à la main",
-      texte:
-        "Relances, rappels, saisies en double : on liste vos tâches répétitives, on chiffre le temps gagné, et on automatise celles qui le méritent.",
-      label: "Voir les automatisations",
-      href: "/automatisation-taches/",
-    },
-  },
   // Sitaly App (30 octobre 2026) : les articles pour qui veut créer son site lui-même.
   app: {
     milieu: {
@@ -526,7 +478,7 @@ function BoutonAppel({ appel, className }: { appel: Appel; className: string }) 
     </>
   );
   // L'application s'ouvre dans le même onglet : c'est la suite de la lecture.
-  if (appel.href.startsWith(APP_URL) || appel.href.startsWith("/chatgpt-ads")) {
+  if (appel.href.startsWith(APP_URL)) {
     return (
       <a href={appel.href} className={className}>
         {contenu}

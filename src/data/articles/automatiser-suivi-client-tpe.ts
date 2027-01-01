@@ -5,7 +5,7 @@ import type { BlogSection } from "@/data/blog-posts";
 export const contenu: BlogSection[] = [
   {
     type: "p",
-    text: "Quand on dirige une TPE ou qu'on travaille en indépendant, on porte toutes les casquettes : la production, les devis, la compta, le téléphone. Le suivi client, lui, passe en dernier, et c'est là qu'on perd des clients sans s'en rendre compte. L'[automatisation des tâches](/automatisation-taches/) n'a rien de réservé aux grandes entreprises : quelques automatisations simples, bien choisies, rendent du temps chaque semaine et évitent qu'une demande reste sans réponse.",
+    text: "Quand on dirige une TPE ou qu'on travaille en indépendant, on porte toutes les casquettes : la production, les devis, la compta, le téléphone. Le suivi client, lui, passe en dernier, et c'est là qu'on perd des clients sans s'en rendre compte. L'automatisation des tâches n'a rien de réservé aux grandes entreprises : quelques automatisations simples, bien choisies, rendent du temps chaque semaine et évitent qu'une demande reste sans réponse.",
   },
   { type: "h2", text: "Pourquoi automatiser son suivi client quand on travaille seul ?" },
   {
@@ -58,7 +58,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Le détail des formules est sur la page [Tarifs](/tarifs/). Pour les automatisations qui relient plusieurs outils, comme un CRM, une messagerie et un agenda partagé, la mise en place sur mesure décrite plus bas prend le relais.",
+    text: "Le détail des formules est sur la page [Tarifs](/tarifs/). Vous activez les suivis qui vous servent et vous laissez les autres éteints.",
   },
   { type: "h2", text: "Le piège à éviter : automatiser sans personnaliser" },
   {
@@ -70,25 +70,25 @@ export const contenu: BlogSection[] = [
     items: [
       {
         q: "L'automatisation demande-t-elle des compétences techniques ?",
-        a: "Non, si c'est bien accompagné. Sitaly met en place les automatisations pour vous, branchées sur vos outils (SMS, email, agenda). Vous n'avez rien à coder ni à paramétrer.",
+        a: "Non. Dans Sitaly, les suivis sont déjà écrits : vous les activez, vous relisez les messages et vous validez. Vous n'avez rien à coder.",
       },
       {
         q: "Combien de temps peut-on réellement gagner ?",
-        a: "Le gain se chiffre avant de commencer, tâche par tâche : combien de fois la tâche revient chaque semaine, combien de minutes elle prend. Multipliez, et vous savez ce que l'automatisation vous rendra. On ne construit que celles que le calcul justifie.",
+        a: "Le gain se chiffre avant de commencer, tâche par tâche : combien de fois la tâche revient chaque semaine, combien de minutes elle prend. Multipliez, et vous savez ce que l'automatisation vous rendra. Commencez par la tâche qui vous coûte le plus d'heures.",
       },
       {
         q: "Est-ce que ça coûte cher ?",
-        a: "Pas forcément. Les automatisations de base (demande d'avis après une facture, relance des impayés, confirmation de rendez-vous) sont comprises dans les formules de [Sitaly](/tarifs/), dès 39 € par mois. Une automatisation sur mesure, qui relie plusieurs logiciels, se chiffre à part, tâche par tâche.",
+        a: "Pas forcément. Les automatisations de base (demande d'avis après une facture, relance des impayés, confirmation de rendez-vous) sont comprises dans les formules de [Sitaly](/tarifs/), dès 39 € par mois.",
       },
       {
         q: "Faut-il changer tous mes outils actuels ?",
-        a: "Non. On part de votre fonctionnement existant et on ajoute les automatisations par-dessus, sans tout bouleverser.",
+        a: "Non. Gardez votre façon de travailler et ajoutez un suivi à la fois : la demande d'avis d'abord, par exemple, puis la relance des impayés.",
       },
     ],
   },
   { type: "h2", text: "Ce que Sitaly automatise déjà pour vous" },
   {
     type: "p",
-    text: "Dans l'application, plusieurs suivis tournent seuls : les [factures impayées sont relancées](/produits/devis-et-factures/) le lendemain de l'échéance puis à huit et quinze jours, les [rendez-vous pris en ligne](/produits/prise-de-rendez-vous/) arrivent par e-mail avec leur confirmation, et la [demande d'avis Google](/produits/avis-google/) part le lendemain d'une facture payée. Rien ne part sans votre accord. Pour une demande qui doit être comprise avant d'être traitée, un [agent IA sur mesure](/agents-ia/) prend le relais.",
+    text: "Dans l'application, plusieurs suivis tournent seuls : les [factures impayées sont relancées](/produits/devis-et-factures/) le lendemain de l'échéance puis à huit et quinze jours, les [rendez-vous pris en ligne](/produits/prise-de-rendez-vous/) arrivent par e-mail avec leur confirmation, et la [demande d'avis Google](/produits/avis-google/) part le lendemain d'une facture payée. Rien ne part sans votre accord. Quand un client vous écrit depuis votre site, l'[agent IA de l'application](/produits/agents-ia/) prépare une réponse, et vous la validez avant l'envoi.",
   },
 ];

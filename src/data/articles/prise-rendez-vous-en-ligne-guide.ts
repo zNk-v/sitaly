@@ -180,7 +180,7 @@ export const contenu: BlogSection[] = [
   { type: "h2", text: "Et les clients qui préfèrent appeler ?" },
   {
     type: "p",
-    text: "Certains clients appelleront toujours, surtout pour une urgence ou une première demande. Indiquez votre numéro à côté du bouton de réservation, et rappelez dans la journée. Si les appels manqués pèsent lourd dans votre activité, un [agent IA téléphonique sur mesure](/agents-ia/) peut répondre à votre place, poser les bonnes questions et proposer un créneau.",
+    text: "Certains clients appelleront toujours, surtout pour une urgence ou une première demande. Indiquez votre numéro à côté du bouton de réservation, et rappelez dans la journée. Si les appels manqués pèsent lourd dans votre activité, annoncez votre page de réservation dans le message de votre répondeur : le client choisit son créneau sans attendre votre rappel.",
   },
   {
     type: "faq",

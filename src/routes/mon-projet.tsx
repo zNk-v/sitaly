@@ -60,8 +60,6 @@ import {
  * Le parcours dépend du besoin choisi au premier écran :
  * - un site : site existant ?, puis où sont vos clients ? (Présence, Pro ou
  *   Expert ; « à entretenir » mène directement à la Maintenance) ;
- * - vendre en ligne : la taille du catalogue choisit la boutique ;
- * - un agent IA : où se perdent les demandes choisit l'offre ;
  * - être plus visible, ou « conseillez-moi » : pas d'offre proposée, la grille
  *   Visibilité étant à revoir, le visiteur est rappelé.
  * Tous finissent par l'activité et le délai, les coordonnées, puis le résultat.
@@ -75,13 +73,11 @@ import {
 
 /* « premium » ne figure pas au premier écran : on y arrive par la page
    /site-premium/, avec ?offre=site-premium. */
-type Besoin = "site" | "boutique" | "agents" | "visibilite" | "conseil" | "premium";
+type Besoin = "site" | "visibilite" | "conseil" | "premium";
 type Etape =
   | "besoin"
   | "existant"
   | "clients"
-  | "catalogue"
-  | "demandes"
   | "objectif"
   | "budget"
   | "activite"
@@ -104,21 +100,9 @@ const BESOINS: Choix<Besoin>[] = [
     icone: Monitor,
   },
   {
-    valeur: "boutique",
-    label: "Vendre en ligne",
-    detail: "Une boutique Shopify",
-    icone: ShoppingBag,
-  },
-  {
-    valeur: "agents",
-    label: "Un agent IA",
-    detail: "Répondre, prendre les rendez-vous, relancer",
-    icone: Bot,
-  },
-  {
     valeur: "visibilite",
     label: "Être plus visible",
-    detail: "Google, ChatGPT, publicité",
+    detail: "Google et campagnes Google Ads",
     icone: Megaphone,
   },
 ];
@@ -156,55 +140,6 @@ const CLIENTS: (Choix<string> & { offre: OffreId })[] = [
     detail: "Sur Google comme dans ChatGPT",
     icone: Gem,
     offre: "presence-expert",
-  },
-];
-
-/* Une seule boutique : au-delà de son catalogue, la boutique se chiffre sur
-   devis, sans offre conseillée. */
-const CATALOGUE: (Choix<string> & { offre?: OffreId })[] = [
-  {
-    valeur: "petit",
-    label: "Jusqu'à 20 produits",
-    detail: "Une boutique simple à tenir",
-    icone: ShoppingCart,
-    offre: "boutique",
-  },
-  {
-    valeur: "moyen",
-    label: "Plus de 20 produits",
-    detail: "Par lots de 10 produits supplémentaires",
-    icone: ShoppingBag,
-    offre: "boutique",
-  },
-  {
-    valeur: "grand",
-    label: "Un grand catalogue ou plusieurs langues",
-    detail: "Ou une boutique reliée à vos outils : sur devis",
-    icone: Gem,
-  },
-];
-
-const DEMANDES: (Choix<string> & { offre: OffreId })[] = [
-  {
-    valeur: "messages",
-    label: "Des messages restent sans réponse",
-    detail: "Site, WhatsApp ou e-mail",
-    icone: MessageCircle,
-    offre: "agent-ia",
-  },
-  {
-    valeur: "appels",
-    label: "Je rate des appels",
-    detail: "Le téléphone sonne quand je suis sur un chantier",
-    icone: PhoneCall,
-    offre: "agent-ia-pro",
-  },
-  {
-    valeur: "outil",
-    label: "Il me manque un outil",
-    detail: "Un CRM, un logiciel, une application",
-    icone: Puzzle,
-    offre: "outil-sur-mesure",
   },
 ];
 
@@ -272,8 +207,6 @@ const QUESTIONS: Record<Etape, string> = {
   besoin: "Que voulez-vous lancer ?",
   existant: "Vous avez déjà un site ?",
   clients: "Où sont vos clients ?",
-  catalogue: "Combien de produits voulez-vous vendre ?",
-  demandes: "Où se perdent vos demandes ?",
   objectif: "Que doit changer votre nouveau site ?",
   budget: "Quel budget prévoyez-vous ?",
   activite: "Parlez-nous de votre activité",
@@ -288,10 +221,6 @@ function parcours(besoin: Besoin | undefined, existant: Existant | undefined): E
       return existant === "entretenir"
         ? ["besoin", "existant", "activite", "coordonnees", "resultat"]
         : ["besoin", "existant", "clients", "activite", "coordonnees", "resultat"];
-    case "boutique":
-      return ["besoin", "catalogue", "activite", "coordonnees", "resultat"];
-    case "agents":
-      return ["besoin", "demandes", "activite", "coordonnees", "resultat"];
     case "visibilite":
     case "conseil":
       return ["besoin", "activite", "coordonnees", "resultat"];
@@ -305,17 +234,15 @@ function parcours(besoin: Besoin | undefined, existant: Existant | undefined): E
 const BESOIN_DU_GROUPE: Record<Offre["groupe"], Besoin> = {
   site: "site",
   maintenance: "site",
-  boutique: "boutique",
-  "agents-ia": "agents",
   premium: "premium",
 };
 
 const LIBELLE_PREMIUM = "Un site sur mesure (Sitaly Premium)";
 
 const IDS = new Set<string>(OFFRES.map((o) => o.id));
-const BESOINS_VALIDES = new Set<string>(["site", "boutique", "agents", "visibilite", "conseil"]);
+const BESOINS_VALIDES = new Set<string>(["site", "visibilite", "conseil"]);
 
-const TITRE = "Trouver mon offre : site, boutique ou agent IA | Sitaly";
+const TITRE = "Trouver mon offre : site internet ou Google Ads | Sitaly";
 const DESCRIPTION =
   "Quatre questions pour savoir quelle offre Sitaly vous convient, et à quel prix. Vous recevez l'offre par e-mail et choisissez un créneau pour en parler.";
 const URL = `${BASE_URL}/mon-projet/`;
@@ -526,22 +453,6 @@ function MonProjet() {
                 choix={CLIENTS}
                 onChoisir={(c) => choisirOffre("clients", c)}
                 actif={CLIENTS.find((c) => c.offre === offreId)?.valeur}
-              />
-            )}
-
-            {etape === "catalogue" && (
-              <ListeChoix
-                choix={CATALOGUE}
-                onChoisir={(c) => choisirOffre("catalogue", c)}
-                actif={offreId && CATALOGUE.find((c) => c.offre === offreId)?.valeur}
-              />
-            )}
-
-            {etape === "demandes" && (
-              <ListeChoix
-                choix={DEMANDES}
-                onChoisir={(c) => choisirOffre("demandes", c)}
-                actif={DEMANDES.find((c) => c.offre === offreId)?.valeur}
               />
             )}
 

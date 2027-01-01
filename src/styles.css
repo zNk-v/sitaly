@@ -3,8 +3,6 @@
 @source "../src";
 /* Landings statiques servies depuis public/ (hors routeur React) : leurs classes
    utilitaires doivent survivre à la purge, elles n'apparaissent nulle part dans src/. */
-@source "../public/chatgpt-ads/index.html";
-@source "../public/agents-ia/chatgpt/index.html";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

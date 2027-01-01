@@ -226,16 +226,6 @@ tag, _ = text_paths([("installe", BLUE_INK), (" et ", FG), ("pilote", VIOLET_INK
 sub, _ = text_paths([("Site internet  ·  Publicité en ligne  ·  Automatisation", MUTED)], 22, 472, 310, key="inter", wght=500, ls=0)
 save("brand/sitaly-banniere-linkedin.svg", svg_doc(W, H, cd + d, cb + lb + tag + sub))
 
-# OG de la page Agents IA
-W, H = 1200, 630
-cd, cb = champ(W, H, "ai", [
-    ("M -170 360 L 80 610 L -170 860", 70, .55), ("M -15 360 L 235 610 L -15 860", 70, .55),
-    ("M 880 -200 L 1130 50 L 880 300", 62, .42), ("M 1035 -200 L 1285 50 L 1035 300", 62, .42)])
-ld, lb, _ = place_logo(600, 180, 92, "ail")
-t1, _ = text_paths([("Agents IA", VIOLET_INK), (" et ", FG), ("automatisation", BLUE_INK)], 72, 600, 365, anchor="middle")
-t2, _ = text_paths([("pour TPE, PME et ", FG), ("cabinets", RED_ACQ)], 72, 600, 450, anchor="middle")
-sub, _ = text_paths([("Standard, rendez-vous, relances : installés et pilotés pour vous", MUTED)], 25, 600, 530, key="inter", wght=500, ls=0, anchor="middle")
-save("og-agents-ia.svg", svg_doc(W, H, cd + ld, cb + lb + t1 + t2 + sub))
 
 # ---------------------------------------------------------------- rendu PNG
 def render(svg_path, png_path, w, h):
@@ -254,8 +244,6 @@ os.makedirs(f"{OUT}/brand/png", exist_ok=True)
 # og-image.png ne vient plus d'ici depuis le 14/11/2026 : son slogan d'agence
 # a été remplacé, voir scripts/og-image.html et scripts/og-image.mjs.
 # png("og-image.svg", "og-image.png", 1200, 630)
-Image.open(png("og-agents-ia.svg", "og-agents-ia.png", 1200, 630)).convert("RGB").save(f"{OUT}/og-agents-ia.jpg", quality=90)
-os.remove(f"{OUT}/og-agents-ia.png")
 png("tmp-apple.svg", "apple-touch-icon.png", 180, 180)
 png("tmp-icon.svg", "icon-192.png", 192, 192)
 png("tmp-icon.svg", "icon-512.png", 512, 512)

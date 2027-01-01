@@ -3,7 +3,6 @@ import { PAGES_OFFRES } from "@/data/pages-offres";
 import { PREMIUM_PUBLIE } from "@/data/premium";
 import { REALISATIONS } from "@/data/realisations";
 import { EXPERTISES } from "@/data/expertises";
-import { SECTEURS } from "@/data/secteurs";
 import { METIERS } from "@/lib/metiers";
 import { MODELES } from "@/data/modeles";
 import { PARTENAIRES_PUBLIES } from "@/data/partenaires";
@@ -49,30 +48,6 @@ const derniereDateBlog = BLOG_POSTS.filter((p) => estIndexable(`/blog/${p.slug}`
  */
 export const TOUTES_LES_PAGES: SitemapEntry[] = [
   { path: "/", source: [route("index.tsx")] },
-  {
-    path: "/agents-ia",
-    source: [route("agents-ia.tsx")],
-  },
-  // Les pages sectorielles des agents IA, dérivées de leur source.
-  ...SECTEURS.map((s) => ({
-    path: `/agents-ia/${s.slug}`,
-    source: ["src/data/secteurs.ts", "src/components/SecteurLanding.tsx"],
-  })),
-  {
-    path: "/agents-ia/agent-vocal",
-    source: [
-      "src/data/agent-vocal.ts",
-      "src/components/SecteurLanding.tsx",
-      route("agents-ia_.agent-vocal.tsx"),
-    ],
-  },
-  // Pages statiques servies depuis public/ (hors routeur React), à garder ici :
-  // le prérendu ne les découvre pas tout seul.
-  {
-    path: "/chatgpt-ads",
-    source: ["public/chatgpt-ads/index.html"],
-  },
-  { path: "/agents-ia/chatgpt", source: ["public/agents-ia/chatgpt/index.html"] },
   {
     path: "/acquisition",
     source: [route("acquisition.tsx")],
@@ -171,7 +146,7 @@ export const TOUTES_LES_PAGES: SitemapEntry[] = [
     path: "/offre",
     source: [route("offre.tsx"), "src/data/offre.ts", "src/data/offres.ts"],
   },
-  // /creer-son-site-ia/ redirige vers l'accueil depuis le 30 octobre 2026 : hors plan du site.
+  // Les adresses redirigées (src/data/redirections.json) restent hors du plan du site.
   // La page locale, hors familles d'expertise (décision du 28 septembre 2026).
   { path: "/essonne", source: [route("essonne.tsx")] },
   // Les pages métier, dérivées de leur source (hors index, voir indexation.ts).

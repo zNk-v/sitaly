@@ -18,7 +18,7 @@
 /guides/publier/
 /comparer/wix/
 /modeles/plombier/
-/agents-ia/
+/produits/agents-ia/
 /outils/generateur-devis-gratuit/
 /blog/comparatif-solutions-site-internet-artisan/
 /creer-site-internet-artisan/

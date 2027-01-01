@@ -12,7 +12,7 @@ export const FAQ_TARIFS: { q: string; a: string }[] = [
   },
   {
     q: "À qui appartient mon site ?",
-    a: "Pour les sites vitrines (Présence, Présence Pro et Présence Expert), le site reste la propriété de Sitaly : c'est ce qui permet d'inclure la création, l'hébergement et la maintenance dans une mensualité sans engagement. Votre fiche Google, elle, vous appartient toujours, et votre nom de domaine vous est transféré si vous partez. Une boutique Shopify vous appartient dès le départ.",
+    a: "Pour les sites vitrines (Présence, Présence Pro et Présence Expert), le site reste la propriété de Sitaly : c'est ce qui permet d'inclure la création, l'hébergement et la maintenance dans une mensualité sans engagement. Votre fiche Google, elle, vous appartient toujours, et votre nom de domaine vous est transféré si vous partez.",
   },
   {
     q: "Que se passe-t-il si j'arrête ?",

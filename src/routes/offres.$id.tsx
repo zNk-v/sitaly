@@ -157,7 +157,7 @@ function PageDOffre() {
 
   return (
     <div
-      className={`${o.groupe === "agents-ia" ? "ambiance-automatisation" : "ambiance-site"} min-h-screen bg-background text-foreground`}
+      className="ambiance-site min-h-screen bg-background text-foreground"
     >
       <SiteChrome>
         {/* ---------- Accroche et prix ---------- */}

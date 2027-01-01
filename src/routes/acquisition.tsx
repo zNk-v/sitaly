@@ -95,7 +95,7 @@ export const Route = createFileRoute("/acquisition")({
           "@type": "Service",
           "@id": "https://sitaly.fr/acquisition/#service",
           name: "Gestion de campagnes Google Ads",
-          serviceType: "Agence Google Ads",
+          serviceType: "Gestion de campagnes Google Ads",
           url: "https://sitaly.fr/acquisition/",
           description:
             "Création, gestion et optimisation de campagnes Google Ads pour artisans et TPE : stratégie, mots-clés, annonces, suivi des conversions, optimisation et rapport mensuel. Forfait de gestion mensuel de 299 €, sans engagement de durée. Le budget publicitaire est payé séparément, directement à Google, depuis un compte au nom du client.",
@@ -222,7 +222,7 @@ function Ouverture() {
       <div aria-hidden="true" className="foyer-ambiance absolute inset-0 -z-10" />
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-[calc(var(--entete-hauteur)+2.5rem)] pb-20 sm:px-6 sm:pt-[calc(var(--entete-hauteur)+4rem)] sm:pb-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div data-reveal>
-          <Surtitre sombre>Agence Google Ads · Artisans et TPE</Surtitre>
+          <Surtitre sombre>Campagnes Google Ads · Artisans et TPE</Surtitre>
           <h1 className="mt-5 font-display text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[1.02] font-extrabold tracking-[-0.042em] text-balance">
             Des campagnes Google Ads, <span className="accent-word">pas une boîte noire</span>
           </h1>

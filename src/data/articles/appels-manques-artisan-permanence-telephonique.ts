@@ -61,7 +61,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "La loi encadre ces agents : l'[article 50 du règlement européen sur l'intelligence artificielle](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) impose que l'appelant sache qu'il parle à une machine. Notre article sur [l'article 50 de l'AI Act et les agents vocaux](/blog/ai-act-article-50-agent-vocal/) détaille ces obligations, et notre guide du [standard téléphonique IA](/blog/standard-telephonique-ia/) explique comment ce type d'outil fonctionne.",
+    text: "La loi encadre ces agents : l'[article 50 du règlement européen sur l'intelligence artificielle](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) impose que l'appelant sache qu'il parle à une machine.",
   },
   {
     type: "table",

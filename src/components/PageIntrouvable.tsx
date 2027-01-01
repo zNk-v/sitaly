@@ -12,23 +12,22 @@ import { SITALY_PHONE, SITALY_PHONE_DISPLAY } from "@/lib/config";
  * l'hydratation retombe sur ses pieds.
  *
  * Elle garde la navigation complète et propose les pages qui comptent :
- * les agents IA, ChatGPT Ads, le blog et le contact.
+ * l'application, les tarifs, le blog et le contact.
  */
 const PISTES = [
   {
-    titre: "Agents IA pour PME",
-    texte: "Accueil téléphonique, rendez-vous, relances : ce que les agents prennent en charge.",
-    to: "/agents-ia/",
+    titre: "Créer votre site",
+    texte: "Décrivez votre activité en une phrase, l'IA écrit le site. L'aperçu est gratuit.",
+    to: "/",
   },
   {
-    titre: "Agence ChatGPT Ads",
-    texte: "La publicité dans ChatGPT, mesurée avant la première dépense.",
-    // Page statique de public/ : un lien classique, pas le routeur.
-    href: "/chatgpt-ads/",
+    titre: "Les tarifs",
+    texte: "Essentiel et Pro, comparés ligne par ligne.",
+    to: "/tarifs/",
   },
   {
     titre: "Le blog",
-    texte: "Agents IA, ChatGPT Ads, automatisation : les articles publiés.",
+    texte: "Site internet, Google, devis et avis : les articles pour les artisans.",
     to: "/blog/",
   },
 ] as const;
@@ -65,15 +64,9 @@ export function PageIntrouvable() {
                   "group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-soft transition hover:shadow-elevated";
                 return (
                   <li key={p.titre}>
-                    {"href" in p ? (
-                      <a href={p.href} className={classe}>
-                        {contenu}
-                      </a>
-                    ) : (
-                      <Link to={p.to} className={classe}>
-                        {contenu}
-                      </Link>
-                    )}
+                    <Link to={p.to} className={classe}>
+                      {contenu}
+                    </Link>
                   </li>
                 );
               })}
@@ -87,7 +80,7 @@ export function PageIntrouvable() {
                     Nous contacter
                   </span>
                   <span className="mt-2 text-base leading-relaxed text-muted-foreground sm:text-sm">
-                    Un diagnostic offert de 30 minutes, par téléphone.
+                    Une question sur Sitaly ? Écrivez ou appelez.
                   </span>
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand-ink">
                     Voir le contact
