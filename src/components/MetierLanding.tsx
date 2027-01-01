@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { getModele } from "@/data/modeles";
 import { captureExemple, getExemple, lienExemple } from "@/data/exemples";
 import { CHOIX_COMMUNS, RENFORTS_METIERS } from "@/data/renforts-metiers";
+import { insecable } from "@/components/pilier/Pilier";
 import { TexteAvecLiens } from "@/components/TexteAvecLiens";
 
 export interface MetierLandingProps {
@@ -145,7 +146,7 @@ export function MetierLanding(props: MetierLandingProps) {
             </a>
             <div>
               <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                {renfort.exemple.titre}
+                {insecable(renfort.exemple.titre)}
               </h2>
               <p className="mt-3 text-muted-foreground">{renfort.exemple.texte}</p>
               <a
@@ -193,7 +194,7 @@ export function MetierLanding(props: MetierLandingProps) {
         <section className="border-t border-border py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              {renfort.etapesTitre}
+              {insecable(renfort.etapesTitre)}
             </h2>
             <ol className="mt-10 grid gap-8 md:grid-cols-3">
               {renfort.etapes.map((e, i) => (
@@ -238,7 +239,7 @@ export function MetierLanding(props: MetierLandingProps) {
         <section className="border-t border-border py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              {renfort.pagesTitre}
+              {insecable(renfort.pagesTitre)}
             </h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">{renfort.pagesIntro}</p>
             <dl className="mt-8 divide-y divide-border border-y border-border">
@@ -331,7 +332,7 @@ export function MetierLanding(props: MetierLandingProps) {
         <section className="border-t border-border pt-16 sm:pt-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              {renfort.choixTitre}
+              {insecable(renfort.choixTitre)}
             </h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">{renfort.choixIntro}</p>
             <dl className="mt-8 divide-y divide-border border-y border-border">
