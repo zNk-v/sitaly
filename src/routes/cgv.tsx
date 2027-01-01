@@ -67,7 +67,7 @@ const listeVitrines = `${nomsVitrines.slice(0, -1).join(", ")} et ${nomsVitrines
 
 function CGV() {
   return (
-    <LegalLayout title="Conditions Générales de Vente et d'Utilisation" updated="2 décembre 2026">
+    <LegalLayout title="Conditions Générales de Vente et d'Utilisation" updated="1er janvier 2027">
       <p>
         Les présentes conditions (ci-après « CGV/CGU ») régissent les relations contractuelles entre{" "}
         <strong>Sitaly</strong>, Auto-Entrepreneur, dont le siège social est situé 25 allée des
@@ -91,8 +91,8 @@ function CGV() {
           artisans, indépendants, commerçants et TPE ;
         </li>
         <li>
-          <strong>Campagnes Google Ads</strong> : gestion de campagnes publicitaires, chiffrée sur
-          devis.
+          <strong>Campagnes Google Ads</strong> : gestion de campagnes publicitaires, 299 € par
+          mois, budget publicitaire non compris.
         </li>
       </ul>
 
@@ -122,15 +122,16 @@ function CGV() {
         </li>
         <li>
           <strong>{IA.pro.nom}</strong> : {euros(IA.pro.mensuel)} par mois, ou{" "}
-          {euros(IA.pro.annuel)} par an, avec {IA.pro.credits.toLocaleString("fr-FR")} crédits IA par mois.
+          {euros(IA.pro.annuel)} par an, avec {IA.pro.credits.toLocaleString("fr-FR")} crédits IA
+          par mois.
         </li>
       </ul>
       <p>
-        Le premier abonnement d'un compte, {IA.essentiel.nom} ou {IA.pro.nom}, au mois ou à
-        l'année, commence par un essai gratuit de {ESSAI.jours} jours. L'Utilisateur enregistre
-        son moyen de paiement à la souscription. Le premier prélèvement a lieu à la fin de
-        l'essai, sauf si l'Utilisateur résilie avant cette date. Un compte qui a déjà été abonné
-        ne bénéficie pas d'un nouvel essai.
+        Le premier abonnement d'un compte, {IA.essentiel.nom} ou {IA.pro.nom}, au mois ou à l'année,
+        commence par un essai gratuit de {ESSAI.jours} jours. L'Utilisateur enregistre son moyen de
+        paiement à la souscription. Le premier prélèvement a lieu à la fin de l'essai, sauf si
+        l'Utilisateur résilie avant cette date. Un compte qui a déjà été abonné ne bénéficie pas
+        d'un nouvel essai.
       </p>
       <p>
         Sans abonnement, l'Utilisateur peut faire créer son site par l'IA, le voir en entier et le
@@ -143,8 +144,8 @@ function CGV() {
       </p>
       <p>
         Une offre limitée dans le temps, comme l'abonnement annuel à prix réduit du Black Friday
-        2026, s'applique aux souscriptions faites pendant la période et aux conditions annoncées
-        sur le site.
+        2026, s'applique aux souscriptions faites pendant la période et aux conditions annoncées sur
+        le site.
       </p>
       <p>
         Le détail de chaque formule figure sur la page <a href="/tarifs/">Tarifs</a>. Les fonctions
@@ -175,8 +176,8 @@ function CGV() {
       <p>
         L'Utilisateur résilie depuis son espace (rubrique Abonnement) ou par e-mail à{" "}
         <a href="mailto:contact@sitaly.fr">contact@sitaly.fr</a>. Il reçoit un rappel par e-mail
-        avant le renouvellement d'un abonnement annuel. En cas de défaut de paiement, le compte
-        perd les fonctions de sa formule payante, comme à la fin d'un abonnement (article 3.5). Le
+        avant le renouvellement d'un abonnement annuel. En cas de défaut de paiement, le compte perd
+        les fonctions de sa formule payante, comme à la fin d'un abonnement (article 3.5). Le
         Prestataire peut faire évoluer ses prix : le nouveau prix s'applique à la prochaine
         échéance, après information préalable de l'Utilisateur, qui peut résilier avant.
       </p>
@@ -195,11 +196,11 @@ function CGV() {
         reportent pas sur le mois suivant. Les abonnés Essentiel et Pro peuvent acheter en plus des
         packs de crédits, payés une fois : ces crédits servent après ceux du mois, n'ont pas de date
         de fin et restent acquis au compte, y compris après un changement de formule. Un pack
-        remboursé perd ses crédits. Les crédits n'ont aucune valeur monétaire : ils ne sont ni remboursables, ni cessibles, ni
-        convertibles. Quand ils sont épuisés, l'Utilisateur garde son site et peut le modifier à la
-        main ; les demandes à l'IA reprennent au renouvellement suivant ou après un passage à une
-        formule supérieure. Une demande qui échoue pour une raison technique ne consomme pas de
-        crédit.
+        remboursé perd ses crédits. Les crédits n'ont aucune valeur monétaire : ils ne sont ni
+        remboursables, ni cessibles, ni convertibles. Quand ils sont épuisés, l'Utilisateur garde
+        son site et peut le modifier à la main ; les demandes à l'IA reprennent au renouvellement
+        suivant ou après un passage à une formule supérieure. Une demande qui échoue pour une raison
+        technique ne consomme pas de crédit.
       </p>
 
       <h3>3.4 Contenus créés par l'IA</h3>
@@ -226,13 +227,12 @@ function CGV() {
         l'Utilisateur restent sa propriété.
       </p>
       <p>
-        À la fin d'un abonnement payant, les fonctions réservées aux formules payantes cessent.
-        Pour un compte créé à partir du 23 novembre 2026, la mise en ligne du site en fait partie :
-        le Prestataire peut alors mettre le site hors ligne. Le site d'un compte créé avant cette
-        date reste en ligne dans les limites de l'ancienne formule {IA.decouverte.nom} (article
-        3.1). À la suppression du compte, le site est mis hors ligne et ses
-        données sont supprimées dans les conditions de la{" "}
-        <a href="/politique-confidentialite/">politique de confidentialité</a>.
+        À la fin d'un abonnement payant, les fonctions réservées aux formules payantes cessent. Pour
+        un compte créé à partir du 23 novembre 2026, la mise en ligne du site en fait partie : le
+        Prestataire peut alors mettre le site hors ligne. Le site d'un compte créé avant cette date
+        reste en ligne dans les limites de l'ancienne formule {IA.decouverte.nom} (article 3.1). À
+        la suppression du compte, le site est mis hors ligne et ses données sont supprimées dans les
+        conditions de la <a href="/politique-confidentialite/">politique de confidentialité</a>.
       </p>
 
       <h3>3.6 Devis, factures et paiements</h3>
@@ -268,10 +268,10 @@ function CGV() {
         {A_LA_CARTE.map((x) => `${minuscule(x.libelle)} (${euros(x.prix)})`).join(", ")}.
       </p>
       <p>
-        Les offres dont le prix est indiqué « à partir de », les campagnes Google Ads sont
-        chiffrées sur devis : le devis précise la mise en place, l'abonnement mensuel, le cas
-        échéant la part variable assise sur le budget publicitaire (qui reste payé directement aux
-        régies), ainsi que les prestations incluses et exclues.
+        La gestion de campagnes Google Ads coûte 299 € par mois, budget publicitaire non compris :
+        le client paie ce budget directement à Google. Les offres dont le prix est indiqué « à
+        partir de » sont chiffrées sur devis : le devis précise la mise en place, l'abonnement
+        mensuel, ainsi que les prestations incluses et exclues.
       </p>
       <p>
         Les prix sont indiqués en euros. {MENTION_TVA}. Le Prestataire peut faire évoluer ses tarifs
@@ -309,11 +309,11 @@ function CGV() {
         modifications incluses s'entendent de retouches du contenu existant (texte, photo, prix,
         horaires, coordonnées), dans la limite prévue par l'offre : une modification par mois pour
         les offres {offre("presence").nom} et {offre("presence-pro").nom}, et quatre modifications
-        par mois pour l'offre {offre("presence-expert").nom}. Au-delà, ou pour toute création nouvelle (page, visuel, fonction),
-        le Prestataire applique les options à la carte ou établit un devis préalable. Pour la
-        maintenance d'un site existant, la remise en état d'un site défectueux ou obsolète fait
-        l'objet d'un devis séparé ; le Prestataire ne répond pas des défauts antérieurs à sa
-        reprise.
+        par mois pour l'offre {offre("presence-expert").nom}. Au-delà, ou pour toute création
+        nouvelle (page, visuel, fonction), le Prestataire applique les options à la carte ou établit
+        un devis préalable. Pour la maintenance d'un site existant, la remise en état d'un site
+        défectueux ou obsolète fait l'objet d'un devis séparé ; le Prestataire ne répond pas des
+        défauts antérieurs à sa reprise.
       </p>
 
       <h3>6.3 Durée et résiliation</h3>
