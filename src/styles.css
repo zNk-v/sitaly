@@ -6080,6 +6080,14 @@ section > .halo {
     background-color: var(--fond-blanc);
   }
   /* Pilules et champs : un cran au-dessus de la carte qui les porte. */
+  /* Les logos des partenaires sont sombres : la nuit, ils se posent sur une
+     plaque claire, sans changer les couleurs de la marque. */
+  .nuit .logo-partenaire {
+    box-sizing: content-box;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.625rem;
+    background-color: #fff;
+  }
   .nuit .bg-white.rounded-full {
     background-color: var(--fond-pilule);
   }

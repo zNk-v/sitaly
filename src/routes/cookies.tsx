@@ -86,20 +86,20 @@ function Cookies() {
       </p>
       <h3>Mesure de fréquentation sans cookie</h3>
       <p>
-        Sitaly compte aussi ses visites sans cookie ni adresse IP conservée. À chaque page vue, notre
-        serveur calcule une empreinte de votre adresse et de votre navigateur, mêlée à une valeur
-        aléatoire qui change chaque jour et que nous effaçons le lendemain. Elle sert seulement à
-        compter les visiteurs d'une journée : elle ne permet ni de vous identifier, ni de relier vos
-        visites d'un jour à l'autre, ni de vous suivre sur d'autres sites. Nous conservons ces
-        statistiques 25 mois. Cette mesure, limitée à Sitaly, n'exige pas votre consentement selon
-        les règles de la CNIL.
+        Sitaly compte aussi ses visites sans cookie ni adresse IP conservée. À chaque page vue,
+        notre serveur calcule une empreinte de votre adresse et de votre navigateur, mêlée à une
+        valeur aléatoire qui change chaque jour et que nous effaçons le lendemain. Elle sert
+        seulement à compter les visiteurs d'une journée : elle ne permet ni de vous identifier, ni
+        de relier vos visites d'un jour à l'autre, ni de vous suivre sur d'autres sites. Nous
+        conservons ces statistiques 25 mois. Cette mesure, limitée à Sitaly, n'exige pas votre
+        consentement selon les règles de la CNIL.
       </p>
       <h3>Chat du site</h3>
       <p>
-        La bulle de discussion en bas de page ne pose aucun cookie et aucun traceur publicitaire.
-        Le temps de votre onglet, votre navigateur garde seulement un identifiant de conversation,
-        qui sert à vous rendre vos propres messages ; il disparaît à la fermeture de l'onglet. Ce
-        que devient le contenu de la discussion est détaillé dans la{" "}
+        La bulle de discussion en bas de page ne pose aucun cookie et aucun traceur publicitaire. Le
+        temps de votre onglet, votre navigateur garde seulement un identifiant de conversation, qui
+        sert à vous rendre vos propres messages ; il disparaît à la fermeture de l'onglet. Ce que
+        devient le contenu de la discussion est détaillé dans la{" "}
         <a href="/politique-confidentialite/">politique de confidentialité</a>.
       </p>
       <h3>Cookies de mesure d'audience</h3>
@@ -120,9 +120,9 @@ function Cookies() {
       <h3>Cookies publicitaires</h3>
       <p>
         Le site utilise le <strong>pixel TikTok</strong> (TikTok Technology Limited, Irlande) pour
-        mesurer l'efficacité de nos publicités sur TikTok : pages vues et clics vers la création d'un
-        site. Ce traceur n'est chargé qu'après votre consentement. Si vous refusez, ou si vous n'avez
-        pas encore répondu, aucune donnée ne part vers TikTok.
+        mesurer l'efficacité de nos publicités sur TikTok : pages vues et clics vers la création
+        d'un site. Ce traceur n'est chargé qu'après votre consentement. Si vous refusez, ou si vous
+        n'avez pas encore répondu, aucune donnée ne part vers TikTok.
       </p>
       <TableauEmpile entetes={COLONNES_TRACEURS} lignes={TRACEURS_TIKTOK} classe="mt-4" />
       <p>
@@ -190,11 +190,11 @@ function Cookies() {
       <p>
         Pour plus d'informations sur les cookies et vos droits, consultez le site de la CNIL :{" "}
         <a
-          href="https://www.cnil.fr/fr/cookies-et-traceurs"
+          href="https://www.cnil.fr/fr/cookies-et-autres-traceurs"
           target="_blank"
           rel="noopener noreferrer"
         >
-          cnil.fr/fr/cookies-et-traceurs
+          cnil.fr/fr/cookies-et-autres-traceurs
         </a>
         .
       </p>

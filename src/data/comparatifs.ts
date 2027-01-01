@@ -413,7 +413,7 @@ export const COMPARATIFS: Comparatif[] = [
         nom: "Webador",
         site: "https://www.webador.fr/",
         gratuit: "Oui, sans nom de domaine",
-        prix: "Pro 10 €/mois HT payé à l'année (5 € les 12 premiers mois jusqu'au 30 novembre 2026)",
+        prix: "Pro 10 €/mois HT payé à l'année (5 € les 12 premiers mois, promotion relevée le 2 janvier 2027)",
         cout3Ans: "340 € HT avec l'offre, domaine compris (400 € HT sans l'offre)",
         ia: "Fonctions basées sur l'IA",
         boutique: "10 produits en Pro, illimitée en Business (20 €/mois HT)",

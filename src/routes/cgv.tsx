@@ -67,7 +67,7 @@ const listeVitrines = `${nomsVitrines.slice(0, -1).join(", ")} et ${nomsVitrines
 
 function CGV() {
   return (
-    <LegalLayout title="Conditions Générales de Vente et d'Utilisation" updated="1er janvier 2027">
+    <LegalLayout title="Conditions Générales de Vente et d'Utilisation" updated="2 janvier 2027">
       <p>
         Les présentes conditions (ci-après « CGV/CGU ») régissent les relations contractuelles entre{" "}
         <strong>Sitaly</strong>, Auto-Entrepreneur, dont le siège social est situé 25 allée des
@@ -472,10 +472,6 @@ function CGV() {
           rel="noopener noreferrer"
         >
           economie.gouv.fr/mediation-conso
-        </a>
-        . Plateforme européenne de règlement en ligne des litiges :{" "}
-        <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">
-          ec.europa.eu/consumers/odr
         </a>
         .
       </p>

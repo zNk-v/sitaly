@@ -1,3 +1,4 @@
+import { insecable } from "@/components/pilier/Pilier";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check, ExternalLink, Plus } from "lucide-react";
@@ -156,9 +157,7 @@ function PageDOffre() {
   const faq = questions(p, o);
 
   return (
-    <div
-      className="ambiance-site min-h-screen bg-background text-foreground"
-    >
+    <div className="ambiance-site min-h-screen bg-background text-foreground">
       <SiteChrome>
         {/* ---------- Accroche et prix ---------- */}
         <section className="hero-bg relative overflow-hidden">
@@ -173,7 +172,7 @@ function PageDOffre() {
                   {GROUPES[o.groupe].titre}
                 </Link>
               </div>
-              <h1 className="display-hero mt-4 max-w-4xl">{p.h1}</h1>
+              <h1 className="display-hero mt-4 max-w-4xl">{insecable(p.h1)}</h1>
               <p className="measure mt-6 text-lg text-muted-foreground">{p.intro}</p>
             </div>
 

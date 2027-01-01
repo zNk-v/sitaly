@@ -57,8 +57,7 @@ function Carte({ p, ouverte }: { p: OffrePartenaire; ouverte: boolean }) {
       <img
         src={p.logo}
         alt={p.nom}
-        loading="lazy"
-        className={`mt-4 h-9 w-auto max-w-[11rem] self-start object-contain object-left ${ouverte ? "" : "grayscale"}`}
+        className={`logo-partenaire mt-4 h-9 w-auto max-w-[11rem] self-start object-contain object-left ${ouverte ? "" : "grayscale"}`}
       />
       <p className={`mt-4 ${TEXTE_GRIS}`}>{p.description}</p>
       {ouverte && p.avantage && (
