@@ -112,14 +112,10 @@
 - [Relance de devis](https://sitaly.fr/blog/relance-automatique-devis/) : quand relancer et quoi écrire.
 - [Prise de rendez-vous en ligne : le guide complet](https://sitaly.fr/blog/prise-rendez-vous-en-ligne-guide/) : réglages, rappels et règles de la CNIL.
 
-## Aussi, sur mesure
+## Services réalisés par Sitaly, à part l'application
 
-Sitaly peut aussi créer et suivre un site à la place du client, sur devis. À part l'application, Sitaly installe des agents IA sur mesure pour les PME qui reçoivent beaucoup de demandes (Agent IA 499 € par mois + 1 200 € de mise en place, Agent IA Pro avec agent vocal 790 € par mois + 2 400 €).
-
-- [Agents IA sur mesure pour PME](https://sitaly.fr/agents-ia/)
-- [Prix d'un agent IA en 2026](https://sitaly.fr/blog/prix-agent-ia/)
-- [Démarchage téléphonique interdit sans consentement : ce qu'un agent IA a encore le droit de faire](https://sitaly.fr/blog/demarchage-telephonique-agent-ia-2026/)
-- [Agent IA en entreprise : ce que ça fait, ce que ça coûte, et quand s'en passer](https://sitaly.fr/blog/agent-ia-entreprise-guide/)
+- [Présence](https://sitaly.fr/offres/presence/) : Sitaly crée et suit votre site, 149 € par mois et 290 € de mise en service.
+- [Campagnes Google Ads](https://sitaly.fr/acquisition/) : 299 € par mois de gestion, budget publicitaire payé à Google en plus.
 
 ## Optional
 

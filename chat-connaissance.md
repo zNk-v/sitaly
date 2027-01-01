@@ -94,12 +94,9 @@ Tout Essentiel, plus :
 - Les crédits d'Essentiel et de Pro valent pour le mois en cours et repartent à zéro le mois suivant
 - Packs de crédits en plus, sans date de fin
 
-## Sur mesure, à part l'application
-- Création et suivi d'un site par l'équipe Sitaly : sur devis
-- Agent IA : 499 € par mois + 1 200 € de mise en place
-- Agent IA Pro, avec agent vocal : 790 € par mois + 2 400 € de mise en place
-- Outil sur mesure : à partir de 4 900 € de mise en place
-- ChatGPT Ads : gestion à partir de 890 € par mois + 10 % du budget publicitaire, budget payé séparément
+## Services réalisés par Sitaly, à part l'application
+- Présence, création et suivi d'un site : 149 € par mois + 290 € de mise en service
+- Campagnes Google Ads : 299 € par mois de gestion, budget publicitaire payé à Google en plus
 
 ## Contact
 - E-mail : contact@sitaly.fr
@@ -119,7 +116,7 @@ Ce document rassemble les informations vérifiées sur Sitaly : application, for
 
 Sitaly est une application française qui crée le site internet d'un artisan, d'un indépendant, d'un commerçant ou d'une TPE à partir d'une phrase, avec l'IA, en environ une minute. Elle réunit aussi les devis et factures, la prise de rendez-vous, les avis Google, le blog et le référencement. L'aperçu est gratuit, sans compte ni carte ; la mise en ligne demande Essentiel ou Pro.
 
-Depuis le 30 octobre 2026, sitaly.fr présente cette application. Avant cette date, Sitaly était une micro-agence qui créait des sites sur devis et en abonnement ; les anciennes offres Présence, Présence Pro et Présence Expert ne sont plus la proposition principale de Sitaly.
+Sitaly propose aussi deux services à part l'application : Présence, où Sitaly crée et suit le site du client, et la gestion de campagnes Google Ads.
 
 **Identité**
 
@@ -191,55 +188,10 @@ Wix : https://sitaly.fr/comparer/wix/ · WordPress : https://sitaly.fr/comparer/
 
 ---
 
-## À part l'application : les agents IA sur mesure
+## Services réalisés par Sitaly, à part l'application
 
-Un agent IA Sitaly traite une demande de bout en bout : il décroche ou lit le message, identifie le motif, applique les règles du client, qualifie, propose un créneau dans le bon agenda, enregistre les informations dans les outils du client et relance ce qui reste en attente. Un humain reprend la main dès que la situation le demande : client existant, demande sensible, montant important, urgence, ou simple demande de l'interlocuteur.
-
-Les six agents :
-- l'accueil téléphonique (agent vocal), y compris hors horaires : https://sitaly.fr/agents-ia/agent-vocal/ ;
-- la prise de rendez-vous, avec confirmation et rappel ;
-- le SMS après un appel manqué ;
-- les réponses aux messages Instagram ;
-- la relance des devis et des dossiers incomplets ;
-- la gestion des avis Google.
-
-Chaque agent met à jour le CRM ou le logiciel métier du client quand ces outils le permettent.
-
-Outils utilisés : Vapi pour la voix, Twilio pour les appels et les SMS, Cal.com pour les rendez-vous, n8n pour les automatisations, Claude d'Anthropic comme modèle de langage, Supabase pour les données.
-
-### Le cadre
-
-- **Transparence** : l'agent se présente comme une IA dès le début de chaque échange. C'est une obligation de l'article 50 du règlement européen sur l'IA, applicable depuis le 2 août 2026.
-- **Pas de démarchage à froid** : depuis le 11 août 2026, la prospection téléphonique d'un particulier exige son consentement préalable (loi du 30 juin 2025, articles L. 221-16 et suivants du Code de la consommation, décret n° 2026-662 du 23 juillet 2026). Les agents Sitaly traitent les demandes entrantes et recontactent uniquement les personnes qui l'ont demandé, ou les clients existants au sujet d'un contrat en cours.
-- **Pas de conseil réglementé** : l'agent ne donne ni avis de valeur immobilier, ni conseil en crédit ou en assurance, ni chiffrage de travaux. Il prépare le travail des équipes humaines.
-- **Pas de données de santé** : pour l'assurance emprunteur, l'agent ne pose aucune question médicale.
-- **Périmètre limité** : l'agent n'accède qu'aux données nécessaires au périmètre défini avec le client. Quand il ne sait pas répondre, il ne devine pas : il reformule une fois, puis transfère ou prend un message.
-
-### Par secteur
-
-- **Agences immobilières** (https://sitaly.fr/agents-ia/agences-immobilieres/) : appels pendant les visites, leads des portails le soir et le week-end, qualification des acquéreurs et des vendeurs, visites et estimations dans l'agenda du bon négociateur, relance des estimations sans suite.
-- **Courtiers en crédit et en assurance** (https://sitaly.fr/agents-ia/courtiers/) : rappel des demandes entrantes, premier recueil d'informations sans conseil, rendez-vous avec le conseiller adapté, liste des pièces justificatives et relances jusqu'à ce que le dossier soit complet.
-- **Entreprises du BTP** (https://sitaly.fr/agents-ia/btp/) : appels pendant les chantiers, tri entre nouveau projet, chantier en cours et SAV, qualification des travaux et de la zone, visites techniques, relance des devis envoyés.
-- **Restaurants et hôtels** (https://sitaly.fr/agents-ia/restauration/) : réservations prises pendant le service selon les disponibilités réelles, confirmation et rappel par SMS, questions pratiques, demandes de groupe transmises au responsable ; aucun engagement sur les allergènes au-delà de la fiche fournie par l'établissement.
-- **Cabinets de santé et de bien-être** (https://sitaly.fr/agents-ia/sante/) : prise, déplacement et annulation des rendez-vous, rappels, questions pratiques ; aucun avis médical, toute urgence orientée vers le 15 ou le 112, données limitées à la prise de rendez-vous.
-- **Salons de coiffure et instituts de beauté** (https://sitaly.fr/agents-ia/beaute/) : réservation de la bonne prestation avec la bonne personne, rappels, liens d'acompte, liste d'attente ; aucun conseil de soin.
-- **Garages et automobile** (https://sitaly.fr/agents-ia/automobile/) : rendez-vous d'atelier selon la capacité, réponse à « mon véhicule est-il prêt ? », préparation et relance des devis ; aucun diagnostic de panne.
-- **Professions libérales** (https://sitaly.fr/agents-ia/professions-liberales/) : accueil et qualification des premiers contacts, orientation vers le bon associé, liste et relance des pièces ; aucun conseil juridique, fiscal ou technique.
-
-### Déploiement
-
-1. **Diagnostic offert de 30 minutes** : où se perdent les demandes, quels outils sont en place, quelles règles de transfert.
-2. **Proposition écrite** : périmètre, connexions à réaliser, prix de mise en place et de pilotage mensuel.
-3. **Installation et tests** : des scénarios réels sont joués avant la mise en service.
-4. **Mise en service et pilotage** : lecture des échanges, ajustement des règles, compte rendu mensuel. Un premier processus stabilisé, l'agent s'étend au suivant.
-
-La connexion aux outils du client (logiciel métier, CRM, agendas, téléphonie, formulaire du site) passe par API, webhooks ou e-mail selon ce que ces outils permettent. La compatibilité est vérifiée pendant le diagnostic, avant tout chiffrage.
-
-### Tarif des agents IA sur mesure
-
-Agent IA : 499 € par mois + 1 200 € de mise en place. Agent IA Pro, avec agent vocal : 790 € par mois + 2 400 € de mise en place. Outil sur mesure : à partir de 4 900 € de mise en place. Ces offres sont distinctes des agents inclus dans l'application.
-
-Page : https://sitaly.fr/agents-ia/
+- [Présence](https://sitaly.fr/offres/presence/) : Sitaly crée et suit votre site, 149 € par mois et 290 € de mise en service.
+- [Campagnes Google Ads](https://sitaly.fr/acquisition/) : 299 € par mois de gestion, budget publicitaire payé à Google en plus.
 
 ---
 

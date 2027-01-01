@@ -1,0 +1,1 @@
+import{rn as e}from"./index-B8344HRr.js";var t=e;export{t as component};
