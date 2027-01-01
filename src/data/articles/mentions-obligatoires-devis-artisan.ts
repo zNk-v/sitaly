@@ -32,7 +32,7 @@ export const contenu: BlogSection[] = [
   { type: "h2", text: "Quelles sont les mentions obligatoires sur un devis d'artisan ?" },
   {
     type: "p",
-    text: "Un devis d'artisan doit indiquer votre identité complète, celle du client et le lieu des travaux, le détail chiffré de chaque prestation, le taux horaire, les frais de déplacement, les totaux HT et TTC avec le taux de TVA, la durée de validité, le caractère payant ou gratuit du devis, et votre assurance professionnelle quand elle est obligatoire.",
+    text: "Un devis d'artisan doit indiquer votre identité complète, celle du client et le lieu des travaux, le détail chiffré de chaque prestation, le taux horaire, les frais de déplacement, les totaux HT et TTC avec le taux de TVA, la durée de validité, le caractère payant ou gratuit du devis, et votre assurance professionnelle quand elle est obligatoire. Si vos travaux relèvent de la décennale, joignez aussi l'attestation d'assurance.",
   },
   {
     type: "p",
@@ -53,7 +53,7 @@ export const contenu: BlogSection[] = [
   { type: "h3", text: "Votre assurance professionnelle" },
   {
     type: "p",
-    text: "L'[article L132-1 du code de l'artisanat](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006075116/LEGISCTA000047362292) vous impose d'indiquer sur chaque devis et chaque facture l'assurance professionnelle obligatoire pour votre métier, les coordonnées de l'assureur ou du garant, et la couverture géographique du contrat. Pour un plombier, un couvreur ou un maçon, c'est l'assurance décennale. La règle vaut aussi pour les micro-entrepreneurs.",
+    text: "Pour un plombier, un couvreur ou un maçon, l'assurance à justifier est souvent la décennale. L'[article L243-2 du Code des assurances](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031010272) prévoit que vous joigniez l'attestation d'assurance à vos devis et à vos factures. Votre assureur vous la fournit. Écrivez aussi sur le devis le nom de l'assureur, ses coordonnées et la zone couverte : votre client les retrouve sans ouvrir la pièce jointe. Si votre métier impose une autre assurance professionnelle, l'[article L132-1 du code de l'artisanat](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006075116/LEGISCTA000047362292) vous demande d'indiquer ces mêmes informations sur chaque devis et chaque facture. Ces règles valent aussi pour les micro-entrepreneurs.",
   },
   { type: "h3", text: "Le client et le chantier" },
   {
@@ -142,11 +142,23 @@ export const contenu: BlogSection[] = [
     headers: ["Mention", "Obligatoire", "Source"],
     rows: [
       ["Date du devis", "Toujours", "Arrêté du 24 janvier 2017, art. 4"],
-      ["Nom, adresse, téléphone, e-mail de l'entreprise", "Toujours", "Code de la consommation, R111-1"],
+      [
+        "Nom, adresse, téléphone, e-mail de l'entreprise",
+        "Toujours",
+        "Code de la consommation, R111-1",
+      ],
       ["« EI » après le nom", "Entrepreneur individuel", "Service Public Entreprendre"],
-      ["SIREN ou SIRET, immatriculation au RNE (secteur des métiers)", "Toujours", "Code de la consommation, R111-2 ; Service Public Entreprendre"],
+      [
+        "SIREN ou SIRET, immatriculation au RNE (secteur des métiers)",
+        "Toujours",
+        "Code de la consommation, R111-2 ; Service Public Entreprendre",
+      ],
       ["Médiateur de la consommation", "Client particulier", "Code de la consommation, R111-1"],
-      ["Assurance obligatoire, assureur, zone couverte", "Si l'assurance est obligatoire (décennale)", "Code de l'artisanat, L132-1"],
+      [
+        "Assurance obligatoire : assureur et zone couverte, avec l'attestation jointe pour la décennale",
+        "Si votre métier impose une assurance",
+        "Code des assurances, L243-2 (décennale) ; code de l'artisanat, L132-1 (autres)",
+      ],
       ["Nom du client, lieu des travaux", "Toujours", "Arrêté de 2017, art. 4"],
       ["Nature exacte des travaux", "Toujours", "Arrêté de 2017, art. 4"],
       ["Quantités, prix unitaires, unités", "Toujours", "Arrêté de 2017, art. 4"],
@@ -158,7 +170,11 @@ export const contenu: BlogSection[] = [
       ["Durée de validité", "Toujours", "Arrêté de 2017, art. 4"],
       ["Devis payant ou gratuit", "Toujours", "Arrêté de 2017, art. 4"],
       ["Pièces remplacées conservées par le client", "Toujours", "Arrêté de 2017, annexe 2"],
-      ["Formulaire de rétractation", "Signature hors de vos locaux ou à distance", "Code de la consommation, L221-9"],
+      [
+        "Formulaire de rétractation",
+        "Signature hors de vos locaux ou à distance",
+        "Code de la consommation, L221-9",
+      ],
     ],
   },
   {
@@ -185,8 +201,8 @@ export const contenu: BlogSection[] = [
         a: "Le temps que vous fixez. Aucun texte n'impose de durée, mais le devis doit l'indiquer. Passé ce délai, vous pouvez revoir vos prix avant d'accepter la commande.",
       },
       {
-        q: "Un micro-entrepreneur doit-il mentionner son assurance décennale ?",
-        a: "Oui, si son métier l'y oblige. L'article L132-1 du code de l'artisanat vise aussi les travailleurs indépendants au régime micro : assurance souscrite, coordonnées de l'assureur et couverture géographique, sur chaque devis et chaque facture.",
+        q: "Un micro-entrepreneur doit-il joindre son attestation décennale au devis ?",
+        a: "Oui, si ses travaux relèvent de la décennale. L'article L243-2 du Code des assurances prévoit que l'attestation d'assurance est jointe aux devis et aux factures, quel que soit le statut de l'entreprise. Ajoutez sur le devis le nom de l'assureur, ses coordonnées et la zone couverte.",
       },
       {
         q: "Puis-je demander un acompte à la signature d'un devis signé chez le client ?",

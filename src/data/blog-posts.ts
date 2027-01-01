@@ -668,6 +668,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "mentions obligatoires devis artisan",
     cta: "devis",
+    updatedAt: "2027-01-02",
   },
   {
     // Recentré le 16 novembre 2026 (SITA-14) : la requête « logiciel devis
