@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-plombier/";
-const TITLE = "Création site internet plombier : en 1 minute avec l'IA";
+const TITLE = "Création site internet plombier : 39 €/mois, aperçu gratuit";
 const DESCRIPTION =
-  "Votre site internet plombier créé par l'IA en une minute : urgences, zone d'intervention, numéro cliquable. Aperçu gratuit, vous le modifiez vous-même.";
+  "Créez votre site internet de plombier en une minute avec l'IA : urgences, communes, appel en un geste. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -34,6 +34,10 @@ const FAQ = [
   {
     q: "Et si je travaille déjà avec des plateformes de mise en relation ?",
     a: "Les plateformes vous facturent chaque contact et vous mettent en concurrence sur le prix. Les appels reçus par votre site arrivent chez vous, et l'abonnement reste le même quand le volume augmente. Vous pouvez garder les deux au début et comparer ce que chacun vous rapporte.",
+  },
+  {
+    q: "Peut-on créer un site de plombier sans agence web ?",
+    a: "Oui. Une agence vous apporte un interlocuteur et un site sur mesure, pour plusieurs milliers d'euros. Avec Sitaly, l'IA écrit le site et vous ajoutez vous-même une commune, un tarif ou une photo.",
   },
 ];
 

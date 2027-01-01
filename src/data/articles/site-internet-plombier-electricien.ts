@@ -26,7 +26,10 @@ export const contenu: BlogSection[] = [
     type: "p",
     text: "Si vous faites de l'urgence, écrivez-le avec vos vraies conditions : jours, horaires, délai habituel, communes couvertes. Si vous ne travaillez qu'en semaine, écrivez-le aussi : vous évitez les appels de nuit inutiles et vous gagnez la confiance de ceux qui lisent. Ne promettez jamais « 24 h/24 » si vous ne décrochez pas à 3 heures du matin : un client déçu laisse un avis, et cet avis reste.",
   },
-  { type: "h2", text: "Faut-il afficher ses tarifs sur le site d'un plombier ou d'un électricien ?" },
+  {
+    type: "h2",
+    text: "Faut-il afficher ses tarifs sur le site d'un plombier ou d'un électricien ?",
+  },
   {
     type: "p",
     text: "Pour le dépannage, la réparation et l'entretien, c'est une obligation. Un arrêté du 24 janvier 2017 impose aux professionnels de ces prestations, plomberie, électricité et serrurerie comprises, de rendre leurs prix accessibles, y compris sur leur site internet, avec notamment leur taux horaire de main-d'œuvre TTC et le barème de leurs principales prestations.",
@@ -82,20 +85,48 @@ export const contenu: BlogSection[] = [
   {
     type: "table",
     caption: "Points d'attention selon le profil d'activité. À adapter à votre propre activité.",
-    headers: ["Point", "Dépannage (plombier, serrurier)", "Installation et rénovation (électricien, chauffagiste)"],
+    headers: [
+      "Point",
+      "Dépannage (plombier, serrurier)",
+      "Installation et rénovation (électricien, chauffagiste)",
+    ],
     rows: [
-      ["Numéro d'appel", "En haut de page, toujours visible", "En haut de page, avec le formulaire de devis juste en dessous"],
-      ["Formulaire", "Court, avec photo du problème", "Plus détaillé : type de logement, surface, projet"],
-      ["Photos", "Interventions, avant et après", "Tableaux, installations finies, chantiers de rénovation"],
-      ["Tarifs", "Taux horaire et barème de dépannage, obligatoires", "Taux horaire si vous dépannez, « sur devis » pour les projets"],
+      [
+        "Numéro d'appel",
+        "En haut de page, toujours visible",
+        "En haut de page, avec le formulaire de devis juste en dessous",
+      ],
+      [
+        "Formulaire",
+        "Court, avec photo du problème",
+        "Plus détaillé : type de logement, surface, projet",
+      ],
+      [
+        "Photos",
+        "Interventions, avant et après",
+        "Tableaux, installations finies, chantiers de rénovation",
+      ],
+      [
+        "Tarifs",
+        "Taux horaire et barème de dépannage, obligatoires",
+        "Taux horaire si vous dépannez, « sur devis » pour les projets",
+      ],
       ["Horaires", "Vos vrais créneaux d'urgence", "Horaires de bureau et délais de démarrage"],
-      ["Rendez-vous en ligne", "Peu utile pour l'urgence", "Utile pour les visites de devis et l'entretien"],
+      [
+        "Rendez-vous en ligne",
+        "Peu utile pour l'urgence",
+        "Utile pour les visites de devis et l'entretien",
+      ],
     ],
   },
   { type: "h2", text: "La fiche Google, aussi importante que le site" },
   {
     type: "p",
     text: "Sur une recherche « plombier + ville », la carte Google et ses fiches d'établissement apparaissent souvent avant les sites. Complétez votre fiche d'établissement avec le nom réel de votre entreprise, sans mots-clés ajoutés, une catégorie précise, vos horaires et vos zones. Si vous ne recevez pas de clients chez vous, retirez votre adresse et indiquez jusqu'à 20 zones desservies ([consignes Google](https://support.google.com/business/answer/3038177?hl=fr) et [zones desservies](https://support.google.com/business/answer/9157481?hl=fr)). Demandez un avis après chaque intervention réussie ; Sitaly envoie le lien automatiquement après une facture avec son module [avis Google](/produits/avis-google/).",
+  },
+  {
+    type: "p",
+    text: "La page [création de site internet pour plombier](/site-internet-plombier/) détaille les quatre pages à prévoir et leur prix. Si vous ouvrez aussi des portes, regardez la page [site internet de serrurier](/site-internet-serrurier/).",
   },
   { type: "h2", text: "Questions fréquentes" },
   {

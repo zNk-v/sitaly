@@ -7,14 +7,12 @@ import { MetierFooterLinks, MetierLinksSection } from "@/components/MetierLinks"
 import type { MetierLink } from "@/lib/metiers";
 import { euros } from "@/lib/config";
 import { FORMULES, lienCreation } from "@/components/produit/Produit";
-import {
-  MENTION_TVA,
-  offresStructurees,
-  PHRASE_APERCU,
-  ESSAI,
-} from "@/data/offres";
+import { MENTION_TVA, offresStructurees, PHRASE_APERCU, ESSAI } from "@/data/offres";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getModele } from "@/data/modeles";
+import { captureExemple, getExemple, lienExemple } from "@/data/exemples";
+import { CHOIX_COMMUNS, RENFORTS_METIERS } from "@/data/renforts-metiers";
+import { TexteAvecLiens } from "@/components/TexteAvecLiens";
 
 export interface MetierLandingProps {
   metier: string; // "plombier"
@@ -62,6 +60,8 @@ export function MetierLanding(props: MetierLandingProps) {
   // modèle, et le modèle lie la page (22 novembre 2026).
   const idModele = route.replace(/^\/site-internet-|\/$/g, "");
   const modele = getModele(idModele);
+  const renfort = RENFORTS_METIERS[idModele];
+  const exempleSite = renfort && getExemple(renfort.exemple.id);
 
   return (
     <div className="ambiance-site min-h-screen bg-background text-foreground">
@@ -122,6 +122,44 @@ export function MetierLanding(props: MetierLandingProps) {
         </div>
       </section>
 
+      {/* Un site à voir, juste après la promesse */}
+      {renfort && exempleSite && (
+        <section className="border-b border-border py-12 sm:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+            <a
+              href={lienExemple(exempleSite.id)}
+              className="block overflow-hidden rounded-2xl border border-border shadow-elevated"
+            >
+              <img
+                src={captureExemple(exempleSite.id)}
+                srcSet={([384, 768, 1280] as const)
+                  .map((l) => `${captureExemple(exempleSite.id, l)} ${l}w`)
+                  .join(", ")}
+                sizes="(min-width: 1024px) 600px, calc(100vw - 32px)"
+                alt={`Site d'exemple créé par l'IA : ${exempleSite.entreprise}, à ${exempleSite.ville}`}
+                width={1280}
+                height={960}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover object-top"
+              />
+            </a>
+            <div>
+              <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                {renfort.exemple.titre}
+              </h2>
+              <p className="mt-3 text-muted-foreground">{renfort.exemple.texte}</p>
+              <a
+                href={lienExemple(exempleSite.id)}
+                className="bouton-secondaire mt-6 px-6 py-3 text-sm"
+              >
+                Ouvrir ce site
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Benefits */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -150,6 +188,27 @@ export function MetierLanding(props: MetierLandingProps) {
         </div>
       </section>
 
+      {/* Les étapes, pour « créer un site de <métier> » */}
+      {renfort && (
+        <section className="border-t border-border py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className="max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              {renfort.etapesTitre}
+            </h2>
+            <ol className="mt-10 grid gap-8 md:grid-cols-3">
+              {renfort.etapes.map((e, i) => (
+                <li key={e.titre} className="border-t-2 border-accent pt-5">
+                  <h3 className="font-display text-lg font-bold">
+                    {i + 1}. {e.titre}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{e.texte}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
       {/* Ce qui est inclus */}
       <section className="border-t border-border bg-secondary/30 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -157,8 +216,8 @@ export function MetierLanding(props: MetierLandingProps) {
             Ce que comprend votre site {metier}
           </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            L'hébergement, le cadenas HTTPS et les mises à jour sont compris. Vous n'installez rien :
-            vous décrivez votre activité, l'IA écrit le site, vous le retouchez quand vous voulez.
+            L'hébergement, le cadenas HTTPS et les mises à jour sont compris. Vous n'installez rien
+            : vous décrivez votre activité, l'IA écrit le site, vous le retouchez quand vous voulez.
           </p>
           <div className="mt-10 grid gap-x-10 gap-y-7 md:grid-cols-2">
             {included.map((it) => (
@@ -173,6 +232,30 @@ export function MetierLanding(props: MetierLandingProps) {
           </div>
         </div>
       </section>
+
+      {/* Les pages du site, face aux recherches des clients */}
+      {renfort && (
+        <section className="border-t border-border py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className="max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              {renfort.pagesTitre}
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">{renfort.pagesIntro}</p>
+            <dl className="mt-8 divide-y divide-border border-y border-border">
+              {renfort.pages.map((pg) => (
+                <div
+                  key={pg.page}
+                  className="grid gap-1 py-5 md:grid-cols-[1fr_1fr_1.6fr] md:items-baseline md:gap-8"
+                >
+                  <dt className="font-display text-lg font-bold">{pg.page}</dt>
+                  <dd className="text-sm font-medium text-accent">« {pg.recherche} »</dd>
+                  <dd className="text-muted-foreground">{pg.contenu}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       {/* Example */}
       {example && (
@@ -243,6 +326,35 @@ export function MetierLanding(props: MetierLandingProps) {
         </div>
       </section>
 
+      {/* Agence, freelance, outil ou Sitaly : « prix » et « agence web <métier> » */}
+      {renfort && (
+        <section className="border-t border-border pt-16 sm:pt-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className="max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              {renfort.choixTitre}
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">{renfort.choixIntro}</p>
+            <dl className="mt-8 divide-y divide-border border-y border-border">
+              {CHOIX_COMMUNS.map((c) => (
+                <div
+                  key={c.nom}
+                  className="grid gap-1 py-5 md:grid-cols-[1fr_1fr_1.6fr] md:items-baseline md:gap-8"
+                >
+                  <dt className="font-display text-lg font-bold">{c.nom}</dt>
+                  <dd className="font-semibold tabular-nums">{c.prix}</dd>
+                  <dd className="text-muted-foreground">
+                    <TexteAvecLiens texte={c.detail} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 max-w-3xl leading-relaxed text-foreground/85">
+              <TexteAvecLiens texte={renfort.choixConseil} />
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Tarifs : les deux formules de l'application, lues dans FORMULES
           (src/components/produit/Produit.tsx), la même source que `/tarifs/`.
           Décision de Ted du 19 novembre 2026 : les pages métier vendent
@@ -251,7 +363,8 @@ export function MetierLanding(props: MetierLandingProps) {
       <section id="tarifs" className="scroll-mt-28 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="display-section">
-            Combien coûte un site internet <span className="accent-word">{metier}</span>
+            {renfort ? "Les tarifs Sitaly pour un" : "Combien coûte un site internet"}{" "}
+            <span className="accent-word">{metier}</span>
           </h2>
           <p className="measure mt-4 text-sm font-semibold text-foreground/80">
             {PHRASE_APERCU} Au mois, sans engagement.

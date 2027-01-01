@@ -27,12 +27,7 @@ import {
   scriptsPilier,
 } from "@/components/pilier/Pilier";
 import { PILIER_DEVIS, PILIER_SITE } from "@/data/piliers";
-import {
-  CREATEUR_IA as IA,
-  MENTION_TVA,
-  ESSAI,
-  PHRASE_ESSAI,
-} from "@/data/offres";
+import { CREATEUR_IA as IA, MENTION_TVA, ESSAI, PHRASE_ESSAI } from "@/data/offres";
 import { MODELES } from "@/data/modeles";
 import { euros } from "@/lib/config";
 
@@ -335,14 +330,21 @@ function PageCreerSite() {
             </LienTexte>
           </p>
           <div className="mt-8 border-t border-black/10 pt-6">
-            <p className="font-medium">
-              {insecable("Serrurier, chauffagiste, carreleur : leur page est prête")}
-            </p>
+            <p className="font-medium">{insecable("Les pages à prévoir, métier par métier")}</p>
             <p className={`mt-2 text-base leading-7 ${TEXTE_GRIS}`}>
-              Ces trois métiers n'ont pas de modèle visuel dans la grille ci-dessus, mais leur page
-              existe déjà.
+              Les étapes, les pages utiles et les prix pour votre métier.
             </p>
             <ul className="mt-2 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <li className="flex">
+                <LienTexte to="/site-internet-plombier/" seul>
+                  Site internet plombier
+                </LienTexte>
+              </li>
+              <li className="flex">
+                <LienTexte to="/site-internet-peintre/" seul>
+                  Site internet peintre en bâtiment
+                </LienTexte>
+              </li>
               <li className="flex">
                 <LienTexte to="/site-internet-serrurier/" seul>
                   Site internet serrurier

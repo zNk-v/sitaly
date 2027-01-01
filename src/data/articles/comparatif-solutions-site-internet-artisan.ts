@@ -142,6 +142,10 @@ export const contenu: BlogSection[] = [
     type: "p",
     text: "Pour voir à quoi ressemble un site fait pour votre métier, ouvrez un modèle : [couvreur](/modeles/couvreur/), [plombier](/modeles/plombier/), [électricien](/modeles/electricien/) ou la liste complète des [modèles par métier](/modeles/).",
   },
+  {
+    type: "p",
+    text: "Le bon choix dépend aussi du métier. Les pages [création de site pour plombier](/site-internet-plombier/), [pour serrurier](/site-internet-serrurier/), [pour carreleur](/site-internet-carreleur/) et [pour peintre en bâtiment](/site-internet-peintre/) comparent agence, freelance, outil à modèles et IA.",
+  },
   { type: "h2", text: "Questions fréquentes" },
   {
     type: "faq",

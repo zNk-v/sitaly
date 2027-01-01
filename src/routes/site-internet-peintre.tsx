@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-peintre/";
-const TITLE = "Création site internet peintre en bâtiment avec l'IA";
+const TITLE = "Création site internet peintre en bâtiment : 39 €/mois";
 const DESCRIPTION =
-  "Création de site internet peintre en bâtiment : l'IA écrit votre site en une minute. Aperçu gratuit, vous le modifiez vous-même depuis votre téléphone.";
+  "Créez votre site internet de peintre en bâtiment en une minute avec l'IA : avant-après, façade, devis. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -30,6 +30,10 @@ const FAQ = [
   {
     q: "Faut-il savoir coder pour créer mon site ?",
     a: "Non. Vous répondez à trois questions sur votre activité, l'IA écrit les textes et monte la mise en page. Pour ajouter un chantier ou changer un tarif, vous l'écrivez en une phrase et l'IA modifie le site.",
+  },
+  {
+    q: "Peut-on créer un site de peintre en bâtiment sans agence web ?",
+    a: "Oui. Une agence ou un freelance dessine un site sur mesure, avec un budget de départ. Avec Sitaly, l'IA écrit les pages et vous publiez vos avant-après depuis votre téléphone, sans frais à chaque chantier.",
   },
 ];
 

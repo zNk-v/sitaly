@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-carreleur/";
-const TITLE = "Création site internet carreleur : en 1 minute avec l'IA";
+const TITLE = "Création site internet carreleur : 39 €/mois, aperçu gratuit";
 const DESCRIPTION =
-  "Site internet carreleur créé par l'IA en une minute : salles de bain, douches à l'italienne, terrasses. Aperçu gratuit, vous le modifiez vous-même.";
+  "Créez votre site internet de carreleur en une minute avec l'IA : salles de bain, douches, terrasses. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -30,6 +30,10 @@ const FAQ = [
   {
     q: "Faut-il savoir coder pour créer mon site ?",
     a: "Non. Vous répondez à trois questions sur votre activité, l'IA écrit les textes et monte la mise en page. Pour ajouter un chantier ou une spécialité, vous l'écrivez en une phrase et l'IA modifie le site.",
+  },
+  {
+    q: "Peut-on créer un site de carreleur sans agence web ?",
+    a: "Oui. Une agence ou un freelance dessine un site sur mesure, avec un budget de départ. Avec Sitaly, l'IA écrit les pages et vous ajoutez vos photos de pose depuis votre téléphone, sans frais à chaque chantier.",
   },
 ];
 

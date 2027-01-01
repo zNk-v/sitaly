@@ -157,6 +157,10 @@ export const contenu: BlogSection[] = [
     type: "p",
     text: "Sitaly écrit votre site à partir d'une phrase, le publie en une minute environ et vous laisse le modifier en écrivant ce que vous voulez changer. Le même abonnement comprend des [devis et factures](/produits/devis-et-factures/) avec acceptation en ligne et relance des impayés, la [prise de rendez-vous](/produits/prise-de-rendez-vous/) en Essentiel et Pro, et le [référencement SEO et GEO](/produits/referencement-seo-geo/). Si vous comparez avec un éditeur, nos pages [Sitaly ou Wix](/comparer/wix/) et [Sitaly ou WordPress](/comparer/wordpress/) mettent les deux côte à côte.",
   },
+  {
+    type: "p",
+    text: "Le prix se lit mieux métier par métier. Nous avons posé les mêmes comparaisons, avec les pages à prévoir, pour la [création d'un site internet de serrurier](/site-internet-serrurier/), de [carreleur](/site-internet-carreleur/), de [peintre en bâtiment](/site-internet-peintre/) et de [plombier](/site-internet-plombier/).",
+  },
   { type: "h2", text: "Questions fréquentes" },
   {
     type: "faq",

@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-serrurier/";
-const TITLE = "Création site internet serrurier : en 1 minute avec l'IA";
+const TITLE = "Création site internet serrurier : 39 €/mois, aperçu gratuit";
 const DESCRIPTION =
-  "Site internet serrurier créé par l'IA en une minute : adresse réelle, tarifs annoncés, appel en un geste. Aperçu gratuit, vous le modifiez vous-même.";
+  "Créez votre site internet de serrurier en une minute avec l'IA : tarifs, atelier, appel en un geste. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -30,6 +30,10 @@ const FAQ = [
   {
     q: "Faut-il savoir coder pour créer mon site ?",
     a: "Non. Vous répondez à trois questions sur votre activité, l'IA écrit les textes et monte la mise en page. Pour changer un tarif ou ajouter une commune, vous l'écrivez en une phrase et l'IA modifie le site.",
+  },
+  {
+    q: "Peut-on créer un site de serrurier sans agence web ?",
+    a: "Oui. Une agence vous apporte un interlocuteur et un site sur mesure, pour plusieurs milliers d'euros. Avec Sitaly, l'IA écrit le site et vous changez vous-même un tarif, une photo ou une commune.",
   },
 ];
 

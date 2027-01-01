@@ -89,7 +89,13 @@ export const contenu: BlogSection[] = [
     type: "table",
     caption:
       "Sources : grille Sitaly (novembre 2026), page tarifs Wix relevée le 30 octobre 2026, Codeur.com (mars 2025), HubSpot France (mai 2026). Les délais sont des ordres de grandeur.",
-    headers: ["Route", "Coût", "Temps avant d'être en ligne", "Ce que vous faites", "Ce qui reste à votre charge"],
+    headers: [
+      "Route",
+      "Coût",
+      "Temps avant d'être en ligne",
+      "Ce que vous faites",
+      "Ce qui reste à votre charge",
+    ],
     rows: [
       [
         "Application d'IA (Sitaly)",
@@ -256,6 +262,10 @@ export const contenu: BlogSection[] = [
   {
     type: "p",
     text: "Personne ne peut vous donner un nombre d'appels garanti : il dépend de votre métier, de votre ville et de vos concurrents. Le calcul utile se fait avec vos propres chiffres : combien de chantiers par an faut-il pour couvrir le coût du site ? Avec un abonnement à 398 € par an et une marge de 300 € par chantier, deux chantiers suffisent. Notre article sur la [rentabilité d'un site d'artisan](/blog/site-internet-artisan-rentabilite-roi/) vous donne la méthode pas à pas.",
+  },
+  {
+    type: "p",
+    text: "Chaque métier a ses pages utiles. Voyez lesquelles prévoir pour un [site internet de plombier](/site-internet-plombier/), un [site internet de peintre en bâtiment](/site-internet-peintre/), un [site internet de carreleur](/site-internet-carreleur/) ou un [site internet de serrurier](/site-internet-serrurier/).",
   },
   { type: "h2", text: "Questions fréquentes" },
   {
