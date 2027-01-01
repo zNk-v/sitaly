@@ -1,0 +1,1 @@
+import{sn as e}from"./index--Ees6Kao.js";var t=e;export{t as component};
