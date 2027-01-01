@@ -15,7 +15,7 @@ export const contenu: BlogSection[] = [
   {
     type: "table",
     caption:
-      "Formules gratuites courantes, relevées en octobre 2026 (WordPress.com vérifié le 14 novembre 2026). Vérifiez la page de chaque outil avant de choisir.",
+      "Formules gratuites courantes, relevées le 2 janvier 2027. Vérifiez la page de chaque outil avant de choisir.",
     headers: ["Outil", "Adresse du site", "Ce qu'il faut savoir"],
     rows: [
       [

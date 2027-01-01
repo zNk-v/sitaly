@@ -43,8 +43,8 @@ export const PILIER_SITE: Pilier = {
   chemin: "/creer-site-internet-artisan/",
   nom: "Créer un site internet d'artisan",
   ancre: "Lire le guide pour créer un site internet d'artisan",
-  resume: "Les étapes, ce que le site doit contenir, et le prix réel en 2026.",
-  seoTitre: "Créer un site internet d'artisan : le guide 2026 | Sitaly",
+  resume: "Les étapes, ce que le site doit contenir, et le prix réel en 2027.",
+  seoTitre: "Créer un site internet d'artisan : le guide 2027 | Sitaly",
   // Description raccourcie de 173 à 142 signes : au-delà de 160, Google coupe
   // et scripts/verifier-seo.mjs refuse le build. La fin du texte validé
   // (« qui écrit le site pour votre métier ») tombait hors de l'extrait.

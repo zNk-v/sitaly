@@ -51,7 +51,7 @@ export const contenu: BlogSection[] = [
   { type: "h2", text: "Assurance, qualifications et garanties" },
   {
     type: "p",
-    text: "Le client qui laisse entrer un inconnu chez lui veut savoir qu'il est assuré. Si votre métier impose une assurance professionnelle, comme la décennale pour certains travaux du bâtiment, vous devez déjà la mentionner sur chaque devis et chaque facture, avec les coordonnées de l'assureur et la zone couverte ([article L132-1 du Code de l'artisanat](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047362294)). Reprenez ces informations sur votre site.",
+    text: "Le client qui laisse entrer un inconnu chez lui veut savoir qu'il est assuré. Si vos travaux relèvent de la décennale, vous joignez déjà l'attestation d'assurance à vos devis et à vos factures ([article L243-2 du Code des assurances](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031010272)). Reprenez sur votre site le nom de l'assureur, ses coordonnées et la zone couverte.",
   },
   {
     type: "ul",

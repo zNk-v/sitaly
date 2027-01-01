@@ -68,7 +68,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "creer-site-internet-gratuit",
     title: "Créer un site internet gratuit : ce qui est vraiment gratuit, et ce qui ne l'est pas",
-    metaTitle: "Créer un site internet gratuit en 2026 : le guide honnête",
+    metaTitle: "Créer un site internet gratuit en 2027 : le guide honnête",
     metaDescription:
       "Ce que donnent vraiment les formules gratuites (Wix, WordPress.com), ce qui reste payant, et comment créer votre site gratuit en 4 étapes.",
     excerpt:
@@ -76,7 +76,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     category: "Créer son site",
     readingTime: "5 min",
     publishedAt: "2026-10-30",
-    updatedAt: "2026-11-14",
+    updatedAt: "2027-01-02",
     author: "Teddy Vidal",
     keyword: "créer un site internet gratuit",
     cta: "app",
@@ -195,7 +195,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     slug: "logiciel-gestion-artisan-choisir",
     title:
       "Logiciel de gestion pour artisan : lequel choisir pour vraiment développer votre activité ?",
-    metaTitle: "Logiciel de gestion pour artisan : lequel choisir en 2026",
+    metaTitle: "Logiciel de gestion pour artisan : lequel choisir en 2027",
     metaDescription: "Facturation, clients, avis Google, rendez-vous : ce que couvre chaque logiciel de gestion pour artisan, les critères pour choisir et leurs limites.",
     excerpt:
       "Vous avez un logiciel de devis, mais le planning ne se remplit pas tout seul. C'est normal : il n'a jamais été conçu pour ça. Voici comment choisir l'outil qui développe votre activité au lieu de seulement l'administrer.",
@@ -205,12 +205,12 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "logiciel de gestion pour artisan",
     cta: "app",
-    updatedAt: "2026-11-14",
+    updatedAt: "2027-01-02",
   },
   {
     slug: "recolter-avis-google-artisan",
     title: "Récolter des avis Google quand on est artisan : la méthode complète",
-    metaTitle: "Avis Google artisan : comment en obtenir plus (méthode 2026)",
+    metaTitle: "Avis Google artisan : comment en obtenir plus (méthode 2027)",
     metaDescription: "La méthode pour obtenir plus d'avis Google quand on est artisan : lien direct, QR code, modèles de SMS, réponses, et les pratiques que Google interdit.",
     excerpt:
       "Les avis Google décident souvent qui décroche le chantier. Voici la méthode pas à pas pour en récolter régulièrement, sans harceler vos clients ni enfreindre les règles de Google.",
@@ -220,11 +220,11 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "avis google artisan",
     cta: "avis",
-    updatedAt: "2026-11-14",
+    updatedAt: "2027-01-02",
   },
   {
     slug: "creation-site-internet-artisan-guide",
-    title: "Création de site internet pour artisan : le guide complet 2026",
+    title: "Création de site internet pour artisan : le guide complet 2027",
     // Balise titre réalignée sur la requête de l'article (« création site
     // internet artisan ») le 16 novembre 2026 : elle reprenait mot pour mot
     // celle de la page pilier /creer-site-internet-artisan/, que SITA-14
@@ -232,8 +232,8 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     // le même jour, et l'article garde ses obligations d'affichage, son budget
     // sourcé et sa méthode en sept étapes : le pilier prend l'intention
     // « par où je commence ».
-    metaTitle: "Création de site internet pour artisan : guide 2026",
-    metaDescription: "Obligations d'affichage, mentions légales, prix relevés chez chaque acteur et délais : le guide 2026 de la création de site internet pour un artisan.",
+    metaTitle: "Création de site internet pour artisan : guide 2027",
+    metaDescription: "Obligations d'affichage, mentions légales, prix relevés chez chaque acteur et délais : le guide 2027 de la création de site internet pour un artisan.",
     excerpt: "Ce que la loi vous oblige à afficher, ce que chaque route coûte en argent et en temps, et la méthode en sept étapes : application d'IA, éditeur ou prestataire.",
     category: "Site internet",
     readingTime: "12 min",
@@ -241,11 +241,11 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "création site internet artisan",
     cta: "app",
-    updatedAt: "2026-11-16",
+    updatedAt: "2027-01-02",
   },
   {
     slug: "comment-attirer-clients-artisan",
-    title: "Comment attirer plus de clients quand on est artisan en 2026",
+    title: "Comment attirer plus de clients quand on est artisan en 2027",
     metaTitle: "Attirer des clients quand on est artisan : 8 leviers",
     metaDescription: "Fiche Google, avis, site, anciens clients, partenaires : 8 leviers concrets pour attirer des clients de façon régulière quand on est artisan.",
     excerpt: "Le téléphone ne sonne pas assez ? Huit leviers concrets pour remplir votre planning sans dépendre du hasard.",
@@ -255,7 +255,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "attirer clients artisan",
     cta: "app",
-    updatedAt: "2026-11-14",
+    updatedAt: "2027-01-02",
   },
   {
     slug: "referencement-local-google-artisan",
@@ -302,7 +302,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "site-internet-plombier-electricien",
     title: "Site internet pour plombier ou électricien : ce qui fait la différence",
-    metaTitle: "Site internet plombier et électricien : l'essentiel en 2026",
+    metaTitle: "Site internet plombier et électricien : l'essentiel en 2027",
     metaDescription: "Numéro visible, tarifs de dépannage affichés en ligne, assurance, zones, formulaire court : ce que doit contenir le site d'un plombier ou électricien.",
     excerpt: "Plombiers, électriciens, chauffagistes : vos clients arrivent souvent pressés, et la loi vous impose d'afficher vos prix de dépannage. Ce que votre site doit contenir.",
     category: "Site internet",
@@ -311,7 +311,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "site internet plombier",
     cta: "app",
-    updatedAt: "2026-11-14",
+    updatedAt: "2027-01-02",
   },
   {
     slug: "seo-local-villes-pages-artisan",
@@ -413,15 +413,15 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "relance-automatique-devis",
-    title: "Relancer ses devis automatiquement : la méthode pour signer plus en 2026",
-    metaTitle: "Relance devis : modèles de mail, SMS et calendrier (2026)",
+    title: "Relancer ses devis automatiquement : la méthode pour signer plus en 2027",
+    metaTitle: "Relance devis : modèles de mail, SMS et calendrier (2027)",
     metaDescription: "Relancer un devis sans réponse : quand le faire, des modèles de mail et de SMS à copier, une trame d'appel, et les règles du téléphone depuis août 2026.",
     excerpt:
       "La plupart des devis sans réponse ne sont pas refusés : ils sont oubliés. Voici quand relancer, avec quels messages, et comment automatiser la relance sans perdre le ton d'un échange humain.",
     category: "Automatisation",
     readingTime: "8 min",
     publishedAt: "2026-06-22",
-    updatedAt: "2026-11-15",
+    updatedAt: "2027-01-02",
     author: "Teddy Vidal",
     keyword: "relance devis",
     cta: "devis",
@@ -429,14 +429,14 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "prise-rendez-vous-en-ligne-guide",
     title: "Prise de rendez-vous en ligne : le guide complet pour PME, TPE et indépendants",
-    metaTitle: "Prise de rendez-vous en ligne : le guide complet 2026",
+    metaTitle: "Prise de rendez-vous en ligne : le guide complet 2027",
     metaDescription: "Mettre en place la prise de rendez-vous en ligne : métiers concernés, réglages, rappel la veille, choix de l'outil et règles de la CNIL.",
     excerpt:
       "Un appel manqué pendant un rendez-vous, et le prospect appelle ailleurs. La prise de rendez-vous en ligne laisse vos clients réserver seuls, à toute heure. Voici comment la mettre en place.",
     category: "Automatisation",
     readingTime: "9 min",
     publishedAt: "2026-06-22",
-    updatedAt: "2026-11-14",
+    updatedAt: "2027-01-02",
     author: "Teddy Vidal",
     keyword: "prise de rendez-vous en ligne",
     cta: "rendez-vous",
@@ -544,8 +544,8 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "trouver-clients-agent-immobilier",
-    title: "Agent immobilier : générer des mandats et des acheteurs en ligne en 2026",
-    metaTitle: "Trouver des clients agent immobilier (mandats 2026)",
+    title: "Agent immobilier : générer des mandats et des acheteurs en ligne en 2027",
+    metaTitle: "Trouver des clients agent immobilier (mandats 2027)",
     metaDescription:
       "Plus de mandats et d'acheteurs : le guide acquisition de l'agent immobilier indépendant. Site, estimation en ligne, Google Ads, avis et relances.",
     excerpt:
@@ -553,7 +553,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     category: "Acquisition de clients",
     readingTime: "10 min",
     publishedAt: "2026-06-22",
-    updatedAt: "2026-09-28",
+    updatedAt: "2027-01-02",
     author: "Teddy Vidal",
     keyword: "trouver des clients agent immobilier",
     cta: "app",
@@ -693,7 +693,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "comparatif-solutions-site-internet-artisan",
     title: "Site internet d'artisan : application IA, éditeur, agence ou freelance ? Le comparatif",
-    metaTitle: "Site internet artisan : quelle solution choisir en 2026 ?",
+    metaTitle: "Site internet artisan : quelle solution choisir en 2027 ?",
     metaDescription: "Application d'IA, éditeur, abonnement d'agence, offre avec publicité ou freelance : ce que comprend chaque solution, son prix et pour quel artisan.",
     excerpt: "Gratuit, quelques dizaines d'euros par mois ou plusieurs milliers d'euros : six familles d'offres de site pour artisan, ce qu'elles comprennent et les questions qui départagent.",
     category: "Site internet",
@@ -702,7 +702,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "comparatif site internet artisan",
     cta: "app",
-    updatedAt: "2026-11-14",
+    updatedAt: "2027-01-02",
   },
   {
     slug: "resilier-contrat-site-internet-location-financiere",

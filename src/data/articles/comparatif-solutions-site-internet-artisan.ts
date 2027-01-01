@@ -20,7 +20,7 @@ export const contenu: BlogSection[] = [
   {
     type: "table",
     caption:
-      "Prix publics aux dates indiquées : Sitaly (novembre 2026), Wix (relevé du 30 octobre 2026), Codeur.com (mars 2025), HubSpot France (mai 2026). Sans source publique, nous n'indiquons pas de prix.",
+      "Prix publics aux dates indiquées : Sitaly (janvier 2027), Wix (relevé du 2 janvier 2027), Codeur.com (mars 2025), HubSpot France (mai 2026). Sans source publique, nous n'indiquons pas de prix.",
     headers: ["Famille", "Prix", "Délai", "Ce qui manque le plus souvent"],
     rows: [
       [
@@ -63,7 +63,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Sources des prix : la page [Tarifs](/tarifs/) de Sitaly, la [page tarifs de Wix](https://fr.wix.com/pricing) relevée le 30 octobre 2026, [Codeur.com](https://www.codeur.com/pages/prix-site-internet) pour le freelance et [HubSpot France](https://blog.hubspot.fr/website/combien-coute-un-site-internet) pour l'agence.",
+    text: "Sources des prix : la page [Tarifs](/tarifs/) de Sitaly, la [page tarifs de Wix](https://fr.wix.com/pricing) relevée le 2 janvier 2027, [Codeur.com](https://www.codeur.com/pages/prix-site-internet) pour le freelance et [HubSpot France](https://blog.hubspot.fr/website/combien-coute-un-site-internet) pour l'agence.",
   },
   { type: "h2", text: "L'application d'IA : rapide, et vous gardez la main" },
   {

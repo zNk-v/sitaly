@@ -62,7 +62,7 @@ export const contenu: BlogSection[] = [
   {
     type: "ul",
     items: [
-      "Assurance : quand votre métier impose une assurance professionnelle, comme la décennale dans le bâtiment, vous devez l'indiquer sur chaque devis et chaque facture, avec les coordonnées de l'assureur et la zone couverte ([article L132-1 du Code de l'artisanat](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047362294)). L'afficher aussi sur le site rassure le client.",
+      "Assurance : si votre métier relève de la décennale, vous joignez l'attestation d'assurance à vos devis et à vos factures ([article L243-2 du Code des assurances](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031010272)). Pour une autre assurance professionnelle obligatoire, vous indiquez sur ces documents l'assurance, les coordonnées de l'assureur et la zone couverte ([article L132-1 du Code de l'artisanat](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047362294)). L'afficher aussi sur le site rassure le client.",
       "Dépannage, réparation, entretien : un arrêté du 24 janvier 2017 oblige les professionnels de ces prestations (plomberie, électricité, serrurerie, menuiserie, peinture, entre autres) à rendre leurs prix accessibles, y compris sur leur site internet, avec le taux horaire de main-d'œuvre TTC ([arrêté sur Légifrance](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000033935513)).",
       "Label RGE : si vous l'avez, affichez-le et vérifiez que votre entreprise apparaît dans l'[annuaire officiel France Rénov'](https://france-renov.gouv.fr/annuaire-rge), où vos clients le contrôlent.",
     ],
@@ -74,7 +74,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Ces montants viennent de sources datées. Pour Sitaly, la grille est sur la page [Tarifs](/tarifs/). Pour Wix, le forfait Light était affiché à 16,80 € par mois TTC en paiement annuel lors de notre relevé du 30 octobre 2026 sur la [page tarifs de Wix](https://fr.wix.com/pricing). Pour un freelance, la plateforme Codeur.com indique qu'un site vitrine simple coûte en moyenne 500 à 2 000 € ([Codeur.com, page modifiée en mars 2025](https://www.codeur.com/pages/prix-site-internet)). Pour un site sur mesure confié à une agence, HubSpot France cite 2 000 à 10 000 € ([HubSpot, mis à jour le 22 mai 2026](https://blog.hubspot.fr/website/combien-coute-un-site-internet)).",
+    text: "Ces montants viennent de sources datées. Pour Sitaly, la grille est sur la page [Tarifs](/tarifs/). Pour Wix, le forfait Light était affiché à 16,80 € par mois TTC en paiement annuel lors de notre relevé du 2 janvier 2027 sur la [page tarifs de Wix](https://fr.wix.com/pricing). Pour un freelance, la plateforme Codeur.com indique qu'un site vitrine simple coûte en moyenne 500 à 2 000 € ([Codeur.com, page modifiée en mars 2025](https://www.codeur.com/pages/prix-site-internet)). Pour un site sur mesure confié à une agence, HubSpot France cite 2 000 à 10 000 € ([HubSpot, mis à jour le 22 mai 2026](https://blog.hubspot.fr/website/combien-coute-un-site-internet)).",
   },
   {
     type: "p",
@@ -88,7 +88,7 @@ export const contenu: BlogSection[] = [
   {
     type: "table",
     caption:
-      "Sources : grille Sitaly (novembre 2026), page tarifs Wix relevée le 30 octobre 2026, Codeur.com (mars 2025), HubSpot France (mai 2026). Les délais sont des ordres de grandeur.",
+      "Sources : grille Sitaly (janvier 2027), page tarifs Wix relevée le 2 janvier 2027, Codeur.com (mars 2025), HubSpot France (mai 2026). Les délais sont des ordres de grandeur.",
     headers: [
       "Route",
       "Coût",
