@@ -25,7 +25,7 @@ export const contenu: BlogSection[] = [
   { type: "h3", text: "15 à 40 € par mois : les éditeurs à modèles" },
   {
     type: "p",
-    text: "Wix, Squarespace ou WordPress.com vous donnent un modèle à remplir. Lors de notre relevé du 30 octobre 2026, le forfait Light de Wix était affiché à 16,80 € par mois TTC en paiement annuel, avec le domaine offert la première année ([tarifs Wix](https://fr.wix.com/pricing)). Le prix en argent reste bas. Le vrai coût est votre temps : écrire chaque texte, choisir les photos, régler les titres pour Google, puis tenir le site à jour.",
+    text: "Wix, Squarespace ou WordPress.com vous donnent un modèle à remplir. Lors de notre relevé du 2 janvier 2027, le forfait Light de Wix était affiché à 16,80 € par mois TTC en paiement annuel, avec le domaine offert la première année ([tarifs Wix](https://fr.wix.com/pricing)). Le prix en argent reste bas. Le vrai coût est votre temps : écrire chaque texte, choisir les photos, régler les titres pour Google, puis tenir le site à jour.",
   },
   { type: "h3", text: "500 à 2 000 € : le freelance" },
   {
@@ -45,7 +45,7 @@ export const contenu: BlogSection[] = [
   {
     type: "table",
     caption:
-      "Calcul Sitaly à partir des sources citées : grille Sitaly (décembre 2026), Wix (relevé du 30 octobre 2026), Codeur.com (mars 2025), HubSpot France (mai 2026).",
+      "Calcul Sitaly à partir des sources citées : grille Sitaly (janvier 2027), Wix (relevé du 2 janvier 2027), Codeur.com (mars 2025), HubSpot France (mai 2026).",
     headers: ["Solution", "Création", "Récurrent", "Total sur 3 ans", "Votre temps"],
     rows: [
       [

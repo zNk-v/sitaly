@@ -99,8 +99,8 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "prix-site-internet",
-    title: "Combien coûte un site internet en 2026 ? Les vrais prix, poste par poste",
-    metaTitle: "Prix d'un site internet en 2026 : le coût réel sur 3 ans",
+    title: "Combien coûte un site internet en 2027 ? Les vrais prix, poste par poste",
+    metaTitle: "Prix d'un site internet en 2027 : le coût réel sur 3 ans",
     metaDescription: "Prix publiés de Wix, Squarespace, WordPress.com et Sitaly, coûts oubliés, solutions pas chères, freelance ou agence : ce que coûte un site sur trois ans.",
     excerpt:
       "De zéro à plusieurs milliers d'euros : pour comparer, il faut séparer ce que vous payez une fois, chaque année, et en temps.",
@@ -110,7 +110,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "prix site internet",
     cta: "app",
-    updatedAt: "2026-11-15",
+    updatedAt: "2027-01-02",
   },
   {
     slug: "trouver-nom-entreprise",
@@ -273,8 +273,8 @@ const ALL_BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "combien-coute-site-internet-artisan",
-    title: "Combien coûte un site internet pour artisan en 2026 ?",
-    metaTitle: "Prix d'un site internet d'artisan en 2026 : coût sur 3 ans",
+    title: "Combien coûte un site internet pour artisan en 2027 ?",
+    metaTitle: "Prix d'un site internet d'artisan en 2027 : coût sur 3 ans",
     metaDescription: "De 39 €/mois à plusieurs milliers d'euros : le vrai coût d'un site d'artisan sur trois ans, chiffres sourcés, et les pièges avant de signer.",
     excerpt: "De zéro à plusieurs milliers d'euros : ce que vous payez une fois, chaque année et en temps, avec des prix sourcés pour comparer des offres comparables.",
     category: "Tarifs",
@@ -283,7 +283,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     author: "Teddy Vidal",
     keyword: "prix site internet artisan",
     cta: "app",
-    updatedAt: "2026-11-14",
+    updatedAt: "2027-01-02",
   },
   {
     slug: "fiche-google-business-profile-artisan",

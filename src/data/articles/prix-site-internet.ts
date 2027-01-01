@@ -11,7 +11,7 @@ export const contenu: BlogSection[] = [
     type: "p",
     text: "Cet article reprend les prix publiés par les principaux outils, avec la date de chaque relevé et le lien vers la page d'origine, puis fait le calcul sur trois ans pour quatre façons d'avoir un site.",
   },
-  { type: "h2", text: "Combien coûte un site internet en 2026 ?" },
+  { type: "h2", text: "Combien coûte un site internet en 2027 ?" },
   {
     type: "p",
     text: "Pour un site vitrine, comptez de 0 € avec une formule gratuite à environ 15 à 80 € par mois avec un outil en ligne, nom de domaine souvent compris. Chez une agence, la création coûte 5 000 € en valeur médiane, et moins de 3 000 € pour un projet sur quatre, d'après 3 565 budgets réels (voir [Sitaly ou une agence](/comparer/agence/)), plus la maintenance. L'écart vient surtout de qui fait le travail : vous, une IA ou un prestataire.",
@@ -63,31 +63,31 @@ export const contenu: BlogSection[] = [
         "[Wix](https://fr.wix.com/pricing), formule Light",
         "16,80 €/mois TTC, payé à l'année",
         "Offert la première année avec un forfait annuel",
-        "30 octobre 2026",
+        "2 janvier 2027",
       ],
       [
         "[Squarespace](https://fr.squarespace.com/tarifs), formule Basic",
         "12 €/mois payé à l'année, 17 € au mois, TVA non précisée",
         "Offert la première année en annuel, puis au tarif normal",
-        "14 novembre 2026",
+        "2 janvier 2027",
       ],
       [
         "[WordPress.com](https://wordpress.com/fr/pricing/), formule Personal",
         "4 €/mois HT payé à l'année, 9 € HT au mois",
         "Offert la première année en annuel, pas en mensuel",
-        "14 novembre 2026",
+        "2 janvier 2027",
       ],
       [
         "[Sitaly](/tarifs/), formule Essentiel",
         "39 €/mois ou 398 €/an, TVA non applicable",
         "Offert et renouvelé tant que l'abonnement court, même au mois",
-        "14 novembre 2026",
+        "2 janvier 2027",
       ],
       [
         "Nom de domaine en .fr seul",
         "12 € par an en moyenne, selon l'[Afnic](https://www.afnic.fr/noms-de-domaine/tout-savoir/pourquoi-choisir-le-fr/)",
         "Chez le bureau d'enregistrement de votre choix",
-        "14 novembre 2026",
+        "2 janvier 2027",
       ],
     ],
   },
@@ -146,7 +146,7 @@ export const contenu: BlogSection[] = [
   {
     type: "table",
     caption:
-      "Coût total sur 36 mois, calculé le 14 novembre 2026 à partir des prix publiés ci-dessus. Pour le freelance et l'agence, les montants sont des hypothèses tirées des fourchettes d'octobre 2026 : remplacez-les par vos devis.",
+      "Coût total sur 36 mois, calculé le 2 janvier 2027 à partir des prix publiés ci-dessus. Pour le freelance et l'agence, les montants sont des hypothèses tirées des fourchettes d'octobre 2026 : remplacez-les par vos devis.",
     headers: ["Solution", "Le calcul", "Total sur 3 ans", "Votre temps"],
     rows: [
       [
