@@ -1,0 +1,1 @@
+import{sn as e}from"./index-C8AiIv3U.js";var t=e;export{t as component};
