@@ -126,7 +126,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "La page [création de site internet pour plombier](/site-internet-plombier/) détaille les quatre pages à prévoir et leur prix. Si vous ouvrez aussi des portes, regardez la page [site internet de serrurier](/site-internet-serrurier/).",
+    text: "La page [création de site internet pour plombier](/site-internet-plombier/) détaille les quatre pages à prévoir et leur prix. La page [création de site internet pour électricien](/site-internet-electricien/) fait de même. Si vous ouvrez aussi des portes, regardez la page [site internet de serrurier](/site-internet-serrurier/).",
   },
   { type: "h2", text: "Questions fréquentes" },
   {

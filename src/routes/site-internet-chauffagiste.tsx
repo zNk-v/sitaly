@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-chauffagiste/";
-const TITLE = "Création site internet chauffagiste : en 1 minute avec l'IA";
+const TITLE = "Création site internet chauffagiste dès 39 €/mois";
 const DESCRIPTION =
-  "Site internet chauffagiste créé par l'IA en une minute : dépannage, pompes à chaleur, contrats d'entretien. Aperçu gratuit, vous le modifiez vous-même.";
+  "Créez votre site internet de chauffagiste en une minute avec l'IA : dépannage, entretien, pompe à chaleur. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -30,6 +30,10 @@ const FAQ = [
   {
     q: "Faut-il savoir coder pour créer mon site ?",
     a: "Non. Vous répondez à trois questions sur votre activité, l'IA écrit les textes et monte la mise en page. Pour ajouter une marque ou changer le prix d'un entretien, vous l'écrivez en une phrase et l'IA modifie le site.",
+  },
+  {
+    q: "Peut-on créer un site de chauffagiste sans agence web ?",
+    a: "Oui. Une agence vous apporte un interlocuteur et un site sur mesure, pour plusieurs milliers d'euros. Avec Sitaly, l'IA écrit le site et vous changez vous-même une marque, un tarif ou une commune.",
   },
 ];
 

@@ -265,7 +265,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Chaque métier a ses pages utiles. Voyez lesquelles prévoir pour un [site internet de plombier](/site-internet-plombier/), un [site internet de peintre en bâtiment](/site-internet-peintre/), un [site internet de carreleur](/site-internet-carreleur/) ou un [site internet de serrurier](/site-internet-serrurier/).",
+    text: "Chaque métier a ses pages utiles. Voyez lesquelles prévoir pour un [site internet de plombier](/site-internet-plombier/), un [site internet de peintre en bâtiment](/site-internet-peintre/), un [site internet de carreleur](/site-internet-carreleur/) ou un [site internet de serrurier](/site-internet-serrurier/). Le même plan existe pour [couvreur](/site-internet-couvreur/), [maçon](/site-internet-macon/), [menuisier](/site-internet-menuisier/), [paysagiste](/site-internet-paysagiste/), [chauffagiste](/site-internet-chauffagiste/), [électricien](/site-internet-electricien/).",
   },
   { type: "h2", text: "Questions fréquentes" },
   {

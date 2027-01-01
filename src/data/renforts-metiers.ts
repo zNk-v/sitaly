@@ -49,10 +49,10 @@ export const CHOIX_COMMUNS = [
 export const RENFORTS_METIERS: Record<string, RenfortMetier> = {
   serrurier: {
     exemple: {
-      id: "menuisier",
-      titre: "Voyez un site créé par l'IA",
+      id: "serrurier",
+      titre: "Voyez un site de serrurier",
       texte:
-        "Ce site d'exemple présente une menuiserie fictive d'Annecy. Le vôtre suivra la même qualité de mise en page, avec vos ouvertures de porte, vos tarifs et votre zone.",
+        "Serrurerie Talvenec est une entreprise fictive de Quimper. L'IA a écrit les textes et monté les pages : ouvrez-le pour voir ce que lirait un client devant sa porte claquée.",
     },
     etapesTitre: "Créer un site internet de serrurier en trois étapes",
     etapes: [
@@ -105,10 +105,10 @@ export const RENFORTS_METIERS: Record<string, RenfortMetier> = {
   },
   carreleur: {
     exemple: {
-      id: "macon",
-      titre: "Voyez un site créé par l'IA",
+      id: "carreleur",
+      titre: "Voyez un site de carreleur",
       texte:
-        "Ce site d'exemple présente une maçonnerie fictive de Fougères. Le vôtre suivra la même qualité de mise en page, avec vos salles de bain, vos terrasses et vos photos de pose.",
+        "Carrelage Morvillard est une entreprise fictive de Nancy. L'IA a écrit les textes et monté les pages : ouvrez-le pour voir comment vos poses seraient présentées.",
     },
     etapesTitre: "Créer un site internet de carreleur en trois étapes",
     etapes: [
@@ -270,5 +270,341 @@ export const RENFORTS_METIERS: Record<string, RenfortMetier> = {
       "Les prix vont d'une quinzaine d'euros par mois à plusieurs milliers d'euros. Posez la même question partout : combien coûte l'ajout d'une commune ou d'un tarif ?",
     choixConseil:
       "Une agence se justifie pour une entreprise avec plusieurs équipes et plusieurs villes. Pour un plombier seul, un site que vous modifiez depuis le camion fait le travail. Le détail des postes est dans [le prix d'un site d'artisan](/blog/combien-coute-site-internet-artisan/).",
+  },
+  couvreur: {
+    exemple: {
+      id: "couvreur",
+      titre: "Voyez un site de couvreur",
+      texte:
+        "Toitures Morvan est une entreprise fictive de Laval. L'IA a écrit les textes et monté les pages : ouvrez-le pour voir ce que lirait un client avec une fuite au plafond.",
+    },
+    etapesTitre: "Créer un site internet de couvreur en trois étapes",
+    etapes: [
+      {
+        titre: "Décrivez vos chantiers",
+        texte:
+          "Couvreur, votre ville, le nom de votre entreprise. Dites si vous faites aussi la zinguerie, la charpente, l'isolation ou la façade.",
+      },
+      {
+        titre: "Ajoutez vos preuves",
+        texte:
+          "Votre assurance décennale, vos photos de toits avant et après, vos avis. Un client qui signe une réfection complète lit tout cela avant d'appeler.",
+      },
+      {
+        titre: "Publiez et reliez votre fiche Google",
+        texte:
+          "Le site part en ligne avec votre nom de domaine. Collez son adresse dans votre fiche Google, avec le même numéro des deux côtés.",
+      },
+    ],
+    pagesTitre: "Quelles pages mettre sur un site de couvreur ?",
+    pagesIntro:
+      "Quatre pages suffisent pour démarrer, et la formule Essentiel en comprend quatre. Séparez l'urgence des gros travaux : le client avec une fuite ne lit pas comme celui qui refait son toit.",
+    pages: [
+      {
+        recherche: "couvreur + votre ville",
+        page: "Accueil",
+        contenu: "Numéro cliquable, zone couverte, décennale, photos de toits.",
+      },
+      {
+        recherche: "fuite toiture urgence + votre ville",
+        page: "Fuites et dépannage",
+        contenu: "Bâchage, recherche de fuite, tuiles remplacées, délai d'intervention.",
+      },
+      {
+        recherche: "réfection toiture prix m2",
+        page: "Réfection de toiture",
+        contenu: "Matériaux posés, étapes, durée, fourchette au m².",
+      },
+      {
+        recherche: "nettoyage toiture démoussage",
+        page: "Entretien et démoussage",
+        contenu: "Méthode, traitement, fréquence, photos avant et après.",
+      },
+    ],
+    choixTitre: "Agence web ou site par IA : combien coûte un site de couvreur ?",
+    choixIntro:
+      "Un seul chantier de toiture rembourse la plupart de ces solutions. Comparez surtout ce que vous payez encore au bout de deux ans, et qui ajoute vos photos.",
+    choixConseil:
+      "Une agence se justifie si vous avez plusieurs équipes et plusieurs départements. Pour une petite entreprise de couverture, un site tenu à jour avec de vraies photos fait le travail. Le détail des postes est dans [le prix d'un site d'artisan](/blog/combien-coute-site-internet-artisan/).",
+  },
+  macon: {
+    exemple: {
+      id: "macon",
+      titre: "Voyez un site de maçon",
+      texte:
+        "Maçonnerie Bréhier est une entreprise fictive de Fougères. L'IA a écrit les textes et monté les pages : ouvrez-le pour voir comment vos ouvrages seraient présentés.",
+    },
+    etapesTitre: "Créer un site internet de maçon en trois étapes",
+    etapes: [
+      {
+        titre: "Décrivez vos ouvrages",
+        texte:
+          "Maçon, votre ville, le nom de votre entreprise. Citez ce que vous voulez vendre : extension, mur porteur, dalle, rénovation de murs en pierre.",
+      },
+      {
+        titre: "Montrez un chantier du début à la fin",
+        texte:
+          "Fondations, élévation, finition. Trois photos du même chantier rassurent plus que dix façades terminées.",
+      },
+      {
+        titre: "Publiez et partagez l'adresse",
+        texte:
+          "Le site part en ligne avec votre nom de domaine. Mettez son adresse sur vos devis, votre panneau de chantier et votre fiche Google.",
+      },
+    ],
+    pagesTitre: "Quelles pages mettre sur un site de maçon ?",
+    pagesIntro:
+      "Quatre pages suffisent pour démarrer, et la formule Essentiel en comprend quatre. Chacune part d'un projet, parce que le client cherche son extension avant de chercher un maçon.",
+    pages: [
+      {
+        recherche: "maçon + votre ville",
+        page: "Accueil",
+        contenu: "Vos ouvrages, votre zone, votre décennale, le bouton de devis.",
+      },
+      {
+        recherche: "extension maison + votre ville",
+        page: "Extension et gros œuvre",
+        contenu: "Étapes, durée, démarches d'urbanisme, chantier en photos.",
+      },
+      {
+        recherche: "ouverture mur porteur prix",
+        page: "Mur porteur",
+        contenu: "Étude de structure, étaiement, pose de la poutre, fourchette de prix.",
+      },
+      {
+        recherche: "dalle béton terrasse prix",
+        page: "Dalles et terrasses",
+        contenu: "Épaisseur, ferraillage, finition, surface minimale.",
+      },
+    ],
+    choixTitre: "Combien coûte un site internet de maçon ?",
+    choixIntro:
+      "Quatre solutions existent, avec des prix et un temps passé très différents. Demandez à chaque fois ce que coûte l'ajout d'un chantier.",
+    choixConseil:
+      "Une agence a du sens si vous visez des promoteurs et des marchés publics. Pour des particuliers à trente kilomètres autour de chez vous, un site clair avec vos photos suffit. Le détail des postes est dans [le prix d'un site d'artisan](/blog/combien-coute-site-internet-artisan/).",
+  },
+  menuisier: {
+    exemple: {
+      id: "menuisier",
+      titre: "Voyez un site de menuisier",
+      texte:
+        "Menuiserie Delorme est une entreprise fictive d'Annecy. L'IA a écrit les textes et monté les pages : ouvrez-le pour voir comment vos fabrications seraient présentées.",
+    },
+    etapesTitre: "Créer un site internet de menuisier en trois étapes",
+    etapes: [
+      {
+        titre: "Décrivez votre atelier",
+        texte:
+          "Menuisier, votre ville, le nom de votre entreprise. Précisez ce qui vous distingue : fabrication sur mesure, pose de fenêtres, agencement ou escaliers.",
+      },
+      {
+        titre: "Ajoutez vos réalisations",
+        texte:
+          "Un placard, un escalier, une fenêtre posée. Pour chaque photo, notez l'essence de bois et la pièce : le client s'y projette.",
+      },
+      {
+        titre: "Publiez et partagez l'adresse",
+        texte:
+          "Le site part en ligne avec votre nom de domaine. Mettez son adresse sur vos devis, votre véhicule et votre fiche Google.",
+      },
+    ],
+    pagesTitre: "Quelles pages mettre sur un site de menuisier ?",
+    pagesIntro:
+      "Quatre pages suffisent pour démarrer, et la formule Essentiel en comprend quatre. Séparez la pose du sur-mesure : les deux clients n'ont ni le même budget ni les mêmes questions.",
+    pages: [
+      {
+        recherche: "menuisier + votre ville",
+        page: "Accueil",
+        contenu: "Atelier, zone, réalisations, demande de devis.",
+      },
+      {
+        recherche: "pose fenêtre + votre ville",
+        page: "Fenêtres et portes",
+        contenu: "Bois, PVC ou alu, dépose, isolation, délais de commande.",
+      },
+      {
+        recherche: "placard sur mesure prix",
+        page: "Agencement sur mesure",
+        contenu: "Prise de cotes, matériaux, plan, fourchette de prix.",
+      },
+      {
+        recherche: "escalier bois sur mesure",
+        page: "Escaliers",
+        contenu: "Formes, essences, normes de sécurité, photos de pose.",
+      },
+    ],
+    choixTitre: "Agence, freelance ou IA : combien coûte un site de menuisier ?",
+    choixIntro:
+      "Le prix dépend surtout de la personne qui écrit les pages et range vos photos. Comparez aussi ce que coûte l'ajout d'une réalisation six mois plus tard.",
+    choixConseil:
+      "Un freelance convient si vous voulez un catalogue soigné avec des photos de studio. Si vos réalisations sont déjà dans votre téléphone, vous pouvez commencer seul. Le détail des postes est dans [le prix d'un site d'artisan](/blog/combien-coute-site-internet-artisan/).",
+  },
+  paysagiste: {
+    exemple: {
+      id: "paysagiste",
+      titre: "Voyez un site de paysagiste",
+      texte:
+        "Jardins de Lescar est une entreprise fictive de Pau. L'IA a écrit les textes et monté les pages : ouvrez-le pour voir comment vos jardins seraient présentés.",
+    },
+    etapesTitre: "Créer un site internet de paysagiste en trois étapes",
+    etapes: [
+      {
+        titre: "Décrivez votre travail",
+        texte:
+          "Paysagiste, votre ville, le nom de votre entreprise. Indiquez la part de création et la part d'entretien : l'IA donne la première place à ce que vous voulez vendre.",
+      },
+      {
+        titre: "Ajoutez vos jardins",
+        texte:
+          "Photographiez le terrain avant les travaux, puis le jardin une saison plus tard. Le client voit ce que le temps apporte.",
+      },
+      {
+        titre: "Publiez avant le printemps",
+        texte:
+          "Le site part en ligne avec votre nom de domaine. Google met des semaines à placer une page : mieux vaut publier en hiver qu'en avril.",
+      },
+    ],
+    pagesTitre: "Quelles pages mettre sur un site de paysagiste ?",
+    pagesIntro:
+      "Quatre pages suffisent pour démarrer, et la formule Essentiel en comprend quatre. Séparez la création, qui se vend en photos, de l'entretien, qui se vend en régularité.",
+    pages: [
+      {
+        recherche: "paysagiste + votre ville",
+        page: "Accueil",
+        contenu: "Vos prestations, votre zone, trois jardins, la demande de visite.",
+      },
+      {
+        recherche: "aménagement jardin prix",
+        page: "Création de jardin",
+        contenu: "Plan, plantations, terrasse, étapes, fourchettes de budget.",
+      },
+      {
+        recherche: "entretien jardin crédit d'impôt",
+        page: "Entretien",
+        contenu: "Fréquence, tâches comprises, conditions du crédit d'impôt, tarif.",
+      },
+      {
+        recherche: "élagage + votre ville",
+        page: "Taille et élagage",
+        contenu: "Périodes de taille, sécurité, évacuation des déchets verts.",
+      },
+    ],
+    choixTitre: "Combien coûte un site internet de paysagiste ?",
+    choixIntro:
+      "Quatre solutions existent, avec des prix et un temps passé très différents. Regardez aussi comment vous changerez la page d'accueil d'une saison à l'autre.",
+    choixConseil:
+      "Une agence a du sens si vous concevez des jardins haut de gamme et que l'image compte autant que le devis. Pour vivre de la création et de l'entretien près de chez vous, un site simple et à jour suffit. Le détail des postes est dans [le prix d'un site d'artisan](/blog/combien-coute-site-internet-artisan/).",
+  },
+  chauffagiste: {
+    exemple: {
+      id: "chauffagiste",
+      titre: "Voyez un site de chauffagiste",
+      texte:
+        "Chauffage Brévenne est une entreprise fictive de Chambéry. L'IA a écrit les textes et monté les pages : ouvrez-le pour voir ce que lirait un client sans chauffage.",
+    },
+    etapesTitre: "Créer un site internet de chauffagiste en trois étapes",
+    etapes: [
+      {
+        titre: "Décrivez votre activité",
+        texte:
+          "Chauffagiste, votre ville, le nom de votre entreprise. Citez vos énergies : gaz, fioul, granulés, pompe à chaleur.",
+      },
+      {
+        titre: "Relisez et complétez",
+        texte:
+          "Ajoutez vos marques, vos qualifications et le prix d'un entretien annuel. Le client compare ces trois points avant d'appeler.",
+      },
+      {
+        titre: "Publiez avant la saison de chauffe",
+        texte:
+          "Le site part en ligne avec votre nom de domaine. Google met des semaines à placer une page : publiez-la avant les premiers froids.",
+      },
+    ],
+    pagesTitre: "Quelles pages mettre sur un site de chauffagiste ?",
+    pagesIntro:
+      "Quatre pages suffisent pour démarrer, et la formule Essentiel en comprend quatre. Séparez la panne, le contrat annuel et l'installation : ce sont trois clients différents.",
+    pages: [
+      {
+        recherche: "chauffagiste + votre ville",
+        page: "Accueil",
+        contenu: "Numéro cliquable, communes, énergies, marques, avis.",
+      },
+      {
+        recherche: "dépannage chaudière + votre ville",
+        page: "Dépannage",
+        contenu: "Pannes courantes, délai, prix du déplacement, horaires.",
+      },
+      {
+        recherche: "entretien chaudière prix",
+        page: "Contrat d'entretien",
+        contenu: "Ce que comprend la visite, tarif annuel, attestation remise.",
+      },
+      {
+        recherche: "installation pompe à chaleur + votre ville",
+        page: "Pompe à chaleur",
+        contenu: "Étude du logement, aides, qualification, étapes de la pose.",
+      },
+    ],
+    choixTitre: "Agence web ou site par IA : combien coûte un site de chauffagiste ?",
+    choixIntro:
+      "Les prix vont d'une quinzaine d'euros par mois à plusieurs milliers d'euros. Posez la même question partout : combien coûte le changement d'un tarif d'entretien ?",
+    choixConseil:
+      "Une agence se justifie pour une entreprise avec plusieurs techniciens et un service de contrats. Pour un chauffagiste seul, un site que vous modifiez vous-même suffit. Le détail des postes est dans [le prix d'un site d'artisan](/blog/combien-coute-site-internet-artisan/).",
+  },
+  electricien: {
+    exemple: {
+      id: "electricien",
+      titre: "Voyez un site d'électricien",
+      texte:
+        "Kerdal Électricité est une entreprise fictive de Lorient. L'IA a écrit les textes et monté les pages : ouvrez-le pour voir ce que lirait un client avant de vous confier son tableau.",
+    },
+    etapesTitre: "Créer un site internet d'électricien en trois étapes",
+    etapes: [
+      {
+        titre: "Décrivez votre activité",
+        texte:
+          "Électricien, votre ville, le nom de votre entreprise. Dites si vous faites du dépannage, de la rénovation ou des bornes de recharge.",
+      },
+      {
+        titre: "Ajoutez vos qualifications",
+        texte:
+          "Qualifelec, IRVE, RGE, assurance : n'écrivez que celles que vous avez. Le client les vérifie avant de confier son installation.",
+      },
+      {
+        titre: "Publiez et reliez votre fiche Google",
+        texte:
+          "Le site part en ligne avec votre nom de domaine. Collez son adresse dans votre fiche Google, avec le même nom et le même numéro.",
+      },
+    ],
+    pagesTitre: "Quelles pages mettre sur un site d'électricien ?",
+    pagesIntro:
+      "Quatre pages suffisent pour démarrer, et la formule Essentiel en comprend quatre. Chacune répond à une recherche différente, de la panne à la borne de recharge.",
+    pages: [
+      {
+        recherche: "électricien + votre ville",
+        page: "Accueil",
+        contenu: "Numéro cliquable, zone couverte, qualifications, avis.",
+      },
+      {
+        recherche: "dépannage électrique + votre ville",
+        page: "Dépannage",
+        contenu: "Pannes traitées, délai, prix du déplacement, horaires.",
+      },
+      {
+        recherche: "mise aux normes tableau électrique prix",
+        page: "Tableau et rénovation",
+        contenu: "Diagnostic, norme suivie, durée des travaux, fourchette de prix.",
+      },
+      {
+        recherche: "installation borne de recharge + votre ville",
+        page: "Borne de recharge",
+        contenu: "Qualification IRVE, puissance, aides, étapes de la pose.",
+      },
+    ],
+    choixTitre: "Agence web ou site par IA : combien coûte un site d'électricien ?",
+    choixIntro:
+      "Les prix vont d'une quinzaine d'euros par mois à plusieurs milliers d'euros. L'écart vient surtout de la personne qui écrit le site et de celle qui le modifie ensuite.",
+    choixConseil:
+      "Une agence se justifie si vous répondez à des appels d'offres du tertiaire. Pour un électricien qui travaille chez des particuliers, un site que vous modifiez vous-même suffit. Le détail des postes est dans [le prix d'un site d'artisan](/blog/combien-coute-site-internet-artisan/).",
   },
 };

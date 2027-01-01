@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-macon/";
-const TITLE = "Création site internet maçon : en 1 minute avec l'IA";
+const TITLE = "Création site internet maçon : 39 €/mois, aperçu gratuit";
 const DESCRIPTION =
-  "Votre site internet maçon créé par l'IA en une minute : extension, mur porteur, dalle, chantiers en photos. Aperçu gratuit, vous le modifiez vous-même.";
+  "Créez votre site internet de maçon en une minute avec l'IA : extension, mur porteur, dalle. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -34,6 +34,10 @@ const FAQ = [
   {
     q: "Comment rassurer sur l'ouverture d'un mur porteur ?",
     a: "En montrant la méthode : étude de structure, étaiement, pose de la poutre, reprise des charges. Avec Essentiel ou Pro, une page dédiée détaille ces étapes et affiche votre assurance décennale. Le client inquiet choisit l'artisan qui lui explique le mieux son chantier.",
+  },
+  {
+    q: "Peut-on créer un site de maçon sans agence web ?",
+    a: "Oui. Une agence ou un freelance dessine un site sur mesure, avec un budget de départ. Avec Sitaly, l'IA écrit les pages et vous ajoutez vos photos de chantier depuis votre téléphone, étape par étape.",
   },
 ];
 

@@ -26,7 +26,18 @@ export const EXEMPLES: Exemple[] = [
   { id: "peintre", entreprise: "Castagné Peinture", ville: "Toulouse" },
 ];
 
-export const getExemple = (id: string) => EXEMPLES.find((e) => e.id === id);
+/**
+ * Les exemples des métiers qui ont une page /site-internet-<métier>/ sans
+ * modèle dans la galerie (1er janvier 2027) : ils ne s'affichent que là.
+ */
+export const EXEMPLES_SANS_MODELE: Exemple[] = [
+  { id: "serrurier", entreprise: "Serrurerie Talvenec", ville: "Quimper" },
+  { id: "carreleur", entreprise: "Carrelage Morvillard", ville: "Nancy" },
+  { id: "chauffagiste", entreprise: "Chauffage Brévenne", ville: "Chambéry" },
+];
+
+export const getExemple = (id: string) =>
+  [...EXEMPLES, ...EXEMPLES_SANS_MODELE].find((e) => e.id === id);
 export const lienExemple = (id: string) => `/exemples/${id}/`;
 export const captureExemple = (id: string, largeur: 384 | 768 | 1280 = 1280) =>
   `/vitrine/exemples/${id}-${largeur}.webp`;

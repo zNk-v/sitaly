@@ -1,0 +1,609 @@
+{
+  "version": 1,
+  "entreprise": {
+    "nom": "Serrurerie Talvenec",
+    "metier": "Serrurier",
+    "ville": "Quimper",
+    "telephone": "02 61 91 08 53"
+  },
+  "theme": {
+    "modele": "artisan",
+    "couleur": "#22395a",
+    "accent": "#d9480f",
+    "ambiance": "sombre",
+    "logo": {
+      "symbole": "cle",
+      "forme": "carre"
+    },
+    "charte": {
+      "version": 1,
+      "tenue": "franche",
+      "ecran": "encart",
+      "signature": "cle",
+      "geste": "devis"
+    }
+  },
+  "seo": {
+    "titre": "Serrurier à Quimper, ouverture de porte et serrure",
+    "description": "Porte claquée, clés perdues, effraction ? Serrurier à Quimper : ouverture de porte, changement de serrure, porte blindée et blindage."
+  },
+  "pages": [
+    {
+      "id": "accueil",
+      "titre": "Accueil",
+      "slug": "",
+      "sections": [
+        {
+          "id": "hero",
+          "motCle": "porte ouverte, serrure changée",
+          "type": "hero",
+          "titre": "Serrurier à Quimper, porte ouverte, serrure changée",
+          "sousTitre": "Porte claquée, clés perdues, clé cassée ? Nous annonçons le prix, puis ouvrons la porte ou changeons la serrure. Nous posons aussi des portes blindées.",
+          "bouton": {
+            "texte": "Appeler maintenant",
+            "action": "appeler"
+          },
+          "boutonSecondaire": {
+            "texte": "Demander un devis",
+            "action": "devis"
+          },
+          "reassurance": [
+            {
+              "icone": "euro",
+              "texte": "Prix annoncé",
+              "detail": "avant d'agir"
+            },
+            {
+              "icone": "cle",
+              "texte": "Ouverture fine",
+              "detail": "si c'est possible"
+            },
+            {
+              "icone": "accord",
+              "texte": "Perçage",
+              "detail": "après votre accord"
+            }
+          ],
+          "carte": {
+            "icone": "porte",
+            "titre": "Porte claquée ce soir ?",
+            "texte": "Laissez la serrure telle quelle et appelez-nous."
+          },
+          "image": {
+            "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/charte/maison-serrurier-d5923657-c9be-4d54-bdce-4e2868e536e9.webp",
+            "alt": "Illustration : serrurier à Quimper",
+            "source": "ia",
+            "foyer": [
+              66,
+              45
+            ]
+          }
+        },
+        {
+          "id": "bandeau",
+          "type": "bandeau",
+          "texte": "Clé cassée ou porte forcée ?",
+          "detail": "Effraction : appelez le 17, ne touchez à rien avant l'accord de la police.",
+          "bouton": {
+            "texte": "Appeler",
+            "action": "appeler"
+          }
+        },
+        {
+          "id": "services",
+          "etiquette": "Nos interventions",
+          "type": "services",
+          "titre": "De la porte claquée au blindage",
+          "intro": "Dites-nous si la porte est claquée ou fermée à clé : le geste à prévoir change.",
+          "elements": [
+            {
+              "icone": "porte",
+              "etiquette": "Dépannage",
+              "titre": "Ouverture de porte",
+              "description": "Une porte claquée, non verrouillée, peut souvent s'ouvrir sans casse. Fermée à clé, il faut parfois percer le cylindre, la pièce où entre la clé.",
+              "points": [
+                "Porte claquée, clés à l'intérieur",
+                "Porte fermée à clé, clés perdues",
+                "Clé cassée dans le barillet",
+                "Serrure qui bloque"
+              ]
+            },
+            {
+              "icone": "cle",
+              "etiquette": "Serrure",
+              "titre": "Changement de serrure",
+              "description": "Nous remplaçons le cylindre seul ou la serrure complète, selon ce qui est usé ou abîmé.",
+              "points": [
+                "Emménagement ou clés perdues",
+                "Serrure en applique ou encastrée",
+                "Serrure multipoints"
+              ]
+            },
+            {
+              "icone": "bouclier",
+              "etiquette": "Porte neuve",
+              "titre": "Porte blindée",
+              "description": "Les mesures sont prises chez vous, puis nous posons le bloc-porte : la porte et son cadre.",
+              "points": [
+                "Serrure multipoints",
+                "Cornières anti-pince"
+              ]
+            },
+            {
+              "icone": "outil",
+              "etiquette": "Renfort",
+              "titre": "Blindage de porte existante",
+              "description": "Nous vérifions que votre porte peut porter le poids d'une tôle d'acier avant de la renforcer.",
+              "points": [
+                "Tôle d'acier",
+                "Renfort des paumelles, ou gonds",
+                "Cornières contre le pied-de-biche"
+              ]
+            },
+            {
+              "icone": "alerte",
+              "etiquette": "Effraction",
+              "titre": "Sécuriser après effraction",
+              "description": "Nous fermons l'accès à titre provisoire, remplaçons la serrure forcée et détaillons un devis pour votre assurance.",
+              "points": [
+                "Fermeture provisoire",
+                "Serrure ou gâche forcée",
+                "Devis détaillé pour l'assureur"
+              ]
+            }
+          ],
+          "vedette": 0
+        },
+        {
+          "id": "outil",
+          "etiquette": "Votre porte",
+          "type": "outil",
+          "genre": "diagnostic",
+          "titre": "Que se passe-t-il à votre porte ?",
+          "intro": "Touchez votre situation : vous saurez quoi faire tout de suite et ce que nous ferons à la porte.",
+          "groupes": [
+            {
+              "question": "Votre situation :",
+              "choix": [
+                {
+                  "texte": "Porte claquée",
+                  "titre": "Laissez la porte en l'état et vérifiez les autres accès.",
+                  "reponse": "Un double chez un proche ou le propriétaire peut suffire. Évitez la carte ou le tournevis : le joint et la gâche s'abîment vite. Casserole sur le feu ou enfant seul dedans : appelez le 18.",
+                  "icone": "porte",
+                  "suite": "Nous annonçons le prix, puis nous tentons l'ouverture fine du pêne, la languette qui retient la porte.",
+                  "delai": {
+                    "niveau": "vite",
+                    "texte": "Appelez si aucun double n'est proche"
+                  }
+                },
+                {
+                  "texte": "Clés perdues ou volées",
+                  "titre": "Faites le compte des clés et des doubles qui restent.",
+                  "reponse": "Si les clés étaient avec votre adresse, ou en cas de vol, faites changer le cylindre, la pièce où entre la clé. En location, prévenez aussi le propriétaire.",
+                  "icone": "cle",
+                  "suite": "Nous mesurons le cylindre, annonçons le prix du modèle adapté, le posons et essayons les nouvelles clés avec vous.",
+                  "delai": {
+                    "niveau": "attendre",
+                    "texte": "Vite si l'adresse était avec les clés"
+                  }
+                },
+                {
+                  "texte": "Clé cassée dans la serrure",
+                  "titre": "Gardez le morceau de clé et ne poussez rien dedans.",
+                  "reponse": "La colle ou une seconde clé enfoncent le fragment plus loin. Le morceau resté en main nous aide à identifier le modèle.",
+                  "icone": "outil",
+                  "suite": "Nous retirons le fragment avec un extracteur fin, puis nous testons le cylindre pour voir s'il peut rester.",
+                  "delai": {
+                    "niveau": "vite",
+                    "texte": "Appelez vite si la porte reste bloquée"
+                  }
+                },
+                {
+                  "texte": "Serrure qui force",
+                  "titre": "Arrêtez de forcer sur la clé, elle peut casser.",
+                  "reponse": "Essayez le double : s'il tourne bien, la clé habituelle est sans doute usée. Évitez l'huile de cuisine, qui retient la poussière dans le cylindre.",
+                  "icone": "cadenas",
+                  "suite": "Nous vérifions le cylindre, la gâche et l'alignement de la porte pour trouver la pièce qui coince.",
+                  "delai": {
+                    "niveau": "attendre",
+                    "texte": "À voir avant le blocage complet"
+                  }
+                },
+                {
+                  "texte": "Effraction",
+                  "titre": "Appelez le 17 et ne touchez à rien.",
+                  "reponse": "N'entrez pas si quelqu'un peut encore être à l'intérieur. Ensuite, photographiez les dégâts et prévenez votre assurance.",
+                  "icone": "alerte",
+                  "suite": "Nous contrôlons la gâche, les paumelles et le cadre, qu'un pied-de-biche peut déformer, pour lister les pièces à remplacer.",
+                  "delai": {
+                    "niveau": "vite",
+                    "texte": "Le 17 d'abord, puis le serrurier"
+                  }
+                },
+                {
+                  "texte": "Porte à renforcer",
+                  "titre": "Regardez la matière de la porte et l'état du cadre.",
+                  "reponse": "Le blindage ajoute une tôle d'acier à votre porte si elle peut la porter. Le bloc-porte blindé remplace la porte et son cadre. En copropriété, renseignez-vous auprès du syndic.",
+                  "icone": "bouclier",
+                  "suite": "Nous contrôlons paumelles et dormant, le cadre fixe, puis nous chiffrons par écrit l'option qui convient.",
+                  "delai": {
+                    "niveau": "attendre",
+                    "texte": "Peut attendre une visite"
+                  }
+                }
+              ]
+            }
+          ],
+          "libelles": [
+            "À faire tout de suite",
+            "Sur place"
+          ],
+          "bouton": {
+            "texte": "Décrire mon problème",
+            "action": "devis"
+          }
+        },
+        {
+          "id": "etapes",
+          "etiquette": "Comment ça se passe",
+          "type": "etapes",
+          "titre": "De votre appel à la porte qui ferme",
+          "elements": [
+            {
+              "titre": "Vous nous décrivons la porte",
+              "description": "Claquée ou fermée à clé, nombre de points de fermeture, clé cassée dedans : ces détails décident des outils à prendre."
+            },
+            {
+              "titre": "Nous annonçons le prix",
+              "description": "Au téléphone, nous disons ce que nous comptons faire et combien cela coûte. Vous décidez si nous venons."
+            },
+            {
+              "titre": "Nous regardons avant de toucher",
+              "description": "Sur place, nous examinons la serrure et le cadre. Si le cylindre doit être percé, vous donnez d'abord votre accord."
+            },
+            {
+              "titre": "Vous essayez la clé",
+              "description": "Avant de partir, nous faisons avec vous des essais porte ouverte, puis fermée : la clé doit tourner sans accrocher."
+            }
+          ],
+          "image": {
+            "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/charte/maison-artisan-98089371-47e2-4e36-9799-167b6c632a39.webp",
+            "alt": "Un artisan accueilli par une cliente devant sa porte",
+            "source": "ia",
+            "foyer": [
+              51,
+              45
+            ]
+          }
+        },
+        {
+          "id": "galerie",
+          "etiquette": "En images",
+          "type": "galerie",
+          "titre": "Portes et serrures en images",
+          "elements": [],
+          "aPrendre": [
+            "Une porte blindée posée, vue de l'extérieur, fermée",
+            "Une serrure multipoints avant et après remplacement, même cadrage",
+            "Vos mains sur la tranche d'une porte pendant la pose d'une serrure",
+            "Votre véhicule et vous devant, dans une rue de Quimper"
+          ]
+        },
+        {
+          "id": "zone",
+          "etiquette": "Secteur",
+          "type": "zone",
+          "titre": "Quimper et les communes voisines",
+          "texte": "Nous nous déplaçons à Quimper et dans les communes voisines. Au téléphone, donnez-nous votre adresse : nous vous dirons si nous venons.",
+          "communes": [
+            "Quimper",
+            "Clohars-Fouesnant",
+            "Ergué-Gabéric",
+            "Gouesnach",
+            "Guengat",
+            "Landrévarzec",
+            "Pleuven",
+            "Plogonnec",
+            "Plomelin",
+            "Plonéis",
+            "Pluguffan",
+            "Saint-Évarzec"
+          ],
+          "exemple": true,
+          "carte": {
+            "vue": [
+              600,
+              600
+            ],
+            "lieux": [
+              {
+                "nom": "Quimper",
+                "role": "base",
+                "x": 387,
+                "y": 334,
+                "trace": "M226 193L233 188L239 189L243 181L254 174L254 161L262 156L264 168L270 173L275 171L276 162L285 164L291 168L300 165L301 162L300 157L293 145L298 139L308 136L310 131L308 128L296 129L294 126L300 120L307 117L303 111L303 102L311 104L324 98L330 98L331 102L334 103L337 104L344 100L347 103L360 103L369 134L371 134L372 139L375 138L375 134L378 140L376 159L379 160L381 156L382 159L386 159L382 166L391 167L394 171L391 174L396 179L395 186L388 186L387 189L400 198L402 206L395 211L387 220L387 223L392 227L392 233L383 246L386 259L384 263L387 271L376 284L375 289L380 291L380 296L375 301L370 301L378 306L394 300L396 302L399 300L401 303L404 303L407 301L409 304L411 302L414 304L417 301L419 303L428 302L431 307L434 305L449 303L457 306L458 305L458 307L463 306L468 307L478 317L481 324L482 336L479 346L475 347L475 350L471 351L469 355L466 355L466 360L463 362L456 362L446 373L443 380L439 379L437 377L433 377L435 382L433 384L434 388L438 387L438 390L437 391L436 400L438 403L436 417L427 422L428 428L430 429L427 431L428 436L420 435L421 441L417 447L416 457L408 465L407 468L396 473L393 477L383 477L376 470L361 466L358 462L360 459L358 456L357 458L350 458L342 457L337 453L337 450L335 453L330 452L325 446L330 446L337 435L338 437L341 434L349 438L345 432L339 431L346 422L358 425L362 429L364 427L357 421L357 417L350 417L355 418L353 420L347 418L348 411L352 406L349 408L346 407L345 418L339 419L339 425L333 426L335 427L335 432L330 437L328 436L324 445L319 439L314 438L310 445L298 443L302 436L299 425L301 421L312 422L321 413L325 390L327 386L323 363L317 358L315 354L303 354L292 351L291 338L288 335L288 328L284 328L282 340L284 352L294 361L306 363L314 362L314 367L311 374L300 384L296 383L295 378L292 376L287 381L283 379L271 381L267 380L264 382L262 366L258 359L261 355L252 359L260 354L260 352L255 354L252 351L247 350L247 340L254 341L254 339L252 339L254 339L254 333L246 334L245 332L241 333L236 328L220 325L215 310L217 302L210 292L205 281L209 279L205 273L206 273L205 263L200 260L201 257L194 253L181 251L180 244L175 239L162 231L162 223L174 220L184 221L183 224L189 228L191 234L203 236L214 234L221 235L232 229L241 227L248 230L254 235L258 231L257 223L248 219L244 219L232 211L228 206L229 203L225 200Z"
+              },
+              {
+                "nom": "Saint-\nÉvarzec",
+                "role": "zone",
+                "x": 475,
+                "y": 451,
+                "trace": "M476 315L489 315L500 319L512 314L525 323L542 330L542 350L536 350L537 360L535 362L529 360L528 362L524 362L525 365L523 366L530 369L532 376L535 391L532 395L539 396L544 400L545 406L548 409L547 417L542 418L541 422L543 427L539 429L542 432L545 431L545 434L540 434L541 440L533 448L532 454L528 454L530 459L526 466L522 466L521 468L520 472L529 474L529 478L520 479L513 489L510 488L499 500L493 498L495 495L494 491L490 491L487 487L473 492L475 497L466 499L463 488L460 489L456 493L446 483L426 478L426 470L422 459L416 457L416 455L417 447L421 441L420 435L428 436L427 431L430 429L428 428L427 422L436 416L436 407L438 403L436 400L437 391L438 390L438 387L434 388L433 384L435 382L432 378L437 377L439 379L444 379L446 373L456 362L463 362L467 359L466 355L469 355L471 351L475 350L475 347L479 346L482 336L481 324Z"
+              },
+              {
+                "nom": "Pleuven",
+                "role": "zone",
+                "x": 413,
+                "y": 501,
+                "trace": "M419 590L418 588L413 589L411 587L417 584L415 583L414 579L418 569L420 571L425 569L426 573L427 572L425 564L430 561L429 558L427 556L425 559L422 557L419 560L415 559L418 555L414 552L417 545L410 548L412 551L412 555L408 553L394 554L386 559L380 550L382 548L379 543L390 540L389 536L385 530L384 523L376 523L377 518L371 515L371 512L363 509L362 498L364 497L361 493L359 494L358 492L360 484L355 464L368 471L376 470L383 477L390 478L407 468L408 465L417 457L421 457L426 470L426 478L446 483L456 493L460 489L463 489L467 500L461 508L461 521L457 522L456 520L457 524L461 523L462 527L471 533L465 540L456 545L456 547L466 547L461 554L456 554L455 557L458 558L457 565L451 567L465 576L454 591L447 596L442 589L435 592L431 587L429 587L430 589L422 589Z"
+              },
+              {
+                "nom": "Plonéis",
+                "role": "zone",
+                "x": 102,
+                "y": 246,
+                "trace": "M53 192L58 197L59 194L83 200L91 208L99 210L102 209L105 203L106 199L104 195L107 192L121 187L122 192L127 193L135 192L133 213L141 213L145 214L147 213L153 215L162 222L162 231L180 244L181 251L194 253L201 257L200 260L205 263L206 273L205 273L209 279L205 281L210 292L217 302L215 310L218 319L214 323L210 323L197 313L191 303L184 302L186 301L185 289L182 286L182 289L174 288L172 281L175 278L174 274L171 275L172 272L169 269L156 272L154 275L158 276L158 280L144 285L140 301L126 306L125 298L122 299L121 296L116 298L116 296L111 293L111 291L114 290L114 283L108 286L106 292L101 290L96 301L97 305L86 305L84 300L81 301L76 286L71 281L69 284L66 282L65 284L63 284L57 290L52 290L50 293L44 295L45 290L37 287L36 284L35 257L29 254L21 259L13 256L29 239L29 234L32 229L32 214L38 211L41 205L45 204L43 194L49 194L50 191Z"
+              },
+              {
+                "nom": "Guengat",
+                "role": "zone",
+                "x": 106,
+                "y": 126,
+                "trace": "M162 223L153 215L149 213L133 213L136 193L122 192L121 187L104 195L106 201L102 209L99 210L91 208L81 199L59 194L58 197L54 194L49 187L53 174L64 166L66 161L69 159L68 156L71 146L67 138L52 132L46 127L42 117L46 110L51 106L58 105L65 106L66 109L74 102L77 101L79 106L86 106L89 108L95 102L99 104L106 101L118 102L126 98L133 111L133 108L136 104L148 104L151 105L155 113L154 114L157 116L159 128L163 127L163 133L166 135L164 140L162 139L161 144L173 153L167 160L175 162L177 161L177 159L183 159L183 149L188 150L188 155L192 155L196 161L195 170L198 175L203 174L208 185L214 184L226 193L225 200L229 203L229 208L234 213L244 219L248 219L256 222L258 225L258 231L254 235L248 230L241 227L232 229L221 235L214 234L203 236L191 234L189 228L184 226L185 224L183 224L184 221L182 220L172 220Z"
+              },
+              {
+                "nom": "Ergué-\nGabéric",
+                "role": "zone",
+                "x": 486,
+                "y": 253,
+                "trace": "M498 177L509 178L522 175L530 170L541 178L549 182L555 174L561 175L577 184L588 185L585 187L586 190L592 191L599 201L595 207L589 209L587 247L584 251L579 253L575 259L580 270L576 279L577 293L573 298L569 297L572 310L571 319L568 324L568 330L546 328L540 329L520 320L512 314L500 319L489 315L476 315L467 306L458 307L458 305L457 306L449 303L434 305L432 307L429 305L430 303L428 302L419 303L417 301L414 304L411 302L409 304L407 301L404 303L401 303L399 300L396 302L394 300L381 306L376 306L370 301L375 301L380 296L380 291L375 289L376 284L387 271L384 263L386 259L383 246L392 233L392 227L387 223L387 220L396 210L402 207L401 199L387 189L388 186L395 186L403 192L409 192L412 188L416 186L436 191L438 188L443 186L452 192L459 202L463 196L468 195L468 189L473 187L482 192L489 190L495 185Z"
+              },
+              {
+                "nom": "Landrévarzec",
+                "role": "zone",
+                "x": 363,
+                "y": 37,
+                "trace": "M304 101L312 98L314 85L320 77L319 70L323 47L320 42L319 34L320 30L325 28L320 8L323 5L322 -4L314 -10L313 -14L412 -14L416 -12L419 -5L419 0L411 10L404 14L404 24L410 20L415 24L421 36L413 36L407 39L415 46L412 53L405 56L406 60L401 73L387 89L389 103L384 105L378 113L377 119L381 120L383 127L380 127L380 131L383 132L381 134L384 139L382 143L379 144L375 134L375 138L372 139L371 134L369 134L360 103L347 103L344 100L337 104L334 103L331 102L330 98L324 98L311 104Z",
+                "muet": true
+              },
+              {
+                "nom": "Gouesnach",
+                "role": "zone",
+                "x": 325,
+                "y": 470,
+                "trace": "M363 509L354 510L346 514L337 514L335 511L332 515L330 515L330 512L325 513L325 521L330 521L329 531L331 546L334 549L337 550L340 556L322 566L314 567L305 564L301 566L301 567L299 569L288 569L285 573L274 578L273 581L269 582L267 577L264 583L258 579L255 567L250 564L245 568L239 562L237 551L238 544L234 540L237 537L232 536L235 522L243 503L242 491L249 494L259 492L261 484L259 481L261 479L283 479L291 474L294 475L292 473L293 470L300 461L298 454L299 446L300 445L305 446L309 452L312 450L312 444L318 443L324 448L324 455L336 457L336 460L338 458L348 460L352 464L353 461L356 460L354 463L358 471L360 484L358 492L359 494L361 493L364 497L362 498Z"
+              },
+              {
+                "nom": "Pluguffan",
+                "role": "zone",
+                "x": 140,
+                "y": 334,
+                "trace": "M92 438L90 427L98 425L97 419L102 419L99 414L106 413L106 405L104 399L99 402L96 392L93 393L92 390L92 387L95 385L98 386L96 377L100 377L99 362L96 354L87 353L80 350L70 352L63 343L57 344L55 341L54 318L62 316L61 314L62 298L65 296L62 294L65 291L76 287L81 301L84 300L86 305L97 305L96 301L101 290L106 292L108 286L114 283L114 290L111 291L111 293L116 296L116 298L121 296L122 299L125 298L126 306L140 301L144 285L158 280L158 276L154 275L156 272L169 269L172 272L171 275L174 274L175 278L172 281L174 288L182 289L182 286L186 291L186 301L184 302L191 303L192 308L199 315L211 323L218 319L220 325L236 328L241 333L245 332L246 334L254 333L254 339L252 339L254 339L254 341L247 340L247 350L252 351L255 354L260 352L260 354L252 359L261 355L258 359L262 366L264 381L260 383L255 377L248 379L246 383L242 384L239 380L236 381L237 374L240 373L232 372L227 380L206 394L194 399L183 421L170 426L158 459L156 460L154 464L158 475L155 481L150 478L144 470L140 459L136 455L137 449L130 449L127 446L118 444L112 445L106 437Z"
+              },
+              {
+                "nom": "Plomelin",
+                "role": "zone",
+                "x": 227,
+                "y": 455,
+                "trace": "M150 478L155 481L158 476L154 464L156 460L158 459L170 426L183 421L194 399L206 394L227 380L232 372L240 373L237 374L236 381L239 380L242 384L246 383L248 379L255 377L261 383L267 380L271 381L280 380L290 388L289 392L294 393L295 405L292 409L288 412L281 412L280 411L277 413L273 412L276 419L285 418L291 415L294 423L289 431L292 433L291 435L293 442L291 443L293 444L295 447L296 460L290 469L283 475L276 474L269 471L269 473L257 473L258 475L254 480L257 487L255 490L249 490L243 487L239 489L240 500L238 508L226 527L222 527L226 531L219 533L227 536L226 539L222 541L225 541L225 545L229 550L230 570L219 569L208 575L205 579L200 570L198 570L195 575L192 575L189 573L187 563L180 561L179 546L176 541L170 542L174 531L180 525L180 520L179 517L175 515L173 507L165 496L152 483L150 484Z"
+              },
+              {
+                "nom": "Clohars-Fouesnant",
+                "role": "zone",
+                "x": 349,
+                "y": 563,
+                "trace": "M363 509L371 512L371 515L377 518L376 523L384 523L390 539L379 543L382 548L380 550L386 559L394 554L408 553L412 555L412 551L410 548L417 545L414 552L418 555L415 559L419 560L422 557L425 559L427 556L429 557L430 561L425 564L427 572L426 573L425 569L420 571L418 569L414 579L415 583L417 584L411 587L413 589L418 588L419 590L411 593L412 590L405 588L396 597L399 591L397 591L393 593L394 598L389 603L389 598L387 597L365 588L364 590L360 588L351 600L344 599L346 606L341 606L330 611L330 614L324 614L304 614L299 609L296 610L295 606L293 607L289 604L285 609L284 605L278 602L271 596L271 592L269 587L276 583L282 582L283 580L281 579L286 573L287 569L299 569L301 567L301 566L305 564L314 567L322 566L340 556L337 550L334 549L331 546L329 531L330 521L325 521L325 513L330 512L330 515L332 515L335 511L337 514L346 514L354 510Z",
+                "muet": true
+              },
+              {
+                "nom": "Plogonnec",
+                "role": "zone",
+                "x": 196,
+                "y": 71,
+                "trace": "M313 -14L314 -10L322 -4L323 5L320 8L325 28L320 30L319 34L320 42L323 47L319 70L320 77L314 85L312 98L308 101L303 102L302 105L303 111L307 117L294 125L296 129L308 128L310 130L308 136L298 139L293 145L299 154L301 162L299 166L291 168L285 164L276 162L275 171L271 173L264 169L262 156L254 161L254 174L245 179L237 190L233 188L226 193L214 184L208 185L203 174L198 175L195 171L196 161L192 155L188 155L188 150L183 149L183 159L177 159L177 161L175 162L167 160L173 153L161 144L162 139L164 140L166 135L163 133L163 127L159 128L157 116L154 114L155 113L153 109L149 104L136 104L133 108L133 111L126 98L118 102L106 101L99 104L95 102L89 108L86 106L79 106L77 101L75 101L66 109L65 106L51 106L45 113L32 106L29 95L25 91L25 84L22 83L29 83L29 76L33 72L43 73L43 78L46 78L55 72L58 67L68 60L74 61L82 57L88 33L84 29L104 32L104 27L107 26L123 32L122 29L126 23L148 14L160 6L169 4L176 -1L203 -2L209 -5L214 -2L214 -5L218 -5L218 -1L220 0L225 -2L224 -6L234 -6L244 -2L249 12L259 14L276 5L284 -3L308 -14Z"
+              },
+              {
+                "nom": "Bénodet",
+                "role": "autour",
+                "x": 365,
+                "y": 630,
+                "trace": "M419 590L431 587L435 592L439 590L444 591L447 596L436 614L288 614L293 611L300 614L330 614L333 609L346 606L344 599L351 600L360 588L389 598L389 603L394 598L393 593L397 591L399 591L396 597L405 588L412 590L411 593Z"
+              },
+              {
+                "nom": "Landudal",
+                "role": "autour",
+                "x": 540,
+                "y": 119,
+                "trace": "M555 174L549 182L530 170L509 178L498 177L495 167L505 161L465 133L462 125L481 123L478 119L480 116L479 113L487 107L490 100L515 105L521 100L527 100L524 93L526 85L532 81L531 75L544 70L548 59L559 57L564 59L568 73L589 71L592 67L596 73L598 72L597 75L607 88L608 100L597 124L601 130L605 130L605 135L614 142L614 148L598 163L579 164L577 161L568 163L559 168Z"
+              },
+              {
+                "nom": "Saint-Yvi",
+                "role": "autour",
+                "x": 632,
+                "y": 393,
+                "trace": "M614 452L603 452L603 458L584 457L581 449L584 441L572 436L571 433L557 431L554 433L559 433L558 435L547 434L544 438L543 445L538 452L536 444L541 440L540 434L545 434L545 431L542 432L540 430L543 427L541 422L542 418L547 417L548 409L544 400L532 395L535 391L532 376L530 369L523 366L524 362L529 360L535 362L537 360L536 350L542 350L543 328L572 329L588 335L606 338L614 343Z"
+              },
+              {
+                "nom": "La Forêt-Fouesnant",
+                "role": "autour",
+                "x": 572,
+                "y": 506,
+                "trace": "M536 444L538 452L540 452L544 438L547 434L558 435L559 433L554 433L554 431L561 431L571 433L572 436L584 441L581 449L584 457L603 458L603 452L614 452L614 493L606 492L601 495L600 507L602 521L608 522L603 535L607 550L603 565L597 568L596 579L588 578L583 571L561 575L557 577L557 581L557 577L550 567L551 570L555 569L555 558L550 560L549 566L544 557L540 572L546 575L538 582L533 575L525 574L524 555L513 551L512 548L520 540L520 533L516 525L504 523L506 510L513 498L513 487L521 478L529 477L529 474L520 472L521 470L530 459L528 454L532 454Z"
+              },
+              {
+                "nom": "Gourlizon",
+                "role": "autour",
+                "x": 2,
+                "y": 207,
+                "trace": "M-14 172L5 166L16 176L28 175L53 192L43 194L45 204L32 214L29 239L17 253L10 257L-14 256Z"
+              },
+              {
+                "nom": "Briec",
+                "role": "autour",
+                "x": 503,
+                "y": 13,
+                "trace": "M379 144L384 139L381 134L383 132L380 131L380 127L383 127L381 120L377 118L382 108L389 103L387 89L401 73L405 56L412 53L415 46L407 39L421 36L410 20L404 24L404 14L419 0L416 -12L412 -14L528 -14L530 -8L528 12L526 12L526 16L519 25L522 47L518 63L521 66L519 71L527 77L536 70L542 69L546 64L546 55L559 44L559 32L553 23L560 -2L578 -14L599 -14L610 -4L611 3L614 4L612 91L606 93L607 88L597 75L598 72L596 73L592 67L589 71L569 73L564 59L560 57L548 59L544 70L531 75L532 81L526 85L524 93L527 100L521 100L515 105L490 100L487 107L479 113L480 116L478 119L481 123L462 125L465 133L505 161L495 167L497 181L489 190L482 192L473 187L468 189L468 195L463 196L459 202L443 186L438 188L436 191L416 186L410 192L403 192L395 186L396 179L391 174L393 169L382 166L386 159L381 156L379 160L376 159Z"
+              },
+              {
+                "nom": "Quéménéven",
+                "role": "autour",
+                "x": 234,
+                "y": -53,
+                "trace": "M165 6L162 -3L163 -5L158 -8L155 -14L314 -14L293 -7L258 14L249 12L244 -2L232 -7L224 -6L225 -2L220 0L218 -5L214 -5L214 -2L209 -5L203 -2L177 -1Z"
+              },
+              {
+                "nom": "Combrit",
+                "role": "autour",
+                "x": 202,
+                "y": 585,
+                "trace": "M113 581L112 565L125 548L124 538L128 521L126 510L128 505L133 504L132 500L135 499L135 493L146 488L149 480L150 484L152 483L165 496L180 520L180 525L174 531L170 542L173 542L178 565L185 573L182 578L196 580L196 582L198 580L203 585L205 581L210 586L212 576L219 578L220 588L225 593L223 581L234 575L236 581L237 576L240 574L245 577L248 585L259 591L257 599L262 599L274 607L276 613L158 614L158 610L154 606L147 607L143 601L139 602L130 594L123 593L122 588Z"
+              },
+              {
+                "nom": "Le Juch",
+                "role": "autour",
+                "x": 6,
+                "y": 125,
+                "trace": "M49 187L28 175L18 177L5 166L-14 172L-14 66L-12 64L-3 63L8 72L18 71L32 106L45 113L42 117L46 127L52 132L68 138L71 146L69 159L53 174Z"
+              },
+              {
+                "nom": "Plogastel-Saint-Germain",
+                "role": "autour",
+                "x": -2,
+                "y": 353,
+                "trace": "M75 287L62 294L65 295L62 298L62 316L54 318L55 341L57 344L63 343L70 352L80 350L97 355L100 375L96 377L98 386L95 385L92 390L93 393L96 392L99 402L104 399L106 413L99 414L102 419L97 419L98 425L90 427L92 438L81 435L72 424L69 425L63 433L63 436L70 435L71 443L63 446L58 452L56 445L51 448L46 444L59 436L57 432L52 435L50 430L44 433L43 428L46 427L44 424L39 428L27 431L27 425L35 414L21 379L8 379L5 378L6 375L-7 372L-14 372L-14 375L-14 256L14 256L20 259L29 254L35 257L36 284L45 290L44 295L52 290L57 290L66 282L69 284L72 281Z"
+              },
+              {
+                "nom": "Locronan",
+                "role": "autour",
+                "x": 109,
+                "y": 15,
+                "trace": "M70 61L69 52L53 39L59 36L54 30L58 20L62 19L61 12L68 13L64 -6L65 -14L155 -14L158 -8L163 -5L162 -3L165 6L126 23L122 29L123 32L107 26L104 27L104 32L84 29L88 33L83 56Z"
+              },
+              {
+                "nom": "Elliant",
+                "role": "autour",
+                "x": 684,
+                "y": 262,
+                "trace": "M614 343L606 338L568 330L572 310L569 297L573 298L577 293L576 279L580 270L575 259L587 247L589 209L595 207L599 201L592 191L586 190L585 187L588 185L577 184L555 174L559 168L568 163L577 161L579 164L598 163L614 148Z"
+              },
+              {
+                "nom": "Tréméoc",
+                "role": "autour",
+                "x": 97,
+                "y": 545,
+                "trace": "M150 478L146 483L146 488L135 493L135 499L132 500L133 504L128 505L126 510L128 521L124 538L125 548L112 565L113 582L107 583L107 586L107 581L105 577L103 578L99 582L103 588L95 589L92 594L85 596L86 603L77 614L61 614L51 578L55 551L44 527L48 520L46 516L58 509L57 517L60 522L72 525L71 516L77 507L83 504L79 498L90 494L91 488L99 489L102 495L102 500L109 499L112 491L117 487L115 481L122 474L129 475L144 469Z"
+              },
+              {
+                "nom": "Fouesnant",
+                "role": "autour",
+                "x": 429,
+                "y": 719,
+                "trace": "M513 489L513 497L506 509L504 523L518 527L520 540L512 548L513 551L521 552L525 557L524 571L520 573L521 578L530 589L535 588L540 594L550 588L560 587L534 600L524 610L525 614L436 614L439 605L454 591L465 576L451 567L457 565L458 558L455 557L456 554L461 554L466 547L456 547L456 545L465 540L471 533L462 527L461 523L456 522L457 520L461 521L464 503L468 498L475 497L473 492L484 487L487 487L490 491L494 491L495 495L493 498L499 500L510 488Z"
+              },
+              {
+                "nom": "Kerlaz",
+                "role": "autour",
+                "x": 6,
+                "y": 29,
+                "trace": "M70 61L65 62L55 72L46 78L43 78L43 73L33 72L28 83L22 82L18 71L8 72L1 67L-4 61L-7 45L-10 47L-14 45L-14 -14L23 -14L29 0L36 8L52 20L61 16L62 19L58 20L54 30L59 36L53 39L69 52Z"
+              },
+              {
+                "nom": "Edern",
+                "role": "autour",
+                "x": 584,
+                "y": -35,
+                "trace": "M614 -14L614 4L599 -14L578 -14L560 -2L553 23L559 32L559 44L546 55L546 64L542 69L536 70L527 77L519 71L521 66L518 63L522 47L519 25L526 16L526 12L528 12L530 -8L528 -14L484 -14Z"
+              },
+              {
+                "nom": "Pont-l'Abbé",
+                "role": "autour",
+                "x": 95,
+                "y": 654,
+                "trace": "M77 614L86 603L85 596L92 594L95 589L103 588L99 582L105 577L107 586L113 581L122 588L123 593L130 594L139 602L143 601L147 607L153 606L158 610L158 614Z"
+              },
+              {
+                "nom": "Peumerit",
+                "role": "autour",
+                "x": -53,
+                "y": 434,
+                "trace": "M26 428L9 430L9 437L12 437L11 439L3 443L-2 452L-7 452L-5 456L-12 459L-14 456L-14 372L6 375L5 378L8 379L21 379L35 414Z"
+              },
+              {
+                "nom": "Langolen",
+                "role": "autour",
+                "x": 673,
+                "y": 77,
+                "trace": "M614 142L605 135L605 130L601 130L597 124L608 101L608 94L614 89L614 80Z"
+              },
+              {
+                "nom": "Concarneau",
+                "role": "autour",
+                "x": 695,
+                "y": 569,
+                "trace": "M614 606L610 599L605 599L604 596L614 578L606 587L600 588L600 583L605 576L604 567L609 555L603 535L608 522L602 521L600 507L601 495L606 492L614 493Z"
+              },
+              {
+                "nom": "Plonévez-Porzay",
+                "role": "autour",
+                "x": 55,
+                "y": -67,
+                "trace": "M65 -14L64 -6L68 13L61 12L61 16L54 20L33 6L23 -14Z"
+              },
+              {
+                "nom": "Plonéour-Lanvern",
+                "role": "autour",
+                "x": 0,
+                "y": 544,
+                "trace": "M-14 614L-14 456L-12 459L-5 456L-7 451L-2 452L3 443L11 439L12 437L9 437L9 430L23 428L34 430L44 424L46 427L43 428L44 433L50 430L52 435L57 432L58 433L59 436L53 441L46 442L51 448L56 445L58 452L63 446L71 443L70 435L63 436L63 432L72 424L81 435L93 438L106 437L112 445L137 449L136 455L140 459L144 469L120 475L115 481L117 487L112 491L110 499L102 500L102 495L99 489L91 488L90 494L79 498L83 504L77 507L71 516L72 525L60 522L57 517L58 509L46 516L48 520L44 527L55 551L51 578L61 614Z"
+              },
+              {
+                "nom": "Douarnenez",
+                "role": "autour",
+                "x": -107,
+                "y": 61,
+                "trace": "M-14 45L-10 47L-7 45L-3 63L-14 66Z"
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq",
+          "etiquette": "Questions fréquentes",
+          "type": "faq",
+          "titre": "Ce qu'on nous demande au téléphone",
+          "elements": [
+            {
+              "question": "Je suis locataire, qui paie la serrure ?",
+              "reponse": "En général, des clés perdues ou une porte claquée restent à la charge du locataire. Une serrure usée par le temps revient le plus souvent au propriétaire. Prévenez-le avant de la faire remplacer."
+            },
+            {
+              "question": "Faut-il prouver que j'habite là ?",
+              "reponse": "Oui, préparez une pièce d'identité et un justificatif de domicile. S'ils sont restés à l'intérieur, vous nous les montrez une fois la porte ouverte."
+            },
+            {
+              "question": "En copropriété, puis-je changer ma porte d'entrée ?",
+              "reponse": "Si la porte change d'aspect côté parties communes, l'accord de la copropriété peut être nécessaire. Lisez le règlement ou demandez au syndic avant de commander."
+            },
+            {
+              "question": "Que veut dire A2P sur une serrure ?",
+              "reponse": "C'est une certification de résistance à l'effraction, notée d'une à trois étoiles. Plus il y a d'étoiles, plus la serrure résiste longtemps. Certains assureurs l'exigent : relisez votre contrat."
+            },
+            {
+              "question": "J'ai perdu la carte de propriété de ma clé, c'est grave ?",
+              "reponse": "Cette carte permet de commander un double d'une clé protégée. Sans elle, la copie peut être impossible : il faut alors changer le cylindre pour repartir avec de nouvelles clés et leur carte, si le modèle en a une."
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "etiquette": "Contact et devis",
+          "type": "contact",
+          "titre": "Appelez, ou décrivez votre porte",
+          "texte": "Porte fermée devant vous : appelez. Pour un blindage ou un changement de serrure à prévoir, écrivez-nous ce que vous avez aujourd'hui.",
+          "formulaire": true,
+          "exemple": "Porte en bois, serrure à un point, je voudrais la renforcer."
+        }
+      ]
+    }
+  ]
+}

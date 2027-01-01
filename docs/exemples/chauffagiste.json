@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "entreprise": {
+    "nom": "Chauffage Brévenne",
+    "metier": "Chauffagiste",
+    "ville": "Chambéry",
+    "telephone": "04 65 71 39 62"
+  },
+  "theme": {
+    "modele": "artisan",
+    "couleur": "#3a4a58",
+    "accent": "#b8441a",
+    "ambiance": "sombre",
+    "logo": {
+      "symbole": "flamme",
+      "forme": "carre"
+    },
+    "charte": {
+      "version": 1,
+      "tenue": "ardoise",
+      "ecran": "affiche",
+      "signature": "tuyau",
+      "geste": "devis"
+    }
+  },
+  "seo": {
+    "titre": "Chauffagiste à Chambéry, dépannage | Chauffage Brévenne",
+    "description": "Chaudière en panne ou pompe à chaleur à installer à Chambéry ? Chauffage Brévenne dépanne, entretient et remplace. Demandez un devis."
+  },
+  "pages": [
+    {
+      "id": "accueil",
+      "titre": "Accueil",
+      "slug": "",
+      "sections": [
+        {
+          "id": "hero",
+          "motCle": "la panne trouvée et réparée",
+          "type": "hero",
+          "titre": "Chauffagiste à Chambéry, la panne trouvée et réparée",
+          "sousTitre": "Chaudière ou pompe à chaleur : dépannage, entretien, remplacement. En panne, nous cherchons la pièce en cause et nous vous l'expliquons avant de réparer.",
+          "bouton": {
+            "texte": "Appeler maintenant",
+            "action": "appeler"
+          },
+          "boutonSecondaire": {
+            "texte": "Demander un devis",
+            "action": "devis"
+          },
+          "reassurance": [
+            {
+              "icone": "devis",
+              "texte": "Devis écrit",
+              "detail": "avant de remplacer"
+            },
+            {
+              "icone": "flamme",
+              "texte": "Combustion",
+              "detail": "à chaque entretien"
+            },
+            {
+              "icone": "thermometre",
+              "texte": "Mise en service",
+              "detail": "réglages expliqués"
+            }
+          ],
+          "carte": {
+            "icone": "alerte",
+            "titre": "Un code à l'écran ?",
+            "texte": "Notez-le avec la pression affichée, puis appelez-nous."
+          },
+          "image": {
+            "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/charte/maison-chauffagiste-257303ef-e248-4391-af98-df8c77081d81.webp",
+            "alt": "Illustration : chauffagiste à Chambéry",
+            "source": "ia"
+          }
+        },
+        {
+          "id": "bandeau",
+          "type": "bandeau",
+          "texte": "Plus de chauffage ni d'eau chaude ?",
+          "detail": "Odeur de gaz : fermez le robinet, aérez, sortez et appelez le 0 800 47 33 33.",
+          "bouton": {
+            "texte": "Appeler",
+            "action": "appeler"
+          }
+        },
+        {
+          "id": "services",
+          "etiquette": "Nos interventions",
+          "type": "services",
+          "titre": "Chaudières et pompes à chaleur",
+          "intro": "Avant de parler remplacement, on cherche si la panne vient d'une pièce qui se change.",
+          "elements": [
+            {
+              "icone": "outil",
+              "etiquette": "Panne",
+              "titre": "Dépannage chauffage",
+              "description": "Nous partons du code défaut et de la pression du circuit pour remonter à la pièce fautive. Vous savez ce qu'on change avant qu'on démonte.",
+              "points": [
+                "Mise en sécurité répétée",
+                "Pression qui chute",
+                "Vase d'expansion dégonflé",
+                "Circulateur bloqué",
+                "Plus d'eau chaude",
+                "Radiateurs froids"
+              ]
+            },
+            {
+              "icone": "flamme",
+              "etiquette": "Entretien",
+              "titre": "Entretien annuel de chaudière",
+              "description": "Nettoyage du brûleur et du corps de chauffe, puis mesure de la combustion. Une attestation d'entretien vous est remise.",
+              "points": [
+                "Obligatoire chaque année",
+                "Brûleur et corps de chauffe",
+                "Attestation à conserver"
+              ]
+            },
+            {
+              "icone": "chauffe-eau",
+              "etiquette": "Remplacement",
+              "titre": "Remplacement de chaudière",
+              "description": "Nous déposons l'ancienne, raccordons la nouvelle et la mettons en route. Puis nous vous montrons les réglages.",
+              "points": [
+                "Chaudière à condensation",
+                "Évacuation de l'ancien appareil",
+                "Thermostat réglé avec vous"
+              ]
+            },
+            {
+              "icone": "maison",
+              "etiquette": "Pompe à chaleur",
+              "titre": "Installation de pompe à chaleur",
+              "description": "Nous regardons vos radiateurs et l'isolation pour savoir à quelle température l'eau devra circuler. Puis nous posons les unités et les mettons en service.",
+              "points": [
+                "Taille des radiateurs",
+                "Emplacement de l'unité extérieure",
+                "Ballon d'eau chaude"
+              ]
+            },
+            {
+              "icone": "ventilateur",
+              "etiquette": "Suivi",
+              "titre": "Entretien de pompe à chaleur",
+              "description": "Nous nettoyons l'échangeur, relevons pressions et températures, et vérifions l'étanchéité.",
+              "points": [
+                "Échangeur encrassé",
+                "Givre qui persiste",
+                "Contrôle d'étanchéité"
+              ]
+            }
+          ],
+          "vedette": 0
+        },
+        {
+          "id": "etapes",
+          "etiquette": "Comment ça se passe",
+          "type": "etapes",
+          "titre": "De votre appel au chauffage remis en route",
+          "elements": [
+            {
+              "titre": "Vous nous appelons",
+              "description": "Dites-nous ce que fait l'appareil, depuis quand, et s'il reste du chauffage ou de l'eau chaude."
+            },
+            {
+              "titre": "Nous regardons sur place",
+              "description": "On contrôle la chaudière ou la pompe à chaleur, puis on vous explique la cause avec des mots simples."
+            },
+            {
+              "titre": "Vous décidez sur un prix écrit",
+              "description": "Le devis nomme la pièce à changer ou l'appareil à poser. Vous le lisez avant que le travail commence."
+            },
+            {
+              "titre": "On répare, puis on essaie",
+              "description": "Nous relançons le chauffage et l'eau chaude devant vous. On vous montre le thermostat et les réglages utiles."
+            }
+          ],
+          "image": {
+            "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/charte/maison-artisan-a8fbce0c-cf5b-4fbc-93a9-318803b163a4.webp",
+            "alt": "Un artisan accueilli par une cliente devant sa porte",
+            "source": "ia",
+            "foyer": [
+              51,
+              45
+            ]
+          }
+        },
+        {
+          "id": "apropos",
+          "etiquette": "Notre méthode",
+          "type": "apropos",
+          "titre": "Comment nous cherchons une panne",
+          "texte": "Une mise en sécurité peut venir de l'allumage, de l'évacuation des fumées, d'une sonde ou d'un manque d'eau. Le code donne une piste. Nous testons la pièce avant de la déclarer en panne.\n\nQuand réparer et remplacer se discutent, nous regardons l'état du corps de chauffe, la pièce à changer et votre besoin en eau chaude. Vous avez les deux choix devant vous, avec ce que chacun implique pour votre maison.",
+          "points": []
+        },
+        {
+          "id": "galerie",
+          "etiquette": "En images",
+          "type": "galerie",
+          "titre": "Chaufferies et pompes à chaleur",
+          "elements": [],
+          "aPrendre": [
+            "Une chaufferie avant et après remplacement, prise du même endroit",
+            "Une unité extérieure de pompe à chaleur posée, avec la façade",
+            "Vos mains sur une chaudière ouverte pendant l'entretien",
+            "Votre camionnette et vous, devant une maison du secteur"
+          ]
+        },
+        {
+          "id": "outil",
+          "etiquette": "Votre panne",
+          "type": "outil",
+          "genre": "diagnostic",
+          "titre": "Que se passe-t-il chez vous ?",
+          "intro": "Touchez ce que vous constatez : vous aurez le premier geste à faire et la suite de notre intervention.",
+          "groupes": [
+            {
+              "question": "Chez vous, en ce moment :",
+              "choix": [
+                {
+                  "texte": "Un code défaut s'affiche",
+                  "titre": "Notez le code, puis relancez une seule fois.",
+                  "reponse": "Réarmez avec le bouton indiqué dans la notice. Si la chaudière se remet en sécurité, laissez-la ainsi et donnez-nous le code au téléphone.",
+                  "icone": "alerte",
+                  "suite": "Nous partons du code, testons la pièce qu'il désigne et vous annonçons la réparation avant de la faire.",
+                  "delai": {
+                    "niveau": "vite",
+                    "texte": "Appelez vite si le code revient"
+                  }
+                },
+                {
+                  "texte": "Plus d'eau chaude",
+                  "titre": "Regardez si les radiateurs chauffent encore.",
+                  "reponse": "Vérifiez que le mode eau chaude est activé sur la chaudière. Notez si l'eau reste froide ou devient tiède par moments : cela oriente la recherche.",
+                  "icone": "douche",
+                  "suite": "Nous contrôlons la vanne qui aiguille la chaleur, les sondes et le ballon d'eau chaude s'il y en a un.",
+                  "delai": {
+                    "niveau": "vite",
+                    "texte": "Appelez sans attendre"
+                  }
+                },
+                {
+                  "texte": "Des radiateurs froids",
+                  "titre": "Touchez le haut et le bas de chaque radiateur froid.",
+                  "reponse": "Froid en haut : de l'air est sans doute coincé, purgez avec la clé, chaudière arrêtée et radiateur refroidi. Froid en bas : des boues peuvent s'être déposées.",
+                  "icone": "radiateur",
+                  "suite": "Nous vérifions le circulateur, la pompe du chauffage, et proposons un désembouage si le circuit est encrassé.",
+                  "delai": {
+                    "niveau": "attendre",
+                    "texte": "Peut attendre si la maison chauffe"
+                  }
+                },
+                {
+                  "texte": "La pression est basse",
+                  "titre": "Lisez l'aiguille ou l'écran, circuit froid.",
+                  "reponse": "En général, on vise entre 1 et 1,5 bar. Si la notice le prévoit, ouvrez un peu le robinet de remplissage en surveillant la pression, puis refermez-le bien.",
+                  "icone": "compteur",
+                  "suite": "Si la pression retombe, nous cherchons la fuite et contrôlons le vase d'expansion, qui absorbe l'eau dilatée.",
+                  "delai": {
+                    "niveau": "attendre",
+                    "texte": "Appelez si la pression rechute"
+                  }
+                },
+                {
+                  "texte": "Pompe à chaleur givrée",
+                  "titre": "Laissez-la dégivrer, sans gratter la glace.",
+                  "reponse": "Un givre léger par temps froid et humide est normal. Dégagez les feuilles ou la neige autour de l'unité extérieure. Un outil peut percer l'échangeur.",
+                  "icone": "froid",
+                  "suite": "Si la glace reste, nous contrôlons le dégivrage, le ventilateur, les sondes, les pressions et l'étanchéité.",
+                  "delai": {
+                    "niveau": "attendre",
+                    "texte": "Appelez si le bloc reste pris en glace"
+                  }
+                },
+                {
+                  "texte": "Une odeur de gaz",
+                  "titre": "Sortez et appelez Urgence Sécurité Gaz : 0 800 47 33 33.",
+                  "reponse": "N'allumez rien, ne touchez ni interrupteur ni téléphone à l'intérieur. Ouvrez les fenêtres, coupez le gaz au compteur s'il est accessible, puis sortez et appelez dehors. Pompiers : 18 ou 112.",
+                  "icone": "flamme",
+                  "suite": "Une fois la fuite sécurisée par le service d'urgence, nous contrôlons la chaudière et ses raccords.",
+                  "delai": {
+                    "niveau": "vite",
+                    "texte": "Urgence, appelez depuis l'extérieur"
+                  }
+                }
+              ]
+            }
+          ],
+          "libelles": [
+            "En attendant",
+            "Sur place"
+          ],
+          "bouton": {
+            "texte": "Décrire ma panne",
+            "action": "devis"
+          }
+        },
+        {
+          "id": "zone",
+          "etiquette": "Secteur",
+          "type": "zone",
+          "titre": "Chambéry et les communes voisines",
+          "texte": "Nous nous déplaçons à Chambéry et autour. Votre commune manque à la liste ? Appelez-nous avec votre adresse pour vérifier.",
+          "communes": [
+            "Chambéry",
+            "Barberaz",
+            "Bassens",
+            "Cognin",
+            "Jacob-Bellecombette",
+            "La Ravoire",
+            "Saint-Alban-Leysse",
+            "Saint-Baldoph",
+            "Saint-Sulpice",
+            "Sonnaz",
+            "Verel-Pragondran",
+            "Voglans"
+          ],
+          "exemple": true,
+          "carte": {
+            "vue": [
+              600,
+              600
+            ],
+            "lieux": [
+              {
+                "nom": "Chambéry",
+                "role": "base",
+                "x": 296,
+                "y": 297,
+                "trace": "M207 360L201 364L202 356L195 350L180 346L181 338L190 312L194 280L191 280L193 275L222 264L226 259L225 256L246 244L249 240L253 233L246 223L243 210L244 207L260 206L256 193L263 189L228 110L257 102L263 105L277 105L279 109L282 109L283 115L294 122L301 132L302 131L311 140L323 137L345 141L356 138L356 136L370 135L372 141L379 149L382 147L387 152L392 168L392 183L398 188L398 191L408 195L418 189L427 191L417 192L416 198L411 205L408 218L405 224L398 229L390 263L392 270L397 276L396 281L401 291L406 324L411 322L416 317L415 332L420 330L423 339L431 338L434 345L440 360L437 361L438 362L432 370L441 374L439 378L444 381L441 387L442 395L444 397L444 400L436 400L432 402L426 398L422 400L422 417L409 443L403 468L395 466L396 463L392 462L393 457L387 456L384 440L370 433L366 408L360 410L352 409L347 404L346 391L334 401L318 402L309 407L300 422L300 417L287 409L287 404L292 396L288 390L293 377L286 367L287 361L291 353L302 344L308 332L287 320L283 343L272 361L268 354L257 351L252 339L246 342L234 342L223 352Z"
+              },
+              {
+                "nom": "Barberaz",
+                "role": "zone",
+                "x": 428,
+                "y": 488,
+                "trace": "M440 360L466 349L479 346L483 373L475 383L476 397L474 398L477 400L481 408L479 409L484 416L477 422L471 415L447 436L450 458L462 475L463 481L459 494L454 494L452 501L434 509L419 531L405 540L394 531L385 520L400 478L409 443L422 417L422 400L426 398L432 402L436 400L444 400L441 387L444 381L439 378L441 374L432 370L438 362L437 361Z"
+              },
+              {
+                "nom": "Jacob-Bellecombette",
+                "role": "zone",
+                "x": 351,
+                "y": 450,
+                "trace": "M403 468L389 506L384 508L384 500L375 500L375 497L367 493L367 487L364 488L357 482L348 486L347 484L340 482L332 474L331 460L318 451L321 439L312 437L301 427L300 422L305 410L318 402L334 401L346 391L347 404L352 409L360 410L366 408L370 433L384 440L387 456L393 457L392 462L396 463L395 466Z",
+                "muet": true
+              },
+              {
+                "nom": "Cognin",
+                "role": "zone",
+                "x": 239,
+                "y": 388,
+                "trace": "M300 422L302 430L312 437L321 439L318 451L316 456L312 460L299 463L292 460L289 470L282 480L281 487L277 483L278 468L273 465L263 451L259 450L258 446L255 449L254 464L244 467L239 465L241 453L236 452L233 440L228 442L228 436L225 433L223 424L225 422L225 419L216 414L207 415L193 412L194 397L191 390L192 381L197 372L207 369L207 359L223 352L234 342L246 342L252 339L257 351L268 354L272 361L283 343L287 320L308 332L302 344L290 355L286 363L286 367L293 377L288 390L292 396L287 404L287 409L300 417Z"
+              },
+              {
+                "nom": "Bassens",
+                "role": "zone",
+                "x": 425,
+                "y": 266,
+                "trace": "M409 213L417 217L418 220L430 225L430 239L443 242L440 252L453 259L458 256L463 271L467 292L464 308L478 346L466 349L440 360L431 338L423 339L420 330L415 332L416 317L411 322L406 324L401 291L396 281L397 276L392 270L390 263L398 229L405 224Z"
+              },
+              {
+                "nom": "Sonnaz",
+                "role": "zone",
+                "x": 343,
+                "y": 106,
+                "trace": "M433 118L427 137L426 156L422 164L422 183L427 191L418 189L408 195L398 191L398 188L392 183L392 168L387 152L382 147L379 149L372 141L370 135L356 136L356 138L345 141L323 137L311 140L302 131L301 132L294 122L283 115L282 109L283 96L287 89L305 86L304 63L301 53L299 53L298 45L298 39L302 37L303 32L298 32L298 27L296 27L296 -1L306 0L311 -4L319 -4L320 -6L330 -7L329 -14L350 -14L353 -1L357 3L356 6L358 16L368 25L373 46L381 54L384 69L390 72L401 74L404 80L403 114L414 114Z"
+              },
+              {
+                "nom": "Voglans",
+                "role": "zone",
+                "x": 250,
+                "y": 65,
+                "trace": "M282 109L279 109L277 105L263 105L257 102L225 111L223 102L215 95L190 58L192 46L189 39L198 39L205 37L207 38L209 29L215 29L217 23L230 22L230 -1L228 -3L238 -6L235 -14L280 -14L288 -4L291 -1L296 -1L296 27L298 27L298 32L303 32L302 37L298 39L298 45L299 53L301 53L304 63L305 86L287 89L283 96Z"
+              },
+              {
+                "nom": "La Ravoire",
+                "role": "zone",
+                "x": 503,
+                "y": 445,
+                "trace": "M550 530L537 536L535 531L528 531L526 521L522 518L521 508L508 507L505 516L501 509L500 501L491 500L486 498L485 493L467 487L466 481L463 481L462 475L450 458L447 437L453 429L471 415L477 422L484 416L479 409L481 408L477 400L474 398L476 397L475 383L483 373L479 346L506 340L551 324L559 331L564 342L553 355L558 371L555 372L558 378L563 377L565 381L566 408L554 440L558 444L556 455L551 453L559 472L540 476L545 488L544 491L540 493L543 506L547 506L545 519Z"
+              },
+              {
+                "nom": "Saint-Sulpice",
+                "role": "zone",
+                "x": 98,
+                "y": 398,
+                "trace": "M-13 367L-10 361L-14 347L-14 300L2 303L-1 325L27 319L31 325L34 324L49 325L52 317L62 308L77 308L89 300L96 322L99 364L102 365L101 377L121 374L123 365L129 358L135 357L141 350L167 344L178 347L184 346L193 349L202 356L201 364L207 360L207 369L197 372L192 381L191 390L194 397L193 412L181 407L176 409L173 412L171 420L153 431L144 440L140 441L128 433L104 436L88 428L60 430L23 460L23 452L19 441L9 439L-1 420Z"
+              },
+              {
+                "nom": "Saint-\nAlban-Leysse",
+                "role": "zone",
+                "x": 521,
+                "y": 265,
+                "trace": "M409 213L417 192L427 191L422 184L421 177L422 164L426 153L432 154L440 159L442 180L447 188L446 191L450 195L461 190L474 190L476 182L479 181L479 171L489 166L487 159L493 159L515 142L519 152L519 173L512 180L521 186L526 193L527 198L524 212L529 231L536 236L546 237L550 233L556 220L560 216L565 216L562 227L565 239L573 253L579 259L580 277L577 287L586 292L590 291L594 287L597 287L600 291L604 287L608 288L595 314L564 342L559 331L551 324L506 340L478 346L464 308L467 292L459 258L458 256L453 259L440 252L443 242L430 239L430 225L418 220L417 217Z"
+              },
+              {
+                "nom": "Saint-\nBaldoph",
+                "role": "zone",
+                "x": 469,
+                "y": 553,
+                "trace": "M405 540L419 531L434 509L452 501L454 494L459 494L463 481L466 481L467 487L485 493L486 498L500 501L501 509L505 516L508 507L521 508L522 518L526 521L529 538L532 541L533 551L529 557L531 560L529 562L530 565L527 570L527 586L523 590L528 602L480 614L479 611L475 611L465 614L395 614L398 608L400 592L403 589L408 575L409 560L406 553Z"
+              },
+              {
+                "nom": "Verel-\nPragondran",
+                "role": "zone",
+                "x": 474,
+                "y": 130,
+                "trace": "M530 -14L519 8L526 17L526 21L535 35L539 35L537 57L523 111L517 111L515 114L515 122L518 125L518 132L515 142L493 159L487 159L489 166L479 171L479 181L476 182L474 190L461 190L450 195L446 191L447 188L442 180L440 159L432 154L426 153L426 143L432 119L447 101L455 60L463 44L463 39L468 27L480 13L483 5L484 1L482 -1L481 -8L483 -14Z"
+              },
+              {
+                "nom": "La Motte-Servolex",
+                "role": "autour",
+                "x": 115,
+                "y": 171,
+                "trace": "M180 346L167 344L141 350L125 362L121 374L101 377L102 365L99 364L96 322L89 300L77 308L62 308L52 317L49 325L31 325L27 319L-1 325L2 303L-14 300L-14 97L48 104L63 108L75 107L76 110L86 105L86 102L90 102L90 106L94 105L93 109L96 110L100 105L107 107L106 104L116 73L125 60L125 49L134 32L133 22L138 3L137 -14L235 -14L238 -6L228 -3L230 -1L230 22L217 23L215 29L209 29L207 38L189 39L192 46L190 58L223 102L225 111L228 110L263 189L256 193L260 206L244 207L243 210L246 223L253 233L249 240L225 256L226 259L222 264L193 275L191 280L194 280L190 312L181 338Z"
+              },
+              {
+                "nom": "Méry",
+                "role": "autour",
+                "x": 419,
+                "y": 11,
+                "trace": "M483 -14L481 -8L483 5L480 13L468 27L457 53L450 77L447 101L433 118L403 114L404 80L401 74L384 69L381 54L373 46L368 25L358 16L357 3L350 -14Z"
+              },
+              {
+                "nom": "Montagnole",
+                "role": "autour",
+                "x": 326,
+                "y": 597,
+                "trace": "M268 614L272 610L277 613L276 610L280 606L291 601L303 591L296 581L296 573L290 557L294 539L292 520L296 503L287 490L281 487L281 484L292 460L299 463L312 460L318 451L331 460L332 474L336 480L348 486L358 482L364 488L367 487L367 493L375 497L375 500L384 500L384 508L389 506L385 520L405 540L409 560L408 575L399 594L398 610L395 614Z"
+              },
+              {
+                "nom": "Barby",
+                "role": "autour",
+                "x": 595,
+                "y": 348,
+                "trace": "M614 384L601 388L599 397L594 400L566 408L565 381L563 377L558 378L555 372L558 371L553 355L570 336L595 314L608 288L614 292Z"
+              },
+              {
+                "nom": "Challes-les-Eaux",
+                "role": "autour",
+                "x": 601,
+                "y": 459,
+                "trace": "M550 530L545 519L547 506L543 506L540 493L544 491L545 488L540 476L559 472L551 453L556 455L558 444L554 440L566 408L594 400L599 397L601 388L614 384L614 509L551 539Z"
+              },
+              {
+                "nom": "Viviers-du-Lac",
+                "role": "autour",
+                "x": 260,
+                "y": -79,
+                "trace": "M329 -14L330 -7L311 -4L306 0L291 -1L280 -14Z"
+              },
+              {
+                "nom": "Le Bourget-du-Lac",
+                "role": "autour",
+                "x": 113,
+                "y": -34,
+                "trace": "M137 -14L138 3L133 22L134 32L125 49L125 60L116 73L106 104L107 107L100 105L96 110L93 109L94 105L90 106L90 102L86 102L86 105L76 110L75 107L63 108L48 104L-14 97L-14 -14Z"
+              },
+              {
+                "nom": "Vimines",
+                "role": "autour",
+                "x": 106,
+                "y": 529,
+                "trace": "M-14 614L-13 599L-3 583L-4 581L1 575L10 554L15 516L26 478L23 460L57 432L86 428L103 436L130 433L141 441L171 420L173 412L180 407L194 413L216 414L225 419L223 424L228 442L233 440L236 452L241 453L239 465L244 467L243 470L237 471L235 476L225 483L219 484L207 492L207 496L196 506L189 506L169 519L157 541L143 555L145 560L142 568L128 578L119 592L117 602L113 602L108 614Z"
+              },
+              {
+                "nom": "Saint-Jean-d'Arvey",
+                "role": "autour",
+                "x": 631,
+                "y": 164,
+                "trace": "M614 292L605 287L600 291L594 287L586 292L577 287L580 277L579 259L565 239L562 227L565 216L560 216L550 233L546 237L541 238L534 235L526 222L524 212L526 193L512 180L519 173L519 152L515 142L518 132L515 114L523 111L537 57L539 35L546 27L549 33L545 45L546 59L540 80L542 96L540 100L542 102L539 105L539 115L535 118L539 122L556 121L564 132L576 139L588 135L595 137L607 148L608 154L614 156Z"
+              },
+              {
+                "nom": "Saint-Cassin",
+                "role": "autour",
+                "x": 210,
+                "y": 609,
+                "trace": "M135 614L118 611L118 596L128 578L143 566L145 560L143 555L147 548L157 541L169 519L189 506L196 506L207 496L207 492L219 484L225 483L235 476L237 471L241 471L246 466L254 464L255 449L258 446L259 450L278 468L278 484L287 490L296 503L292 520L294 539L290 557L296 573L296 581L303 591L291 601L280 606L276 613L272 610L268 614Z"
+              },
+              {
+                "nom": "Saint-Jeoire-Prieuré",
+                "role": "autour",
+                "x": 639,
+                "y": 541,
+                "trace": "M614 614L569 614L564 610L550 582L555 579L553 573L568 568L566 555L562 556L551 539L614 509Z"
+              },
+              {
+                "nom": "Myans",
+                "role": "autour",
+                "x": 594,
+                "y": 620,
+                "trace": "M528 531L535 531L537 536L550 530L553 543L562 556L566 555L568 568L553 573L555 579L550 582L564 610L569 614L537 614L523 592L527 586L527 570L531 560L529 557L533 551Z"
+              },
+              {
+                "nom": "Apremont",
+                "role": "autour",
+                "x": 429,
+                "y": 726,
+                "trace": "M465 614L475 611L479 611L480 614L528 602L537 614Z"
+              },
+              {
+                "nom": "Aiguebelette-le-Lac",
+                "role": "autour",
+                "x": -47,
+                "y": 487,
+                "trace": "M-14 367L-1 420L9 439L19 441L26 476L15 516L10 554L-14 601Z"
+              },
+              {
+                "nom": "Nances",
+                "role": "autour",
+                "x": -92,
+                "y": 270,
+                "trace": "M-13 367L-14 347L-10 361Z"
+              },
+              {
+                "nom": "Les Déserts",
+                "role": "autour",
+                "x": 660,
+                "y": -44,
+                "trace": "M614 -14L613 157L595 137L588 135L576 139L564 132L556 121L539 122L535 118L539 115L539 105L542 102L540 100L542 96L540 80L544 71L545 45L549 33L546 27L539 35L535 35L519 8L530 -14Z"
+              },
+              {
+                "nom": "Saint-Thibaud-de-Couz",
+                "role": "autour",
+                "x": 32,
+                "y": 763,
+                "trace": "M108 614L113 602L117 602L118 611L135 614Z"
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq",
+          "etiquette": "Questions fréquentes",
+          "type": "faq",
+          "titre": "Ce qu'on nous demande au téléphone",
+          "elements": [
+            {
+              "question": "L'entretien de la chaudière est-il obligatoire ?",
+              "reponse": "Oui, une fois par an pour les chaudières de 4 à 400 kW. Le professionnel vous remet une attestation, à garder au moins deux ans. En location, il revient en général au locataire."
+            },
+            {
+              "question": "Une pompe à chaleur marche-t-elle avec mes radiateurs actuels ?",
+              "reponse": "Souvent, à condition qu'ils chauffent assez avec une eau moins chaude. Leur taille et l'isolation de la maison comptent. Nous les regardons pièce par pièce avant de conseiller un modèle."
+            },
+            {
+              "question": "Pourquoi la pression de ma chaudière baisse-t-elle souvent ?",
+              "reponse": "Une fuite sur le circuit, une soupape qui goutte ou un vase d'expansion fatigué en sont des causes courantes. Remettre de l'eau dépanne un moment. Si cela recommence, il faut chercher l'origine."
+            },
+            {
+              "question": "À quoi sert un désembouage ?",
+              "reponse": "Il retire les boues accumulées dans les radiateurs et les tuyaux. On y pense quand un radiateur reste froid en bas, ou avant de raccorder un appareil neuf à un ancien circuit."
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "etiquette": "Contact et devis",
+          "type": "contact",
+          "titre": "Décrire une panne ou un projet",
+          "texte": "Sans chauffage, appelez. Pour un entretien ou un remplacement, indiquez par écrit votre appareil actuel et votre commune.",
+          "formulaire": true,
+          "exemple": "Chaudière ou pompe à chaleur, code affiché, depuis quand, votre commune."
+        }
+      ]
+    }
+  ]
+}

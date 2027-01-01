@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-electricien/";
-const TITLE = "Création site internet électricien : en 1 minute avec l'IA";
+const TITLE = "Création site internet électricien dès 39 €/mois";
 const DESCRIPTION =
-  "Votre site internet électricien créé par l'IA en une minute : habilitations, borne IRVE, dépannage. Aperçu gratuit, vous le modifiez vous-même.";
+  "Créez votre site internet d'électricien en une minute avec l'IA : dépannage, tableau, bornes. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -34,6 +34,10 @@ const FAQ = [
   {
     q: "Je fais surtout du bouche-à-oreille, un site sert-il à quelque chose ?",
     a: "Le bouche-à-oreille passe par Google avant de vous appeler. On vous recommande, la personne tape votre nom, et ce qu'elle trouve décide de l'appel. Sans site, elle tombe sur des annuaires et des concurrents qui payent pour votre nom.",
+  },
+  {
+    q: "Peut-on créer un site d'électricien sans agence web ?",
+    a: "Oui. Une agence vous apporte un interlocuteur et un site sur mesure, pour plusieurs milliers d'euros. Avec Sitaly, l'IA écrit le site et vous ajoutez vous-même une qualification, un tarif ou une commune.",
   },
 ];
 

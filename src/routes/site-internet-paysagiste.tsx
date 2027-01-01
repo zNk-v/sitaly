@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-paysagiste/";
-const TITLE = "Création site internet paysagiste : en 1 minute avec l'IA";
+const TITLE = "Création site internet paysagiste dès 39 €/mois";
 const DESCRIPTION =
-  "Site internet paysagiste créé par l'IA en une minute : vos jardins, l'entretien, vos tarifs. Aperçu gratuit, vous le modifiez vous-même, en une phrase.";
+  "Créez votre site internet de paysagiste en une minute avec l'IA : création, entretien, tarifs. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -34,6 +34,10 @@ const FAQ = [
   {
     q: "Faut-il savoir coder pour créer mon site ?",
     a: "Non. Vous répondez à trois questions sur votre activité, l'IA écrit les textes et monte la mise en page. Pour ajouter un jardin ou changer un tarif d'entretien, vous l'écrivez en une phrase et l'IA modifie le site.",
+  },
+  {
+    q: "Peut-on créer un site de paysagiste sans agence web ?",
+    a: "Oui. Une agence ou un freelance dessine un site sur mesure, avec un budget de départ. Avec Sitaly, l'IA écrit les pages et vous changez vous-même les photos et les offres à chaque saison.",
   },
 ];
 

@@ -81,9 +81,11 @@ const worker = spawn(
   { cwd: SAAS, env: { ...process.env, CI: "1" }, stdio: "ignore" },
 );
 
+/** Ces métiers n'ont pas de modèle : leur exemple ramène à leur page métier. */
+const SANS_MODELE = ["serrurier", "carreleur", "chauffagiste"];
 const BARRE = (
   id,
-) => `<div class="exemple-sitaly"><span>Site d'exemple créé avec Sitaly. Entreprise fictive.</span><a href="/modeles/${id}/">Retour au modèle</a></div>
+) => `<div class="exemple-sitaly"><span>Site d'exemple créé avec Sitaly. Entreprise fictive.</span><a href="/${SANS_MODELE.includes(id) ? `site-internet-${id}` : `modeles/${id}`}/">${SANS_MODELE.includes(id) ? "Retour à la page" : "Retour au modèle"}</a></div>
 <style>.exemple-sitaly{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 20px;padding:6px 20px;background:#0b0b0c;color:#fff;font:500 14px/1.4 system-ui,sans-serif}.exemple-sitaly a{display:inline-flex;align-items:center;min-height:36px;color:#fff;text-decoration:underline;text-underline-offset:4px}/* La barre décale la page : le lien d'évitement, rangé au-dessus, se verrait. */.a-saut:not(:focus){clip-path:inset(50%)}.exemple-note{margin:12px 0 0;font-weight:600}</style>`;
 
 /** Sur un exemple, ni appel ni envoi : le visiteur lit pourquoi. */
@@ -130,7 +132,7 @@ try {
     const { stdout } = await lancer("curl", ["-sf", adresse(id)], { maxBuffer: 1e8 });
     const html = autonome(stdout, id);
     const reste = html.match(
-      /(?:href|src|action)="(?:http:\/\/(?:127|[\w-]+\.localhost)|\/(?!exemples\/|modeles\/))[^"]*"/g,
+      /(?:href|src|action)="(?:http:\/\/(?:127|[\w-]+\.localhost)|\/(?!exemples\/|modeles\/|site-internet-))[^"]*"/g,
     );
     if (reste) throw new Error(`${id} : adresses à réécrire ${[...new Set(reste)].join(" ")}`);
     mkdirSync(join(SORTIE, id), { recursive: true });

@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-couvreur/";
-const TITLE = "Création site internet couvreur : en 1 minute avec l'IA";
+const TITLE = "Création site internet couvreur : 39 €/mois, aperçu gratuit";
 const DESCRIPTION =
-  "Votre site internet couvreur créé par l'IA en une minute : toiture, façade, urgences après tempête. Aperçu gratuit, vous le modifiez vous-même.";
+  "Créez votre site internet de couvreur en une minute avec l'IA : toiture, fuites, avant-après. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -34,6 +34,10 @@ const FAQ = [
   {
     q: "Faut-il savoir coder ?",
     a: "Non. Vous répondez à trois questions et l'IA écrit le site. Ensuite, pour ajouter une commune, un chantier ou une prestation de façade, vous écrivez la demande en une phrase depuis votre téléphone.",
+  },
+  {
+    q: "Peut-on créer un site de couvreur sans agence web ?",
+    a: "Oui. Une agence vous apporte un interlocuteur et un site sur mesure, pour plusieurs milliers d'euros. Avec Sitaly, l'IA écrit le site et vous ajoutez vous-même un chantier, une commune ou une photo de toit.",
   },
 ];
 

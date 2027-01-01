@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MetierLanding, buildMetierMeta } from "@/components/MetierLanding";
 
 const URL = "https://sitaly.fr/site-internet-menuisier/";
-const TITLE = "Création site internet menuisier : en 1 minute avec l'IA";
+const TITLE = "Création site internet menuisier : 39 €/mois, aperçu gratuit";
 const DESCRIPTION =
-  "Votre site internet menuisier créé par l'IA en une minute : escaliers, dressings, cuisines et réalisations en photos. Aperçu gratuit, modifié par vous.";
+  "Créez votre site internet de menuisier en une minute avec l'IA : fenêtres, agencement, escaliers. Aperçu gratuit sans compte, puis 39 € par mois.";
 
 const FAQ = [
   {
@@ -34,6 +34,10 @@ const FAQ = [
   {
     q: "Faut-il afficher mes prix ?",
     a: "Sur du sur-mesure, un prix fixe n'a pas de sens. Un ordre de grandeur par type d'ouvrage, du type « dressing sur mesure à partir de 2 500 € », écarte les projets hors budget et évite les rendez-vous perdus. Vous l'ajoutez en une phrase à l'IA. Vous perdez quelques contacts et vous gagnez des heures de déplacement.",
+  },
+  {
+    q: "Peut-on créer un site de menuisier sans agence web ?",
+    a: "Oui. Une agence ou un freelance dessine un site sur mesure, avec un budget de départ. Avec Sitaly, l'IA écrit les pages et vous ajoutez vos réalisations depuis l'atelier, sans frais à chaque photo.",
   },
 ];
 

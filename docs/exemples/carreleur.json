@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "entreprise": {
+    "nom": "Carrelage Morvillard",
+    "metier": "Carreleur",
+    "ville": "Nancy",
+    "telephone": "03 53 01 46 19"
+  },
+  "theme": {
+    "modele": "artisan",
+    "couleur": "#3f4a3c",
+    "accent": "#9a5b1e",
+    "ambiance": "clair",
+    "logo": {
+      "symbole": "carreaux",
+      "forme": "carre"
+    },
+    "charte": {
+      "version": 1,
+      "tenue": "atelier",
+      "signature": "carrelage",
+      "geste": "devis"
+    }
+  },
+  "seo": {
+    "titre": "Carreleur à Nancy : douche à l'italienne, salle de bain",
+    "description": "Douche sans marche, salle de bain à refaire, terrasse qui sonne creux : Carrelage Morvillard, carreleur à Nancy, pose aussi le grand format."
+  },
+  "pages": [
+    {
+      "id": "accueil",
+      "titre": "Accueil",
+      "slug": "",
+      "sections": [
+        {
+          "id": "hero",
+          "motCle": "de la douche à la terrasse",
+          "type": "hero",
+          "titre": "Carreleur à Nancy, de la douche à la terrasse",
+          "sousTitre": "Salle de bain, douche à l'italienne, terrasse, grand format : nous préparons le support, réglons la pente, étanchons les zones d'eau, puis carrelons.",
+          "bouton": {
+            "texte": "Appeler maintenant",
+            "action": "appeler"
+          },
+          "boutonSecondaire": {
+            "texte": "Demander un devis",
+            "action": "devis"
+          },
+          "reassurance": [
+            {
+              "icone": "douche",
+              "texte": "Plain-pied",
+              "detail": "douche sans marche"
+            },
+            {
+              "icone": "goutte",
+              "texte": "Étanchéité",
+              "detail": "avant le carrelage"
+            },
+            {
+              "icone": "regle",
+              "texte": "Calepinage",
+              "detail": "coupes prévues"
+            }
+          ],
+          "carte": {
+            "icone": "vague",
+            "titre": "Un carreau sonne creux ?",
+            "texte": "Évitez d'y poser une charge lourde, puis appelez-nous."
+          },
+          "image": {
+            "url": "http://127.0.0.1:9123/storage/v1/object/public/images-sites/charte/maison-carreleur-d638f130-e959-4878-b664-85827321c595.webp",
+            "alt": "Illustration : carreleur à Nancy",
+            "source": "ia",
+            "foyer": [
+              66,
+              45
+            ]
+          }
+        },
+        {
+          "id": "outil",
+          "etiquette": "Votre carrelage",
+          "type": "outil",
+          "genre": "composition",
+          "titre": "Que voulez-vous carreler ?",
+          "intro": "Touchez l'endroit, la surface et ce qui est en place : votre demande de devis s'écrit avec ces trois réponses.",
+          "groupes": [
+            {
+              "question": "Quel endroit ?",
+              "choix": [
+                {
+                  "texte": "Une salle de bain",
+                  "icone": "bain"
+                },
+                {
+                  "texte": "Une douche à l'italienne",
+                  "icone": "douche"
+                },
+                {
+                  "texte": "Une terrasse",
+                  "icone": "soleil"
+                },
+                {
+                  "texte": "Un sol en grand format",
+                  "icone": "carreaux"
+                }
+              ]
+            },
+            {
+              "question": "Quelle surface environ ?",
+              "choix": [
+                {
+                  "texte": "Moins de 5 m²",
+                  "icone": "regle"
+                },
+                {
+                  "texte": "5 à 15 m²",
+                  "icone": "regle"
+                },
+                {
+                  "texte": "Plus de 15 m²",
+                  "icone": "regle"
+                },
+                {
+                  "texte": "Je ne sais pas encore",
+                  "icone": "check"
+                }
+              ]
+            },
+            {
+              "question": "Qu'y a-t-il en place ?",
+              "choix": [
+                {
+                  "texte": "Un ancien carrelage",
+                  "icone": "carreaux"
+                },
+                {
+                  "texte": "Une chape nue",
+                  "icone": "brique"
+                },
+                {
+                  "texte": "Une baignoire à retirer",
+                  "icone": "bain"
+                },
+                {
+                  "texte": "Un autre revêtement",
+                  "icone": "check"
+                }
+              ]
+            }
+          ],
+          "phrase": "Je voudrais un devis. Mon projet : {1}. Surface : {2}. En place aujourd'hui : {3}.",
+          "bouton": {
+            "texte": "Demander un devis",
+            "action": "devis"
+          }
+        },
+        {
+          "id": "services",
+          "etiquette": "Nos travaux",
+          "type": "services",
+          "titre": "Salle de bain, terrasse et grands carreaux",
+          "intro": "L'état du sol et des murs décide de la préparation : nous les regardons avant de chiffrer.",
+          "elements": [
+            {
+              "icone": "douche",
+              "etiquette": "Plain-pied",
+              "titre": "Douche à l'italienne",
+              "description": "Nous formons la pente vers le siphon, étanchons puis carrelons. Vous entrez sous la douche sans enjamber de rebord.",
+              "points": [
+                "Remplacement d'une baignoire",
+                "Décaissement : le sol est creusé",
+                "Receveur à carreler",
+                "Siphon de sol ou caniveau",
+                "Étanchéité des murs et du sol"
+              ]
+            },
+            {
+              "icone": "bain",
+              "etiquette": "Pièce d'eau",
+              "titre": "Carrelage de salle de bain",
+              "description": "Nous déposons l'ancien, préparons murs et sol, étanchons les parties exposées à l'eau, puis posons. Joints entre les carreaux, silicone dans les angles.",
+              "points": [
+                "Faïence murale",
+                "Carrelage au sol",
+                "Joints et silicone"
+              ]
+            },
+            {
+              "icone": "soleil",
+              "etiquette": "Extérieur",
+              "titre": "Carrelage de terrasse",
+              "description": "Nous reprenons la chape et la pente pour chasser la pluie, avec des carreaux prévus pour le gel.",
+              "points": [
+                "Dalles décollées ou fendues",
+                "Natte d'étanchéité sous carreaux",
+                "Flaques après la pluie"
+              ]
+            },
+            {
+              "icone": "carreaux",
+              "etiquette": "Grands carreaux",
+              "titre": "Pose grand format",
+              "description": "Colle au sol et au dos du carreau, le double encollage. Des croisillons autonivelants alignent les bords.",
+              "points": [
+                "Grès cérame en grandes dalles",
+                "Joints fins",
+                "Contrôle de planéité"
+              ]
+            },
+            {
+              "icone": "outil",
+              "etiquette": "Support",
+              "titre": "Préparation des sols",
+              "description": "Nous retirons l'ancien revêtement et remettons le sol à niveau. Le ragréage ou la chape doit sécher avant qu'on y colle les carreaux.",
+              "points": [
+                "Ragréage, un enduit qui aplanit",
+                "Chape à reprendre",
+                "Primaire pour accrocher la colle"
+              ]
+            }
+          ],
+          "vedette": 0
+        },
+        {
+          "id": "galerie",
+          "etiquette": "En images",
+          "type": "galerie",
+          "titre": "Nos carrelages une fois finis",
+          "elements": [],
+          "aPrendre": [
+            "Une douche à l'italienne finie, avec le caniveau et la pente",
+            "Une salle de bain avant et après, prise du même endroit",
+            "Une terrasse terminée, en lumière rasante, joints alignés",
+            "Un sol grand format vu depuis la porte, pour montrer la planéité"
+          ]
+        },
+        {
+          "id": "etapes",
+          "etiquette": "Comment ça se passe",
+          "type": "etapes",
+          "titre": "De votre appel au dernier joint",
+          "elements": [
+            {
+              "titre": "Vous nous racontons la pièce",
+              "description": "Au téléphone ou par le formulaire, dites ce qui gêne : une baignoire trop haute, un joint noirci, une terrasse où l'eau reste."
+            },
+            {
+              "titre": "On vient voir le support",
+              "description": "On regarde la planéité, les niveaux et l'évacuation. Sous un ancien carreau, certaines choses ne se voient qu'à la dépose."
+            },
+            {
+              "titre": "Vous lisez le devis",
+              "description": "Dépose, préparation, étanchéité, pose : les postes sont écrits. Vous choisissez le carreau et son calepinage, le dessin de pose."
+            },
+            {
+              "titre": "On pose, puis on laisse sécher",
+              "description": "La colle prend avant les joints, les joints avant l'eau. On vous dit quand marcher dessus et quand reprendre la douche."
+            }
+          ]
+        },
+        {
+          "id": "zone",
+          "etiquette": "Secteur",
+          "type": "zone",
+          "titre": "Nancy et les communes voisines",
+          "texte": "Nous venons voir les sols et les murs à Nancy et autour. Votre commune manque à la liste ? Appelez-nous et dites-nous où est le chantier.",
+          "communes": [
+            "Nancy",
+            "Champigneulles",
+            "Dommartemont",
+            "Essey-lès-Nancy",
+            "Heillecourt",
+            "Jarville-la-Malgrange",
+            "Laxou",
+            "Malzéville",
+            "Maxéville",
+            "Saint-Max",
+            "Tomblaine",
+            "Vandœuvre-lès-Nancy"
+          ],
+          "exemple": true,
+          "carte": {
+            "vue": [
+              600,
+              600
+            ],
+            "lieux": [
+              {
+                "nom": "Nancy",
+                "role": "base",
+                "x": 270,
+                "y": 224,
+                "trace": "M239 425L237 420L230 415L226 408L231 405L230 403L234 400L250 391L243 378L241 360L235 349L241 342L231 321L227 324L225 319L214 291L212 292L207 282L205 284L200 275L197 276L196 266L191 265L184 269L183 275L173 278L172 284L165 285L165 287L157 288L139 283L130 283L130 267L113 279L110 259L129 258L124 210L121 200L129 188L135 184L149 180L173 166L179 159L225 166L233 172L236 169L246 167L250 170L252 174L270 170L269 168L271 167L287 160L287 157L301 154L312 140L318 146L321 145L331 161L337 167L351 167L359 169L377 184L395 194L404 202L405 207L419 204L425 204L428 208L433 221L443 230L444 236L430 245L427 254L429 261L439 275L443 283L448 319L471 391L448 383L434 374L426 365L412 372L413 375L400 381L387 398L383 397L362 369L353 361L319 390L297 401L285 410L275 421L267 424L252 434Z"
+              },
+              {
+                "nom": "Maxéville",
+                "role": "zone",
+                "x": 211,
+                "y": 132,
+                "trace": "M300 51L301 60L292 86L292 100L298 113L313 128L321 145L318 146L312 140L301 154L287 157L287 160L271 167L269 168L270 170L252 174L250 170L246 167L236 169L233 172L225 166L179 159L173 166L149 180L135 184L129 188L121 200L101 203L83 209L55 211L26 226L19 226L-4 234L-14 232L-14 212L-4 208L5 200L30 198L41 194L59 183L97 144L109 131L112 123L122 113L129 111L139 112L167 99L178 96L187 88L200 84L212 70L229 66L234 61L237 55L245 47L249 54L262 46L281 50Z"
+              },
+              {
+                "nom": "Saint-Max",
+                "role": "zone",
+                "x": 434,
+                "y": 181,
+                "trace": "M377 184L387 172L393 173L407 168L406 163L428 153L418 130L421 129L412 119L416 112L423 105L428 111L430 110L433 100L439 94L443 92L442 116L447 135L460 134L469 128L471 133L474 132L476 138L482 135L486 155L479 158L486 180L486 191L479 194L481 216L451 225L454 231L453 232L441 215L435 215L430 212L425 204L419 204L405 207L404 202L395 194Z"
+              },
+              {
+                "nom": "Jarville-\nla-Malgrange",
+                "role": "zone",
+                "x": 443,
+                "y": 408,
+                "trace": "M471 391L479 392L479 386L483 384L505 391L499 402L493 405L499 411L485 419L489 425L485 431L477 426L472 435L472 442L465 439L465 441L458 435L452 443L466 453L472 455L480 465L467 473L471 481L470 484L466 486L468 492L435 490L427 486L391 480L390 474L387 477L373 479L386 468L399 434L390 401L387 398L400 381L413 375L412 372L426 365L434 374L448 383Z"
+              },
+              {
+                "nom": "Vandœuvre-\nlès-Nancy",
+                "role": "zone",
+                "x": 304,
+                "y": 461,
+                "trace": "M387 398L390 401L399 434L386 468L373 479L373 482L361 486L364 499L365 524L351 525L351 527L338 528L330 531L331 534L293 548L274 536L272 564L265 574L256 569L248 597L241 602L222 596L206 599L182 597L163 586L157 579L144 572L129 581L116 586L109 578L89 587L79 583L72 578L71 563L61 547L72 530L72 517L79 504L131 520L134 506L161 509L170 513L196 477L207 488L219 453L228 446L231 434L239 425L252 434L267 424L275 421L285 410L297 401L319 390L353 361L362 369L383 397Z"
+              },
+              {
+                "nom": "Tomblaine",
+                "role": "zone",
+                "x": 508,
+                "y": 260,
+                "trace": "M505 391L483 384L479 386L479 392L471 391L448 319L443 283L427 256L427 250L430 245L444 237L445 234L443 230L433 221L430 212L435 215L441 215L453 232L454 231L451 225L481 216L481 208L499 209L500 212L502 212L505 234L509 232L509 235L526 228L532 236L545 229L547 232L553 228L560 235L574 226L577 230L587 226L588 233L593 231L595 235L575 242L577 248L584 245L586 250L582 252L585 259L582 285L567 300L570 316L568 327L569 342L573 356L555 352L565 368L576 370L581 397L566 391L541 402L535 397L525 407L521 398Z"
+              },
+              {
+                "nom": "Laxou",
+                "role": "zone",
+                "x": 97,
+                "y": 323,
+                "trace": "M-14 232L-4 234L19 226L26 226L55 211L83 209L101 203L121 200L124 210L129 258L110 259L113 279L130 267L130 283L139 283L157 288L165 287L165 285L172 284L173 278L183 275L184 269L191 265L196 266L197 276L200 275L205 284L207 282L212 292L214 291L225 319L227 324L231 321L241 342L232 353L212 362L205 347L205 340L204 340L200 343L193 353L186 354L185 357L178 360L176 365L174 365L171 369L161 372L160 370L145 376L135 362L121 376L114 378L113 408L102 427L101 432L-14 430Z"
+              },
+              {
+                "nom": "Malzéville",
+                "role": "zone",
+                "x": 384,
+                "y": 38,
+                "trace": "M377 184L359 169L349 167L338 168L334 165L325 153L313 128L298 113L295 106L292 95L292 86L301 57L296 38L296 29L303 10L292 -14L402 -14L420 3L481 37L444 92L433 100L430 110L428 111L423 105L416 112L412 119L421 129L418 130L428 153L406 163L407 168L393 173L387 172Z"
+              },
+              {
+                "nom": "Champigneulles",
+                "role": "zone",
+                "x": 143,
+                "y": 29,
+                "trace": "M292 -14L303 10L296 29L296 38L300 51L281 50L262 46L249 54L245 47L237 55L234 61L229 66L212 70L200 84L187 88L178 96L167 99L139 112L129 111L122 113L112 123L109 131L88 155L52 187L30 198L5 200L-4 208L-14 212L-14 -14Z"
+              },
+              {
+                "nom": "Dommartemont",
+                "role": "zone",
+                "x": 488,
+                "y": 87,
+                "trace": "M512 37L511 40L519 43L523 38L534 49L531 72L512 70L516 83L504 87L503 90L508 89L508 93L505 93L496 110L498 111L493 120L496 130L476 138L474 132L471 133L469 128L460 134L447 135L442 116L443 92L481 37L491 52L500 61L503 62L507 59L505 50L508 36Z",
+                "muet": true
+              },
+              {
+                "nom": "Essey-\nlès-Nancy",
+                "role": "zone",
+                "x": 541,
+                "y": 161,
+                "trace": "M614 211L608 211L609 216L596 217L598 223L577 230L574 226L560 235L553 228L547 232L545 229L532 236L526 228L512 235L509 235L509 232L505 234L502 212L500 212L499 209L481 208L479 194L486 191L486 180L479 158L486 155L482 135L496 130L493 120L498 111L496 110L505 93L508 93L508 89L503 90L504 87L516 83L512 70L542 72L557 77L567 73L606 69L614 66Z"
+              },
+              {
+                "nom": "Heillecourt",
+                "role": "zone",
+                "x": 403,
+                "y": 559,
+                "trace": "M468 492L478 524L474 542L479 553L481 565L474 566L473 570L468 571L468 569L458 574L453 580L422 598L417 604L419 611L414 614L390 614L394 603L390 606L377 586L368 593L365 590L363 592L360 588L346 592L340 574L324 560L314 541L331 534L330 531L338 528L351 527L351 525L365 524L364 499L361 486L373 482L373 479L387 477L390 474L391 480L427 486L435 490Z"
+              },
+              {
+                "nom": "Villers-lès-Nancy",
+                "role": "autour",
+                "x": 80,
+                "y": 479,
+                "trace": "M72 578L51 598L46 614L35 614L24 606L19 595L17 586L0 586L-6 583L-14 559L-14 430L101 432L113 408L114 378L121 376L135 362L145 376L171 369L178 360L193 353L204 340L212 362L227 356L235 349L250 391L226 408L230 415L237 420L239 425L231 434L228 446L219 453L207 488L196 477L170 513L161 509L134 506L131 520L79 504L72 517L72 530L61 547L71 563Z"
+              },
+              {
+                "nom": "Houdemont",
+                "role": "autour",
+                "x": 283,
+                "y": 614,
+                "trace": "M187 614L183 609L183 597L206 599L222 596L241 602L248 597L256 569L265 574L272 564L274 536L293 548L314 541L324 560L340 574L346 592L360 588L368 593L377 586L384 596L365 614Z"
+              },
+              {
+                "nom": "Laneuveville-devant-Nancy",
+                "role": "autour",
+                "x": 630,
+                "y": 549,
+                "trace": "M614 614L493 614L487 609L489 606L486 603L500 591L507 581L500 580L504 571L481 566L479 553L474 542L478 525L466 486L471 481L467 473L480 465L472 455L466 453L452 443L458 435L465 441L472 442L472 435L477 426L485 431L489 425L485 419L499 411L493 405L499 402L505 391L521 398L532 423L549 429L557 436L557 440L549 449L543 461L552 475L573 483L614 472L614 479L606 484L610 488L608 496L606 496L606 498L614 502Z"
+              },
+              {
+                "nom": "Saulxures-lès-Nancy",
+                "role": "autour",
+                "x": 678,
+                "y": 301,
+                "trace": "M614 393L608 395L605 391L593 402L581 397L576 370L565 368L555 352L573 356L569 342L570 316L567 300L582 285L585 259L582 252L586 250L584 245L577 248L575 242L595 235L593 231L588 233L587 226L598 223L596 217L609 216L608 211L614 211Z"
+              },
+              {
+                "nom": "Art-sur-Meurthe",
+                "role": "autour",
+                "x": 682,
+                "y": 479,
+                "trace": "M525 407L535 397L541 402L566 391L593 402L605 391L608 395L614 393L614 502L606 498L606 496L608 496L610 488L606 484L614 479L614 472L573 483L558 479L548 471L543 461L549 449L557 440L557 436L549 429L532 423Z"
+              },
+              {
+                "nom": "Agincourt",
+                "role": "autour",
+                "x": 575,
+                "y": 1,
+                "trace": "M531 72L534 49L523 38L519 43L511 40L518 15L513 5L500 -2L509 -14L614 -14L614 66L557 77L544 72Z"
+              },
+              {
+                "nom": "Chavigny",
+                "role": "autour",
+                "x": 96,
+                "y": 673,
+                "trace": "M72 578L89 587L109 578L116 586L144 572L183 597L183 609L187 614L46 614L51 598Z"
+              },
+              {
+                "nom": "Lay-Saint-Christophe",
+                "role": "autour",
+                "x": 378,
+                "y": -153,
+                "trace": "M430 -14L419 2L402 -14Z"
+              },
+              {
+                "nom": "Fléville-devant-Nancy",
+                "role": "autour",
+                "x": 419,
+                "y": 701,
+                "trace": "M481 565L504 571L500 580L506 580L506 583L486 603L489 606L487 609L493 614L365 614L383 597L390 606L394 603L390 614L414 614L419 611L417 604L422 598L453 580L458 574L473 570L474 566Z"
+              },
+              {
+                "nom": "Eulmont",
+                "role": "autour",
+                "x": 513,
+                "y": -133,
+                "trace": "M512 37L508 36L505 50L507 59L501 62L481 37L419 2L430 -14L509 -14L500 -2L513 5L518 15Z"
+              },
+              {
+                "nom": "Chaligny",
+                "role": "autour",
+                "x": -91,
+                "y": 606,
+                "trace": "M-14 614L-14 559L-5 584L17 586L22 603L35 614Z"
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq",
+          "etiquette": "Questions fréquentes",
+          "type": "faq",
+          "titre": "Ce qu'on nous demande avant les travaux",
+          "elements": [
+            {
+              "question": "Peut-on poser sur l'ancien carrelage ?",
+              "reponse": "Oui s'il tient bien, reste plan et si la hauteur le permet aux portes. Un carreau qui sonne creux est un mauvais signe. Dans une douche ou dehors, on vérifie aussi la pente et l'étanchéité avant de décider."
+            },
+            {
+              "question": "Une douche à l'italienne est-elle possible à l'étage ?",
+              "reponse": "Souvent, mais cela dépend de l'épaisseur du plancher et du passage de l'évacuation, qui doit descendre en pente. Si on ne peut pas décaisser, un receveur extra-plat à carreler peut convenir. On tranche après la visite."
+            },
+            {
+              "question": "Ma terrasse sonne creux, faut-il tout refaire ?",
+              "reponse": "Pas forcément. Quelques carreaux isolés peuvent parfois être recollés. Si le creux s'étend ou si l'eau stagne, il faut regarder la chape et la pente : l'eau qui passe sous le carrelage gèle en hiver et peut le décoller davantage."
+            },
+            {
+              "question": "Dois-je acheter le carrelage avant votre visite ?",
+              "reponse": "Mieux vaut attendre. Le format dépend de la planéité du support, et dehors il faut un carreau qui supporte le gel. La quantité se calcule avec les coupes, plus une réserve pour les réparations."
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "etiquette": "Contact et devis",
+          "type": "contact",
+          "titre": "Parlez-nous de votre carrelage",
+          "texte": "Au téléphone ou par écrit, indiquez la pièce, sa surface et le sol en place. Précisez aussi l'étage et ce que vous voulez changer.",
+          "formulaire": true,
+          "exemple": "Terrasse au sol qui sonne creux, eau qui stagne près du mur."
+        }
+      ]
+    }
+  ]
+}

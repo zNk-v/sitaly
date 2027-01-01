@@ -346,6 +346,31 @@ function PageCreerSite() {
                 </LienTexte>
               </li>
               <li className="flex">
+                <LienTexte to="/site-internet-couvreur/" seul>
+                  Site internet couvreur
+                </LienTexte>
+              </li>
+              <li className="flex">
+                <LienTexte to="/site-internet-macon/" seul>
+                  Site internet maçon
+                </LienTexte>
+              </li>
+              <li className="flex">
+                <LienTexte to="/site-internet-menuisier/" seul>
+                  Site internet menuisier
+                </LienTexte>
+              </li>
+              <li className="flex">
+                <LienTexte to="/site-internet-paysagiste/" seul>
+                  Site internet paysagiste
+                </LienTexte>
+              </li>
+              <li className="flex">
+                <LienTexte to="/site-internet-electricien/" seul>
+                  Site internet électricien
+                </LienTexte>
+              </li>
+              <li className="flex">
                 <LienTexte to="/site-internet-serrurier/" seul>
                   Site internet serrurier
                 </LienTexte>

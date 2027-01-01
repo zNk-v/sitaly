@@ -159,7 +159,7 @@ export const contenu: BlogSection[] = [
   },
   {
     type: "p",
-    text: "Le prix se lit mieux métier par métier. Nous avons posé les mêmes comparaisons, avec les pages à prévoir, pour la [création d'un site internet de serrurier](/site-internet-serrurier/), de [carreleur](/site-internet-carreleur/), de [peintre en bâtiment](/site-internet-peintre/) et de [plombier](/site-internet-plombier/).",
+    text: "Le prix se lit mieux métier par métier. Nous avons posé les mêmes comparaisons, avec les pages à prévoir, pour la [création d'un site internet de serrurier](/site-internet-serrurier/), de [carreleur](/site-internet-carreleur/), de [peintre en bâtiment](/site-internet-peintre/) et de [plombier](/site-internet-plombier/). Les mêmes repères existent pour un site [de couvreur](/site-internet-couvreur/), [de maçon](/site-internet-macon/), [de menuisier](/site-internet-menuisier/), [de paysagiste](/site-internet-paysagiste/), [de chauffagiste](/site-internet-chauffagiste/), [d'électricien](/site-internet-electricien/).",
   },
   { type: "h2", text: "Questions fréquentes" },
   {
