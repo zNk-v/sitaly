@@ -1,0 +1,1 @@
+import{rn as e}from"./index-DG--H2Hl.js";var t=e;export{t as component};
