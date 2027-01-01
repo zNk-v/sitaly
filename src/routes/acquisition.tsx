@@ -38,7 +38,7 @@ import photoArtisan1000 from "@/assets/photos/secteur-artisans-1000.webp";
  * 3. Aucune promesse de résultat (clients, position, chiffre d'affaires).
  *    Sitaly s'engage sur la méthode : suivi des conversions avant la
  *    première dépense, optimisation régulière, rapport mensuel.
- * 4. Sans engagement de durée. Résiliable par e-mail, un mois de préavis.
+ * 4. Sans engagement de durée. Résiliable par e-mail à tout moment, sans préavis.
  */
 
 const FAQ_ITEMS = [
@@ -56,7 +56,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Y a-t-il un engagement de durée ?",
-    a: "Non. Le forfait est prélevé chaque mois, sans engagement de durée. Vous résiliez par e-mail, avec un préavis d'un mois.",
+    a: "Non. Le forfait est prélevé chaque mois, sans engagement de durée. Vous arrêtez quand vous voulez, par e-mail et sans préavis. Le mois déjà payé va jusqu'à son terme.",
   },
   {
     q: "Ai-je besoin d'un site internet ?",
@@ -107,7 +107,7 @@ export const Route = createFileRoute("/acquisition")({
               "@type": "Offer",
               name: "Gestion de campagnes Google Ads",
               description:
-                "Forfait mensuel de gestion, sans engagement de durée, résiliable par e-mail avec un préavis d'un mois. Budget publicitaire Google non inclus, payé directement à Google par le client.",
+                "Forfait mensuel de gestion, sans engagement de durée, résiliable par e-mail à tout moment, sans préavis. Budget publicitaire Google non inclus, payé directement à Google par le client.",
               price: 299,
               priceCurrency: "EUR",
               priceSpecification: {
@@ -520,7 +520,7 @@ function Tarif() {
             </ul>
             <p className="mt-6 flex items-start gap-2 rounded-xl border border-border bg-paper-sunk px-4 py-3 text-sm text-muted-foreground">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-signal-ink" />
-              Sans engagement de durée. Résiliable par e-mail, avec un préavis d'un mois. Vos
+              Sans engagement de durée. Vous arrêtez quand vous voulez, par e-mail. Vos
               campagnes et votre compte Google Ads vous appartiennent : si vous arrêtez, rien ne se
               perd.
             </p>
