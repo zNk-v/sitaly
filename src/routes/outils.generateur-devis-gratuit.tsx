@@ -43,7 +43,10 @@ const MENTIONS = [
   ["Les totaux", "Le total hors taxes, la TVA et le total à payer, ou la mention de franchise."],
   ["Les délais", "La date de début et la durée estimée des travaux ou de la prestation."],
   ["Le paiement", "L'acompte demandé et les conditions de règlement."],
-  ["Dans le bâtiment", "Votre assurance décennale : l'assureur et la zone couverte."],
+  [
+    "Dans le bâtiment",
+    "Votre assurance décennale : l'assureur et la zone couverte, avec l'attestation jointe au devis.",
+  ],
 ] as const;
 
 const FAQ = [
@@ -262,7 +265,7 @@ function GenerateurDevis() {
     cle: keyof Saisie,
     label: string,
     placeholder: string,
-    extra?: { type?: string; facultatif?: boolean; autoComplete?: string },
+    extra?: { type?: string; facultatif?: boolean; autoComplete?: string; aide?: string },
   ) => (
     <div>
       <label htmlFor={`${id}-${cle}`} className="text-sm font-semibold">
@@ -277,8 +280,14 @@ function GenerateurDevis() {
         onChange={(e) => maj(cle, e.target.value)}
         maxLength={200}
         placeholder={placeholder}
+        aria-describedby={extra?.aide ? `${id}-${cle}-aide` : undefined}
         className={CHAMP}
       />
+      {extra?.aide && (
+        <p id={`${id}-${cle}-aide`} className={`mt-2 text-sm ${TEXTE_GRIS}`}>
+          {extra.aide}
+        </p>
+      )}
     </div>
   );
 
@@ -470,7 +479,10 @@ function GenerateurDevis() {
                   "assureur",
                   "Assurance décennale",
                   "Bâtiment : assureur, numéro de contrat, zone couverte",
-                  { facultatif: true },
+                  {
+                    facultatif: true,
+                    aide: "Si vos travaux relèvent de la décennale, joignez l'attestation de votre assureur au devis et à la facture.",
+                  },
                 )}
               </div>
             </form>
